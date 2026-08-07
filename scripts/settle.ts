@@ -46,6 +46,18 @@ if (invalid.length) {
   process.exit(1);
 }
 
+// 警告：潜在奖金（全中估算）< 20 元的注单（下单约束，仅提醒不阻断）
+for (const b of bets.bets ?? []) {
+  let est = 0;
+  if (b.legs && b.legs.length > 1) {
+    // 复式/多关全中估算：2 × Π(各场选项赔率和)
+    est = 2 * (b.legs ?? []).reduce((acc: number, l: any) => acc * ((l.options ?? []).reduce((a: number, o: any) => a + (Number(o.odds) || 0), 0) || (Number(l.odds) || 0)), 1);
+  } else {
+    est = (b.stake ?? 0) * (Number(b.odds) || 0);
+  }
+  if (est > 0 && est < 20) console.warn(`  ⚠ ${b.id ?? '?'} 潜在奖金约 ¥${est.toFixed(0)} < 20（低奖金注单，建议复核）`);
+}
+
 // 赛果索引：match_no -> { score, half }
 const scores = new Map();
 for (const m of pipe) {
