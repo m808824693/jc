@@ -478,6 +478,54 @@ const months = [...new Set(byDate.map((x) => x.date.slice(0, 7)))].sort().revers
   active: key === date.slice(0, 7),
 }));
 
+/* ---------- 资金账本 bank.json ---------- */
+let bank = null;
+try {
+  bank = JSON.parse(readFileSync('bank.json', 'utf8'));
+} catch {
+  bank = null;
+}
+
+/* ---------- 下注归档 data/bets/*_bets.json ---------- */
+const betsDays = [];
+try {
+  const dir = join('data', 'bets');
+  if (existsSync(dir)) {
+    const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}_bets\.json$/.test(f)).sort().reverse();
+    for (const f of files) {
+      const bd = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+      const bets = (bd.bets ?? []).map((b) => {
+        const st = b.status ?? 'pending';
+        const statusCls = { won: 'bg-emerald-100 text-emerald-700', lost: 'bg-rose-100 text-rose-600', void: 'bg-slate-100 text-slate-500', pending: 'bg-amber-100 text-amber-700' }[st] ?? 'bg-slate-100 text-slate-500';
+        const statusTxt = { won: '中', lost: '未中', void: '取消', pending: '待结算' }[st] ?? st;
+        return {
+          id: b.id ?? '', match_no: b.match_no ?? '', match: b.match ?? '',
+          play: b.play ?? '', selection: b.selection ?? '', odds: b.odds ?? null, stake: b.stake ?? 0,
+          reason: b.reason ?? '', confidence: b.confidence ?? '',
+          confidenceCls: { '高': 'text-emerald-600', '中': 'text-amber-600', '低': 'text-slate-400' }[b.confidence] ?? 'text-slate-400',
+          status: st, statusCls, statusTxt, payout: b.payout ?? null,
+          payoutTxt: b.payout != null ? `¥${b.payout}` : '—',
+          payoutCls: b.payout > 0 ? 'text-emerald-600' : 'text-slate-400',
+          legs: (b.legs ?? []).length ? b.legs.map((l) => `${l.match_no} ${l.play} ${l.selection}`).join(' + ') : null,
+        };
+      });
+      const settled = bets.filter((b) => b.status !== 'pending');
+      const settledStake = settled.reduce((s, b) => s + (b.stake ?? 0), 0);
+      const payed = settled.reduce((s, b) => s + (b.payout ?? 0), 0);
+      betsDays.push({
+        date: bd.date ?? f.slice(0, 10), generated_at: bd.generated_at ?? '',
+        strategy: bd.strategy ?? '', summary: bd.summary ?? '',
+        total_stake: bd.total_stake ?? bets.reduce((s, b) => s + (b.stake ?? 0), 0),
+        settled_stake: settledStake,
+        payout: +payed.toFixed(2),
+        profit: +(payed - settledStake).toFixed(2),
+        pending_count: bets.filter((b) => b.status === 'pending').length,
+        bets,
+      });
+    }
+  }
+} catch { /* 忽略 */ }
+
 export default {
   date,
   list,
@@ -487,4 +535,19 @@ export default {
   weekday: WD,
   total: list.length,
   withModel: list.filter((m) => m.has_model).length,
+  bank: bank
+    ? {
+        init: bank.init, balance: bank.balance,
+        staked_today: bank.daily?.staked_today ?? 0,
+        limit_today: bank.daily?.limit_today ?? 0,
+        total_profit: bank.stats?.total_profit ?? 0,
+        total_staked: bank.stats?.total_staked ?? 0,
+        total_return: bank.stats?.total_return ?? 0,
+        strike_rate: bank.stats?.strike_rate ?? 0,
+        wins: bank.stats?.wins ?? 0,
+        losses: bank.stats?.losses ?? 0,
+        voids: bank.stats?.voids ?? 0,
+      }
+    : null,
+  betsDays,
 };

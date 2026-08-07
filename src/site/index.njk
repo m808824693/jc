@@ -26,6 +26,41 @@ title: 竞彩预测中心
   </div>
 </section>
 
+{% if matches.bank %}
+<!-- 资金面板 -->
+<section class="relative px-6 pb-2">
+  <div class="mx-auto max-w-7xl">
+    <div class="rise-in rise-in-2 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-emerald-200/70 bg-white/90 px-8 py-6 shadow-sm backdrop-blur">
+      <div class="flex flex-wrap items-center gap-8">
+        <div>
+          <div class="text-xs tracking-widest text-slate-400">当前余额</div>
+          <div class="tnum mt-1 text-3xl font-black text-slate-800">¥{{ matches.bank.balance }}</div>
+        </div>
+        <div class="h-10 w-px bg-slate-200"></div>
+        <div>
+          <div class="text-xs tracking-widest text-slate-400">今日已下注</div>
+          <div class="tnum mt-1 text-2xl font-black text-slate-700">¥{{ matches.betsDays[0].total_stake }}</div>
+        </div>
+        <div class="h-10 w-px bg-slate-200"></div>
+        <div>
+          <div class="text-xs tracking-widest text-slate-400">今日盈亏</div>
+          <div class="tnum mt-1 text-2xl font-black {% if matches.betsDays[0].profit >= 0 %}text-emerald-600{% else %}text-rose-500{% endif %}">{% if matches.betsDays[0].profit >= 0 %}+{% endif %}¥{{ matches.betsDays[0].profit }}</div>
+        </div>
+        <div class="h-10 w-px bg-slate-200"></div>
+        <div>
+          <div class="text-xs tracking-widest text-slate-400">累计盈亏</div>
+          <div class="tnum mt-1 text-2xl font-black {% if matches.bank.total_profit >= 0 %}text-emerald-600{% else %}text-rose-500{% endif %}">{% if matches.bank.total_profit >= 0 %}+{% endif %}¥{{ matches.bank.total_profit }}</div>
+        </div>
+      </div>
+      <div class="text-right">
+        <a href="bets.html" class="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100">下注归档 →</a>
+        <div class="mt-1.5 text-[11px] text-slate-400">当日限额 ¥{{ matches.bank.limit_today }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section id="archive" class="relative scroll-mt-24 px-6 pb-28">
   <div class="mx-auto max-w-7xl">
     <div class="flex flex-wrap items-end justify-between gap-6">
