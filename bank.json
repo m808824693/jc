@@ -1,0 +1,21 @@
+{
+  "init": 1000,
+  "balance": 1000,
+  "stats": {
+    "total_bets": 0,
+    "total_staked": 0,
+    "total_return": 0,
+    "total_profit": 0,
+    "wins": 0,
+    "losses": 0,
+    "pending": 0,
+    "voids": 0,
+    "strike_rate": 0
+  },
+  "daily": {
+    "date": "2026-08-07",
+    "staked_today": 0,
+    "limit_today": 100
+  },
+  "updated_at": "2026-08-08 01:24"
+}

@@ -1,6 +1,7 @@
 # 每日报告生成流程（PROCESS）
 
-> 六步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 本地构建 → 推送 GitHub。
+> 七步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 操盘手下注(AI) → 本地构建 → 推送 GitHub。
+> 赛后另有结算归档步骤（settle）。
 > 在 WorkBuddy 中可直接说「**执行今日流程**」，即按本文档顺序执行。
 
 ## 前置条件
@@ -38,7 +39,14 @@ pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时�
 中的记录（比赛玩法赔率/隐含概率 + 模型原始输出 + 联赛画像 + 球队画像）+ `_market.json` + `_trend.json` + `_intel.json`，
 按输出结构写入：`data/<date>/<match_no>_script.json`（渲染层按该文件存在与否显示「比赛剧本」模块）
 
-## 步骤 5：本地构建（脚本）
+## 步骤 5：操盘手下注（AI 决策步骤）
+
+读 `prompts/操盘手.md`（含 `prompts/竞彩玩法.md` 玩法知识），输入为当日全部比赛的报告
+（`_intel.json` / `_trend.json` / `_market.json` / `_script.json` + pipeline 模型数据）+ `bank.json`（资金账本），
+独立思考后输出下注单：`data/bets/<date>_bets.json`。
+资金纪律：**当日下注总金额 ≤ 剩余本金 10%**；禁止无脑选赔率最大方。
+
+## 步骤 6：本地构建（脚本）
 
 ```bash
 pnpm render           # 两步构建：先生成比赛 html，再生成首页（node scripts/run-eleventy.mjs detail && ...）
@@ -46,7 +54,7 @@ pnpm render           # 两步构建：先生成比赛 html，再生成首页（
 
 产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事/比赛剧本模块按对应 json 存在与否自动显示）
 
-## 步骤 6：推送 GitHub（需确认）
+## 步骤 7：推送 GitHub（需确认）
 
 产物推送到**独立仓库** `https://github.com/chinjiaqing/jc-daily-report.git`（专门存放 Pages 产物，`docs/` 为其独立 git 仓库）。
 
@@ -65,8 +73,21 @@ https_proxy=http://127.0.0.1:7897 pnpm deploy:pages --push   # 经代理 push �
 ## 失败与重跑
 
 - 任一步失败：修复后从该步重跑即可（各步幂等，产物按文件名覆盖）
-- 情报/市场/剧本某场失败：只重跑该场，不必全量
+- 情报/市场/剧本/下注某场失败：只重跑该场，不必全量
 - 重新拉取会覆盖当日 trend/intel/market/script 文件；构建总以最新产物为准
+
+## 赛后结算（脚本）
+
+比赛结束后（次日或当晚）执行，跟踪与归档下注结果：
+
+```bash
+pnpm settle [日期]    # 等价：tsx scripts/settle.ts [YYYY-MM-DD]
+```
+
+- 读 `data/bets/<date>_bets.json`（下注单）→ 对照 pipeline 赛果判定每注（单关/串关 legs）
+- 回填每注 `status`（won/lost/void）与 `payout`，更新 `bank.json`（余额/累计投入/回报/命中率）
+- 幂等：已结算注单跳过，可重复执行；无下注单则提示跳过
+- 当日下注限额：`bank.json.daily.limit_today` = 余额 × 10%，由 settle 每次滚动更新
 
 ## 备注
 

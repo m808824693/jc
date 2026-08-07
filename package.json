@@ -11,6 +11,7 @@
     "dev": "tsx scripts/fetch-today.ts",
     "fetch:today": "tsx scripts/fetch-today.ts",
     "pipeline": "tsx scripts/pipeline.ts",
+    "settle": "tsx scripts/settle.ts",
     "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
     "generate": "tsx scripts/pipeline.ts && node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
     "deploy:pages": "node scripts/deploy-pages.mjs",
