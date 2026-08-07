@@ -82,9 +82,6 @@ eleventyComputed:
                 {% endfor %}
               </div>
               {% endif %}
-              {% if b.multsTxt or b.notes %}
-              <div class="mt-1 text-[10px] font-bold text-emerald-600">{% if b.multsTxt %}{{ b.multsTxt }}{% endif %}{% if b.multsTxt and b.notes %} · {% endif %}{{ b.notes }}</div>
-              {% endif %}
             {% else %}
               <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
             {% endif %}

@@ -532,7 +532,7 @@ try {
         return {
           id: b.id ?? '', match_no: b.match_no ?? '', match: b.match ?? '',
           isParlay, matchItems, playFull, selection: b.selection ?? '',
-          legItems, multsTxt, notes: b.notes ?? '',
+          legItems, multsTxt,
           odds: b.odds ?? null, stake: b.stake ?? 0,
           reason: b.reason ?? '', confidence: b.confidence ?? '',
           confidenceCls: { '高': 'text-emerald-600', '中': 'text-amber-600', '低': 'text-slate-400' }[b.confidence] ?? 'text-slate-400',
