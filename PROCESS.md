@@ -70,6 +70,6 @@ https_proxy=http://127.0.0.1:7897 pnpm deploy:pages --push   # 经代理 push �
 
 ## 备注
 
-- 提示词中的输出路径已统一为实际项目路径（勿回退为旧 `F:\football-report\...`）
+- 提示词中的数据引用与输出路径统一为**相对项目根的路径**（如 `data\{YYYY-MM-DD}\{周五001}_intel.json`），执行时以项目根为工作目录；移动整个项目目录无需改提示词（勿回退为绝对路径）
 - 市场分析引用的走势文件是 `_trend.json`（非 `_intel.json`），已修正
 - 比赛剧本输出 `_script.json`，渲染层尚未接入（数据就绪后需在 matches.js + 模板中按 `_market.json` 同模式添加）
