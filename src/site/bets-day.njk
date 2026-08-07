@@ -45,7 +45,7 @@ eleventyComputed:
 
   <!-- 注单明细 -->
   <div class="rise-in rise-in-2 mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-    <table class="w-full min-w-[900px] text-sm">
+    <table class="w-full min-w-[1000px] text-sm">
       <thead>
         <tr class="border-b border-slate-200 text-left text-[11px] tracking-wider text-slate-400">
           <th class="px-5 py-3 font-semibold">注单</th>
@@ -63,13 +63,31 @@ eleventyComputed:
         <tr class="border-b border-slate-100 last:border-0 align-top hover:bg-emerald-50/40">
           <td class="px-5 py-3"><span class="tnum text-xs font-bold text-slate-500">{{ b.id }}</span></td>
           <td class="px-3 py-3">
-            <div class="font-bold text-slate-700">{{ b.match_no }}</div>
-            {% if b.match %}<div class="text-[11px] text-slate-400">{{ b.match }}</div>{% endif %}
+            {% if b.matchItems.length %}
+              {% for m in b.matchItems %}
+              <div class="whitespace-nowrap">
+                <span class="font-bold text-slate-700">{{ m.no }}</span>
+                {% if m.name %}<span class="ml-1 text-[11px] text-slate-400">{{ m.name }}</span>{% endif %}
+              </div>
+              {% endfor %}
+            {% else %}<span class="text-slate-400">—</span>{% endif %}
           </td>
           <td class="px-3 py-3">
-            <div class="text-slate-600">{{ b.play }}</div>
-            <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
-            {% if b.legs %}<div class="mt-1 max-w-[260px] text-[10px] leading-relaxed text-slate-400">{{ b.legs }}</div>{% endif %}
+            <div class="font-bold text-slate-700">{{ b.playFull }}</div>
+            {% if b.isParlay %}
+              {% if b.legItems %}
+              <div class="mt-1.5 space-y-0.5 text-[10px] leading-relaxed text-slate-400">
+                {% for l in b.legItems %}
+                <div><span class="font-semibold text-slate-500">{{ l.no }}</span> {{ l.play }} {{ l.sel }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if b.multsTxt or b.notes %}
+              <div class="mt-1 text-[10px] font-bold text-emerald-600">{% if b.multsTxt %}{{ b.multsTxt }}{% endif %}{% if b.multsTxt and b.notes %} · {% endif %}{{ b.notes }}</div>
+              {% endif %}
+            {% else %}
+              <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
+            {% endif %}
           </td>
           <td class="px-3 py-3"><span class="text-[11px] font-bold {{ b.confidenceCls }}">{{ b.confidence }}</span></td>
           <td class="tnum px-3 py-3 text-slate-600">{{ b.odds }}</td>

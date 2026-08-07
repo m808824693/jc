@@ -487,6 +487,9 @@ try {
 }
 
 /* ---------- 下注归档 data/bets/*_bets.json ---------- */
+// 场次索引：pipeline 数据按场次编号查对阵（串关按 legs 拆出真实场次展示）
+const matchMap = {};
+for (const m of list) matchMap[m.match_no] = m;
 const betsDays = [];
 try {
   const dir = join('data', 'bets');
@@ -498,21 +501,44 @@ try {
         const st = b.status ?? 'pending';
         const statusCls = { won: 'bg-emerald-100 text-emerald-700', lost: 'bg-rose-100 text-rose-600', void: 'bg-slate-100 text-slate-500', pending: 'bg-amber-100 text-amber-700' }[st] ?? 'bg-slate-100 text-slate-500';
         const statusTxt = { won: '中', lost: '未中', void: '取消', pending: '待结算' }[st] ?? st;
+        const legs = b.legs ?? [];
+        const isParlay = legs.length > 0;
+        const mults = b.mults ?? [];
+        const multsTxt = mults.length ? `多关[${mults.join(',')}]` : '';
+        // 场次：串关拆出每腿场次；单关用自身场次 —— 注单包含哪些场就展示哪些场
+        const matchNos = isParlay ? legs.map((l) => l.match_no) : (b.match_no ? [b.match_no] : []);
+        const matchItems = matchNos.map((no) => {
+          const mm = matchMap[no];
+          return mm ? { no, name: `${mm.home} vs ${mm.away}` } : { no, name: '' };
+        });
+        // 玩法完整描述：串关优先用注单完整名（如 "3串1 多关[3,2] 冷门串" / "4串1 多关[4,3,2]"），
+        // 缺失时按「串数 + 多关」拼接，避免玩法列只显示 "3串1"/"4串1" 丢信息。
+        let playFull = b.play ?? '';
+        if (isParlay) {
+          const raw = (b.match ?? '').trim();
+          const isMatchup = / vs /.test(raw) || /^[\u4e00-\u9fa5A-Za-z]+ vs /.test(raw);
+          playFull = raw && !isMatchup
+            ? raw
+            : [b.play, b.play.includes('多关') ? '' : multsTxt].filter(Boolean).join(' ');
+        }
+        // 串关每腿明细（场次 + 玩法 + 选项）
+        const legItems = isParlay
+          ? legs.map((l) => {
+              const opts = (l.options ?? []).map((o) => o.selection);
+              const sel = opts.length ? opts.join(' / ') : (l.selection ?? '');
+              return { no: l.match_no, play: l.play ?? '', sel };
+            })
+          : null;
         return {
           id: b.id ?? '', match_no: b.match_no ?? '', match: b.match ?? '',
-          play: b.play ?? '', selection: b.selection ?? '', odds: b.odds ?? null, stake: b.stake ?? 0,
+          isParlay, matchItems, playFull, selection: b.selection ?? '',
+          legItems, multsTxt, notes: b.notes ?? '',
+          odds: b.odds ?? null, stake: b.stake ?? 0,
           reason: b.reason ?? '', confidence: b.confidence ?? '',
           confidenceCls: { '高': 'text-emerald-600', '中': 'text-amber-600', '低': 'text-slate-400' }[b.confidence] ?? 'text-slate-400',
           status: st, statusCls, statusTxt, payout: b.payout ?? null,
           payoutTxt: b.payout != null ? `¥${b.payout}` : '—',
           payoutCls: b.payout > 0 ? 'text-emerald-600' : 'text-slate-400',
-          legs: (b.legs ?? []).length
-            ? b.legs.map((l) => {
-                const opts = (l.options ?? []).map((o) => o.selection);
-                const sel = opts.length ? opts.join(' / ') : (l.selection ?? '');
-                return `${l.match_no} ${l.play} ${sel}`;
-              }).join(' + ')
-            : null,
         };
       });
       const settled = bets.filter((b) => b.status !== 'pending');
