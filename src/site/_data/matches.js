@@ -501,6 +501,8 @@ const DIR_CLS = {
   '放弃': 'bg-slate-100 text-slate-500',
 };
 const betsDays = [];
+// 组合数 C(n,k)
+function comb(n, k) { if (k < 0 || k > n) return 0; let r = 1; for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1); return Math.round(r); }
 try {
   const dir = join('data', 'bets');
   if (existsSync(dir)) {
@@ -518,6 +520,59 @@ try {
         const isParlay = legs.length > 0;
         const mults = b.mults ?? [];
         const multsTxt = mults.length ? `多关[${mults.join(',')}]` : '';
+        // 注数 = 组合数：串关 = Σ C(n,m)×各腿选项连乘；单关 = 1（复式时为其选项数，当前单关均为单选项）
+        let noteCount;
+        if (isParlay) {
+          const n = legs.length;
+          const optCounts = legs.map((l) => (l.options?.length) || 1);
+          if (!mults.length) {
+            noteCount = optCounts.reduce((s, v) => s * v, 1);
+          } else {
+            noteCount = 0;
+            // 遍历选 m 条腿的所有组合，累加各腿选项数连乘
+            const pick = (start, chosen, m) => {
+              if (chosen.length === m) {
+                noteCount += chosen.reduce((s, idx) => s * optCounts[idx], 1);
+                return;
+              }
+              for (let i = start; i <= n - (m - chosen.length); i++) pick(i + 1, chosen.concat(i), m);
+            };
+            for (const m of mults) pick(0, [], m);
+          }
+        } else {
+          noteCount = 1;
+        }
+        // 倍数 = 投入 / (注数 × 2)；单关 3倍=6元、2倍=4元、1倍=2元；串关通常 1倍
+        const multiple = noteCount ? Math.round((b.stake ?? 0) / (noteCount * 2)) : 1;
+        // 预计奖金范围：每注 = 2元 × 倍数；串关逐关拆组合，取最低组合赔率×每注=下限，所有组合赔率之和×每注=上限（全中）
+        const stakePerNote = multiple * 2;
+        let estMin, estMax;
+        if (!isParlay) {
+          const o = b.odds ?? 0;
+          estMin = estMax = +(stakePerNote * o).toFixed(2);
+        } else {
+          const legOdds = legs.map((l) => (l.options ?? []).map((o) => o.odds ?? 0));
+          const n = legOdds.length;
+          const combos = [];
+          const pick = (start, chosen, m) => {
+            if (chosen.length === m) {
+              let lo = 1, hi = 1;
+              for (const idx of chosen) {
+                const opts = legOdds[idx];
+                lo *= Math.min(...opts);
+                hi *= Math.max(...opts);
+              }
+              combos.push([lo, hi]);
+              return;
+            }
+            for (let i = start; i <= n - (m - chosen.length); i++) pick(i + 1, chosen.concat(i), m);
+          };
+          for (const m of mults) pick(0, [], m);
+          const minCombo = combos.length ? Math.min(...combos.map((c) => c[0])) : 0;
+          const sumHi = combos.reduce((s, c) => s + c[1], 0);
+          estMin = +(stakePerNote * minCombo).toFixed(2);
+          estMax = +(stakePerNote * sumHi).toFixed(2);
+        }
         // 场次：串关拆出每腿场次；单关用自身场次 —— 注单包含哪些场就展示哪些场
         const matchNos = isParlay ? legs.map((l) => l.match_no) : (b.match_no ? [b.match_no] : []);
         const matchItems = matchNos.map((no) => {
@@ -552,7 +607,7 @@ try {
           id: b.id ?? '', match_no: b.match_no ?? '', match: b.match ?? '',
           isParlay, matchItems, playFull, selection: b.selection ?? '',
           legItems, multsTxt, dirTags,
-          odds: b.odds ?? null, stake: b.stake ?? 0,
+          odds: b.odds ?? null, stake: b.stake ?? 0, noteCount, multiple, estMin, estMax,
           reason: b.reason ?? '', confidence: b.confidence ?? '',
           confidenceCls: { '高': 'text-emerald-600', '中': 'text-amber-600', '低': 'text-slate-400' }[b.confidence] ?? 'text-slate-400',
           status: st, statusCls, statusTxt, payout: b.payout ?? null,
@@ -563,27 +618,9 @@ try {
       const settled = bets.filter((b) => b.status !== 'pending');
       const settledStake = settled.reduce((s, b) => s + (b.stake ?? 0), 0);
       const payed = settled.reduce((s, b) => s + (b.payout ?? 0), 0);
-      // 方向表：每方向标注关联注单（双向对应）
-      const directions = (bd.directions ?? []).map((dir) => {
-        const mm = matchMap[dir.match_no];
-        const linked = bets
-          .filter((b) => b.matchItems.some((m) => m.no === dir.match_no))
-          .map((b) => b.id);
-        return {
-          no: dir.match_no,
-          name: mm ? `${mm.home} vs ${mm.away}` : '',
-          direction: dir.direction,
-          confidence: dir.confidence ?? '',
-          reason: dir.reason ?? '',
-          linked,
-          abandoned: dir.direction === '放弃',
-          dirCls: DIR_CLS[dir.direction] ?? 'bg-slate-100 text-slate-500',
-        };
-      });
       betsDays.push({
         date: bd.date ?? f.slice(0, 10), generated_at: bd.generated_at ?? '',
         strategy: bd.strategy ?? '', summary: bd.summary ?? '',
-        directions,
         total_stake: bd.total_stake ?? bets.reduce((s, b) => s + (b.stake ?? 0), 0),
         settled_stake: settledStake,
         payout: +payed.toFixed(2),

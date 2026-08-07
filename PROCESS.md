@@ -1,6 +1,6 @@
 # 每日报告生成流程（PROCESS）
 
-> 七步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 操盘手下注(AI) → 本地构建 → 推送 GitHub。
+> 八步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 生成比赛复盘md → 操盘手下注(AI) → 本地构建 → 推送 GitHub。
 > 赛后另有结算归档步骤（settle）。
 > 在 WorkBuddy 中可直接说「**执行今日流程**」，即按本文档顺序执行。
 
@@ -39,14 +39,28 @@ pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时�
 中的记录（比赛玩法赔率/隐含概率 + 模型原始输出 + 联赛画像 + 球队画像）+ `_market.json` + `_trend.json` + `_intel.json`，
 按输出结构写入：`data/<date>/<match_no>_script.json`（渲染层按该文件存在与否显示「比赛剧本」模块）
 
-## 步骤 5：操盘手下注（AI 决策步骤）
+## 步骤 5：生成比赛复盘 Markdown（脚本）
+
+汇总每场比赛的全部分析（不含下注信息）为独立 md，方便后续复盘查询。
+
+```bash
+pnpm gen:md [日期]    # 等价：node scripts/gen-match-md.mjs [YYYY-MM-DD]（默认今日）
+```
+
+- 读取 `.data/pipeline-<date>.json` + 每场的 `_trend.json` / `_intel.json` / `_market.json` / `_script.json`（缺哪段跳哪段）
+- 产物：`data/<date>/<match_no>.md`（每场一个文件）
+- 内容：基本信息(联赛/开赛/比分) → 赔率与隐含概率 → 模型预测(胜平负/λ/让球/大小球/预测比分TOP) → 赔率走势(主流公司初-即) → 情报检索(按6维度分组) → 市场分析(共识/分歧/倾向/操盘推测/市场故事) → 比赛剧本(过程路径/爆冷路径/过程叙述)
+- **不含下注信息**；幂等，可重复执行覆盖
+- 赛后重跑 `pnpm pipeline` 刷新赛果后再 `pnpm gen:md` 可补上比分
+
+## 步骤 6：操盘手下注（AI 决策步骤）
 
 读 `prompts/操盘手.md`（含 `prompts/竞彩玩法.md` 玩法知识），输入为当日全部比赛的报告
 （`_intel.json` / `_trend.json` / `_market.json` / `_script.json` + pipeline 模型数据）+ `bank.json`（资金账本），
 独立思考后输出下注单：`data/bets/<date>_bets.json`。
 资金纪律：**当日下注总金额 ≤ 剩余本金 10%**；禁止无脑选赔率最大方。
 
-## 步骤 6：本地构建（脚本）
+## 步骤 7：本地构建（脚本）
 
 ```bash
 pnpm render           # 两步构建：先生成比赛 html，再生成首页（node scripts/run-eleventy.mjs detail && ...）
@@ -54,7 +68,7 @@ pnpm render           # 两步构建：先生成比赛 html，再生成首页（
 
 产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事/比赛剧本模块按对应 json 存在与否自动显示）
 
-## 步骤 7：推送 GitHub（需确认）
+## 步骤 8：推送 GitHub（需确认）
 
 产物推送到**独立仓库** `https://github.com/chinjiaqing/jc-daily-report.git`（专门存放 Pages 产物，`docs/` 为其独立 git 仓库）。
 

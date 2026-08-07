@@ -43,102 +43,59 @@ eleventyComputed:
   </div>
   {% endif %}
 
-  <!-- 方向规划：先定方向 → 再落注单，每个方向标注关联注单 -->
-  {% if d.directions.length %}
-  <div class="rise-in rise-in-1 mt-6">
-    <div class="flex items-baseline gap-2">
-      <h2 class="text-sm font-black tracking-wide text-slate-700">方向规划</h2>
-      <span class="text-[11px] text-slate-400">每个方向标注了它押在哪些注单上 · 点击注单号跳转</span>
-    </div>
-    <div class="mt-3 grid gap-2 md:grid-cols-2">
-      {% for dir in d.directions %}
-      <div class="rounded-xl border px-4 py-3 {% if dir.abandoned %}border-slate-200 bg-slate-50/70{% else %}border-slate-200 bg-white{% endif %}">
-        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span class="tnum text-xs font-black text-slate-700">{{ dir.no }}</span>
-          <span class="text-[11px] text-slate-400">{{ dir.name }}</span>
-          <span class="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold {{ dir.dirCls }}">{{ dir.direction }}{% if dir.confidence %} · {{ dir.confidence }}{% endif %}</span>
-        </div>
-        {% if dir.reason %}<div class="mt-1.5 text-[11px] leading-relaxed text-slate-500">{{ dir.reason }}</div>{% endif %}
-        <div class="mt-2 flex flex-wrap items-center gap-1">
-          <span class="text-[10px] tracking-wide text-slate-400">下注</span>
-          {% for id in dir.linked %}<a href="#{{ id }}" class="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">{{ id }}</a>{% endfor %}
-          {% if not dir.linked.length %}<span class="text-[10px] text-slate-400">未下注</span>{% endif %}
-        </div>
+  <!-- 注单明细：一单一卡 -->
+  <div class="rise-in rise-in-2 mt-6 space-y-4">
+    {% for b in d.bets %}
+    <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <!-- 顶栏：编号 + 状态 -->
+      <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-2.5">
+        <span class="tnum text-xs font-black tracking-wide text-slate-500">{{ b.id }}</span>
+        <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ b.statusCls }}">{{ b.statusTxt }}</span>
       </div>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
-
-  <!-- 注单明细 -->
-  <div class="rise-in rise-in-2 mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-    <table class="w-full min-w-[1000px] text-sm">
-      <thead>
-        <tr class="border-b border-slate-200 text-left text-[11px] tracking-wider text-slate-400">
-          <th class="px-5 py-3 font-semibold">注单</th>
-          <th class="px-3 py-3 font-semibold">场次</th>
-          <th class="px-3 py-3 font-semibold">玩法 / 选项</th>
-          <th class="px-3 py-3 font-semibold">方向</th>
-          <th class="px-3 py-3 font-semibold">信心</th>
-          <th class="px-3 py-3 font-semibold">赔率</th>
-          <th class="px-3 py-3 font-semibold">金额</th>
-          <th class="px-3 py-3 font-semibold">状态</th>
-          <th class="px-3 py-3 font-semibold">派彩</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for b in d.bets %}
-        <tr id="{{ b.id }}" class="border-b border-slate-100 last:border-0 align-top hover:bg-emerald-50/40">
-          <td class="px-5 py-3"><span class="tnum text-xs font-bold text-slate-500">{{ b.id }}</span></td>
-          <td class="px-3 py-3">
-            {% if b.matchItems.length %}
-              {% for m in b.matchItems %}
-              <div class="whitespace-nowrap">
-                <span class="font-bold text-slate-700">{{ m.no }}</span>
-                {% if m.name %}<span class="ml-1 text-[11px] text-slate-400">{{ m.name }}</span>{% endif %}
-              </div>
-              {% endfor %}
-            {% else %}<span class="text-slate-400">—</span>{% endif %}
-          </td>
-          <td class="px-3 py-3">
-            <div class="font-bold text-slate-700">{{ b.playFull }}</div>
-            {% if b.isParlay %}
-              {% if b.legItems %}
-              <div class="mt-1.5 space-y-0.5 text-[10px] leading-relaxed text-slate-400">
-                {% for l in b.legItems %}
-                <div><span class="font-semibold text-slate-500">{{ l.no }}</span> {{ l.play }} {{ l.sel }}</div>
-                {% endfor %}
-              </div>
-              {% endif %}
-            {% else %}
-              <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
-            {% endif %}
-          </td>
-          <td class="px-3 py-3">
-            {% if b.dirTags.length %}
-              <div class="flex flex-wrap gap-1">
-                {% for t in b.dirTags %}
-                <span class="rounded px-1.5 py-0.5 text-[10px] font-bold {{ t.cls }}">{{ t.no }} {{ t.direction }}{% if t.confidence %}·{{ t.confidence }}{% endif %}</span>
-                {% endfor %}
-              </div>
-            {% else %}<span class="text-slate-400">—</span>{% endif %}
-          </td>
-          <td class="px-3 py-3"><span class="text-[11px] font-bold {{ b.confidenceCls }}">{{ b.confidence }}</span></td>
-          <td class="tnum px-3 py-3 text-slate-600">{{ b.odds }}</td>
-          <td class="tnum px-3 py-3 font-bold text-slate-700">¥{{ b.stake }}</td>
-          <td class="px-3 py-3"><span class="rounded-full px-2 py-0.5 text-[11px] font-bold {{ b.statusCls }}">{{ b.statusTxt }}</span></td>
-          <td class="tnum px-3 py-3 font-bold {{ b.payoutCls }}">{{ b.payoutTxt }}</td>
-        </tr>
-        {% if b.reason %}
-        <tr class="border-b border-slate-100 last:border-0">
-          <td class="px-5 py-2" colspan="9"><span class="text-[11px] leading-relaxed text-slate-400">💡 {{ b.reason }}</span></td>
-        </tr>
+      <div class="px-5 py-4">
+        <!-- 方向（与单子融为一体） -->
+        {% if b.dirTags.length %}
+        <div class="mb-3 flex flex-wrap gap-1.5">
+          {% for t in b.dirTags %}
+          <span class="rounded-md px-2 py-0.5 text-[10px] font-bold {{ t.cls }}">{{ t.no }} {{ t.direction }}·{{ t.confidence }}</span>
+          {% endfor %}
+        </div>
         {% endif %}
-        {% endfor %}
-      </tbody>
-    </table>
+        <!-- 场次：紧凑元信息行 -->
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500">
+          <span class="font-semibold tracking-wider text-slate-400">场次</span>
+          {% for m in b.matchItems %}
+          <span class="whitespace-nowrap"><span class="font-bold text-slate-700">{{ m.no }}</span>{% if m.name %} <span class="text-slate-400">{{ m.name }}</span>{% endif %}</span>{% if not loop.last %}<span class="text-slate-300">·</span>{% endif %}
+          {% endfor %}
+        </div>
+        <!-- 玩法 / 选项：同一行横向平铺 -->
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+          <span class="font-bold text-slate-800">{{ b.playFull }}</span>
+          {% if b.isParlay %}
+            {% for l in b.legItems %}
+            <span class="border border-slate-200 px-2 py-1 text-[11px] text-slate-600"><span class="font-semibold text-slate-700">{{ l.no }}</span> {{ l.play }} {{ l.sel }}</span>
+            {% endfor %}
+          {% else %}
+            <span class="border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700">{{ b.selection }}</span>
+          {% endif %}
+        </div>
+        <!-- 核心数据：标签+数值同一行分组 -->
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-100 pt-3 text-[11px]">
+          <span class="text-slate-400">信心 <b class="font-bold {{ b.confidenceCls }}">{{ b.confidence }}</b></span>
+          <span class="text-slate-400">赔率 <b class="tnum font-bold text-slate-700">{{ b.odds or '—' }}</b></span>
+          <span class="text-slate-400">金额 <b class="tnum font-bold text-slate-700">共{{ b.noteCount }}注*{{ b.multiple }}倍=￥{{ b.stake }}</b></span>
+          <span class="text-slate-400">预计奖金 <b class="tnum font-bold text-slate-700">￥{{ b.estMin }}{% if b.estMin !== b.estMax %}~￥{{ b.estMax }}{% endif %}</b></span>
+          <span class="text-slate-400">派彩 <b class="tnum font-bold {{ b.payoutCls }}">{{ b.payoutTxt }}</b></span>
+        </div>
+        <!-- 理由：卡片内提示框，不再依赖行边框 -->
+        {% if b.reason %}
+        <div class="mt-3 rounded-lg bg-amber-50/70 px-3 py-2.5 text-[11px] leading-relaxed text-slate-500">💡 {{ b.reason }}</div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
   </div>
 
-  {% if d.summary %}<p class="mt-3 text-[11px] text-slate-400">{{ d.summary }}</p>{% endif %}
+  {% if d.summary %}<p class="mt-4 text-[11px] text-slate-400">{{ d.summary }}</p>{% endif %}
 </main>
 {% include "partials/site-footer.njk" %}
