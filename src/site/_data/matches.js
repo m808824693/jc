@@ -490,6 +490,16 @@ try {
 // 场次索引：pipeline 数据按场次编号查对阵（串关按 legs 拆出真实场次展示）
 const matchMap = {};
 for (const m of list) matchMap[m.match_no] = m;
+// 方向徽章色：与胜平负/详情页配色一致
+const DIR_CLS = {
+  '主胜': 'bg-emerald-100 text-emerald-700',
+  '主不败': 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200',
+  '客胜': 'bg-sky-100 text-sky-700',
+  '客不败': 'bg-sky-50 text-sky-600 ring-1 ring-sky-200',
+  '平局': 'bg-amber-100 text-amber-700',
+  '分胜负': 'bg-indigo-100 text-indigo-700',
+  '放弃': 'bg-slate-100 text-slate-500',
+};
 const betsDays = [];
 try {
   const dir = join('data', 'bets');
@@ -497,6 +507,9 @@ try {
     const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}_bets\.json$/.test(f)).sort().reverse();
     for (const f of files) {
       const bd = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+      // 方向索引：match_no → 方向（供注单反查方向标签）
+      const dirMap = {};
+      for (const dir of bd.directions ?? []) dirMap[dir.match_no] = dir;
       const bets = (bd.bets ?? []).map((b) => {
         const st = b.status ?? 'pending';
         const statusCls = { won: 'bg-emerald-100 text-emerald-700', lost: 'bg-rose-100 text-rose-600', void: 'bg-slate-100 text-slate-500', pending: 'bg-amber-100 text-amber-700' }[st] ?? 'bg-slate-100 text-slate-500';
@@ -529,10 +542,16 @@ try {
               return { no: l.match_no, play: l.play ?? '', sel };
             })
           : null;
+        // 注单涉及场次的方向标签（方向表反查）：一眼看出这张单基于哪些方向
+        const dirTags = matchNos.map((no) => {
+          const dir = dirMap[no];
+          if (!dir || dir.direction === '放弃') return null;
+          return { no, direction: dir.direction, confidence: dir.confidence ?? '', cls: DIR_CLS[dir.direction] ?? 'bg-slate-100 text-slate-600' };
+        }).filter(Boolean);
         return {
           id: b.id ?? '', match_no: b.match_no ?? '', match: b.match ?? '',
           isParlay, matchItems, playFull, selection: b.selection ?? '',
-          legItems, multsTxt,
+          legItems, multsTxt, dirTags,
           odds: b.odds ?? null, stake: b.stake ?? 0,
           reason: b.reason ?? '', confidence: b.confidence ?? '',
           confidenceCls: { '高': 'text-emerald-600', '中': 'text-amber-600', '低': 'text-slate-400' }[b.confidence] ?? 'text-slate-400',
@@ -544,9 +563,27 @@ try {
       const settled = bets.filter((b) => b.status !== 'pending');
       const settledStake = settled.reduce((s, b) => s + (b.stake ?? 0), 0);
       const payed = settled.reduce((s, b) => s + (b.payout ?? 0), 0);
+      // 方向表：每方向标注关联注单（双向对应）
+      const directions = (bd.directions ?? []).map((dir) => {
+        const mm = matchMap[dir.match_no];
+        const linked = bets
+          .filter((b) => b.matchItems.some((m) => m.no === dir.match_no))
+          .map((b) => b.id);
+        return {
+          no: dir.match_no,
+          name: mm ? `${mm.home} vs ${mm.away}` : '',
+          direction: dir.direction,
+          confidence: dir.confidence ?? '',
+          reason: dir.reason ?? '',
+          linked,
+          abandoned: dir.direction === '放弃',
+          dirCls: DIR_CLS[dir.direction] ?? 'bg-slate-100 text-slate-500',
+        };
+      });
       betsDays.push({
         date: bd.date ?? f.slice(0, 10), generated_at: bd.generated_at ?? '',
         strategy: bd.strategy ?? '', summary: bd.summary ?? '',
+        directions,
         total_stake: bd.total_stake ?? bets.reduce((s, b) => s + (b.stake ?? 0), 0),
         settled_stake: settledStake,
         payout: +payed.toFixed(2),

@@ -43,6 +43,33 @@ eleventyComputed:
   </div>
   {% endif %}
 
+  <!-- 方向规划：先定方向 → 再落注单，每个方向标注关联注单 -->
+  {% if d.directions.length %}
+  <div class="rise-in rise-in-1 mt-6">
+    <div class="flex items-baseline gap-2">
+      <h2 class="text-sm font-black tracking-wide text-slate-700">方向规划</h2>
+      <span class="text-[11px] text-slate-400">每个方向标注了它押在哪些注单上 · 点击注单号跳转</span>
+    </div>
+    <div class="mt-3 grid gap-2 md:grid-cols-2">
+      {% for dir in d.directions %}
+      <div class="rounded-xl border px-4 py-3 {% if dir.abandoned %}border-slate-200 bg-slate-50/70{% else %}border-slate-200 bg-white{% endif %}">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="tnum text-xs font-black text-slate-700">{{ dir.no }}</span>
+          <span class="text-[11px] text-slate-400">{{ dir.name }}</span>
+          <span class="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold {{ dir.dirCls }}">{{ dir.direction }}{% if dir.confidence %} · {{ dir.confidence }}{% endif %}</span>
+        </div>
+        {% if dir.reason %}<div class="mt-1.5 text-[11px] leading-relaxed text-slate-500">{{ dir.reason }}</div>{% endif %}
+        <div class="mt-2 flex flex-wrap items-center gap-1">
+          <span class="text-[10px] tracking-wide text-slate-400">下注</span>
+          {% for id in dir.linked %}<a href="#{{ id }}" class="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">{{ id }}</a>{% endfor %}
+          {% if not dir.linked.length %}<span class="text-[10px] text-slate-400">未下注</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
   <!-- 注单明细 -->
   <div class="rise-in rise-in-2 mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
     <table class="w-full min-w-[1000px] text-sm">
@@ -51,6 +78,7 @@ eleventyComputed:
           <th class="px-5 py-3 font-semibold">注单</th>
           <th class="px-3 py-3 font-semibold">场次</th>
           <th class="px-3 py-3 font-semibold">玩法 / 选项</th>
+          <th class="px-3 py-3 font-semibold">方向</th>
           <th class="px-3 py-3 font-semibold">信心</th>
           <th class="px-3 py-3 font-semibold">赔率</th>
           <th class="px-3 py-3 font-semibold">金额</th>
@@ -60,7 +88,7 @@ eleventyComputed:
       </thead>
       <tbody>
         {% for b in d.bets %}
-        <tr class="border-b border-slate-100 last:border-0 align-top hover:bg-emerald-50/40">
+        <tr id="{{ b.id }}" class="border-b border-slate-100 last:border-0 align-top hover:bg-emerald-50/40">
           <td class="px-5 py-3"><span class="tnum text-xs font-bold text-slate-500">{{ b.id }}</span></td>
           <td class="px-3 py-3">
             {% if b.matchItems.length %}
@@ -86,6 +114,15 @@ eleventyComputed:
               <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
             {% endif %}
           </td>
+          <td class="px-3 py-3">
+            {% if b.dirTags.length %}
+              <div class="flex flex-wrap gap-1">
+                {% for t in b.dirTags %}
+                <span class="rounded px-1.5 py-0.5 text-[10px] font-bold {{ t.cls }}">{{ t.no }} {{ t.direction }}{% if t.confidence %}·{{ t.confidence }}{% endif %}</span>
+                {% endfor %}
+              </div>
+            {% else %}<span class="text-slate-400">—</span>{% endif %}
+          </td>
           <td class="px-3 py-3"><span class="text-[11px] font-bold {{ b.confidenceCls }}">{{ b.confidence }}</span></td>
           <td class="tnum px-3 py-3 text-slate-600">{{ b.odds }}</td>
           <td class="tnum px-3 py-3 font-bold text-slate-700">¥{{ b.stake }}</td>
@@ -94,7 +131,7 @@ eleventyComputed:
         </tr>
         {% if b.reason %}
         <tr class="border-b border-slate-100 last:border-0">
-          <td class="px-5 py-2" colspan="8"><span class="text-[11px] leading-relaxed text-slate-400">💡 {{ b.reason }}</span></td>
+          <td class="px-5 py-2" colspan="9"><span class="text-[11px] leading-relaxed text-slate-400">💡 {{ b.reason }}</span></td>
         </tr>
         {% endif %}
         {% endfor %}
