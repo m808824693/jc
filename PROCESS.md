@@ -1,6 +1,6 @@
 # 每日报告生成流程（PROCESS）
 
-> 五步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 本地构建 → 推送 GitHub。
+> 六步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 本地构建 → 推送 GitHub。
 > 在 WorkBuddy 中可直接说「**执行今日流程**」，即按本文档顺序执行。
 
 ## 前置条件
@@ -8,7 +8,7 @@
 - 项目根：`F:\workspace\football-service\football-report`
 - 命令需用托管 Node：`C:/Users/chinj/.workbuddy/binaries/node/versions/22.22.2/node.exe`；
   pnpm 为 shell 脚本需 `bash ".../pnpm"` 包裹；node exe 直接调用（勿加 bash 前缀）
-- git 已配置远程仓库与凭据（第 5 步 push 需要）
+- git 已配置远程仓库与凭据（第 6 步 push 需要）
 
 ## 步骤 1：拉比赛 + 赔率走势（脚本）
 
@@ -18,8 +18,8 @@ pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时�
 ```
 
 产物：
-- `.data/pipeline-<date>.json`（比赛列表 + 模型预测 + 走势，供构建）
-- `data/<date>/<match_no>_trend.json`（每场走势，供市场分析）
+- `.data/pipeline-<date>.json`（比赛列表 + 模型预测 + 走势，供构建与比赛剧本）
+- `data/<date>/<match_no>_trend.json`（每场走势，供市场分析与比赛剧本）
 
 ## 步骤 2：情报检索（AI 步骤）
 
@@ -32,15 +32,21 @@ pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时�
 对每场执行：读 `prompts/市场分析.md`，输入为该场的 `_intel.json` + `_trend.json` + `prompts/庄家操盘.md`，
 按输出结构写入：`data/<date>/<match_no>_market.json`
 
-## 步骤 4：本地构建（脚本）
+## 步骤 4：比赛剧本（AI 步骤）
+
+对每场执行：读 `prompts/比赛剧本.md`（爆冷途径推演，不判胜负），输入为该场在 `.data/pipeline-<date>.json`
+中的记录（比赛玩法赔率/隐含概率 + 模型原始输出 + 联赛画像 + 球队画像）+ `_market.json` + `_trend.json` + `_intel.json`，
+按输出结构写入：`data/<date>/<match_no>_script.json`（渲染层按该文件存在与否显示「比赛剧本」模块）
+
+## 步骤 5：本地构建（脚本）
 
 ```bash
 pnpm render           # 两步构建：先生成比赛 html，再生成首页（node scripts/run-eleventy.mjs detail && ...）
 ```
 
-产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事模块按对应 json 存在与否自动显示）
+产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事/比赛剧本模块按对应 json 存在与否自动显示）
 
-## 步骤 5：推送 GitHub（需确认）
+## 步骤 6：推送 GitHub（需确认）
 
 产物推送到**独立仓库** `https://github.com/chinjiaqing/jc-daily-report.git`（专门存放 Pages 产物，`docs/` 为其独立 git 仓库）。
 
@@ -59,10 +65,11 @@ https_proxy=http://127.0.0.1:7897 pnpm deploy:pages --push   # 经代理 push �
 ## 失败与重跑
 
 - 任一步失败：修复后从该步重跑即可（各步幂等，产物按文件名覆盖）
-- 情报/市场某场失败：只重跑该场，不必全量
-- 重新拉取会覆盖当日 trend/intel/market 文件；构建总以最新产物为准
+- 情报/市场/剧本某场失败：只重跑该场，不必全量
+- 重新拉取会覆盖当日 trend/intel/market/script 文件；构建总以最新产物为准
 
 ## 备注
 
 - 提示词中的输出路径已统一为实际项目路径（勿回退为旧 `F:\football-report\...`）
 - 市场分析引用的走势文件是 `_trend.json`（非 `_intel.json`），已修正
+- 比赛剧本输出 `_script.json`，渲染层尚未接入（数据就绪后需在 matches.js + 模板中按 `_market.json` 同模式添加）
