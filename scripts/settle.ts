@@ -4,11 +4,13 @@
  *
  * 幂等：已结算（status != pending）的注单跳过，可重复执行。
  * 资金模型：首次结算时 balance 先扣回 stake（锁定），再按结果回款
- *   won  → +stake*odds（含本金）
+ *   won  → 单关：stake×odds（或复式 Σ2×odds）；串关：中奖注数×2×各场赔率连乘
  *   lost → +0
  *   void → +stake（退还本金）
+ *
+ * 支持复式：leg 用 options 数组（同一玩法多选），注数 = 各场选项数连乘。
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* ---------- 北京时间今日 ---------- */
@@ -50,41 +52,59 @@ for (const m of pipe) {
   if (m.finished && m.score) scores.set(m.match_no, { h: m.score.home ?? 0, a: m.score.away ?? 0, half: m.half ?? null });
 }
 
-/* ---------- 单场判定 ---------- */
-function judgeLeg(leg: any, sc: any) {
+/* ---------- 单选项判定 ---------- */
+function judgeOne(play: string, selection: any, sc: any, goalLine: number) {
   if (!sc) return 'void'; // 无赛果（延期/取消）
   const { h, a } = sc;
-  switch (leg.play) {
+  switch (play) {
     case '胜平负': {
       const res = h > a ? '主胜' : h === a ? '平' : '客胜';
-      return res === leg.selection ? 'won' : 'lost';
+      return res === selection ? 'won' : 'lost';
     }
     case '让球胜平负': {
-      const gl = leg.goal_line ?? 0; // 主让1球=-1，主受让=+1
+      const gl = goalLine ?? 0; // 主让1球=-1，主受让=+1
       const hh = h + gl;
       const res = hh > a ? '主胜' : hh === a ? '平' : '客胜';
-      return res === leg.selection ? 'won' : 'lost';
+      return res === selection ? 'won' : 'lost';
     }
     case '比分': {
-      const m = leg.selection.match(/^(\d+):(\d+)$/);
+      const m = String(selection).match(/^(\d+):(\d+)$/);
       if (!m) return 'void';
       return h === +m[1] && a === +m[2] ? 'won' : 'lost';
     }
     case '总进球': {
       const total = h + a;
-      if (leg.selection.includes('7+')) return total >= 7 ? 'won' : 'lost';
-      const n = Number(leg.selection.replace(/\D/g, ''));
+      if (String(selection).includes('7+')) return total >= 7 ? 'won' : 'lost';
+      const n = Number(String(selection).replace(/\D/g, ''));
       return total === n ? 'won' : 'lost';
     }
     case '半全场': {
-      const hs = leg.half_score ?? sc.half ?? { h: 0, a: 0 };
+      const hs = sc.half ?? { h: 0, a: 0 };
       const halfRes = hs.h > hs.a ? '胜' : hs.h === hs.a ? '平' : '负';
       const fullRes = h > a ? '胜' : h === a ? '平' : '负';
-      const [wantH, wantF] = leg.selection.split('/');
+      const [wantH, wantF] = String(selection).split('/');
       return halfRes === wantH && fullRes === wantF ? 'won' : 'lost';
     }
     default: return 'void';
   }
+}
+
+/* ---------- 一场的选项判定（支持复式 options） ---------- */
+function judgeOptions(leg: any, sc: any) {
+  const opts = leg.options && leg.options.length ? leg.options : [{ selection: leg.selection, odds: leg.odds }];
+  return opts.map((o: any) => ({
+    selection: o.selection, odds: Number(o.odds ?? leg.odds) || 0,
+    judge: judgeOne(leg.play, o.selection, sc, leg.goal_line),
+  }));
+}
+
+/* ---------- 笛卡尔积（组合拆分） ---------- */
+function cartesian(groups: any[][]) {
+  return groups.reduce((acc: any[][], g: any[]) => {
+    const out: any[][] = [];
+    for (const a of acc) for (const b of g) out.push([...a, b]);
+    return out;
+  }, [[]]);
 }
 
 /* ---------- 逐注结算 ---------- */
@@ -96,18 +116,61 @@ for (const bet of bets.bets ?? []) {
   if (bet.status && bet.status !== 'pending') continue; // 已结算，跳过（幂等）
 
   const legs = bet.legs && bet.legs.length ? bet.legs : [bet];
-  const results = legs.map((lg: any) => judgeLeg(lg, scores.get(lg.match_no)));
-  const status = results.includes('lost') ? 'lost' : results.includes('void') ? 'void' : 'won';
+  const perLeg = legs.map((lg: any) => judgeOptions(lg, scores.get(lg.match_no)));
+
+  let status: string;
+  let payout: number;
+  let note: string | undefined;
+
+  if (legs.length > 1) {
+    // ---- 串关（组合拆分）----
+    if (perLeg.some((lr: any[]) => lr.every((o: any) => o.judge === 'void'))) {
+      status = 'void'; payout = bet.stake; note = '含无赛果场次，整单取消';
+    } else {
+      const combos = cartesian(perLeg);
+      let winCombos = 0, pay = 0;
+      for (const combo of combos) {
+        if (combo.every((o: any) => o.judge === 'won')) {
+          winCombos++;
+          pay += 2 * combo.reduce((acc: number, o: any) => acc * (o.odds || 1), 1);
+        }
+      }
+      status = winCombos > 0 ? 'won' : 'lost';
+      payout = +pay.toFixed(2);
+      note = `${combos.length} 注，中 ${winCombos} 注`;
+    }
+  } else {
+    // ---- 单关（含复式）----
+    const lr = perLeg[0];
+    if (lr.every((o: any) => o.judge === 'void')) {
+      status = 'void'; payout = bet.stake;
+    } else {
+      const wins = lr.filter((o: any) => o.judge === 'won');
+      status = wins.length ? 'won' : 'lost';
+      if (wins.length) {
+        // 复式单关：每命中选项 2 元 × odds；旧式单关（无 options）保持 stake×odds 倍投语义
+        payout = lr.length > 1
+          ? +wins.reduce((acc: number, o: any) => acc + 2 * o.odds, 0).toFixed(2)
+          : +(bet.stake * (Number(bet.odds) || 0)).toFixed(2);
+        note = lr.length > 1 ? `${lr.length} 选，命中 ${wins.length}` : undefined;
+      } else {
+        payout = 0;
+      }
+    }
+  }
 
   bet.status = status;
-  bet.result = legs.map((lg: any) => ({ match_no: lg.match_no, selection: lg.selection, judge: results[legs.indexOf(lg)] }));
-  bet.payout = status === 'won' ? +(bet.stake * (bet.odds ?? 0)).toFixed(2) : status === 'void' ? bet.stake : 0;
+  bet.payout = payout;
+  if (note) bet.settle_note = note;
+  bet.result = perLeg.map((lr: any[], i: number) => ({
+    match_no: legs[i]?.match_no, options: lr.map((o: any) => ({ selection: o.selection, judge: o.judge })),
+  }));
 
   // 资金：先锁定 stake（扣），再按结果回款
   bank.balance -= bet.stake;
-  bank.balance += bet.payout;
+  bank.balance += payout;
   stakeSum += bet.stake;
-  payoutSum += bet.payout;
+  payoutSum += payout;
   if (status === 'won') wonCount++;
   else if (status === 'lost') lostCount++;
   else voidCount++;
@@ -147,5 +210,6 @@ console.log(`  投入 ¥${stakeSum.toFixed(2)}  派彩 ¥${payoutSum.toFixed(2)}
 console.log(`  余额 ¥${bank.balance}（累计投入 ¥${bank.stats.total_staked.toFixed(2)} / 累计回报 ¥${bank.stats.total_return.toFixed(2)} / 命中率 ${bank.stats.strike_rate}%）`);
 for (const bet of bets.bets ?? []) {
   const name = bet.legs && bet.legs.length ? `[串关] ${bet.play}（${bet.legs.map((l: any) => l.match_no).join(' + ')}）` : `${bet.match_no} ${bet.match ?? ''}`;
-  console.log(`    [${bet.status.toUpperCase()}] ${name} | ${bet.play} ${bet.selection} | 注 ¥${bet.stake} @ ${bet.odds} → 回 ¥${bet.payout}`);
+  const note = bet.settle_note ? ` | ${bet.settle_note}` : '';
+  console.log(`    [${bet.status.toUpperCase()}] ${name} | ${bet.play} ${bet.selection} | 注 ¥${bet.stake} @ ${bet.odds} → 回 ¥${bet.payout}${note}`);
 }
