@@ -96,11 +96,11 @@ for (const bet of bets.bets ?? []) {
   if (bet.status && bet.status !== 'pending') continue; // 已结算，跳过（幂等）
 
   const legs = bet.legs && bet.legs.length ? bet.legs : [bet];
-  const results = legs.map((lg) => judgeLeg(lg, scores.get(lg.match_no)));
+  const results = legs.map((lg: any) => judgeLeg(lg, scores.get(lg.match_no)));
   const status = results.includes('lost') ? 'lost' : results.includes('void') ? 'void' : 'won';
 
   bet.status = status;
-  bet.result = legs.map((lg) => ({ match_no: lg.match_no, selection: lg.selection, judge: results[legs.indexOf(lg)] }));
+  bet.result = legs.map((lg: any) => ({ match_no: lg.match_no, selection: lg.selection, judge: results[legs.indexOf(lg)] }));
   bet.payout = status === 'won' ? +(bet.stake * (bet.odds ?? 0)).toFixed(2) : status === 'void' ? bet.stake : 0;
 
   // 资金：先锁定 stake（扣），再按结果回款
