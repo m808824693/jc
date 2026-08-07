@@ -36,72 +36,42 @@ permalink: bets.html
   </div>
   {% endif %}
 
-  <!-- 每日注单 -->
-  {% for d in matches.betsDays %}
-  <section class="rise-in rise-in-2 mt-10">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-3">
-          <h2 class="text-xl font-black text-slate-800">{{ d.date }}</h2>
-          {% if d.pending_count > 0 %}<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">{{ d.pending_count }} 注待结算</span>{% endif %}
-          {% if d.pending_count == 0 %}<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">已结算</span>{% endif %}
+  <!-- 每日列表 -->
+  <div class="mt-10">
+    <div class="flex items-end justify-between">
+      <h2 class="text-xl font-black text-slate-800">每日下注</h2>
+      <span class="text-xs text-slate-400">点击日期查看当日注单明细</span>
+    </div>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {% for d in matches.betsDays %}
+      <a href="bets/{{ d.date }}.html" class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+        <div class="flex items-start justify-between">
+          <div class="tnum text-2xl font-black text-slate-800">{{ d.date }}</div>
+          {% if d.pending_count > 0 %}<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">{{ d.pending_count }} 注待结算</span>
+          {% else %}<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">已结算</span>{% endif %}
         </div>
-        {% if d.strategy %}<p class="mt-2 max-w-3xl text-xs leading-relaxed text-slate-400">策略：{{ d.strategy }}</p>{% endif %}
-      </div>
-      <div class="flex gap-8 text-right">
-        <div><div class="text-[11px] text-slate-400">投入</div><div class="tnum text-lg font-black text-slate-700">¥{{ d.total_stake }}</div></div>
-        <div><div class="text-[11px] text-slate-400">派彩</div><div class="tnum text-lg font-black text-slate-700">¥{{ d.payout }}</div></div>
-        <div><div class="text-[11px] text-slate-400">净盈亏</div><div class="tnum text-lg font-black {% if d.profit >= 0 %}text-emerald-600{% else %}text-rose-500{% endif %}">{% if d.profit >= 0 %}+{% endif %}¥{{ d.profit }}</div></div>
-      </div>
+        <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-slate-50 py-3">
+            <div class="text-[11px] text-slate-400">投入</div>
+            <div class="tnum mt-0.5 text-lg font-black text-slate-700">¥{{ d.total_stake }}</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 py-3">
+            <div class="text-[11px] text-slate-400">派彩</div>
+            <div class="tnum mt-0.5 text-lg font-black text-slate-700">¥{{ d.payout }}</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 py-3">
+            <div class="text-[11px] text-slate-400">净盈亏</div>
+            <div class="tnum mt-0.5 text-lg font-black {% if d.profit >= 0 %}text-emerald-600{% else %}text-rose-500{% endif %}">{% if d.profit >= 0 %}+{% endif %}¥{{ d.profit }}</div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-slate-400">{{ d.bets.length }} 注</span>
+          <span class="flex items-center gap-1 font-bold text-emerald-600 transition group-hover:gap-2">查看详情 →</span>
+        </div>
+      </a>
+      {% endfor %}
     </div>
-
-    <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-      <table class="w-full min-w-[900px] text-sm">
-        <thead>
-          <tr class="border-b border-slate-200 text-left text-[11px] tracking-wider text-slate-400">
-            <th class="px-5 py-3 font-semibold">注单</th>
-            <th class="px-3 py-3 font-semibold">场次</th>
-            <th class="px-3 py-3 font-semibold">玩法 / 选项</th>
-            <th class="px-3 py-3 font-semibold">信心</th>
-            <th class="px-3 py-3 font-semibold">赔率</th>
-            <th class="px-3 py-3 font-semibold">金额</th>
-            <th class="px-3 py-3 font-semibold">状态</th>
-            <th class="px-3 py-3 font-semibold">派彩</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for b in d.bets %}
-          <tr class="border-b border-slate-100 last:border-0 align-top hover:bg-emerald-50/40">
-            <td class="px-5 py-3"><span class="tnum text-xs font-bold text-slate-500">{{ b.id }}</span></td>
-            <td class="px-3 py-3">
-              <div class="font-bold text-slate-700">{{ b.match_no }}</div>
-              {% if b.match %}<div class="text-[11px] text-slate-400">{{ b.match }}</div>{% endif %}
-            </td>
-            <td class="px-3 py-3">
-              <div class="text-slate-600">{{ b.play }}</div>
-              <div class="text-xs font-bold text-slate-700">{{ b.selection }}</div>
-              {% if b.legs %}<div class="mt-1 max-w-[260px] text-[10px] leading-relaxed text-slate-400">{{ b.legs }}</div>{% endif %}
-            </td>
-            <td class="px-3 py-3">
-              <span class="text-[11px] font-bold {{ b.confidenceCls }}">{{ b.confidence }}</span>
-            </td>
-            <td class="tnum px-3 py-3 text-slate-600">{{ b.odds }}</td>
-            <td class="tnum px-3 py-3 font-bold text-slate-700">¥{{ b.stake }}</td>
-            <td class="px-3 py-3"><span class="rounded-full px-2 py-0.5 text-[11px] font-bold {{ b.statusCls }}">{{ b.statusTxt }}</span></td>
-            <td class="tnum px-3 py-3 font-bold {{ b.payoutCls }}">{{ b.payoutTxt }}</td>
-          </tr>
-          {% if b.reason %}
-          <tr class="border-b border-slate-100 last:border-0">
-            <td class="px-5 py-2" colspan="8"><span class="text-[11px] leading-relaxed text-slate-400">💡 {{ b.reason }}</span></td>
-          </tr>
-          {% endif %}
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    {% if d.summary %}<p class="mt-2 text-[11px] text-slate-400">{{ d.summary }}</p>{% endif %}
-  </section>
-  {% endfor %}
+  </div>
 
   {% if not matches.betsDays.length %}
   <div class="mt-10 rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-12 text-center text-sm text-slate-400">暂无下注记录</div>
