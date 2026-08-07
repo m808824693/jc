@@ -1,0 +1,65 @@
+---
+layout: base.njk
+pagination:
+  data: matches.list
+  size: 1
+  alias: m
+permalink: "{{ pagination.items[0].date }}/{{ pagination.items[0].match_no }}_{{ pagination.items[0].home }}_{{ pagination.items[0].away }}.html"
+eleventyComputed:
+  title: "{{ pagination.items[0].match_no }} {{ pagination.items[0].home }} vs {{ pagination.items[0].away }}"
+---
+{% include "partials/site-header.njk" %}
+<!-- 侧边锚点导航：仅 >1300px 屏幕显示（CSS 控制），菜单末为返回上一页 -->
+<nav class="side-nav" aria-label="页面导航">
+  <a href="#match" class="nav-item">比赛信息</a>
+  <a href="#verdict" class="nav-item">结论带</a>
+  {% if m.has_model %}
+  <a href="#hda" class="nav-item">胜平负</a>
+  <a href="#goals" class="nav-item">进球格局</a>
+  <a href="#dc" class="nav-item">期望进球</a>
+  {% else %}
+  <a href="#market-only" class="nav-item">市场信息</a>
+  {% endif %}
+  <a href="#trend" class="nav-item">欧赔走势</a>
+  <a href="#profile" class="nav-item">球队画像</a>
+  <a href="#scripts" class="nav-item">剧本比分<span class="text-emerald-500">*</span></a>
+  {% if m.intel %}<a href="#intel" class="nav-item">情报检索<span class="text-emerald-500">*</span></a>{% endif %}
+  {% if m.marketStory %}<a href="#market" class="nav-item">市场故事<span class="text-emerald-500">*</span></a>{% endif %}
+  <button type="button" onclick="history.back()" class="nav-item nav-back w-full">← 首页</button>
+</nav>
+<main class="mx-auto max-w-6xl px-5 pb-24 pt-28">
+  {% include "partials/banner.njk" %}
+  {% include "partials/header-card.njk" %}
+  {% include "partials/verdict.njk" %}
+  {% if m.has_model %}
+    {% include "partials/hda-compare.njk" %}
+    {% include "partials/goals-outlook.njk" %}
+    {% include "partials/dc-detail.njk" %}
+  {% else %}
+    {% include "partials/market-only.njk" %}
+  {% endif %}
+  {% include "partials/odds-trend.njk" %}
+  {% include "partials/profile.njk" %}
+  {% include "partials/scripts.njk" %}
+  {% include "partials/intel.njk" %}
+  {% include "partials/market-story.njk" %}
+</main>
+<script>
+  // 侧边锚点导航：滚动高亮当前区块
+  (function () {
+    var navItems = document.querySelectorAll('.side-nav a[href^="#"]');
+    if (!navItems.length) return;
+    var secs = document.querySelectorAll('main section[id], main div[id]');
+    function spy() {
+      var pos = window.scrollY + 140;
+      var cur = null;
+      for (var i = 0; i < secs.length; i++) { if (secs[i].offsetTop <= pos) cur = secs[i].id; }
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.toggle('is-active', navItems[j].getAttribute('href') === '#' + cur);
+      }
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  })();
+</script>
+{% include "partials/site-footer.njk" %}

@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 运行时生成的数据
+today-*.json
+.data/
+temp/
+
+# 日志
+*.log
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 内部数据（若希望提交团队记忆，可删除此行）
+.workbuddy/
+
+# 构建产物（由 deploy-pages.mjs 复制到 docs/ 独立仓库推送）
+output
+
+# GitHub Pages 产物（独立仓库 jc-daily-report 管理）
+docs/

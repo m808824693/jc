@@ -1,0 +1,36 @@
+<!-- 比赛头卡 -->
+<section id="match" class="rise-in panel relative overflow-hidden rounded-3xl p-8 md:p-10">
+  <div class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl"></div>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{{ m.league }}</span>
+      <span class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs text-slate-500">{{ m.match_no }}</span>
+    </div>
+    {% if m.finished %}
+    <span class="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>已完赛</span>
+    {% else %}
+    <span class="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-500"><span class="h-2 w-2 rounded-full bg-amber-400"></span>未开赛</span>
+    {% endif %}
+  </div>
+  <div class="mt-10">
+    <!-- 第一行：主队名 vs 客队名（已完赛则比分） -->
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
+      <span class="text-2xl font-black leading-tight text-slate-800 md:text-4xl">{{ m.home }}</span>
+      {% if m.finished %}
+      <span class="tnum text-3xl font-black text-slate-800 md:text-5xl"><span>{{ m.score.home }}</span><span class="mx-1.5 text-slate-300">:</span><span>{{ m.score.away }}</span></span>
+      {% else %}
+      <span class="text-2xl font-black tracking-widest text-slate-300 md:text-3xl">VS</span>
+      {% endif %}
+      <span class="text-2xl font-black leading-tight text-slate-800 md:text-4xl">{{ m.away }}</span>
+    </div>
+    <!-- 第二行：主队 开赛时间 客队 -->
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-3 md:gap-8">
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">主场 · 主队</span>
+      <span class="tnum text-sm font-bold text-slate-600">{{ m.kickoff_cn }}</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-700">客场 · 客队</span>
+    </div>
+    {% if m.finished %}
+    <div class="mt-2 text-center text-xs text-slate-400">半场 {{ m.half.home }} : {{ m.half.away }}</div>
+    {% endif %}
+  </div>
+</section>

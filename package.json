@@ -1,0 +1,41 @@
+{
+  "name": "football-report",
+  "version": "1.0.0",
+  "description": "足球比赛报告生成：拉取竞彩比赛 + DC 模型预测",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx scripts/fetch-today.ts",
+    "fetch:today": "tsx scripts/fetch-today.ts",
+    "pipeline": "tsx scripts/pipeline.ts",
+    "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
+    "generate": "tsx scripts/pipeline.ts && node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs",
+    "start": "node dist/index.js",
+    "test": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "football",
+    "report",
+    "dixon-coles"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.8.0",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "football-model": "git+https://github.com/chinjiaqing/football-model.git",
+    "football-source": "git+https://github.com/chinjiaqing/football-source.git"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.7",
+    "typescript": "^5.6.3"
+  }
+}

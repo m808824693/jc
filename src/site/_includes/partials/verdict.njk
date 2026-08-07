@@ -1,0 +1,18 @@
+<!-- 结论带 / 无模型兜底 -->
+{% if m.has_model %}
+<div id="verdict" class="mt-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-emerald-50/60 to-transparent px-5 py-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+      <span class="font-bold text-emerald-700">模型倾向：{{ m.fav.name }}</span>
+      <span class="text-slate-500">最可能比分 <b class="tnum text-slate-800">{{ m.scoreModel[0].label }}</b>（{{ m.scoreModel[0].p }}%）</span>
+      <span class="text-slate-500">λ <b class="tnum text-emerald-600">{{ m.lambda.h }}</b> : <b class="tnum text-sky-600">{{ m.lambda.a }}</b></span>
+    </div>
+    <span class="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">⚡ {{ m.fav.name }} {{ m.fav.p }}%</span>
+  </div>
+</div>
+{% else %}
+<div class="mt-8 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-800">
+  <span class="font-bold text-amber-700">⚠ 该场暂无模型分析</span>
+  <span class="ml-2 text-amber-700/70">以下仅展示市场（赔率）信息。</span>
+</div>
+{% endif %}

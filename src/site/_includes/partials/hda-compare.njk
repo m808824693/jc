@@ -1,0 +1,74 @@
+<!-- 胜平负 · 模型 vs 市场（含让球） -->
+<section id="hda" class="rise-in rise-in-1 mt-8">
+  <div class="panel rounded-3xl p-8">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-lg font-black text-slate-800">胜平负</h2>
+      <div class="flex items-center gap-3">
+        <span class="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">模型 vs 市场</span>
+        <span class="panel-head">PROBABILITY COMPARE</span>
+      </div>
+    </div>
+    <p class="mt-1 text-xs text-slate-400">市场概率由赔率反推而来</p>
+    <div class="mt-7 grid gap-5 md:grid-cols-3">
+      {% for r in m.hda %}
+      <div class="rounded-2xl border p-5 {{ r.cardCls }}">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold {{ r.txCls }}">{{ r.label }}</span>
+          {% if r.align %}<span class="text-emerald-600 text-[11px]">方向一致 ✓</span>
+          {% else %}<span class="rounded-full px-2 py-0.5 text-[11px] font-bold {{ r.diffBadge }}">模型 {% if r.diffPos %}+{% endif %}{{ r.diff }}pt</span>{% endif %}
+        </div>
+        <div class="tnum mt-4 text-4xl font-black text-slate-800">{{ r.mp }}<span class="text-xl {{ r.numCls }}">%</span></div>
+        <div class="mt-1 text-[11px] text-slate-500">模型</div>
+        <div class="mt-4 space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-500"><span>模型</span><span class="tnum">{{ r.mp }}%</span></div>
+            <div class="mt-1 h-2 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-gradient-to-r {{ r.barCls }}" style="width:{{ r.barW }}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400"><span>市场</span><span class="tnum">{{ r.ip }}</span></div>
+            <div class="mt-1 h-2 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-slate-300" style="width:{{ r.ipBarW }}%"></div></div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between text-[11px] text-slate-500">
+          <span>赔率 <b class="tnum text-slate-700">{{ r.odd }}</b></span>
+          {% if r.align %}<span class="text-emerald-600">方向一致 ✓</span>
+          {% else %}<span class="{{ r.diffNoteCls }}">{{ r.diffNote }}</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if m.handicap %}
+    <div class="mt-7 border-t border-slate-200/80 pt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-bold text-slate-700">让球胜平负</span>
+          <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">{{ m.handicap.glText }}</span>
+          <span class="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">模型 vs 市场</span>
+        </div>
+        <span class="text-[10px] text-slate-400">模型由比分分布推算 · 市场由让球赔率反推</span>
+      </div>
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
+        {% for r in m.handicap.rows %}
+        <div class="rounded-xl border p-3 {{ r.cardCls }}">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold {{ r.txCls }}">{{ r.label }}</span>
+            {% if r.align %}<span class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">一致</span>
+            {% else %}<span class="rounded-full px-1.5 py-0.5 text-[9px] font-bold {{ r.diffBadge }}">模型 {% if r.diffPos %}+{% endif %}{{ r.diff }}pt</span>{% endif %}
+          </div>
+          <div class="tnum mt-2 text-2xl font-black text-slate-800">{{ r.mp }}<span class="text-sm {{ r.numCls }}">%</span></div>
+          <div class="mt-2 flex h-1.5 gap-1 overflow-hidden rounded-full bg-white">
+            <div class="rounded-full bg-gradient-to-r {{ r.barCls }}" style="width:{{ r.barW }}%"></div>
+            <div class="rounded-full bg-slate-300" style="width:{{ r.ipBarW }}%"></div>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+            <span>市场 <b class="tnum text-slate-600">{{ r.ip }}</b></span>
+            <span>赔 <b class="tnum text-slate-500">{{ r.odd }}</b></span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

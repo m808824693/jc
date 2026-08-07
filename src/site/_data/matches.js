@@ -1,0 +1,463 @@
+/**
+ * 数据层：读 .data/pipeline-<date>.json → 预处理成「展示模型」
+ * 所有计算都在这里完成（百分比 / 方向 / 分歧 pt / TOP5 / 归一宽度 / 走势方向统计），
+ * 模板里只做声明式 {{ }} / {% %} 渲染，不写任何逻辑。
+ */
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+/* ---------- 日期选择：最新一份 pipeline 数据 ---------- */
+function latestDataFile() {
+  const dir = '.data';
+  if (!existsSync(dir)) throw new Error('缺少 .data 目录，请先运行 pnpm pipeline');
+  const files = readdirSync(dir).filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+  if (!files.length) throw new Error('没有 pipeline 数据，请先运行 pnpm pipeline');
+  return files[0];
+}
+const dataFile = join('.data', latestDataFile());
+const dm = dataFile.match(/pipeline-(\d{4}-\d{2}-\d{2})\.json/);
+const date = dm ? dm[1] : 'unknown';
+const raw = JSON.parse(readFileSync(dataFile, 'utf-8'));
+
+/* ---------- 工具 ---------- */
+const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
+const f1 = (v) => v.toFixed(1);
+const f2 = (v) => v.toFixed(2);
+const pct100 = (v) => (v > 1 ? v : v * 100); // 兼容 0~1 与 0~100 两种量纲
+
+/* 进球/失球时段分布：固定 6 时段，恒返回（无数据时 v=null、柱为浅灰底线），柱区高度固定保证两侧对齐 */
+const TIME_SLOTS = [['0-15', '0-15'], ['16-30', '16-30'], ['31-45', '31-45'], ['46-60', '46-60'], ['61-75', '61-75'], ['76-90+', '76+']];
+function mkTimeRanges(tpSide) {
+  const mk = (bt) => TIME_SLOTS.map(([k, label]) => {
+    const has = bt && Object.keys(bt).length > 0;
+    const v = has ? Math.round((bt[k] ?? 0) * 10) / 10 : null;
+    return {
+      label, v, has,
+      h: has ? Math.min(36, Math.max(3, Math.round((bt[k] ?? 0) * 0.36))) : 0,
+      title: has ? `${label} ${v}%` : `${label} 暂无数据`,
+    };
+  });
+  return {
+    attack: mk(tpSide.attack_by_time),
+    defense: mk(tpSide.defense_by_time),
+  };
+}
+
+/* 欧赔折线：把 {time,h,d,a}[] 归一为 SVG path（主/平/客三线） */
+function mkChart(points) {
+  const W = 560, H = 200, PAD = 10;
+  let min = Infinity, max = -Infinity;
+  for (const p of points) for (const v of [p.h, p.d, p.a]) { if (v < min) min = v; if (v > max) max = v; }
+  const span = max - min || 1;
+  const x = (i) => PAD + (points.length === 1 ? W / 2 : (i / (points.length - 1)) * (W - PAD * 2));
+  const y = (v) => H - PAD - ((v - min) / span) * (H - PAD * 2);
+  const line = (f) => points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(f(p)).toFixed(1)}`).join(' ');
+  return {
+    pathH: line((p) => p.h),
+    pathD: line((p) => p.d),
+    pathA: line((p) => p.a),
+    min: min.toFixed(2), max: max.toFixed(2), n: points.length,
+  };
+}
+
+function implied(odds) {
+  if (!odds) return null;
+  const inv = {};
+  let sum = 0;
+  for (const [k, v] of Object.entries(odds)) if (v > 0) { inv[k] = 1 / v; sum += 1 / v; }
+  if (sum <= 0) return null;
+  const out = {};
+  for (const k of Object.keys(inv)) out[k] = inv[k] / sum;
+  return out;
+}
+
+const RANK_CLS = (rank) => rank === 1
+  ? 'bg-gradient-to-br from-emerald-500 to-green-600 text-[10px] font-black text-white'
+  : rank === 2
+    ? 'border border-amber-300 bg-amber-50 text-[10px] font-black text-amber-600'
+    : rank === 3
+      ? 'border border-sky-300 bg-sky-50 text-[10px] font-black text-sky-600'
+      : 'border border-slate-200 bg-white text-[10px] font-bold text-slate-500';
+
+/* ---------- 展示模型构建 ---------- */
+function buildMatch(m) {
+  const view = {
+    date,
+    match_no: m.match_no,
+    league: m.league,
+    home: m.home,
+    away: m.away,
+    kickoff_cn: m.kickoff_cn,
+    finished: !!m.finished,
+    score: m.score,
+    half: m.half_score,
+    has_model: !!(m.model && !m.model.error),
+  };
+
+  const md = m.model;
+  if (view.has_model) {
+    const met = md.metrics;
+    // 结论
+    const probs = [md.p_home, md.p_draw, md.p_away];
+    const favIdx = probs.indexOf(Math.max(...probs));
+    view.fav = { name: ['主胜', '平局', '客胜'][favIdx], p: probs[favIdx] };
+
+    // 胜平负对比
+    const ipHda = implied(m.odds_hda);
+    const HDA_CLS = {
+      主胜: { card: 'border-emerald-200 bg-emerald-50/60', tx: 'text-emerald-700', bar: 'from-emerald-600 to-emerald-400', num: 'text-emerald-600' },
+      平局: { card: 'border-amber-200 bg-amber-50/50', tx: 'text-amber-700', bar: 'from-amber-500 to-amber-300', num: 'text-amber-500' },
+      客胜: { card: 'border-sky-200 bg-sky-50/50', tx: 'text-sky-700', bar: 'from-sky-600 to-sky-400', num: 'text-sky-600' },
+    };
+    view.hda = ['主胜', '平局', '客胜'].map((label, i) => {
+      const mp = probs[i];
+      const ipv = ipHda ? ipHda[['主胜', '平', '客胜'][i]] ?? null : null;
+      const diff = mp / 100 - (ipv ?? 0);
+      const c = HDA_CLS[label];
+      return {
+        label,
+        mp: f1(mp),
+        ip: ipv != null ? pct(ipv) : '—',
+        ipBarW: ipv != null ? Math.min(100, ipv * 100) : 0,
+        barW: Math.min(100, mp),
+        odd: m.odds_hda?.[['主胜', '平', '客胜'][i]] ?? '—',
+        diff: Math.abs(diff) < 0.02 ? null : (diff * 100).toFixed(1),
+        diffPos: diff >= 0,
+        align: Math.abs(diff) < 0.02,
+        diffBadge: diff >= 0 ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600',
+        diffNote: diff >= 0 ? '模型偏高' : '模型偏低',
+        diffNoteCls: diff >= 0 ? 'text-amber-600' : 'text-slate-500',
+        cardCls: c.card, txCls: c.tx, barCls: c.bar, numCls: c.num,
+      };
+    });
+
+    // 让球
+    const hhad = m.odds_hhad;
+    view.handicap = hhad && md.handicap
+      ? (() => {
+          const gl = hhad.goal_line ?? 0;
+          const glText = gl === 0 ? '不让球' : gl < 0 ? `主让 ${-gl} 球` : `主受让 ${gl} 球`;
+          const ipH = implied(hhad);
+          const rows = [['主胜', md.handicap.pHome * 100, hhad.主胜, '主胜'],
+                        ['平局', md.handicap.pDraw * 100, hhad.平, '平局'],
+                        ['客胜', md.handicap.pAway * 100, hhad.客胜, '客胜']]
+            .map(([label, mp, odd, key]) => {
+              const ipv = ipH ? ipH[['主胜', '平', '客胜'][['主胜', '平局', '客胜'].indexOf(key)]] ?? null : null;
+              const diff = (mp) / 100 - (ipv ?? 0);
+              const c = HDA_CLS[key];
+              return {
+                label, mp: f1(mp), odd: odd ?? '—',
+                ip: ipv != null ? pct(ipv) : '—',
+                ipBarW: ipv != null ? Math.min(100, (ipv) * 100) : 0,
+                barW: Math.min(100, mp),
+                diff: Math.abs(diff) < 0.02 ? null : (diff * 100).toFixed(1),
+                diffPos: diff >= 0,
+                align: Math.abs(diff) < 0.02,
+                diffBadge: diff >= 0 ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600',
+                diffNote: diff >= 0 ? '模型偏高' : '模型偏低',
+                diffNoteCls: diff >= 0 ? 'text-amber-600' : 'text-slate-500',
+                cardCls: c.card, txCls: c.tx, barCls: c.bar, numCls: c.num,
+              };
+            });
+          return { glText, rows };
+        })()
+      : null;
+
+    // 进球格局
+    const OVER_CLS = (hot) => hot
+      ? { card: 'border-emerald-200 bg-emerald-50/50', num: 'text-emerald-600', bar: 'bg-gradient-to-r from-emerald-600 to-emerald-400' }
+      : { card: 'border-slate-200 bg-white', num: 'text-slate-700', bar: 'bg-slate-400' };
+    view.over = [
+      { label: '大 1.5', p: f1(met.over15 * 100), w: met.over15 * 100, small: f1(100 - met.over15 * 100), cls: OVER_CLS(true) },
+      { label: '大 2.5', p: f1(met.over25 * 100), w: met.over25 * 100, small: f1(100 - met.over25 * 100), cls: OVER_CLS(true) },
+      { label: '大 3.5', p: f1(met.over35 * 100), w: met.over35 * 100, small: f1(100 - met.over35 * 100), cls: OVER_CLS(false) },
+      { label: '大 4.5', p: f1(met.over45 * 100), w: met.over45 * 100, small: f1(100 - met.over45 * 100), cls: OVER_CLS(false) },
+      { label: '大 5.5', p: f1(met.over55 * 100), w: met.over55 * 100, small: f1(100 - met.over55 * 100), cls: OVER_CLS(false) },
+    ];
+    const DEF_CLS = {
+      emerald: { card: 'border-emerald-200 bg-emerald-50/50', num: 'text-emerald-600', bar: 'bg-emerald-500' },
+      sky: { card: 'border-sky-200 bg-sky-50/50', num: 'text-sky-600', bar: 'bg-sky-500' },
+      amber: { card: 'border-amber-200 bg-amber-50/50', num: 'text-amber-500', bar: 'bg-amber-500' },
+    };
+    // 防线参考行：优先用球队画像真实统计（本赛季零封率 / 场均进球），无数据则不显示。
+    // 注意：club_profile.calibration 的 avg_goals/btts 是校准偏差（多为 0/±0.00x），不是联赛基准统计，不可用作参考。
+    const refTp = m.team_profile;
+    const bttsRef = [];
+    if (refTp?.home) bttsRef.push(`主均进 ${f2(refTp.home.gpg)}`);
+    if (refTp?.away) bttsRef.push(`客均进 ${f2(refTp.away.gpg)}`);
+    view.defense = [
+      { t: '主队零封', p: f1(met.cleanHome * 100), w: met.cleanHome * 100, cls: DEF_CLS.emerald, ref: refTp?.home ? `本赛季零封率 ${pct100(refTp.home.cs_pct)}%` : null },
+      { t: '客队零封', p: f1(met.cleanAway * 100), w: met.cleanAway * 100, cls: DEF_CLS.sky, ref: refTp?.away ? `本赛季零封率 ${pct100(refTp.away.cs_pct)}%` : null },
+      { t: '双方都进球', p: f1(met.btts * 100), w: met.btts * 100, cls: DEF_CLS.amber, ref: bttsRef.length ? bttsRef.join(' · ') : null },
+    ];
+
+    // 进球数双栏
+    const gd = [...met.goalDist].sort((a, b) => b.p - a.p).slice(0, 5);
+    const maxM = gd[0]?.p ?? 1;
+    view.goalModel = gd.map((g, i) => ({ rank: i + 1, rankCls: RANK_CLS(i + 1), label: `${g.goals}球`, p: f1(g.p), w: Math.max(4, g.p / maxM * 100) }));
+    const ipFjq = implied(m.odds_fjq);
+    const fjqTop = ipFjq ? Object.entries(ipFjq).map(([k, v]) => ({ label: k, p: v, odd: m.odds_fjq?.[k] })).sort((a, b) => b.p - a.p).slice(0, 5) : [];
+    const maxF = fjqTop[0]?.p ?? 1;
+    view.goalMarket = (fjqTop.length ? fjqTop : [{ label: '—', p: 0 }]).map((g, i) => ({ rank: i + 1, rankCls: RANK_CLS(i + 1), label: g.label, p: f1(g.p * 100), odd: g.odd ?? '', w: Math.max(4, g.p / maxF * 100) }));
+    view.goalHeadDiff = gd[0] && fjqTop[0] && gd[0].goals !== Number(String(fjqTop[0].label).replace('球', ''))
+      ? { m: `${gd[0].goals}球`, mp: f1(gd[0].p), k: fjqTop[0].label, kp: f1(fjqTop[0].p * 100) }
+      : null;
+    view.lambdaSum = f1(md.lambda_home + md.lambda_away);
+
+    // DC 详情
+    view.lambda = { h: f2(md.lambda_home), a: f2(md.lambda_away), hRaw: md.lambda_home, aRaw: md.lambda_away };
+    const maxS = met.scoreTop[0]?.p ?? 1;
+    view.scoreModel = met.scoreTop.map((s, i) => ({ rank: i + 1, rankCls: RANK_CLS(i + 1), label: s.score, p: f1(s.p), w: Math.max(4, s.p / maxS * 100) }));
+    const ipCrs = implied(m.crs_odds);
+    const crsTop = ipCrs ? Object.entries(ipCrs).map(([k, v]) => ({ label: k, p: v, odd: m.crs_odds?.[k] })).sort((a, b) => b.p - a.p).slice(0, 5) : [];
+    const maxC = crsTop[0]?.p ?? 1;
+    view.scoreMarket = (crsTop.length ? crsTop : [{ label: '—', p: 0 }]).map((s, i) => ({ rank: i + 1, rankCls: RANK_CLS(i + 1), label: s.label, p: f1(s.p * 100), odd: s.odd ?? '', w: Math.max(4, s.p / maxC * 100) }));
+  }
+
+  // 仅市场：1X2 赔率卡
+  if (!view.has_model) {
+    const ipHda = implied(m.odds_hda);
+    view.marketHda = m.odds_hda
+      ? ['主胜', '平', '客胜'].map((k) => ({ label: k === '平' ? '平局' : k, odd: m.odds_hda[k], ip: ipHda?.[k] != null ? pct(ipHda[k]) : '—' }))
+      : [];
+  }
+
+  // 走势（公司 tab + 解读 + 共识）
+  const t = m.trend;
+  if (t && !t.error && t.companies?.length) {
+    const companies = t.companies.map((c, i) => {
+      const dH = +(c.latest.h - c.init.h).toFixed(2);
+      const dD = +(c.latest.d - c.init.d).toFixed(2);
+      const dA = +(c.latest.a - c.init.a).toFixed(2);
+      const max = Math.max(Math.abs(dH), Math.abs(dD), Math.abs(dA), 0.01);
+      const dirCell = (label, init, latest, d, c2) => {
+        const tx = { emerald: 'text-emerald-700', amber: 'text-amber-700', sky: 'text-sky-700' }[c2];
+        const bar = { emerald: 'bg-emerald-500', amber: 'bg-amber-500', sky: 'bg-sky-500' }[c2];
+        return {
+          label, init, latest,
+          d: d > 0.001 ? `▲ ${d.toFixed(2)}` : d < -0.001 ? `▼ ${Math.abs(d).toFixed(2)}` : '—',
+          tx, bar, w: Math.min(100, Math.abs(d) / max * 100),
+        };
+      };
+      const cells = [dirCell('主胜', c.init.h, c.latest.h, dH, 'emerald'), dirCell('平局', c.init.d, c.latest.d, dD, 'amber'), dirCell('客胜', c.init.a, c.latest.a, dA, 'sky')];
+      const parts = [];
+      if (dH < -0.001) parts.push('主胜赔付下调'); else if (dH > 0.001) parts.push('主胜赔付上调');
+      if (dD > 0.001) parts.push('平局走高'); else if (dD < -0.001) parts.push('平局下调');
+      if (dA > 0.001) parts.push('客胜走高'); else if (dA < -0.001) parts.push('客胜下调');
+      return {
+        id: `co-${i}`, name: c.name, major: !!c.major,
+        init: c.init, latest: c.latest,
+        points_n: c.points?.length ?? 0, keilly: c.keilly?.[0] ?? '—',
+        chart: c.points?.length >= 2 ? mkChart(c.points) : null,
+        cells, summary: parts.join('，') || '各方向均无变化',
+      };
+    });
+    const stats = { downH: 0, upH: 0, downD: 0, upD: 0, downA: 0, upA: 0 };
+    for (const c of t.companies) {
+      if (c.latest.h < c.init.h) stats.downH++; else if (c.latest.h > c.init.h) stats.upH++;
+      if (c.latest.d < c.init.d) stats.downD++; else if (c.latest.d > c.init.d) stats.upD++;
+      if (c.latest.a < c.init.a) stats.downA++; else if (c.latest.a > c.init.a) stats.upA++;
+    }
+    const n = companies.length;
+    view.trend = {
+      companies,
+      n,
+      fetched_at: t.fetched_at ?? null,
+      statH: { dir: stats.downH >= stats.upH ? '↓' : '↑', cnt: Math.max(stats.downH, stats.upH) },
+      statD: { dir: stats.upD >= stats.downD ? '↑' : '↓', cnt: Math.max(stats.upD, stats.downD) },
+      statA: { dir: stats.upA >= stats.downA ? '↑' : '↓', cnt: Math.max(stats.upA, stats.downA) },
+      consensusH: `${stats.downH >= stats.upH ? '主胜整体下调' : '主胜整体上调'}（${Math.max(stats.downH, stats.upH)}/${n} 家）`,
+      consensusA: `${stats.upA >= stats.downA ? '客胜整体上调' : '客胜整体下调'}（${Math.max(stats.upA, stats.downA)}/${n} 家）`,
+    };
+  }
+
+  // 剧本比分（固定 7 剧本；紧凑表格：每剧本一行，模型/市场左右并排对照）
+  view.scripts = (m.scripts ?? []).map((s) => {
+    const mo = s.model;
+    const mk = s.market;
+    const hasM = !!(mo && mo.prior != null);
+    const hasK = !!(mk && mk.prior != null);
+    return {
+      key: s.key, label: s.label, cls: s.cls,
+      mPrior: hasM ? { v: mo.prior, w: Math.min(100, mo.prior) } : null,
+      mTop: hasM ? mo.top.slice(0, 3) : [],
+      kPrior: hasK ? { v: mk.prior, w: Math.min(100, mk.prior) } : null,
+      kTop: hasK ? mk.top.slice(0, 3) : [],
+    };
+  });
+
+  // 情报检索：从 data/<date>/<match_no>_intel.json 读取；文件不存在/读取失败 → null（模板不渲染）
+  let intel = null;
+  try {
+    const intelRaw = JSON.parse(readFileSync(join('data', `${date}/${m.match_no}_intel.json`), 'utf8'));
+    // 按影响程度排序：A+ > A > B > C（未知等级排最后）
+    const LEVEL_ORDER = { 'A+': 0, A: 1, B: 2, C: 3 };
+    const sortedItems = (intelRaw.items ?? []).slice().sort(
+      (x, y) => (LEVEL_ORDER[x.impact_level] ?? 9) - (LEVEL_ORDER[y.impact_level] ?? 9),
+    );
+    intel = {
+      match: intelRaw.match ?? null,
+      items: sortedItems.map((it) => {
+        // 影响行与等级徽章统一按严重程度着色：A+ 红 / A 橙 / B 蓝 / C 灰
+        const lv = it.impact_level;
+        const impactCls = { 'A+': 'bg-rose-50/70 text-rose-800', A: 'bg-amber-50/70 text-amber-800', B: 'bg-sky-50/70 text-sky-800', C: 'bg-slate-50 text-slate-600' }[lv] ?? 'bg-slate-50 text-slate-600';
+        const levelCls = { 'A+': 'bg-rose-100 text-rose-700', A: 'bg-amber-100 text-amber-700', B: 'bg-sky-100 text-sky-700', C: 'bg-slate-200 text-slate-600' }[lv] ?? 'bg-slate-200 text-slate-600';
+        // 拆分影响方向与原因：「利好主队/利好客队/中性/不确定」→ 徽章，其余 → 原因文字
+        let dir = null;
+        let reason = String(it.impact ?? '');
+        const dirMatch = reason.match(/^(利好主队|利好客队|中性偏利好主队|中性偏利好客队|中性|不确定)/);
+        if (dirMatch) {
+          dir = dirMatch[1];
+          reason = reason.slice(dirMatch[0].length).replace(/^[——:：。，,;\s]+/, '');
+        }
+        const dirCls = {
+          '利好主队': 'bg-emerald-100 text-emerald-700',
+          '利好客队': 'bg-sky-100 text-sky-700',
+          '中性偏利好主队': 'bg-emerald-50 text-emerald-700',
+          '中性偏利好客队': 'bg-sky-50 text-sky-700',
+          '中性': 'bg-slate-200 text-slate-600',
+          '不确定': 'bg-amber-100 text-amber-700',
+        }[dir] ?? 'bg-slate-200 text-slate-600';
+        // 原因文字按影响等级着色（与等级徽章/影响行底色一致）：A+ 红 / A 橙 / B 蓝 / C 灰
+        const reasonCls = {
+          'A+': 'text-rose-700', A: 'text-amber-700', B: 'text-sky-700', C: 'text-slate-500',
+        }[lv] ?? 'text-slate-600';
+        return { ...it, impactCls, levelCls, dir, dirCls, reason, reasonCls };
+      }),
+    };
+  } catch {
+    intel = null;
+  }
+  view.intel = intel;
+
+  // 市场故事：从 data/<date>/<match_no>_market.json 读取；文件不存在 → null（模板不渲染）
+  let marketStory = null;
+  try {
+    const ms = JSON.parse(readFileSync(join('data', `${date}/${m.match_no}_market.json`), 'utf8'));
+    const leanCls = { '利好主队': 'bg-emerald-100 text-emerald-700', '利好客队': 'bg-sky-100 text-sky-700', '中性': 'bg-slate-200 text-slate-600' }[ms.lean] ?? 'bg-slate-200 text-slate-600';
+    const strengthCls = { '强': 'text-rose-600', '中': 'text-amber-600', '弱': 'text-slate-500' }[ms.lean_strength] ?? 'text-slate-500';
+    const ip = ms.implied_prob ?? {};
+    const ipTotal = (ip.home ?? 0) + (ip.draw ?? 0) + (ip.away ?? 0) || 1;
+    const specs = (ms.operation_speculations ?? []).map((obj) => {
+      const entry = Object.entries(obj)[0] ?? [];
+      const info = entry[1] ?? {};
+      const impactCls = { '主队': 'bg-emerald-50/70 text-emerald-800', '客队': 'bg-sky-50/70 text-sky-800', '中性': 'bg-slate-50 text-slate-600' }[info.impact] ?? 'bg-slate-50 text-slate-600';
+      return { name: entry[0] ?? '', impact: info.impact ?? '', reason: info.reason ?? '', impactCls };
+    });
+    marketStory = {
+      lean: ms.lean ?? '', leanCls,
+      strength: ms.lean_strength ?? '', strengthCls,
+      rationality: ms.rationality ?? '',
+      story: ms.story ?? '', consensus: ms.consensus ?? '', divergence: ms.divergence ?? '', trend: ms.trend ?? '',
+      implied: [
+        { label: '主胜', v: ip.home ?? 0, w: Math.min(100, (ip.home ?? 0) / ipTotal * 100), cls: 'text-emerald-600', bar: 'bg-emerald-500' },
+        { label: '平局', v: ip.draw ?? 0, w: Math.min(100, (ip.draw ?? 0) / ipTotal * 100), cls: 'text-amber-500', bar: 'bg-amber-500' },
+        { label: '客胜', v: ip.away ?? 0, w: Math.min(100, (ip.away ?? 0) / ipTotal * 100), cls: 'text-sky-600', bar: 'bg-sky-500' },
+      ],
+      specs,
+    };
+  } catch {
+    marketStory = null;
+  }
+  view.marketStory = marketStory;
+
+  // 画像（支持单侧缺失：哪侧有画像就渲染哪侧，避免整块消失）
+  const tp = m.team_profile;
+  const PROFILE_IND = [
+    ['场均进球', 'gpg', 'emerald'],
+    ['场均失球', 'gcg', 'slate'],
+    ['零封率', 'cs_pct', 'emerald'],
+  ];
+  const mkRow = (label, hv, av, c) => {
+    const hl = c === 'emerald';
+    const hasAv = av != null;
+    return {
+      label, hv, av,
+      hw: hasAv ? Math.round((hv) / ((hv) + (av)) * 100) : 100,
+      aw: hasAv ? Math.round((av) / ((hv) + (av)) * 100) : 0,
+      hpct: label.includes('率') ? '%' : '',
+      homeTx: hl ? 'text-emerald-600' : 'text-slate-800',
+      homeBar: hl ? 'bg-gradient-to-l from-emerald-500 to-emerald-300' : 'bg-gradient-to-l from-slate-400 to-slate-300',
+      awayTx: hl ? 'text-sky-600' : 'text-slate-800',
+      awayBar: hl ? 'bg-gradient-to-r from-sky-500 to-sky-300' : 'bg-gradient-to-r from-slate-400 to-slate-300',
+    };
+  };
+  const mkSide = (name, self, other) => (self ? {
+    name,
+    rows: PROFILE_IND.map(([label, f, c]) => {
+      const isGoal = f === 'gpg' || f === 'gcg';
+      const hv = isGoal ? self[f] : pct100(self[f]);
+      const av = other ? (isGoal ? other[f] : pct100(other[f])) : null;
+      return mkRow(label, hv, av, c);
+    }),
+    tags: (self.tags ?? []).map((t) => {
+      // 按 polarity 统一色系（正向绿 / 负向红 / 中性灰），色点保留 tag 专属色
+      const chip = t.polarity === 'positive' ? 'bg-emerald-50/70 text-emerald-700 border-emerald-200'
+        : t.polarity === 'negative' ? 'bg-rose-50/70 text-rose-600 border-rose-200'
+        : 'bg-slate-50 text-slate-500 border-slate-200';
+      const dot = t.polarity === 'neutral' ? '#94a3b8' : (t.color ?? '#94a3b8');
+      return { label: t.label, desc: t.description ?? '', dot, chip };
+    }),
+    timeRanges: mkTimeRanges(self),
+  } : null);
+  view.profile = tp?.home || tp?.away
+    ? {
+        hasBoth: !!(tp?.home && tp?.away),
+        home: mkSide(m.home, tp?.home, tp?.away),
+        away: mkSide(m.away, tp?.away, tp?.home),
+      }
+    : null;
+  view.matchup = (m.matchup ?? []).slice(0, 4);
+  view.club = m.club_profile
+    ? {
+        league: m.league,
+        rank_upset: m.club_profile.rank_upset_rate != null ? m.club_profile.rank_upset_rate + '%' : '—',
+        cold: m.club_profile.cold_premium != null ? '+' + (m.club_profile.cold_premium * 100).toFixed(1) + '%' : '—',
+        late: m.club_profile.late_goal_rate != null ? m.club_profile.late_goal_rate + '%' : '—',
+        comeback: m.club_profile.comeback_rate != null ? m.club_profile.comeback_rate + '%' : '—',
+        entropy: m.club_profile.avg_1x2_entropy,
+      }
+    : null;
+
+  return view;
+}
+
+/* ---------- 导出 ---------- */
+const list = raw.map(buildMatch);
+
+// 首页分组：按日期 → 日期卡片；月份 → tabs
+const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const byDate = [...new Set(list.map((m) => m.date))].sort().reverse().map((d) => {
+  const dt = new Date(d + 'T12:00:00');
+  const items = list.filter((m) => m.date === d).map((m) => ({
+    no: m.match_no, home: m.home, away: m.away,
+    path: `${d}/${m.match_no}_${m.home}_${m.away}.html`,
+    has_model: m.has_model,
+  }));
+  return {
+    date: d,
+    dayNumPad: String(+d.slice(8)).padStart(2, '0'),
+    month: +d.slice(5, 7),
+    year: +d.slice(0, 4),
+    weekday: WD[dt.getDay()],
+    isToday: d === date,
+    isLastMonth: d.slice(0, 7) !== date.slice(0, 7),
+    items,
+    preview: items.slice(0, 3),
+  };
+});
+const months = [...new Set(byDate.map((x) => x.date.slice(0, 7)))].sort().reverse().map((key) => ({
+  key,
+  active: key === date.slice(0, 7),
+}));
+
+export default {
+  date,
+  list,
+  byDate,
+  months,
+  today: date,
+  weekday: WD,
+  total: list.length,
+  withModel: list.filter((m) => m.has_model).length,
+};

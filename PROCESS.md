@@ -1,0 +1,68 @@
+# 每日报告生成流程（PROCESS）
+
+> 五步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 本地构建 → 推送 GitHub。
+> 在 WorkBuddy 中可直接说「**执行今日流程**」，即按本文档顺序执行。
+
+## 前置条件
+
+- 项目根：`F:\workspace\football-service\football-report`
+- 命令需用托管 Node：`C:/Users/chinj/.workbuddy/binaries/node/versions/22.22.2/node.exe`；
+  pnpm 为 shell 脚本需 `bash ".../pnpm"` 包裹；node exe 直接调用（勿加 bash 前缀）
+- git 已配置远程仓库与凭据（第 5 步 push 需要）
+
+## 步骤 1：拉比赛 + 赔率走势（脚本）
+
+```bash
+cd F:/workspace/football-service/football-report
+pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时间今日销售日，可传日期参数）
+```
+
+产物：
+- `.data/pipeline-<date>.json`（比赛列表 + 模型预测 + 走势，供构建）
+- `data/<date>/<match_no>_trend.json`（每场走势，供市场分析）
+
+## 步骤 2：情报检索（AI 步骤）
+
+对**每场比赛**逐场执行：读 `prompts/情报检索.md`（联网检索 6 大维度：阵容伤停/交易补强/赛事战意/赛程体能/近期状态/场外天气），
+严格遵守其输出 JSON 结构，写入：
+`data/<date>/<match_no>_intel.json`（match_no 如 `周五001`；目录用当日日期）
+
+## 步骤 3：分析市场（AI 步骤）
+
+对每场执行：读 `prompts/市场分析.md`，输入为该场的 `_intel.json` + `_trend.json` + `prompts/庄家操盘.md`，
+按输出结构写入：`data/<date>/<match_no>_market.json`
+
+## 步骤 4：本地构建（脚本）
+
+```bash
+pnpm render           # 两步构建：先生成比赛 html，再生成首页（node scripts/run-eleventy.mjs detail && ...）
+```
+
+产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事模块按对应 json 存在与否自动显示）
+
+## 步骤 5：推送 GitHub（需确认）
+
+产物推送到**独立仓库** `https://github.com/chinjiaqing/jc-daily-report.git`（专门存放 Pages 产物，`docs/` 为其独立 git 仓库）。
+
+**注意**：GitHub 直连可能超时（网络环境限制），推送前先设置本地代理（在 git bash 中执行）：
+
+```bash
+pnpm deploy:pages                                       # output/ → docs/ + .nojekyll，自动 commit（不推）
+https_proxy=http://127.0.0.1:7897 pnpm deploy:pages --push   # 经代理 push 到 jc-daily-report
+```
+
+- `docs/` 首次执行时自动 `git init -b main` 并配置 remote（后续复用）
+- 代理端口 `7897` 是本地代理默认值；若你的代理端口不同，替换环境变量即可
+- GitHub Pages 配置：jc-daily-report 仓库 → Settings → Pages → Deploy from a branch → **main / "/"（根目录）**
+- 推送后 Pages 自动更新，无需其他操作
+
+## 失败与重跑
+
+- 任一步失败：修复后从该步重跑即可（各步幂等，产物按文件名覆盖）
+- 情报/市场某场失败：只重跑该场，不必全量
+- 重新拉取会覆盖当日 trend/intel/market 文件；构建总以最新产物为准
+
+## 备注
+
+- 提示词中的输出路径已统一为实际项目路径（勿回退为旧 `F:\football-report\...`）
+- 市场分析引用的走势文件是 `_trend.json`（非 `_intel.json`），已修正

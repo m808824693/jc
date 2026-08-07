@@ -1,0 +1,46 @@
+// GitHub Pages 部署：output/ → docs/（独立 git 仓库），推送 jc-daily-report
+// 用法：
+//   node scripts/deploy-pages.mjs          # 复制产物 + 自动 commit（不推送）
+//   node scripts/deploy-pages.mjs --push   # 复制 + commit + push 到 jc-daily-report
+// Pages 配置：jc-daily-report 仓库 → Settings → Pages → Deploy from a branch → main / "/"
+import { execSync } from 'node:child_process';
+import { writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, cpSync } from 'node:fs';
+import { join } from 'node:path';
+
+const REPO = 'https://github.com/chinjiaqing/jc-daily-report.git';
+const PUSH = process.argv.includes('--push');
+const run = (cmd, opts = {}) => execSync(cmd, { stdio: 'inherit', ...opts });
+
+// 1. 复制构建产物（保留 docs/.git 历史，只清空其余内容）
+console.log('[deploy:pages] 复制 output/ → docs/ ...');
+mkdirSync('docs', { recursive: true });
+for (const e of readdirSync('docs')) {
+  if (e !== '.git') rmSync(join('docs', e), { recursive: true, force: true });
+}
+cpSync('output', 'docs', { recursive: true });
+writeFileSync('docs/.nojekyll', '');
+// 1b. 写入仓库 README（来自项目根模板，避免每次重建丢失）
+if (existsSync('README.pages.md')) {
+  run('cp README.pages.md docs/README.md');
+}
+
+// 2. 一次性初始化 docs 独立仓库（remote 指向 jc-daily-report）
+if (!existsSync('docs/.git')) {
+  console.log('[deploy:pages] 初始化 docs 独立仓库 → ' + REPO);
+  run('git init -b main', { cwd: 'docs' });
+  run(`git remote add origin ${REPO}`, { cwd: 'docs' });
+}
+
+// 3. commit
+run('git add -A', { cwd: 'docs' });
+const date = new Date().toISOString().slice(0, 10);
+run(`git commit -m "build: ${date} 每日报告" --allow-empty`, { cwd: 'docs' });
+
+// 4. push（仅 --push；首次需已配置 GitHub 凭据）
+if (PUSH) {
+  console.log('[deploy:pages] 推送 → jc-daily-report ...');
+  run('git push -u origin main', { cwd: 'docs' });
+  console.log('[deploy:pages] 完成，Pages 将自动更新。');
+} else {
+  console.log('[deploy:pages] 已 commit，未推送。确认无误后执行：pnpm deploy:pages --push');
+}
