@@ -361,6 +361,33 @@ function buildMatch(m) {
   }
   view.marketStory = marketStory;
 
+  // 爆冷分析：从 data/<date>/<match_no>_script.json 读取；文件不存在 → null（模板不渲染）
+  let script = null;
+  try {
+    const sc = JSON.parse(readFileSync(join('data', `${date}/${m.match_no}_script.json`), 'utf8'));
+    // 三档着色：高 绿 / 中 琥珀 / 低 灰
+    const lvlCls = { '高': 'bg-emerald-100 text-emerald-700', '中': 'bg-amber-100 text-amber-700', '低': 'bg-slate-100 text-slate-500' };
+    const favCls = { '主胜': 'bg-emerald-100 text-emerald-700', '平': 'bg-amber-100 text-amber-700', '客胜': 'bg-sky-100 text-sky-700' }[sc.favorite] ?? 'bg-slate-200 text-slate-600';
+    const favSide = sc.favorite === '主胜' ? '主队' : sc.favorite === '客胜' ? '客队' : '平局';
+    script = {
+      favorite: sc.favorite ?? '', favCls, favSide,
+      underdog: sc.underdog ?? '',
+      processPaths: (sc.process_paths ?? []).map((p) => ({
+        n: p.n ?? 0, desc: p.desc ?? '',
+        likelihood: p.likelihood ?? '', cls: lvlCls[p.likelihood] ?? 'bg-slate-100 text-slate-500',
+      })),
+      upsetPaths: (sc.upset_paths ?? []).map((u) => ({
+        path: u.path ?? '', mechanism: u.mechanism ?? '', evidence: u.evidence ?? '', trigger: u.trigger ?? '',
+        feasibility: u.feasibility ?? '', cls: lvlCls[u.feasibility] ?? 'bg-slate-100 text-slate-500',
+      })),
+      narrative: sc.process_narrative ?? '',
+      notes: sc.notes ?? '',
+    };
+  } catch {
+    script = null;
+  }
+  view.script = script;
+
   // 画像（支持单侧缺失：哪侧有画像就渲染哪侧，避免整块消失）
   const tp = m.team_profile;
   const PROFILE_IND = [

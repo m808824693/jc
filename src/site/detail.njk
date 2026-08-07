@@ -25,6 +25,7 @@ eleventyComputed:
   <a href="#scripts" class="nav-item">剧本比分<span class="text-emerald-500">*</span></a>
   {% if m.intel %}<a href="#intel" class="nav-item">情报检索<span class="text-emerald-500">*</span></a>{% endif %}
   {% if m.marketStory %}<a href="#market" class="nav-item">市场故事<span class="text-emerald-500">*</span></a>{% endif %}
+  {% if m.script %}<a href="#script" class="nav-item">爆冷分析<span class="text-emerald-500">*</span></a>{% endif %}
   <button type="button" onclick="history.back()" class="nav-item nav-back w-full">← 首页</button>
 </nav>
 <main class="mx-auto max-w-6xl px-5 pb-24 pt-28">
@@ -43,6 +44,7 @@ eleventyComputed:
   {% include "partials/scripts.njk" %}
   {% include "partials/intel.njk" %}
   {% include "partials/market-story.njk" %}
+  {% include "partials/script.njk" %}
 </main>
 <script>
   // 侧边锚点导航：滚动高亮当前区块
