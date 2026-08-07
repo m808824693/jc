@@ -37,7 +37,7 @@ const bets = JSON.parse(readFileSync(betsFile, 'utf8'));
 const pipe = JSON.parse(readFileSync(pipeFile, 'utf8'));
 
 // 校验：竞彩下注金额必须为 2 的整数倍（1 注 = 2 元）
-const invalid = (bets.bets ?? []).filter((b) => typeof b.stake !== 'number' || b.stake % 2 !== 0);
+const invalid = (bets.bets ?? []).filter((b: any) => typeof b.stake !== 'number' || b.stake % 2 !== 0);
 if (invalid.length) {
   console.error(`[settle] 以下注单金额不是 2 的整数倍，拒绝结算（请修正为 2/4/6/8…）:`);
   for (const b of invalid) console.error(`  ${b.id ?? '?'} stake=${b.stake}`);
@@ -51,7 +51,7 @@ for (const m of pipe) {
 }
 
 /* ---------- 单场判定 ---------- */
-function judgeLeg(leg, sc) {
+function judgeLeg(leg: any, sc: any) {
   if (!sc) return 'void'; // 无赛果（延期/取消）
   const { h, a } = sc;
   switch (leg.play) {

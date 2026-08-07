@@ -308,7 +308,7 @@ for (const m of matches) {
     row.trend = { skipped: true };
   } else {
     try {
-      const trend = await getTrend(date, m.match_no, { timeout: 15000 });
+      const trend = await getTrend(date, m.match_no, { timeoutMs: 15000 });
       row.trend = {
         companies: trend.companies.map((c) => ({
           name: c.name, major: c.major,
