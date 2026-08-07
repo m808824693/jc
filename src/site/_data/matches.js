@@ -506,7 +506,13 @@ try {
           status: st, statusCls, statusTxt, payout: b.payout ?? null,
           payoutTxt: b.payout != null ? `¥${b.payout}` : '—',
           payoutCls: b.payout > 0 ? 'text-emerald-600' : 'text-slate-400',
-          legs: (b.legs ?? []).length ? b.legs.map((l) => `${l.match_no} ${l.play} ${l.selection}`).join(' + ') : null,
+          legs: (b.legs ?? []).length
+            ? b.legs.map((l) => {
+                const opts = (l.options ?? []).map((o) => o.selection);
+                const sel = opts.length ? opts.join(' / ') : (l.selection ?? '');
+                return `${l.match_no} ${l.play} ${sel}`;
+              }).join(' + ')
+            : null,
         };
       });
       const settled = bets.filter((b) => b.status !== 'pending');
