@@ -107,6 +107,42 @@ function cartesian(groups: any[][]) {
   }, [[]]);
 }
 
+/* ---------- 组合（C(n,k) 索引组合） ---------- */
+function combos(n: number, k: number): number[][] {
+  const res: number[][] = [];
+  const rec = (start: number, acc: number[]) => {
+    if (acc.length === k) { res.push([...acc]); return; }
+    for (let i = start; i <= n - (k - acc.length); i++) { acc.push(i); rec(i + 1, acc); acc.pop(); }
+  };
+  rec(0, []);
+  return res;
+}
+
+/* ---------- 多关结算：对每个关数 k 生成 C(n,k) 子组合，各自独立成注 ---------- */
+function settleMulti(bet: any, perLeg: any[][], kList: number[]) {
+  let totalCombos = 0, winCombos = 0, voidCombos = 0, pay = 0;
+  for (const k of kList) {
+    for (const idxs of combos(perLeg.length, k)) {
+      const subCombos = cartesian(idxs.map((i) => perLeg[i]));
+      for (const combo of subCombos) {
+        totalCombos++;
+        if (combo.every((o: any) => o.judge === 'won')) {
+          winCombos++;
+          pay += 2 * combo.reduce((acc: number, o: any) => acc * (o.odds || 1), 1);
+        } else if (combo.some((o: any) => o.judge === 'void')) {
+          voidCombos++; // 含无赛果场 → 该注按取消退还 2 元
+        }
+      }
+    }
+  }
+  pay += voidCombos * 2; // 退还本金
+  const status = winCombos > 0 ? 'won' : voidCombos > 0 ? 'void' : 'lost';
+  return {
+    status, payout: +pay.toFixed(2),
+    note: `${kList.join('关+')}关，共 ${totalCombos} 注，中 ${winCombos} 注${voidCombos ? `，退 ${voidCombos} 注` : ''}`,
+  };
+}
+
 /* ---------- 逐注结算 ---------- */
 let settled = 0;
 let wonCount = 0, lostCount = 0, voidCount = 0;
@@ -123,9 +159,13 @@ for (const bet of bets.bets ?? []) {
   let note: string | undefined;
 
   if (legs.length > 1) {
-    // ---- 串关（组合拆分）----
-    if (perLeg.some((lr: any[]) => lr.every((o: any) => o.judge === 'void'))) {
+    // ---- 串关（支持多关 mults：如 [4,3] 或 [2,3,4]）----
+    if (perLeg.some((lr: any[]) => lr.every((o: any) => o.judge === 'void')) && !bet.mults) {
       status = 'void'; payout = bet.stake; note = '含无赛果场次，整单取消';
+    } else if (bet.mults && bet.mults.length) {
+      const kList = [...new Set(bet.mults)].map(Number).filter((k) => k >= 2 && k <= legs.length).sort((a, b) => b - a);
+      const r = settleMulti(bet, perLeg, kList.length ? kList : [legs.length]);
+      status = r.status; payout = r.payout; note = r.note;
     } else {
       const combos = cartesian(perLeg);
       let winCombos = 0, pay = 0;
