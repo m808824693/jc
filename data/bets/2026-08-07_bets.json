@@ -79,7 +79,20 @@
       "odds": 3.55,
       "stake": 6,
       "reason": "方向'平局'（中）：主队A+头号射手默勒+A主力前腰双双伤缺、创纪录出售主力中卫（情报A），进攻火力大减；奥斯带'5后卫死守'标签——主队攻不动、客队守得住，平局被市场低估（3倍，潜在¥21≥20）",
-      "confidence": "中"
+      "confidence": "中",
+      "status": "lost",
+      "payout": 0,
+      "result": [
+        {
+          "match_no": "周五004",
+          "options": [
+            {
+              "selection": "平",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B20260807-02",
@@ -90,7 +103,20 @@
       "odds": 3.8,
       "stake": 6,
       "reason": "方向'平局'（中）：米堡A+头号射手康威+A中场麦克格里双缺阵，攻坚乏力；双方主帅均倾向重轮换（情报A），杯赛冷门温床；雷克斯同为英冠强队非弱旅（3倍，潜在¥23≥20）",
-      "confidence": "中"
+      "confidence": "中",
+      "status": "lost",
+      "payout": 0,
+      "result": [
+        {
+          "match_no": "周五009",
+          "options": [
+            {
+              "selection": "平",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B20260807-03",
@@ -101,7 +127,20 @@
       "odds": 9.25,
       "stake": 4,
       "reason": "方向'客胜'（高）：A+主力门将一森纯伤缺+A四主力后卫伤缺+A进攻核心宇佐美伤停，后防临时拼凑；爆冷分析'浦和闪击反击制胜'机制——反击客胜镜像比分1:2（2倍，潜在¥37≥20）",
-      "confidence": "中"
+      "confidence": "中",
+      "status": "lost",
+      "payout": 0,
+      "result": [
+        {
+          "match_no": "周五002",
+          "options": [
+            {
+              "selection": "1:2",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B20260807-04",
@@ -159,7 +198,48 @@
         }
       ],
       "reason": "核心多关容错串，四腿均落在方向表内（001客胜/002客胜/008主胜/010主不败内主胜）：001 A+锋线核心重伤+A三主力伤缺+中立场地；002 A+门将+A四后卫+A核心+闪击机制；008 赫塔四核心离队+补强仅一笔租借（A×2）；010 法马利康巴与萨离队（A）+信息性升赔利好主队；[4,3,2]中3场即回本、中4场全关叠加（中2场仅部分回收约16元<22元）",
-      "confidence": "中"
+      "confidence": "中",
+      "status": "lost",
+      "payout": 0,
+      "settle_note": "4关+3关+2关，共 11 注，中 0 注",
+      "result": [
+        {
+          "match_no": "周五001",
+          "options": [
+            {
+              "selection": "客胜",
+              "judge": "won"
+            }
+          ]
+        },
+        {
+          "match_no": "周五002",
+          "options": [
+            {
+              "selection": "客胜",
+              "judge": "lost"
+            }
+          ]
+        },
+        {
+          "match_no": "周五008",
+          "options": [
+            {
+              "selection": "主胜",
+              "judge": "lost"
+            }
+          ]
+        },
+        {
+          "match_no": "周五010",
+          "options": [
+            {
+              "selection": "主胜",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B20260807-05",
@@ -206,7 +286,39 @@
         }
       ],
       "reason": "出其不意冷门串，三腿均落在方向表内：003客胜（操盘'升赔保护客队'）、005客胜（坎布尔双射手流失22球A+新帅首秀）、006主胜（市场客胜过热vs情报A×2利空布雷达背离+客队中卫伤缺）；[3,2]中2场回本，全中约32倍",
-      "confidence": "低"
+      "confidence": "低",
+      "status": "lost",
+      "payout": 0,
+      "settle_note": "3关+2关，共 4 注，中 0 注",
+      "result": [
+        {
+          "match_no": "周五003",
+          "options": [
+            {
+              "selection": "客胜",
+              "judge": "lost"
+            }
+          ]
+        },
+        {
+          "match_no": "周五005",
+          "options": [
+            {
+              "selection": "客胜",
+              "judge": "won"
+            }
+          ]
+        },
+        {
+          "match_no": "周五006",
+          "options": [
+            {
+              "selection": "主胜",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B20260807-06",
@@ -217,7 +329,20 @@
       "odds": 10.5,
       "stake": 2,
       "reason": "方向'客胜'（高）同一方向的玩法补充：A+锋线核心重伤+A三中前场伤缺，主队进攻孱弱、客队控球压制——客队零封小胜比分0:2（1倍，潜在¥21≥20；与B4胜平负不同玩法区分）",
-      "confidence": "低"
+      "confidence": "低",
+      "status": "lost",
+      "payout": 0,
+      "result": [
+        {
+          "match_no": "周五001",
+          "options": [
+            {
+              "selection": "0:2",
+              "judge": "lost"
+            }
+          ]
+        }
+      ]
     }
   ],
   "total_stake": 48,

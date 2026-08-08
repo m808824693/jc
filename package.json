@@ -11,6 +11,7 @@
     "dev": "tsx scripts/fetch-today.ts",
     "fetch:today": "tsx scripts/fetch-today.ts",
     "pipeline": "tsx scripts/pipeline.ts",
+    "results": "node scripts/refresh-results.mjs",
     "settle": "tsx scripts/settle.ts",
     "gen:md": "node scripts/gen-match-md.mjs",
     "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",

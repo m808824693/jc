@@ -61,7 +61,11 @@ for (const b of bets.bets ?? []) {
 // 赛果索引：match_no -> { score, half }
 const scores = new Map();
 for (const m of pipe) {
-  if (m.finished && m.score) scores.set(m.match_no, { h: m.score.home ?? 0, a: m.score.away ?? 0, half: m.half ?? null });
+  if (m.finished && m.score) {
+    // pipeline 中 half 形如 { home, away }，统一成 { h, a } 供半全场判定使用
+    const half = m.half ? { h: m.half.home ?? m.half.h ?? 0, a: m.half.away ?? m.half.a ?? 0 } : null;
+    scores.set(m.match_no, { h: m.score.home ?? 0, a: m.score.away ?? 0, half });
+  }
 }
 
 /* ---------- 单选项判定 ---------- */
