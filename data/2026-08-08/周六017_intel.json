@@ -1,0 +1,191 @@
+{
+  "match": {
+    "league": "葡超",
+    "match_no": "周六017",
+    "home": "吉马良斯",
+    "away": "阿罗卡",
+    "kickoff": "2026-08-09 01:00"
+  },
+  "items": [
+    {
+      "dim": 1,
+      "dim_name": "阵容与伤停",
+      "title": "主队边锋阿尔坎若腘绳肌伤缺",
+      "fact": "WhoScored：主队吉马良斯边锋/攻击中场 Telmo Arcanjo 因腘绳肌伤缺席本场；FotMob 另列 Gui 伤缺。预计阵型4-2-3-1，门将预测为阿斯顿维拉租借来的 Oliwier Zych。",
+      "impact": "利好客队：主队边路与前场轮换/创造力减少",
+      "impact_level": "B",
+      "source": "WhoScored / FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 1,
+      "dim_name": "阵容与伤停",
+      "title": "客队阿罗卡权威站显示无伤停",
+      "fact": "WhoScored 与 FotMob 均标注 Arouca 本场无不可用球员（No missing players）。Yahoo/部分博彩文曾提及 Vitinho、Nino Galović 伤缺，与权威数据站冲突，以 WhoScored/FotMob 为准。",
+      "impact": "利好客队：阵容完整度优于主队",
+      "impact_level": "B",
+      "source": "WhoScored / FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 1,
+      "dim_name": "阵容与伤停",
+      "title": "主队新门将齐赫预计首发",
+      "fact": "阿斯顿维拉官方确认 Oliwier Zych 以一整个赛季租借加盟吉马良斯（2026-07-15公告）；FotMob 预测首发门将为 Zych。其为新环境首场正式联赛，与后防默契待验证。",
+      "impact": "不确定：新门将即战力与磨合风险并存",
+      "impact_level": "B",
+      "source": "Premier League / Aston Villa / FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 2,
+      "dim_name": "最近交易/补强信息",
+      "title": "主队夏窗引进齐赫、杜塞、莫斯奎拉等",
+      "fact": "主队夏窗确认引援包括：门将 Oliwier Zych（维拉租借）、后腰 Lohann Doucet、中卫 Yeimar Mosquera（约47.5万欧，FotMob 转会记录）等。人员有补强但需融入新帅体系。",
+      "impact": "中性偏利好主队：阵容厚度上升，揭幕战化学作用仍不确定",
+      "impact_level": "B",
+      "source": "FotMob / Premier League / ESPN",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 2,
+      "dim_name": "最近交易/补强信息",
+      "title": "客队转会与核心保留信息有限",
+      "fact": "针对阿罗卡本夏窗，未检索到足以单方面改变本场实力对比的超级引援/核心集体离队的统一权威清单；FotMob 预测首发以既有班底（如 de Arruabarrena、Esgaio、Fukui、Barbero 等）为主。",
+      "impact": "中性：客队以稳定性迎接揭幕战",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 3,
+      "dim_name": "赛事地位与战意",
+      "title": "葡超2026/27赛季第1轮",
+      "fact": "本场为葡萄牙超级联赛2026/27赛季第1轮，场地 Estádio Dom Afonso Henriques（吉马良斯，容量约30165，草皮）。双方0分起步，无保级/欧战即时临界；揭幕战新阵容与新帅权重高于历史排名。",
+      "impact": "中性：双方均有开门红动机",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 3,
+      "dim_name": "赛事地位与战意",
+      "title": "主队新帅 Margarido 联赛首秀",
+      "fact": "Tiago Margarido 于2026年6月24日左右成为吉马良斯主帅，合同至2027年6月（另有选项），此前执教CD Nacional（2023–2026）。本场为其率领吉马良斯的葡超正式首秀。",
+      "impact": "不确定：新帅首秀可能带来紧凑与求胜欲，体系未在本队联赛验证",
+      "impact_level": "A",
+      "source": "Lusa / Observador / Wikipedia",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 4,
+      "dim_name": "赛程与体能",
+      "title": "双方休赛期后揭幕，无周中正式双赛",
+      "fact": "第1轮前双方无正式联赛一周双赛；体能主要来自季前训练与友谊赛。未检索到赛前洲际长途或加时消耗的权威记录。",
+      "impact": "中性：体能层面接近均衡",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "主队上季末近况起伏，近5场样本含对强队惨败",
+      "fact": "FotMob 显示主队近5场正式比赛样本：0-2 Nacional（负）、0-1 Casa Pia（负）、1-5 Sporting（负）、2-0 Rio Ave（胜）、1-0 Gil Vicente（胜）。近5场进4球，进攻偏钝；末段曾连败后止颓。",
+      "impact": "利好客队边际：主队上季末攻击效率一般，新赛季需新帅激活",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "客队近5场进10球，状态样本更好",
+      "fact": "FotMob：阿罗卡近5场 3-1 Tondela（胜）、客场3-1 Gil Vicente（胜）、2-2 Santa Clara（平）、客场1-2 Alverca（负）、1-0 Estrela（胜）；近5场进10球，攻击火力明显。",
+      "impact": "利好客队：进攻状态样本优于主队",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "历史交锋主队占优",
+      "fact": "FotMob 历史交锋：吉马良斯10胜、阿罗卡4胜、8平。长期主队心理与实力关系占优，但揭幕战阵容变化大，历史权重需打折。",
+      "impact": "利好主队：交锋心理优势在主队",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 6,
+      "dim_name": "战术打法与踢法倾向",
+      "title": "双方预计均为4-2-3-1",
+      "fact": "FotMob 预测双方4-2-3-1。主队：Zych；后防 Strata/Rivas/Balieiro/Mendes；中场 Nogueira、Beni；前场 Gustavo Silva、Samu、Camara；中锋 Ndoye。客队：de Arruabarrena；Esgaio、Sánchez、Monteiro、Fontán；Fukui、van Ee；Trezza、Lee、Djouahra；Barbero。",
+      "impact": "中性：相似阵型下中场绞杀与边路转换成为关键",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 6,
+      "dim_name": "战术打法与踢法倾向",
+      "title": "主队缺边锋后侧翼威胁下降",
+      "fact": "Arcanjo 伤缺减少右边路突破与套上选项；新援与新帅体系下边路职责可能由 Gustavo Silva/Camara 等承担，定位球与中路配合权重或上升。",
+      "impact": "利好客队：主队边路变化降低侧翼压迫确定性",
+      "impact_level": "B",
+      "source": "WhoScored / FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 7,
+      "dim_name": "场外与天气",
+      "title": "主场约27°C，草皮大球场",
+      "fact": "Estádio Dom Afonso Henriques，FotMob 天气预报约27°C，天然草皮，容量约3万。气温偏暖但未达极端高温警报级别。",
+      "impact": "中性：对双方跑动有轻微消耗，无单边极端影响",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 7,
+      "dim_name": "场外与天气",
+      "title": "主裁 Miguel Bertolo Nogueira",
+      "fact": "FotMob 标注本场主裁判为 Miguel Bertolo Nogueira。其点球尺度与红牌倾向的详细统计未检索到权威汇总。",
+      "impact": "不确定：裁判风格数据不足",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "揭幕战积分数学：3分即榜首集团",
+      "fact": "葡超第1轮，胜方积3分进入早期榜首集团，平各1分，负0分。尚不触及欧战或降级数学临界，但净胜球与开局积分影响后续排位观感。",
+      "impact": "中性：积分收益对称",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "新帅与升班/中游定位的舆论开局",
+      "fact": "主队新帅 Margarido 首秀若取胜可快速建立信任；若失利则面临主场开门黑舆论。客队客场取分可证明其攻击状态可迁移至新赛季；若大败则需快速调整。",
+      "impact": "不确定：心理收益对双方均重要，方向取决于赛果本身",
+      "impact_level": "B",
+      "source": "Lusa / FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "交锋惯性：主队历史占优可延续或被终结",
+      "fact": "历史主队10胜占优。本场主胜延续交锋压制；客胜则成为新赛季抢分与心理翻盘样本。揭幕战权重下历史暗示强度有限。",
+      "impact": "中性偏利好主队：历史交锋为边际心理优势",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    }
+  ]
+}

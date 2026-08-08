@@ -36,7 +36,85 @@ eleventyComputed:
     </div>
   </div>
 
-  {% if d.strategy %}
+  <!-- 当日预测汇总（替代原「当日策略」文案） -->
+  {% if d.hasPredictions %}
+  <section class="rise-in rise-in-1 mt-6 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 bg-indigo-50/80 px-5 py-3">
+      <div>
+        <div class="text-xs font-bold tracking-wider text-indigo-700">当日预测汇总</div>
+        <p class="mt-0.5 text-[11px] text-indigo-500/90">来自 data/predictions · 操盘不得推翻 · 按番号排序</p>
+      </div>
+      <span class="rounded-full border border-indigo-200 bg-white px-2.5 py-0.5 text-[10px] font-bold text-indigo-600">{{ d.predictionTable.length }} 场</span>
+    </div>
+    {% if d.predictionSummary %}
+    <p class="border-b border-slate-100 px-5 py-3 text-xs leading-relaxed text-slate-600">{{ d.predictionSummary }}</p>
+    {% endif %}
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[880px] border-collapse text-left text-[11px]">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-[10px] font-bold tracking-wider text-slate-500">
+            <th class="whitespace-nowrap px-3 py-2.5">番号</th>
+            <th class="whitespace-nowrap px-3 py-2.5">对阵</th>
+            <th class="whitespace-nowrap px-3 py-2.5">联赛</th>
+            <th class="whitespace-nowrap min-w-[5rem] px-3 py-2.5">方向</th>
+            <th class="whitespace-nowrap px-3 py-2.5">信心</th>
+            <th class="whitespace-nowrap px-3 py-2.5">进球制度</th>
+            <th class="whitespace-nowrap px-3 py-2.5">比分簇</th>
+            <th class="whitespace-nowrap px-3 py-2.5">半全场</th>
+            <th class="min-w-[8rem] px-3 py-2.5">踢法</th>
+            <th class="whitespace-nowrap px-3 py-2.5">线索</th>
+            <th class="w-8 px-2 py-2.5"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in d.predictionTable %}
+          <tr class="border-b border-slate-100 align-top hover:bg-slate-50/80" id="pred-row-{{ loop.index }}">
+            <td class="tnum whitespace-nowrap px-3 py-2.5 font-black text-slate-800">{{ row.no }}</td>
+            <td class="whitespace-nowrap px-3 py-2.5 font-medium text-slate-700">{{ row.match }}</td>
+            <td class="whitespace-nowrap px-3 py-2.5 text-slate-500">{{ row.league }}</td>
+            <td class="whitespace-nowrap min-w-[5rem] px-3 py-2.5"><span class="rounded-md px-2 py-0.5 text-[10px] font-bold {{ row.directionCls }}">{{ row.direction }}</span></td>
+            <td class="px-3 py-2.5"><span class="rounded-md px-2 py-0.5 text-[10px] font-bold {{ row.confidenceCls }}">{{ row.confidence }}</span></td>
+            <td class="whitespace-nowrap px-3 py-2.5 text-slate-600">{{ row.goalRegime }}{% if row.totalsLean and row.totalsLean != '—' %}<span class="mt-0.5 block text-[10px] text-slate-400">{{ row.totalsLean }}</span>{% endif %}</td>
+            <td class="px-3 py-2.5 font-semibold text-indigo-700">{{ row.scoreCluster }}</td>
+            <td class="px-3 py-2.5">
+              {% if row.htftItems and row.htftItems.length %}
+              <div class="flex flex-wrap gap-1">
+                {% for h in row.htftItems %}
+                <span class="rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold leading-none text-violet-700">{{ h.label }}</span>
+                {% endfor %}
+              </div>
+              {% else %}
+              <span class="text-slate-400">—</span>
+              {% endif %}
+            </td>
+            <td class="px-3 py-2.5 leading-snug text-slate-600">{{ row.process }}</td>
+            <td class="tnum whitespace-nowrap px-3 py-2.5">
+              <button type="button" class="pred-ev-btn inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-white px-2 py-1 text-[10px] font-bold text-indigo-600 transition hover:border-indigo-400 hover:bg-indigo-50" data-target="pred-ev-{{ loop.index }}" aria-expanded="false">
+                {{ row.evidenceN }} 条<span class="pred-ev-arrow transition-transform">▸</span>
+              </button>
+            </td>
+            <td class="px-2 py-2.5"></td>
+          </tr>
+          <tr class="pred-ev-row hidden border-b border-indigo-100 bg-indigo-50/40" id="pred-ev-{{ loop.index }}">
+            <td colspan="11" class="px-5 py-4">
+              <div class="grid gap-2">
+                {% for e in row.evidence %}
+                <div class="rounded-lg border border-indigo-100 bg-white px-3 py-2">
+                  <div class="text-[11px] leading-snug text-slate-700">
+                    <span class="mr-1.5 inline-block rounded px-1 py-px align-middle text-[9px] font-bold leading-tight {{ {intel:'bg-sky-100 text-sky-700',market:'bg-amber-100 text-amber-700',process:'bg-violet-100 text-violet-700',league:'bg-emerald-100 text-emerald-700',compare:'bg-slate-200 text-slate-700'}[e.type] or 'bg-slate-100 text-slate-500' }}">{{ e.type or '—' }}</span>{{ e.ref or '—' }}
+                  </div>
+                  {% if e.note %}<div class="mt-1 text-[11px] leading-relaxed text-slate-500">{{ e.note }}</div>{% endif %}
+                </div>
+                {% endfor %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% elif d.strategy %}
   <div class="rise-in rise-in-1 mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-4">
     <div class="text-xs font-bold tracking-wider text-emerald-700">当日策略</div>
     <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{{ d.strategy }}</p>
@@ -45,6 +123,10 @@ eleventyComputed:
 
   <!-- 注单明细：一单一卡 -->
   <div class="rise-in rise-in-2 mt-6 space-y-4">
+    <div class="flex items-baseline justify-between gap-2">
+      <h2 class="text-sm font-black text-slate-800">注单明细</h2>
+      <span class="text-[10px] font-bold tracking-wider text-slate-400">{{ d.bets.length }} 张</span>
+    </div>
     {% for b in d.bets %}
     <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <!-- 顶栏：编号 + 状态 -->
@@ -98,4 +180,18 @@ eleventyComputed:
 
   {% if d.summary %}<p class="mt-4 text-[11px] text-slate-400">{{ d.summary }}</p>{% endif %}
 </main>
+<script>
+(function () {
+  document.querySelectorAll('.pred-ev-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = document.getElementById(btn.dataset.target);
+      var arrow = btn.querySelector('.pred-ev-arrow');
+      if (!row) return;
+      var open = row.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (arrow) arrow.style.transform = open ? '' : 'rotate(90deg)';
+    });
+  });
+})();
+</script>
 {% include "partials/site-footer.njk" %}

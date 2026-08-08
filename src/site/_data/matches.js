@@ -452,6 +452,94 @@ function buildMatch(m) {
 /* ---------- 导出 ---------- */
 const list = raw.map(buildMatch);
 
+/* ---------- 我方预测 data/predictions/{date}_predictions.json（按番号索引） ---------- */
+const PRED_DIR_CLS = {
+  '主胜': 'bg-emerald-100 text-emerald-700',
+  '主不败': 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200',
+  '客胜': 'bg-sky-100 text-sky-700',
+  '客不败': 'bg-sky-50 text-sky-600 ring-1 ring-sky-200',
+  '平局': 'bg-amber-100 text-amber-700',
+  '分胜负': 'bg-indigo-100 text-indigo-700',
+  '大球': 'bg-rose-100 text-rose-700',
+  '小球': 'bg-slate-100 text-slate-700',
+  '放弃': 'bg-slate-100 text-slate-500',
+};
+const PRED_CONF_CLS = {
+  '高': 'bg-emerald-100 text-emerald-700',
+  '中': 'bg-amber-100 text-amber-700',
+  '低': 'bg-slate-100 text-slate-500',
+};
+const PRED_EV_CLS = {
+  intel: 'bg-violet-50 text-violet-700 border-violet-200',
+  market: 'bg-amber-50 text-amber-700 border-amber-200',
+  process: 'bg-sky-50 text-sky-700 border-sky-200',
+  league: 'bg-slate-50 text-slate-600 border-slate-200',
+  compare: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+};
+function enrichPrediction(p) {
+  if (!p || typeof p !== 'object') return null;
+  // 预测师不允许 abandon：历史文件若仍带 abandon，降级展示为「低信心 + 原 direction 或 —」
+  const legacyAbandon = p.status === 'abandon' || p.direction == null || p.direction === '';
+  const direction = legacyAbandon
+    ? (p.direction && p.direction !== '放弃' ? p.direction : '—')
+    : (p.direction ?? '—');
+  const confidence = legacyAbandon ? (p.confidence || '低') : (p.confidence ?? '—');
+  const tl = p.process_timeline && typeof p.process_timeline === 'object' ? p.process_timeline : null;
+  return {
+    status: 'predict',
+    isAbandon: false,
+    match_no: p.match_no ?? '',
+    match: p.match ?? '',
+    league: p.league ?? '',
+    process: p.process ?? '—',
+    processTimeline: tl ? [
+      { label: '上半', text: tl.first_half ?? tl['first_half'] ?? '—' },
+      { label: '中段', text: tl.middle ?? '—' },
+      { label: '末段', text: tl.late ?? '—' },
+    ] : [],
+    goalRegime: p.goal_regime ?? '—',
+    totalsLean: p.totals_lean ?? '—',
+    direction,
+    directionCls: PRED_DIR_CLS[direction] ?? 'bg-slate-100 text-slate-600',
+    confidence,
+    confidenceCls: PRED_CONF_CLS[confidence] ?? 'bg-slate-100 text-slate-500',
+    scoreCluster: Array.isArray(p.score_cluster) ? p.score_cluster : [],
+    // 半全场标准写法：平胜/胜负…（半场+全场连写）；数据若带 / 则去掉
+    htftLean: (Array.isArray(p.htft_lean) ? p.htft_lean : []).map((s) =>
+      String(s ?? '').trim().replace(/\s*\/\s*/, '')
+    ),
+    evidence: (Array.isArray(p.evidence) ? p.evidence : []).map((e) => ({
+      type: e.type ?? 'intel',
+      typeCls: PRED_EV_CLS[e.type] ?? 'bg-slate-50 text-slate-600 border-slate-200',
+      ref: e.ref ?? '',
+      note: e.note ?? '',
+    })),
+    risks: Array.isArray(p.risks) ? p.risks : [],
+    notes: p.notes ?? (legacyAbandon ? '（历史 abandon 已按低信心展示，请重跑预测师）' : ''),
+  };
+}
+try {
+  const predPath = join('data', 'predictions', `${date}_predictions.json`);
+  if (existsSync(predPath)) {
+    const predDoc = JSON.parse(readFileSync(predPath, 'utf8'));
+    let byNo = {};
+    if (predDoc.matches && !Array.isArray(predDoc.matches) && typeof predDoc.matches === 'object') {
+      byNo = predDoc.matches;
+    } else if (Array.isArray(predDoc.matches)) {
+      for (const item of predDoc.matches) {
+        if (item?.match_no) byNo[item.match_no] = item;
+      }
+    }
+    for (const m of list) {
+      m.prediction = enrichPrediction(byNo[m.match_no] ?? null);
+    }
+  } else {
+    for (const m of list) m.prediction = null;
+  }
+} catch {
+  for (const m of list) m.prediction = null;
+}
+
 // 首页分组：按日期 → 日期卡片；月份 → tabs
 const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 const byDate = [...new Set(list.map((m) => m.date))].sort().reverse().map((d) => {
@@ -509,9 +597,73 @@ try {
     const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}_bets\.json$/.test(f)).sort().reverse();
     for (const f of files) {
       const bd = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-      // 方向索引：match_no → 方向（供注单反查方向标签）
+      const dayDate = bd.date ?? f.slice(0, 10);
+      // 方向索引：优先当日预测文件，其次 bets 内 directions 快照
       const dirMap = {};
       for (const dir of bd.directions ?? []) dirMap[dir.match_no] = dir;
+      // 预测汇总表（替换「当日策略」展示；按番号 order，无分组）
+      let predictionTable = [];
+      let predictionSummary = '';
+      try {
+        const predPath = join('data', 'predictions', `${dayDate}_predictions.json`);
+        if (existsSync(predPath)) {
+          const pred = JSON.parse(readFileSync(predPath, 'utf8'));
+          predictionSummary = pred.summary ?? '';
+          const byNo = (pred.matches && !Array.isArray(pred.matches)) ? { ...pred.matches } : {};
+          if (Array.isArray(pred.matches)) {
+            for (const item of pred.matches) if (item?.match_no) byNo[item.match_no] = item;
+          }
+          const order = Array.isArray(pred.order) && pred.order.length
+            ? pred.order
+            : Object.keys(byNo).sort((a, b) => (+String(a).replace(/\D/g, '')) - (+String(b).replace(/\D/g, '')));
+          for (const no of order) {
+            const p = byNo[no];
+            if (!p) continue;
+            if (p.direction) {
+              dirMap[no] = {
+                match_no: no,
+                direction: p.direction,
+                confidence: p.confidence ?? '',
+              };
+            }
+            const direction = p.direction ?? '—';
+            const confidence = p.confidence ?? '—';
+            predictionTable.push({
+              no,
+              match: p.match ?? (matchMap[no] ? `${matchMap[no].home} vs ${matchMap[no].away}` : ''),
+              league: p.league ?? matchMap[no]?.league ?? '—',
+              process: p.process ?? '—',
+              goalRegime: p.goal_regime ?? '—',
+              totalsLean: p.totals_lean ?? '—',
+              direction,
+              directionCls: PRED_DIR_CLS[direction] ?? DIR_CLS[direction] ?? 'bg-slate-100 text-slate-600',
+              confidence,
+              confidenceCls: PRED_CONF_CLS[confidence] ?? 'bg-slate-100 text-slate-500',
+              scoreCluster: Array.isArray(p.score_cluster) ? p.score_cluster.join(' / ') : (p.score_cluster || '—'),
+              // 半全场：竞彩标准写法「平胜」「胜负」…（半场结果+全场结果，无分隔符）
+              // 数据里常写「平/胜」，展示时去掉 /，多条拆成独立标签
+              htftItems: (() => {
+                const raw = Array.isArray(p.htft_lean)
+                  ? p.htft_lean
+                  : (p.htft_lean ? [p.htft_lean] : []);
+                return raw.map((s) => {
+                  const str = String(s ?? '').trim();
+                  // 「平/胜」「平 / 胜」→「平胜」；已是「平胜」则原样
+                  const label = str.replace(/\s*\/\s*/, '') || '—';
+                  return { label };
+                });
+              })(),
+              evidenceN: Array.isArray(p.evidence) ? p.evidence.length : 0,
+              evidence: Array.isArray(p.evidence) ? p.evidence.map((e) => ({
+                type: e?.type ?? '',
+                ref: e?.ref ?? '',
+                note: e?.note ?? '',
+              })) : [],
+              notes: p.notes ?? '',
+            });
+          }
+        }
+      } catch { /* 无预测文件则表空 */ }
       const bets = (bd.bets ?? []).map((b) => {
         const st = b.status ?? 'pending';
         const statusCls = { won: 'bg-emerald-100 text-emerald-700', lost: 'bg-rose-100 text-rose-600', void: 'bg-slate-100 text-slate-500', pending: 'bg-amber-100 text-amber-700' }[st] ?? 'bg-slate-100 text-slate-500';
@@ -551,8 +703,13 @@ try {
           const o = b.odds ?? 0;
           estMin = estMax = +(stakePerNote * o).toFixed(2);
         } else {
-          const legOdds = legs.map((l) => (l.options ?? []).map((o) => o.odds ?? 0));
+          // 预计奖金：有 mults 时按多关子集拆组合；无 mults 的纯 M串1 视为 [n]
+          const legOdds = legs.map((l) => {
+            const opts = (l.options ?? []).map((o) => Number(o.odds) || 0).filter((x) => x > 0);
+            return opts.length ? opts : [0];
+          });
           const n = legOdds.length;
+          const multList = mults.length ? mults : (n > 0 ? [n] : []);
           const combos = [];
           const pick = (start, chosen, m) => {
             if (chosen.length === m) {
@@ -567,11 +724,14 @@ try {
             }
             for (let i = start; i <= n - (m - chosen.length); i++) pick(i + 1, chosen.concat(i), m);
           };
-          for (const m of mults) pick(0, [], m);
+          for (const m of multList) pick(0, [], m);
           const minCombo = combos.length ? Math.min(...combos.map((c) => c[0])) : 0;
+          // 多关：各子集可同时中，上限用各子集最高连乘之和；纯 M串1：互斥复式最多中 1 注高赔，上限用 max 而非加总
           const sumHi = combos.reduce((s, c) => s + c[1], 0);
+          const maxHi = combos.length ? Math.max(...combos.map((c) => c[1])) : 0;
+          const hiBound = mults.length ? sumHi : maxHi;
           estMin = +(stakePerNote * minCombo).toFixed(2);
-          estMax = +(stakePerNote * sumHi).toFixed(2);
+          estMax = +(stakePerNote * hiBound).toFixed(2);
         }
         // 场次：串关拆出每腿场次；单关用自身场次 —— 注单包含哪些场就展示哪些场
         const matchNos = isParlay ? legs.map((l) => l.match_no) : (b.match_no ? [b.match_no] : []);
@@ -619,8 +779,11 @@ try {
       const settledStake = settled.reduce((s, b) => s + (b.stake ?? 0), 0);
       const payed = settled.reduce((s, b) => s + (b.payout ?? 0), 0);
       betsDays.push({
-        date: bd.date ?? f.slice(0, 10), generated_at: bd.generated_at ?? '',
+        date: dayDate, generated_at: bd.generated_at ?? '',
         strategy: bd.strategy ?? '', summary: bd.summary ?? '',
+        predictionTable,
+        predictionSummary,
+        hasPredictions: predictionTable.length > 0,
         total_stake: bd.total_stake ?? bets.reduce((s, b) => s + (b.stake ?? 0), 0),
         settled_stake: settledStake,
         payout: +payed.toFixed(2),

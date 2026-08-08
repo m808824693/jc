@@ -1,0 +1,171 @@
+{
+  "match": {
+    "league": "芬超",
+    "match_no": "周六015",
+    "home": "雅罗",
+    "away": "瓦萨",
+    "kickoff": "2026-08-09 00:00"
+  },
+  "items": [
+    {
+      "dim": 1,
+      "dim_name": "阵容与伤停",
+      "title": "赛前伤停名单权威来源几乎空白",
+      "fact": "FotMob 本场页面未列出双方不可用球员；Oddspedia 赛前写明 FF Jaro「No missing players」。Flashscore 球员页显示主队中场 Mats Pedersen（自2026-06-14起伤，结束日期未定），但其是否本场仍缺席未获俱乐部/联赛官方确认。",
+      "impact": "不确定：若佩德森仍伤则主队中场深度略降（利好客队），否则接近满编",
+      "impact_level": "C",
+      "source": "FotMob / Oddspedia / Flashscore",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 1,
+      "dim_name": "阵容与伤停",
+      "title": "双方预计阵型",
+      "fact": "主队雅罗近期使用4-2-3-1；客队瓦萨近期使用3-5-2。FotMob 给出的上轮/预测首发框架显示主队边路与中场含 Turfkruier、Lima 等，客队三中卫+双前锋体系。",
+      "impact": "中性：阵型信息明确，3-5-2 vs 4-2-3-1 可能形成中路与边路宽度的对峙",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 2,
+      "dim_name": "最近交易/补强信息",
+      "title": "佩德森赛季初租借加盟雅罗",
+      "fact": "主队中场 Mats Pedersen 于2026年3月自挪威 HamKam 租借至 FF Jaro，租约覆盖2026赛季；属赛季初补强而非赛前最新交易。客队本窗口无检索到足以改变本场实力对比的核心离队/重磅引援官方公告。",
+      "impact": "中性：租借补强属赛季班底组成部分，对本场无新增即时变量",
+      "impact_level": "C",
+      "source": "Veikkausliiga.com / FF Jaro 官网",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 3,
+      "dim_name": "赛事地位与战意",
+      "title": "芬超第19轮，排名差距明显",
+      "fact": "本场为芬兰超级联赛2026赛季第19轮，场地 Project Liv Arena（Pietarsaari/Jakobstad）。Sofascore/积分榜口径：雅罗约第11，瓦萨约第6（18轮7胜6平5负积27分、进24失17，BetExplorer）。赛季进入中后段，保级与欧战区争夺均已明朗化。",
+      "impact": "中性偏利好主队战意：主队排名更低、主场抢分诉求更强；客队中游争前六有动力但不至生死",
+      "impact_level": "B",
+      "source": "FotMob / Sofascore / BetExplorer",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 3,
+      "dim_name": "赛事地位与战意",
+      "title": "双方单线联赛，无欧战分心",
+      "fact": "雅罗与瓦萨本阶段均为芬超单线作战，未检索到同期洲际赛事；本场为双方联赛常规轮次，优先级等同。",
+      "impact": "中性：无战线取舍信号",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 4,
+      "dim_name": "赛程与体能",
+      "title": "双方近期均为联赛节奏，无一周三赛",
+      "fact": "主队近程含客负拉赫蒂、主胜SJK、客平图尔库国际、主胜伊尔维斯、客负TPS等联赛场次；客队近程含负图尔库国际、负库普斯、负赫尔辛基HJK及此前连胜。未检索到加时赛或洲际长途往返。",
+      "impact": "中性：体能层面无明显单边劣势",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "雅罗近5场 L-W-D-W-L，仍有进球能力",
+      "fact": "主队近5场：客场0-2拉赫蒂（负）、主场2-1 SJK（胜）、客场0-0图尔库国际（平）、主场2-1伊尔维斯（胜）、客场2-3 TPS（负）。近5场进6球；主场能取分但客场不稳。",
+      "impact": "中性：主队状态起伏，主场仍具进球与拿分能力",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "瓦萨近况连败三段，此前曾两连胜",
+      "fact": "客队近况（FotMob）：4-0玛丽港（胜）、1-0 SJK（胜）后，接连1-2 HJK、1-3库普斯、0-1图尔库国际，形成「先两胜后三连败」；Insights 标注「Have lost their last 3 matches」，近5场进7球。",
+      "impact": "利好主队：客队连败期防守失分增多，客场士气承压",
+      "impact_level": "A",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 5,
+      "dim_name": "近期状态与事件",
+      "title": "交锋：雅罗近6次对瓦萨不败",
+      "fact": "FotMob Insights：FF Jaro haven't lost to VPS in their last 6 meetings（3胜3平）。历史总交锋口径约雅罗12胜、瓦萨15胜、14平，长期互有胜负，但近期心理优势在主队。",
+      "impact": "利好主队：近期对阵该对手形成不败惯性",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 6,
+      "dim_name": "战术打法与踢法倾向",
+      "title": "主队4-2-3-1，特夫克鲁耶尔创造机会靠前",
+      "fact": "主队预计4-2-3-1；Jayden Turfkruier 联赛大机会创造排名靠前（FotMob 标注联赛第2，8次）。近5场进6球，攻防起伏大。",
+      "impact": "利好主队：主场边路/前腰创造力可作为破局点",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 6,
+      "dim_name": "战术打法与踢法倾向",
+      "title": "客队3-5-2，门将扑救数据突出",
+      "fact": "客队预计3-5-2；门将 Senne Vits 场均扑救联赛排名靠前（FotMob 标注约3.6次/场，排名第2）。近3场连败期间仍有进球但失球偏多，三中卫体系稳定性受挑战。",
+      "impact": "中性：门将表现可托底，但连败暴露体系漏洞",
+      "impact_level": "B",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 7,
+      "dim_name": "场外与天气",
+      "title": "Project Liv Arena 人工草皮，约16°C",
+      "fact": "场地 Project Liv Arena（Pietarsaari，容量约3616，人工草皮 Artificial）。FotMob 天气预报约16°C，无极端天气公开信号。",
+      "impact": "中性：人工草皮对双方适应性通常均有经验，天气温和",
+      "impact_level": "C",
+      "source": "FotMob / Transfermarkt",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 7,
+      "dim_name": "场外与天气",
+      "title": "裁判信息未检索到权威公告",
+      "fact": "本场主裁判姓名及执法风格（点球/红牌倾向）未检索到权威联赛公告或主流数据站完整披露。",
+      "impact": "不确定：裁判维度信息不足",
+      "impact_level": "C",
+      "source": "未检索到",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "主队雅罗：胜可拉开降级区，负则中下游承压",
+      "fact": "雅罗约第11、积分明显低于第6的瓦萨。本场主场取胜可直接增加积分缓冲并改善净胜球；战平小幅止血；失利则与降级区分差可能被压缩，后续客战强队时压力上升。",
+      "impact": "利好主队战意：积分数学上主场3分对保级/中游安全更敏感",
+      "impact_level": "B",
+      "source": "Sofascore / BetExplorer",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "客队瓦萨：胜可巩固前六，负则连败扩大",
+      "fact": "瓦萨约第6积27分。本场客胜可拉开与身后并巩固欧战/分区前景；战平积1分有限；失利将使连败扩大至4场，排名可能被身后追近。",
+      "impact": "利好主队边际：客队连败背景下再负的心理与积分成本更高",
+      "impact_level": "B",
+      "source": "FotMob / BetExplorer",
+      "time": "2026-08-08"
+    },
+    {
+      "dim": 8,
+      "dim_name": "比赛赛果对双方的影响",
+      "title": "交锋心理：主队近6次不败可延续或被终结",
+      "fact": "主队近6次对瓦萨3胜3平。本场再取分将把不败纪录拉长；客队取胜则可终结该段交锋劣势并缓解连败情绪。",
+      "impact": "中性偏利好主队：交锋惯性是主队心理筹码，非决定性",
+      "impact_level": "C",
+      "source": "FotMob",
+      "time": "2026-08-08"
+    }
+  ]
+}

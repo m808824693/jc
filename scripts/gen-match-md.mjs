@@ -25,6 +25,39 @@ const readJson = (no, suffix) => {
 const pct = (v) => (v == null ? '—' : `${(+v).toFixed(1)}%`);
 const pctF = (v) => (v == null ? '—' : `${(+(v) * 100).toFixed(1)}%`);  // 小数(0-1)→百分比
 const num = (v, d = 2) => (v == null ? '—' : (+v).toFixed(d));
+/** 比率：已是百分数(>1)则直接格式化，否则按 0-1 小数转换 */
+const ratePct = (v, d = 1) => {
+  if (v == null || v === '') return '—';
+  const x = +v;
+  if (Number.isNaN(x)) return '—';
+  return `${(x > 1 ? x : x * 100).toFixed(d)}%`;
+};
+/** 时段分布 map → 0-15: 27.8% · …；空对象返回 null */
+const fmtTimeMap = (bt) => {
+  if (!bt || typeof bt !== 'object') return null;
+  const keys = Object.keys(bt);
+  if (!keys.length) return null;
+  const order = ['0-15', '16-30', '31-45', '46-60', '61-75', '76-90+'];
+  const parts = [];
+  for (const k of order) {
+    if (bt[k] == null) continue;
+    parts.push(`${k}: ${ratePct(bt[k])}`);
+  }
+  for (const k of keys) {
+    if (order.includes(k)) continue;
+    parts.push(`${k}: ${ratePct(bt[k])}`);
+  }
+  return parts.length ? parts.join(' · ') : null;
+};
+const fmtTags = (tags) => {
+  if (!Array.isArray(tags) || !tags.length) return [];
+  return tags.map((t) => {
+    const label = t.label ?? t.key ?? '—';
+    const pol = t.polarity ? `/${t.polarity}` : '';
+    const desc = t.description ? `：${t.description}` : '';
+    return `- **${label}**${pol}${desc}`;
+  });
+};
 
 let count = 0;
 for (const m of matches) {
@@ -86,6 +119,67 @@ for (const m of matches) {
     lines.push('');
     lines.push(`> ⚠️ ${md.error}`);
     lines.push('');
+  }
+
+  // 联赛画像（club_profile，有则写；无画像联赛跳过）
+  const club = m.club_profile;
+  if (club && typeof club === 'object') {
+    lines.push('## 联赛画像');
+    lines.push('');
+    lines.push('> 背景参考：实力均衡度 / 爆冷 / 进球风格；**不直接推出本场赛果**。');
+    lines.push('');
+    lines.push('| 指标 | 值 |');
+    lines.push('| --- | --- |');
+    if (club.avg_1x2_entropy != null) lines.push(`| 熵（实力均衡度） | ${num(club.avg_1x2_entropy, 2)} |`);
+    if (club.rank_upset_rate != null) lines.push(`| 爆冷率 | ${ratePct(club.rank_upset_rate, 0)} |`);
+    if (club.cold_premium != null) {
+      const cp = +club.cold_premium;
+      lines.push(`| 冷门溢价 | ${Number.isNaN(cp) ? '—' : `${(cp * 100).toFixed(1)}%`} |`);
+    }
+    if (club.late_goal_rate != null) lines.push(`| 晚进球率 | ${ratePct(club.late_goal_rate, 1)} |`);
+    if (club.comeback_rate != null) lines.push(`| 逆转率 | ${ratePct(club.comeback_rate, 1)} |`);
+    if (club.goal_scale) {
+      const gs = club.goal_scale;
+      lines.push(`| 进球缩放 主/客 | ${num(gs.home, 3)} / ${num(gs.away, 3)} |`);
+    }
+    if (club.n != null) lines.push(`| 样本 n | ${club.n} |`);
+    if (club.corr_over25 != null) lines.push(`| corr over2.5 | ${num(club.corr_over25, 3)} |`);
+    if (club.corr_btts != null) lines.push(`| corr BTTS | ${num(club.corr_btts, 3)} |`);
+    if (club.corr_avg_goals != null) lines.push(`| corr 场均进球 | ${num(club.corr_avg_goals, 3)} |`);
+    lines.push('');
+  }
+
+  // 球队画像（team_profile 主/客，有哪侧写哪侧）
+  const tp = m.team_profile;
+  const sideBlock = (title, name, side) => {
+    if (!side || typeof side !== 'object') return false;
+    lines.push(`### ${title}：${name ?? '—'}`);
+    lines.push('');
+    lines.push('| 阵型 | 场均进球 | 场均失球 | 零封率 | 五后卫占比 | 样本 |');
+    lines.push('| --- | --- | --- | --- | --- | --- |');
+    lines.push(`| ${side.formation ?? '—'} | ${side.gpg != null ? num(side.gpg, 2) : '—'} | ${side.gcg != null ? num(side.gcg, 2) : '—'} | ${ratePct(side.cs_pct)} | ${ratePct(side.back5_pct)} | ${side.n ?? '—'} |`);
+    lines.push('');
+    const tags = fmtTags(side.tags);
+    if (tags.length) {
+      lines.push('**风格标签**：');
+      for (const t of tags) lines.push(t);
+      lines.push('');
+    }
+    const att = fmtTimeMap(side.attack_by_time);
+    const def = fmtTimeMap(side.defense_by_time);
+    if (att) lines.push(`- **进球时段**：${att}`);
+    if (def) lines.push(`- **失球时段**：${def}`);
+    if (att || def) lines.push('');
+    return true;
+  };
+  if (tp && (tp.home || tp.away)) {
+    lines.push('## 球队画像');
+    lines.push('');
+    const hasH = sideBlock('主队', m.home, tp.home);
+    const hasA = sideBlock('客队', m.away, tp.away);
+    if (!hasH && !hasA) {
+      // 理论不会进：两侧都空则不写章节头——已由 if 挡住
+    }
   }
 
   // 走势（主流公司 init→latest）

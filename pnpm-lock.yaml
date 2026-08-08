@@ -10,7 +10,7 @@ importers:
     dependencies:
       football-model:
         specifier: git+https://github.com/chinjiaqing/football-model.git
-        version: git+https://github.com/chinjiaqing/football-model.git#bf5451662c7bb088b8e4fd7696f15c3577586421(encoding@0.1.13)
+        version: git+https://github.com/chinjiaqing/football-model.git#f5bc79d1c04b1483c88d3767b0cec014f938e1e9(encoding@0.1.13)
       football-source:
         specifier: git+https://github.com/chinjiaqing/football-source.git
         version: git+https://github.com/chinjiaqing/football-source.git#54dc28db1c809b12b2e5d258fab18425a98ae80e
@@ -529,8 +529,8 @@ packages:
     resolution: {integrity: sha512-aA4RyPcd3badbdABGDuTXCMTtOneUCAYH/gxoYRTZlIJdF0YPWuGqiAsIrhNnnqdXGswYk6dGujem4w80UJFhg==}
     engines: {node: '>= 0.8'}
 
-  football-model@git+https://github.com/chinjiaqing/football-model.git#bf5451662c7bb088b8e4fd7696f15c3577586421:
-    resolution: {commit: bf5451662c7bb088b8e4fd7696f15c3577586421, repo: https://github.com/chinjiaqing/football-model.git, type: git}
+  football-model@git+https://github.com/chinjiaqing/football-model.git#f5bc79d1c04b1483c88d3767b0cec014f938e1e9:
+    resolution: {commit: f5bc79d1c04b1483c88d3767b0cec014f938e1e9, repo: https://github.com/chinjiaqing/football-model.git, type: git}
     version: 0.0.1
     engines: {node: '>=18.17'}
 
@@ -1632,7 +1632,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  football-model@git+https://github.com/chinjiaqing/football-model.git#bf5451662c7bb088b8e4fd7696f15c3577586421(encoding@0.1.13):
+  football-model@git+https://github.com/chinjiaqing/football-model.git#f5bc79d1c04b1483c88d3767b0cec014f938e1e9(encoding@0.1.13):
     dependencies:
       duckdb: 1.4.4(encoding@0.1.13)
       zod: 4.4.3

@@ -110,3 +110,4 @@ pnpm settle [日期]    # 等价：tsx scripts/settle.ts [YYYY-MM-DD]
 - 提示词中的数据引用与输出路径统一为**相对项目根的路径**（如 `data\{YYYY-MM-DD}\{周五001}_intel.json`），执行时以项目根为工作目录；移动整个项目目录无需改提示词（勿回退为绝对路径）
 - 市场分析引用的走势文件是 `_trend.json`（非 `_intel.json`），已修正
 - 比赛剧本输出 `_script.json`，渲染层尚未接入（数据就绪后需在 matches.js + 模板中按 `_market.json` 同模式添加）
+- **预测**不在本八步内：独立见 `预测流程.md`（`prompts/预测师.md` → `data/predictions/{date}_predictions.json` → 详情页末「我方预测」）；操盘手不得推翻预测
