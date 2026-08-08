@@ -1,9 +1,9 @@
-<!-- 球队画像 PK + 联赛画像 -->
+<!-- 球队画像 PK（指标 → 攻防 → 进球分布）+ 联赛画像 -->
 {% if m.profile or m.club %}
 <section id="profile" class="rise-in rise-in-4 mt-8">
   <div class="panel rounded-3xl p-8">
     <div class="flex items-baseline justify-between"><h2 class="text-lg font-black text-slate-800">球队画像 · 对比</h2>
-      <div class="flex items-center gap-3"><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">模型</span><span class="panel-head">TEAM PROFILE</span></div></div>
+      <div class="flex items-center gap-3"><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">画像</span><span class="panel-head">TEAM PROFILE</span></div></div>
 
     {% if m.profile %}
     <div class="relative mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
@@ -22,9 +22,26 @@
             </div>
             {% endfor %}
           </div>
+          {% if m.profile.home.detail %}
+          <div class="mt-5 border-t border-slate-100 pt-4">
+            <div class="text-[11px] font-bold text-slate-500">攻防细节</div>
+            <div class="mt-2.5 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">场均进球</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.goals_per_game }}</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">上半场占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.first_half_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">76+ 占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.late_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">头球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.header_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">点球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.penalty_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">定位球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.home.detail.attack.set_piece_share }}%</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">场均失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.home.detail.defense.conceded_per_game }}</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">76+ 失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.home.detail.defense.late_share }}%</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">头球失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.home.detail.defense.header_share }}%</div></div>
+            </div>
+          </div>
+          {% endif %}
+          <!-- 进球分布（最底部） -->
           {% if m.profile.home.timeRanges.attack or m.profile.home.timeRanges.defense %}
           <div class="mt-5 border-t border-slate-100 pt-4">
-            <div class="text-[11px] font-bold text-slate-500">进球 / 失球时段分布</div>
+            <div class="text-[11px] font-bold text-slate-500">进球分布</div>
             <div class="mt-2.5">
               <div class="flex items-center gap-1.5 text-[10px] text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>进球</div>
               <div class="mt-1.5 flex h-12 items-end gap-1.5">
@@ -75,9 +92,26 @@
             </div>
             {% endfor %}
           </div>
+          {% if m.profile.away.detail %}
+          <div class="mt-5 border-t border-slate-100 pt-4">
+            <div class="text-[11px] font-bold text-slate-500">攻防细节</div>
+            <div class="mt-2.5 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">场均进球</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.goals_per_game }}</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">上半场占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.first_half_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">76+ 占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.late_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">头球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.header_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">点球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.penalty_share }}%</div></div>
+              <div class="rounded-lg bg-emerald-50/60 py-2"><div class="text-[10px] text-slate-400">定位球占比</div><div class="tnum text-sm font-black text-emerald-700">{{ m.profile.away.detail.attack.set_piece_share }}%</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">场均失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.away.detail.defense.conceded_per_game }}</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">76+ 失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.away.detail.defense.late_share }}%</div></div>
+              <div class="rounded-lg bg-rose-50/60 py-2"><div class="text-[10px] text-slate-400">头球失球</div><div class="tnum text-sm font-black text-rose-700">{{ m.profile.away.detail.defense.header_share }}%</div></div>
+            </div>
+          </div>
+          {% endif %}
+          <!-- 进球分布（最底部） -->
           {% if m.profile.away.timeRanges.attack or m.profile.away.timeRanges.defense %}
           <div class="mt-5 border-t border-slate-100 pt-4">
-            <div class="text-[11px] font-bold text-slate-500">进球 / 失球时段分布</div>
+            <div class="text-[11px] font-bold text-slate-500">进球分布</div>
             <div class="mt-2.5">
               <div class="flex items-center gap-1.5 text-[10px] text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>进球</div>
               <div class="mt-1.5 flex h-12 items-end gap-1.5">
@@ -117,6 +151,7 @@
         </div>
       </div>
     </div>
+
     {% if m.matchup.length %}
     <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50/50 px-4 py-3 text-xs leading-relaxed text-slate-600">
       <b class="text-amber-700">⚔ 克制分析</b>：
@@ -126,17 +161,102 @@
     {% endif %}
 
     {% if m.club %}
-    <div class="mt-8">
-      <div class="flex items-baseline justify-between"><h3 class="text-sm font-bold text-slate-700">联赛画像 · {{ m.club.league }}</h3>
-        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">模型</span></div>
-      <p class="mt-1 text-xs text-slate-400">来自模型训练产出的联赛校准 / 爆冷 / 混沌指标</p>
-      <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-5">
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm"><div class="text-[11px] text-slate-400">排名爆冷率</div><div class="tnum mt-1 text-xl font-black text-amber-600">{{ m.club.rank_upset }}</div></div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm"><div class="text-[11px] text-slate-400">冷门溢价</div><div class="tnum mt-1 text-xl font-black text-amber-600">{{ m.club.cold }}</div></div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm"><div class="text-[11px] text-slate-400">晚进球率（76+）</div><div class="tnum mt-1 text-xl font-black text-slate-800">{{ m.club.late }}</div></div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm"><div class="text-[11px] text-slate-400">逆转率</div><div class="tnum mt-1 text-xl font-black text-slate-800">{{ m.club.comeback }}</div></div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm"><div class="text-[11px] text-slate-400">1x2 熵（可预测度）</div><div class="tnum mt-1 text-xl font-black text-emerald-600">{{ m.club.entropy }}</div><div class="text-[10px] text-slate-400">低熵=易预测</div></div>
+    <div class="mt-8 border-t border-slate-100 pt-7">
+      <div class="flex items-baseline justify-between"><h3 class="text-sm font-black text-slate-700">联赛画像 · {{ m.club.league }}</h3>
+        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">联赛</span></div>
+      <p class="mt-1 text-xs text-slate-400">样本 {{ m.club.n }} 场</p>
+
+      <!-- 主客胜率 + 场均进球 -->
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="text-[11px] font-bold text-slate-500">胜平负结构 · 竞争力</div>
+          <div class="mt-3 space-y-2.5">
+            <div>
+              <div class="flex items-baseline justify-between text-[11px]"><span class="text-slate-400">主胜</span><span class="tnum font-black text-emerald-600">{{ m.club.home_win }}%</span></div>
+              <div class="mt-1 flex h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-emerald-400" style="width:{{ m.club.home_win }}%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between text-[11px]"><span class="text-slate-400">平局</span><span class="tnum font-black text-amber-500">{{ m.club.draw }}%</span></div>
+              <div class="mt-1 flex h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-amber-300" style="width:{{ m.club.draw }}%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between text-[11px]"><span class="text-slate-400">客胜</span><span class="tnum font-black text-sky-600">{{ m.club.away_win }}%</span></div>
+              <div class="mt-1 flex h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-sky-400" style="width:{{ m.club.away_win }}%"></div></div>
+            </div>
+          </div>
+          {% if m.club.avg_position_gap != null or m.club.upset_rate != '—' or m.club.home_points_per_game != null or m.club.blowout_ge3 != null %}
+          <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+            {% if m.club.avg_position_gap != null %}
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">平均排名差</div><div class="tnum mt-0.5 text-base font-black text-slate-700">{{ m.club.avg_position_gap }}</div></div>
+            {% endif %}
+            {% if m.club.upset_rate != '—' %}
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">排名冷门率</div><div class="tnum mt-0.5 text-base font-black text-amber-600">{{ m.club.upset_rate }}</div></div>
+            {% endif %}
+            {% if m.club.home_points_per_game != null %}
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">主队场均积分</div><div class="tnum mt-0.5 text-base font-black text-emerald-600">{{ m.club.home_points_per_game }}</div></div>
+            {% endif %}
+            {% if m.club.blowout_ge3 != null %}
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">净胜 3+ 球</div><div class="tnum mt-0.5 text-base font-black text-slate-700">{{ m.club.blowout_ge3 }}%</div></div>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="text-[11px] font-bold text-slate-500">进球 · 攻防</div>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 text-center">
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">主队场均</div><div class="tnum mt-0.5 text-lg font-black text-emerald-700">{{ m.club.avg_home_goals }}</div></div>
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">客队场均</div><div class="tnum mt-0.5 text-lg font-black text-sky-700">{{ m.club.avg_away_goals }}</div></div>
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">场均总进球</div><div class="tnum mt-0.5 text-lg font-black text-slate-800">{{ m.club.avg_total_goals }}</div></div>
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">双方进球率</div><div class="tnum mt-0.5 text-lg font-black text-amber-600">{{ m.club.btts }}%</div></div>
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">主队零封率</div><div class="tnum mt-0.5 text-lg font-black text-emerald-600">{{ m.club.clean_sheet_home }}%</div></div>
+            <div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">客队零封率</div><div class="tnum mt-0.5 text-lg font-black text-sky-600">{{ m.club.clean_sheet_away }}%</div></div>
+          </div>
+        </div>
       </div>
+
+      <!-- 大小球 + 比分形态 -->
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="text-[11px] font-bold text-slate-500">大小球</div>
+          <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">大2.5</div><div class="tnum mt-0.5 text-base font-black text-sky-600">{{ m.club.over['2.5'] }}%</div></div>
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">大3.5</div><div class="tnum mt-0.5 text-base font-black text-sky-600">{{ m.club.over['3.5'] }}%</div></div>
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">大4.5</div><div class="tnum mt-0.5 text-base font-black text-sky-600">{{ m.club.over['4.5'] }}%</div></div>
+            <div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">一球分胜负</div><div class="tnum mt-0.5 text-base font-black text-slate-700">{{ m.club.one_goal_games }}%</div></div>
+          </div>
+          {% if m.club.top_scores.length %}
+          <div class="mt-3">
+            <div class="text-[10px] font-bold tracking-wider text-slate-500">常见比分</div>
+            <div class="mt-1.5 flex items-center justify-between gap-1">
+              {% for s in m.club.top_scores %}
+              <span class="flex-1 rounded-md bg-slate-50 px-1 py-1 text-center text-[11px]"><span class="tnum font-bold text-slate-700">{{ s.score }}</span> <span class="text-slate-400">{{ s.share }}%</span></span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="text-[11px] font-bold text-slate-500">进球时段分布</div>
+          {% if m.club.goal_buckets %}
+          <div class="mt-3 flex h-16 items-end gap-1.5">
+            {% for gb in m.club.goal_buckets %}
+            <div class="flex flex-1 flex-col items-center justify-end gap-1" title="{{ gb.label }} {{ gb.v }}%">
+              <span class="tnum text-[9px] leading-none text-slate-400">{{ gb.v }}</span>
+              <div class="w-full rounded-t bg-emerald-400/80" style="height:{{ gb.h }}px"></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="mt-1 flex gap-1.5 text-[9px] text-slate-400">{% for gb in m.club.goal_buckets %}<span class="flex-1 text-center">{{ gb.label }}</span>{% endfor %}</div>
+          {% endif %}
+          {% if m.club.first_half_goal_share != null or m.club.late_goal_match_rate != null %}
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-500">
+            <span class="rounded-md bg-slate-50 px-2 py-1">上半场进球占比 <b class="tnum text-slate-700">{{ m.club.first_half_goal_share }}%</b></span>
+            <span class="rounded-md bg-slate-50 px-2 py-1">76+ 进球场次 <b class="tnum text-slate-700">{{ m.club.late_goal_match_rate }}%</b></span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
     </div>
     {% endif %}
   </div>

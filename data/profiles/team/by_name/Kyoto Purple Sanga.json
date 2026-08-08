@@ -1,0 +1,356 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Kyoto Purple Sanga",
+    "league": "Japan J1 League"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:59+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 30,
+      "date_from": "2025-02-15",
+      "date_to": "2025-12-06"
+    },
+    "n_games": 30,
+    "n_home": 15,
+    "n_away": 15,
+    "n_domestic_league": 30,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.5667,
+      "events_goals": 1.0,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 30,
+    "wins": 16,
+    "draws": 8,
+    "losses": 6,
+    "win_rate": 0.5333,
+    "draw_rate": 0.2667,
+    "loss_rate": 0.2,
+    "points": 56,
+    "ppg": 1.8667,
+    "goals_for": 48,
+    "goals_against": 28,
+    "avg_gf": 1.6,
+    "avg_ga": 0.9333,
+    "avg_gd": 0.6667,
+    "clean_sheets": 8,
+    "clean_sheet_rate": 0.2667,
+    "failed_to_score": 3,
+    "failed_to_score_rate": 0.1,
+    "btts": 19,
+    "btts_rate": 0.6333,
+    "vs_stronger": {
+      "n": 8,
+      "wins": 3,
+      "draws": 3,
+      "losses": 2,
+      "ppg": 1.5,
+      "goals_for": 7,
+      "goals_against": 7,
+      "avg_gf": 0.875,
+      "avg_ga": 0.875,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.25,
+      "btts": 4,
+      "btts_rate": 0.5,
+      "avg_total_goals": 1.75,
+      "over_rate": {
+        "over15": 0.625,
+        "over25": 0.125,
+        "over35": 0.0,
+        "over45": 0.0
+      }
+    },
+    "vs_weaker": {
+      "n": 22,
+      "wins": 13,
+      "draws": 5,
+      "losses": 4,
+      "ppg": 2.0,
+      "goals_for": 41,
+      "goals_against": 21,
+      "avg_gf": 1.8636,
+      "avg_ga": 0.9545,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.2727,
+      "btts": 15,
+      "btts_rate": 0.6818,
+      "avg_total_goals": 2.8182,
+      "over_rate": {
+        "over15": 0.8636,
+        "over25": 0.6364,
+        "over35": 0.2273,
+        "over45": 0.0909
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 48,
+    "goals_per_game": 1.6,
+    "by_bucket": {
+      "0-15": {
+        "n": 7,
+        "share": 0.1458
+      },
+      "16-30": {
+        "n": 5,
+        "share": 0.1042
+      },
+      "31-45": {
+        "n": 10,
+        "share": 0.2083
+      },
+      "46-60": {
+        "n": 7,
+        "share": 0.1458
+      },
+      "61-75": {
+        "n": 8,
+        "share": 0.1667
+      },
+      "76-90+": {
+        "n": 11,
+        "share": 0.2292
+      }
+    },
+    "first_half_n": 22,
+    "first_half_share": 0.4583,
+    "late_n": 11,
+    "late_share": 0.2292,
+    "header_n": 7,
+    "header_share": 0.1458,
+    "penalty_n": 5,
+    "penalty_share": 0.1042,
+    "set_piece_n": 2,
+    "set_piece_share": 0.0417,
+    "top_scorers": [
+      {
+        "player_id": 587328,
+        "name": "Rafael Elias",
+        "goals": 14,
+        "share": 0.2917
+      },
+      {
+        "player_id": 551275,
+        "name": "Marco Túlio",
+        "goals": 7,
+        "share": 0.1458
+      },
+      {
+        "player_id": 495752,
+        "name": "Taichi Hara",
+        "goals": 5,
+        "share": 0.1042
+      },
+      {
+        "player_id": 307052,
+        "name": "Masaya Okugawa",
+        "goals": 5,
+        "share": 0.1042
+      },
+      {
+        "player_id": 524743,
+        "name": "Temma Matsuda",
+        "goals": 3,
+        "share": 0.0625
+      }
+    ],
+    "goals_top1_share": 0.2917
+  },
+  "defense": {
+    "n_conceded_events": 28,
+    "conceded_per_game": 0.9333,
+    "by_bucket": {
+      "0-15": {
+        "n": 2,
+        "share": 0.0714
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.2857
+      },
+      "31-45": {
+        "n": 3,
+        "share": 0.1071
+      },
+      "46-60": {
+        "n": 2,
+        "share": 0.0714
+      },
+      "61-75": {
+        "n": 6,
+        "share": 0.2143
+      },
+      "76-90+": {
+        "n": 7,
+        "share": 0.25
+      }
+    },
+    "late_n": 7,
+    "late_share": 0.25,
+    "header_n": 1,
+    "header_share": 0.0357,
+    "penalty_n": 2,
+    "penalty_share": 0.0714
+  },
+  "match_shape": {
+    "avg_total_goals": 2.5333,
+    "exact_total": {
+      "0": 0,
+      "1": 6,
+      "2": 9,
+      "3": 10,
+      "4": 3,
+      "5": 2,
+      "6": 0,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.2,
+      "2": 0.3,
+      "3": 0.3333,
+      "4": 0.1,
+      "5": 0.0667,
+      "6": 0.0,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over15": 0.8,
+      "over25": 0.5,
+      "over35": 0.1667,
+      "over45": 0.0667
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 7,
+        "rate": 0.2333
+      },
+      {
+        "score": "2-1",
+        "n": 7,
+        "rate": 0.2333
+      },
+      {
+        "score": "1-0",
+        "n": 4,
+        "rate": 0.1333
+      },
+      {
+        "score": "0-1",
+        "n": 2,
+        "rate": 0.0667
+      },
+      {
+        "score": "1-2",
+        "n": 2,
+        "rate": 0.0667
+      }
+    ],
+    "one_goal_games_n": 16,
+    "one_goal_games_rate": 0.5333,
+    "blowout_win_n": 3,
+    "blowout_win_rate": 0.1,
+    "blowout_loss_n": 0,
+    "blowout_loss_rate": 0.0
+  },
+  "tactics": {
+    "formation_n": 17,
+    "formation_coverage": 0.5667,
+    "formation_counts": {
+      "4-3-3 Attacking": 17
+    },
+    "formation_rate": {
+      "4-3-3 Attacking": 1.0
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-3-3 Attacking": 9
+    },
+    "formation_home_rate": {
+      "4-3-3 Attacking": 1.0
+    },
+    "formation_away_counts": {
+      "4-3-3 Attacking": 8
+    },
+    "formation_away_rate": {
+      "4-3-3 Attacking": 1.0
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 15,
+      "wins": 7,
+      "draws": 5,
+      "losses": 3,
+      "ppg": 1.7333,
+      "goals_for": 23,
+      "goals_against": 13,
+      "avg_gf": 1.5333,
+      "avg_ga": 0.8667,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.2667,
+      "btts": 9,
+      "btts_rate": 0.6,
+      "avg_total_goals": 2.4,
+      "over_rate": {
+        "over15": 0.7333,
+        "over25": 0.3333,
+        "over35": 0.2,
+        "over45": 0.1333
+      }
+    },
+    "away": {
+      "n": 15,
+      "wins": 9,
+      "draws": 3,
+      "losses": 3,
+      "ppg": 2.0,
+      "goals_for": 25,
+      "goals_against": 15,
+      "avg_gf": 1.6667,
+      "avg_ga": 1.0,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.2667,
+      "btts": 10,
+      "btts_rate": 0.6667,
+      "avg_total_goals": 2.6667,
+      "over_rate": {
+        "over15": 0.8667,
+        "over25": 0.6667,
+        "over35": 0.1333,
+        "over45": 0.0
+      }
+    },
+    "domestic_league": {
+      "n": 30,
+      "wins": 16,
+      "draws": 8,
+      "losses": 6,
+      "ppg": 1.8667,
+      "goals_for": 48,
+      "goals_against": 28,
+      "avg_gf": 1.6,
+      "avg_ga": 0.9333,
+      "clean_sheets": 8,
+      "clean_sheet_rate": 0.2667,
+      "btts": 19,
+      "btts_rate": 0.6333,
+      "avg_total_goals": 2.5333,
+      "over_rate": {
+        "over15": 0.8,
+        "over25": 0.5,
+        "over35": 0.1667,
+        "over45": 0.0667
+      }
+    }
+  }
+}

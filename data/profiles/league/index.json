@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.0.0",
+  "profile_kind": "league_empirical",
+  "generated_at": "2026-08-09T04:37:17+08:00",
+  "n_leagues": 31,
+  "leagues": [
+    {
+      "name": "England Premier League",
+      "file": "by_name/England Premier League.json",
+      "country_name": "England",
+      "n_games": 760,
+      "status": "ok"
+    },
+    {
+      "name": "Italy Serie A",
+      "file": "by_name/Italy Serie A.json",
+      "country_name": "Italy",
+      "n_games": 760,
+      "status": "ok"
+    },
+    {
+      "name": "Spain Laliga",
+      "file": "by_name/Spain Laliga.json",
+      "country_name": "Spain",
+      "n_games": 760,
+      "status": "ok"
+    },
+    {
+      "name": "United States Major League Soccer",
+      "file": "by_name/United States Major League Soccer.json",
+      "country_name": "United States",
+      "n_games": 727,
+      "status": "ok"
+    },
+    {
+      "name": "Türkiye Super Lig",
+      "file": "by_name/Türkiye Super Lig.json",
+      "country_name": "Türkiye",
+      "n_games": 648,
+      "status": "ok"
+    },
+    {
+      "name": "France Ligue 1",
+      "file": "by_name/France Ligue 1.json",
+      "country_name": "France",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Germany Bundesliga",
+      "file": "by_name/Germany Bundesliga.json",
+      "country_name": "Germany",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Netherlands Eredivisie",
+      "file": "by_name/Netherlands Eredivisie.json",
+      "country_name": "Netherlands",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Poland Pko Bp Ekstraklasa",
+      "file": "by_name/Poland Pko Bp Ekstraklasa.json",
+      "country_name": "Poland",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Portugal Liga Portugal",
+      "file": "by_name/Portugal Liga Portugal.json",
+      "country_name": "Portugal",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Saudi Arabia Saudi Pro League",
+      "file": "by_name/Saudi Arabia Saudi Pro League.json",
+      "country_name": "Saudi Arabia",
+      "n_games": 612,
+      "status": "ok"
+    },
+    {
+      "name": "Brazil Campeonato Brasileiro Serie A",
+      "file": "by_name/Brazil Campeonato Brasileiro Serie A.json",
+      "country_name": "Brazil",
+      "n_games": 557,
+      "status": "ok"
+    },
+    {
+      "name": "Belgium Jupiler Pro League",
+      "file": "by_name/Belgium Jupiler Pro League.json",
+      "country_name": "Belgium",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Czech Republic Chance Liga",
+      "file": "by_name/Czech Republic Chance Liga.json",
+      "country_name": "Czech Republic",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Romania Superliga",
+      "file": "by_name/Romania Superliga.json",
+      "country_name": "Romania",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Russia Premier Liga",
+      "file": "by_name/Russia Premier Liga.json",
+      "country_name": "Russia",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Serbia Super Liga Srbije",
+      "file": "by_name/Serbia Super Liga Srbije.json",
+      "country_name": "Serbia",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Ukraine Premier Liga",
+      "file": "by_name/Ukraine Premier Liga.json",
+      "country_name": "Ukraine",
+      "n_games": 480,
+      "status": "ok"
+    },
+    {
+      "name": "Switzerland Super League",
+      "file": "by_name/Switzerland Super League.json",
+      "country_name": "Switzerland",
+      "n_games": 430,
+      "status": "ok"
+    },
+    {
+      "name": "Argentina Torneo Apertura",
+      "file": "by_name/Argentina Torneo Apertura.json",
+      "country_name": "Argentina",
+      "n_games": 418,
+      "status": "ok"
+    },
+    {
+      "name": "Scotland Scottish Premiership",
+      "file": "by_name/Scotland Scottish Premiership.json",
+      "country_name": "Scotland",
+      "n_games": 396,
+      "status": "ok"
+    },
+    {
+      "name": "Greece Super League 1",
+      "file": "by_name/Greece Super League 1.json",
+      "country_name": "Greece",
+      "n_games": 364,
+      "status": "ok"
+    },
+    {
+      "name": "Austria Bundesliga",
+      "file": "by_name/Austria Bundesliga.json",
+      "country_name": "Austria",
+      "n_games": 356,
+      "status": "ok"
+    },
+    {
+      "name": "Croatia Supersport Hnl",
+      "file": "by_name/Croatia Supersport Hnl.json",
+      "country_name": "Croatia",
+      "n_games": 348,
+      "status": "ok"
+    },
+    {
+      "name": "Norway Eliteserien",
+      "file": "by_name/Norway Eliteserien.json",
+      "country_name": "Norway",
+      "n_games": 329,
+      "status": "ok"
+    },
+    {
+      "name": "Sweden Allsvenskan",
+      "file": "by_name/Sweden Allsvenskan.json",
+      "country_name": "Sweden",
+      "n_games": 329,
+      "status": "ok"
+    },
+    {
+      "name": "Australia A League Men",
+      "file": "by_name/Australia A League Men.json",
+      "country_name": "Australia",
+      "n_games": 325,
+      "status": "ok"
+    },
+    {
+      "name": "Japan J1 League",
+      "file": "by_name/Japan J1 League.json",
+      "country_name": "Japan",
+      "n_games": 296,
+      "status": "ok"
+    },
+    {
+      "name": "Denmark Superliga",
+      "file": "by_name/Denmark Superliga.json",
+      "country_name": "Denmark",
+      "n_games": 264,
+      "status": "ok"
+    },
+    {
+      "name": "Mexico Liga Mx Clausura",
+      "file": "by_name/Mexico Liga Mx Clausura.json",
+      "country_name": "Mexico",
+      "n_games": 241,
+      "status": "ok"
+    },
+    {
+      "name": "Korea, South K League 1",
+      "file": "by_name/Korea, South K League 1.json",
+      "country_name": "Korea, South",
+      "n_games": 231,
+      "status": "ok"
+    }
+  ],
+  "key_scheme": "league_readable_name",
+  "alias_source": "extensions/names.json"
+}

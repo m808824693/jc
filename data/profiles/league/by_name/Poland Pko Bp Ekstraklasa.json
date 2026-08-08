@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Poland Pko Bp Ekstraklasa",
+    "country_name": "Poland",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 612,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4493,
+    "draw": 0.2647,
+    "away_win": 0.2859,
+    "avg_home_goals": 1.5588,
+    "avg_away_goals": 1.1863,
+    "avg_total_goals": 2.7451,
+    "avg_goal_diff_abs": 1.2549,
+    "clean_sheet_home": 0.2925,
+    "clean_sheet_away": 0.2075,
+    "btts": 0.567,
+    "home_points_per_game": 1.6127
+  },
+  "totals": {
+    "over05": 0.933,
+    "over15": 0.7598,
+    "over25": 0.5082,
+    "over35": 0.299,
+    "over45": 0.1422,
+    "exact_total_share": {
+      "0": 0.067,
+      "1": 0.1732,
+      "2": 0.2516,
+      "3": 0.2092,
+      "4": 0.1569,
+      "5": 0.0801,
+      "6": 0.0343,
+      "7+": 0.0278
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1291
+      },
+      {
+        "score": "1-0",
+        "share": 0.1013
+      },
+      {
+        "score": "2-1",
+        "share": 0.0899
+      },
+      {
+        "score": "2-0",
+        "share": 0.0752
+      },
+      {
+        "score": "1-2",
+        "share": 0.0719
+      },
+      {
+        "score": "0-1",
+        "share": 0.0719
+      },
+      {
+        "score": "0-0",
+        "share": 0.067
+      },
+      {
+        "score": "2-2",
+        "share": 0.0588
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.9221,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3922,
+    "blowout_ge3": 0.1258
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1339,
+      "16-30": 0.1292,
+      "31-45": 0.2042,
+      "46-60": 0.169,
+      "61-75": 0.1375,
+      "76-90+": 0.2262
+    },
+    "late_goal_share": 0.2262,
+    "late_goal_match_rate": 0.4853,
+    "first_half_goal_share": 0.4673,
+    "n_goal_events": 1680
+  },
+  "discipline": {
+    "yellow_per_game": 3.9755,
+    "red_per_game": 0.1634,
+    "foul_yellow_share": 0.3966
+  },
+  "venue": {
+    "avg_attendance": 13126.3,
+    "attendance_fill_rate": 1.0
+  },
+  "tactics": {
+    "formation_coverage": 0.9984,
+    "top_formations": [
+      {
+        "formation": "3-4-2-1",
+        "share": 0.3298
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.2995
+      },
+      {
+        "formation": "4-2-3-1",
+        "share": 0.198
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.0786
+      },
+      {
+        "formation": "3-5-2 Attacking",
+        "share": 0.0548
+      },
+      {
+        "formation": "3-5-2",
+        "share": 0.0213
+      }
+    ],
+    "back3_or_5_share": 0.4067
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1405,
+    "avg_position_gap": 6.5327,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

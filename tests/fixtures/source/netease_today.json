@@ -1,0 +1,5024 @@
+{
+ "date": "2026-08-06",
+ "n": 8,
+ "data": [
+  {
+   "bjStatus": 0,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "cornerKick": "角6:5",
+    "guestCornerKick": 5,
+    "guestHalfScore": 0,
+    "guestPosition": "阿塞超1",
+    "guestRedCard": 0,
+    "guestScore": 1,
+    "guestYellowCard": 2,
+    "halfScore": "半1:0",
+    "highlight": 0,
+    "homeCornerKick": 6,
+    "homeHalfScore": 1,
+    "homePosition": "丹麦超7",
+    "homeRedCard": 0,
+    "homeScore": 2,
+    "homeYellowCard": 2,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "中立场",
+    "matchId": 4602274,
+    "matchInfoId": 5478246,
+    "matchStatus": 3,
+    "neutral": 1,
+    "scoreExplain": "",
+    "status": "完",
+    "statusEnum": 8,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "萨巴赫",
+    "nanoTeamCode": 43306,
+    "sourceType": 1,
+    "teamCode": 100043306,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_43306.png",
+    "teamId": 71239,
+    "teamName": "萨巴赫"
+   },
+   "homeTeam": {
+    "fullName": "奥胡斯",
+    "nanoTeamCode": 10078,
+    "sourceType": 1,
+    "teamCode": 100010078,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10078.png",
+    "teamId": 38279,
+    "teamName": "奥胡斯"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周三002",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1794,
+    "leagueMatchCode": 100000046,
+    "leagueMatchColor": "#e55d27",
+    "leagueName": "欧冠"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602274,
+   "matchInfoId": 5478246,
+   "matchStatus": 3,
+   "matchTime": 1785949800000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478246,
+     "playCode": "HDA",
+     "playId": 1236821,
+     "playItemList": [
+      {
+       "odds": 1.63,
+       "oddsChange": 1,
+       "playId": 1236821,
+       "playItemCode": "W",
+       "playItemId": 7121672,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.7,
+       "oddsChange": 1,
+       "playId": 1236821,
+       "playItemCode": "D",
+       "playItemId": 7121673,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 4.07,
+       "oddsChange": 2,
+       "playId": 1236821,
+       "playItemCode": "L",
+       "playItemId": 7121674,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 7121672,
+     "resultPlayItemId": 7121672,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478246,
+     "playCode": "FBF",
+     "playId": 1236823,
+     "playItemList": [
+      {
+       "odds": 8.5,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WA",
+       "playItemId": 7121678,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 8.0,
+       "oddsChange": 0,
+       "playId": 1236823,
+       "playItemCode": "WB",
+       "playItemId": 7121679,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 6.75,
+       "oddsChange": 0,
+       "playId": 1236823,
+       "playItemCode": "WC",
+       "playItemId": 7121680,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 14.5,
+       "oddsChange": 0,
+       "playId": 1236823,
+       "playItemCode": "WD",
+       "playItemId": 7121681,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 13.5,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WE",
+       "playItemId": 7121682,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 24.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WF",
+       "playItemId": 7121683,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 35.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WG",
+       "playItemId": 7121684,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 30.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WH",
+       "playItemId": 7121685,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WI",
+       "playItemId": 7121686,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 90.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WJ",
+       "playItemId": 7121687,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 75.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WK",
+       "playItemId": 7121688,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 100.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WL",
+       "playItemId": 7121689,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 46.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "WM",
+       "playItemId": 7121690,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "DA",
+       "playItemId": 7121691,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "DB",
+       "playItemId": 7121692,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 15.5,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "DC",
+       "playItemId": 7121693,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 1,
+       "playId": 1236823,
+       "playItemCode": "DD",
+       "playItemId": 7121694,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "DE",
+       "playItemId": 7121695,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1236823,
+       "playItemCode": "LA",
+       "playItemId": 7121696,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LB",
+       "playItemId": 7121697,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 11.5,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LC",
+       "playItemId": 7121698,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LD",
+       "playItemId": 7121699,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 33.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LE",
+       "playItemId": 7121700,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 38.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LF",
+       "playItemId": 7121701,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LG",
+       "playItemId": 7121702,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 90.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LH",
+       "playItemId": 7121703,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 100.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LI",
+       "playItemId": 7121704,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 500.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LJ",
+       "playItemId": 7121705,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LK",
+       "playItemId": 7121706,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 350.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LL",
+       "playItemId": 7121707,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 100.0,
+       "oddsChange": 2,
+       "playId": 1236823,
+       "playItemCode": "LM",
+       "playItemId": 7121708,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121680,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-1",
+     "matchInfoId": 5478246,
+     "playCode": "HHDA",
+     "playId": 1236822,
+     "playItemList": [
+      {
+       "odds": 3.02,
+       "oddsChange": 1,
+       "playId": 1236822,
+       "playItemCode": "W",
+       "playItemId": 7121675,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.45,
+       "oddsChange": 1,
+       "playId": 1236822,
+       "playItemCode": "D",
+       "playItemId": 7121676,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 1.97,
+       "oddsChange": 2,
+       "playId": 1236822,
+       "playItemCode": "L",
+       "playItemId": 7121677,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 7121676,
+     "resultPlayItemId": 7121676,
+     "sellStatus": 0,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478246,
+     "playCode": "FJQ",
+     "playId": 1236824,
+     "playItemList": [
+      {
+       "odds": 14.0,
+       "oddsChange": 2,
+       "playId": 1236824,
+       "playItemCode": "GA",
+       "playItemId": 7121709,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 5.6,
+       "oddsChange": 1,
+       "playId": 1236824,
+       "playItemCode": "GB",
+       "playItemId": 7121710,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 3.25,
+       "oddsChange": 2,
+       "playId": 1236824,
+       "playItemCode": "GC",
+       "playItemId": 7121711,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.3,
+       "oddsChange": 2,
+       "playId": 1236824,
+       "playItemCode": "GD",
+       "playItemId": 7121712,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 5.9,
+       "oddsChange": 1,
+       "playId": 1236824,
+       "playItemCode": "GE",
+       "playItemId": 7121713,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 10.5,
+       "oddsChange": 1,
+       "playId": 1236824,
+       "playItemCode": "GF",
+       "playItemId": 7121714,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 21.0,
+       "oddsChange": 1,
+       "playId": 1236824,
+       "playItemCode": "GG",
+       "playItemId": 7121715,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 33.0,
+       "oddsChange": 1,
+       "playId": 1236824,
+       "playItemCode": "GH",
+       "playItemId": 7121716,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121712,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478246,
+     "playCode": "FBQC",
+     "playId": 1236825,
+     "playItemList": [
+      {
+       "odds": 2.6,
+       "oddsChange": 1,
+       "playId": 1236825,
+       "playItemCode": "WW",
+       "playItemId": 7121717,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1236825,
+       "playItemCode": "WD",
+       "playItemId": 7121718,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 35.0,
+       "oddsChange": 2,
+       "playId": 1236825,
+       "playItemCode": "WL",
+       "playItemId": 7121719,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 4.15,
+       "oddsChange": 2,
+       "playId": 1236825,
+       "playItemCode": "DW",
+       "playItemId": 7121720,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 6.2,
+       "oddsChange": 2,
+       "playId": 1236825,
+       "playItemCode": "DD",
+       "playItemId": 7121721,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 2,
+       "playId": 1236825,
+       "playItemCode": "DL",
+       "playItemId": 7121722,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 22.0,
+       "oddsChange": 1,
+       "playId": 1236825,
+       "playItemCode": "LW",
+       "playItemId": 7121723,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1236825,
+       "playItemCode": "LD",
+       "playItemId": 7121724,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 8.5,
+       "oddsChange": 1,
+       "playId": 1236825,
+       "playItemCode": "LL",
+       "playItemId": 7121725,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121717,
+     "sellStatus": 0,
+     "single": 1
+    }
+   },
+   "single": 1,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235386
+   },
+   "status": 0,
+   "threadCount": 0
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "cornerKick": "角4:2",
+    "guestCornerKick": 2,
+    "guestHalfScore": 0,
+    "guestPosition": "奥甲5",
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 3,
+    "halfScore": "半2:0",
+    "highlight": 0,
+    "homeCornerKick": 4,
+    "homeHalfScore": 2,
+    "homePosition": "土超2",
+    "homeRedCard": 0,
+    "homeScore": 2,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4602269,
+    "matchInfoId": 5478241,
+    "matchStatus": 3,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "完",
+    "statusEnum": 8,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "格拉茨风暴",
+    "nanoTeamCode": 10171,
+    "sourceType": 1,
+    "teamCode": 100010171,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10171.png",
+    "teamId": 38372,
+    "teamName": "格风暴"
+   },
+   "homeTeam": {
+    "fullName": "费内巴切",
+    "nanoTeamCode": 10195,
+    "sourceType": 1,
+    "teamCode": 100010195,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10195.png",
+    "teamId": 38396,
+    "teamName": "费内巴切"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周三003",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1794,
+    "leagueMatchCode": 100000046,
+    "leagueMatchColor": "#e55d27",
+    "leagueName": "欧冠"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602269,
+   "matchInfoId": 5478241,
+   "matchStatus": 3,
+   "matchTime": 1785952800000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478241,
+     "playCode": "HDA",
+     "playId": 1236826,
+     "playItemList": [
+      {
+       "odds": 1.25,
+       "oddsChange": 1,
+       "playId": 1236826,
+       "playItemCode": "W",
+       "playItemId": 7121726,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 5.05,
+       "oddsChange": 2,
+       "playId": 1236826,
+       "playItemCode": "D",
+       "playItemId": 7121727,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 7.6,
+       "oddsChange": 2,
+       "playId": 1236826,
+       "playItemCode": "L",
+       "playItemId": 7121728,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 7121726,
+     "resultPlayItemId": 7121726,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478241,
+     "playCode": "FBF",
+     "playId": 1236828,
+     "playItemList": [
+      {
+       "odds": 8.75,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WA",
+       "playItemId": 7121732,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 6.25,
+       "oddsChange": 0,
+       "playId": 1236828,
+       "playItemCode": "WB",
+       "playItemId": 7121733,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 7.25,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "WC",
+       "playItemId": 7121734,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 8.5,
+       "oddsChange": 0,
+       "playId": 1236828,
+       "playItemCode": "WD",
+       "playItemId": 7121735,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1236828,
+       "playItemCode": "WE",
+       "playItemId": 7121736,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1236828,
+       "playItemCode": "WF",
+       "playItemId": 7121737,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WG",
+       "playItemId": 7121738,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 17.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WH",
+       "playItemId": 7121739,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WI",
+       "playItemId": 7121740,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 31.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WJ",
+       "playItemId": 7121741,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 35.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WK",
+       "playItemId": 7121742,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 75.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WL",
+       "playItemId": 7121743,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "WM",
+       "playItemId": 7121744,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 23.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "DA",
+       "playItemId": 7121745,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 10.5,
+       "oddsChange": 0,
+       "playId": 1236828,
+       "playItemCode": "DB",
+       "playItemId": 7121746,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "DC",
+       "playItemId": 7121747,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 65.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "DD",
+       "playItemId": 7121748,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 200.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "DE",
+       "playItemId": 7121749,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 1,
+       "playId": 1236828,
+       "playItemCode": "LA",
+       "playItemId": 7121750,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LB",
+       "playItemId": 7121751,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LC",
+       "playItemId": 7121752,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 70.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LD",
+       "playItemId": 7121753,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LE",
+       "playItemId": 7121754,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LF",
+       "playItemId": 7121755,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LG",
+       "playItemId": 7121756,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 200.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LH",
+       "playItemId": 7121757,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 200.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LI",
+       "playItemId": 7121758,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 600.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LJ",
+       "playItemId": 7121759,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 500.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LK",
+       "playItemId": 7121760,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 500.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LL",
+       "playItemId": 7121761,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 2,
+       "playId": 1236828,
+       "playItemCode": "LM",
+       "playItemId": 7121762,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121733,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-1",
+     "matchInfoId": 5478241,
+     "playCode": "HHDA",
+     "playId": 1236827,
+     "playItemList": [
+      {
+       "odds": 1.84,
+       "oddsChange": 1,
+       "playId": 1236827,
+       "playItemCode": "W",
+       "playItemId": 7121729,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.72,
+       "oddsChange": 1,
+       "playId": 1236827,
+       "playItemCode": "D",
+       "playItemId": 7121730,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 3.15,
+       "oddsChange": 2,
+       "playId": 1236827,
+       "playItemCode": "L",
+       "playItemId": 7121731,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 7121729,
+     "resultPlayItemId": 7121729,
+     "sellStatus": 0,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478241,
+     "playCode": "FJQ",
+     "playId": 1236829,
+     "playItemList": [
+      {
+       "odds": 23.0,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GA",
+       "playItemId": 7121763,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 7.3,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GB",
+       "playItemId": 7121764,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 4.45,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GC",
+       "playItemId": 7121765,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.15,
+       "oddsChange": 2,
+       "playId": 1236829,
+       "playItemCode": "GD",
+       "playItemId": 7121766,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 4.25,
+       "oddsChange": 2,
+       "playId": 1236829,
+       "playItemCode": "GE",
+       "playItemId": 7121767,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 8.0,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GF",
+       "playItemId": 7121768,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 14.5,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GG",
+       "playItemId": 7121769,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 19.0,
+       "oddsChange": 1,
+       "playId": 1236829,
+       "playItemCode": "GH",
+       "playItemId": 7121770,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121765,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478241,
+     "playCode": "FBQC",
+     "playId": 1236830,
+     "playItemList": [
+      {
+       "odds": 1.7,
+       "oddsChange": 1,
+       "playId": 1236830,
+       "playItemCode": "WW",
+       "playItemId": 7121771,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 22.0,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "WD",
+       "playItemId": 7121772,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "WL",
+       "playItemId": 7121773,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 4.3,
+       "oddsChange": 1,
+       "playId": 1236830,
+       "playItemCode": "DW",
+       "playItemId": 7121774,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 9.1,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "DD",
+       "playItemId": 7121775,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 18.0,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "DL",
+       "playItemId": 7121776,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 23.0,
+       "oddsChange": 0,
+       "playId": 1236830,
+       "playItemCode": "LW",
+       "playItemId": 7121777,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 22.0,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "LD",
+       "playItemId": 7121778,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 2,
+       "playId": 1236830,
+       "playItemCode": "LL",
+       "playItemId": 7121779,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 7121771,
+     "sellStatus": 0,
+     "single": 1
+    }
+   },
+   "single": 1,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235386
+   },
+   "status": 0,
+   "threadCount": 0
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "cornerKick": "角1:5",
+    "guestCornerKick": 5,
+    "guestHalfScore": 1,
+    "guestPosition": "巴西甲18",
+    "guestRedCard": 0,
+    "guestScore": 3,
+    "guestYellowCard": 5,
+    "halfScore": "半0:1",
+    "highlight": 0,
+    "homeCornerKick": 1,
+    "homeHalfScore": 0,
+    "homePosition": "巴西甲4",
+    "homeRedCard": 0,
+    "homeScore": 1,
+    "homeYellowCard": 3,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4546337,
+    "matchInfoId": 5464987,
+    "matchStatus": 3,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "完",
+    "statusEnum": 8,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "瓦斯科达伽马",
+    "nanoTeamCode": 10211,
+    "sourceType": 1,
+    "teamCode": 100010211,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10211.png",
+    "teamId": 38412,
+    "teamName": "达伽马"
+   },
+   "homeTeam": {
+    "fullName": "弗鲁米嫩塞",
+    "nanoTeamCode": 10149,
+    "sourceType": 1,
+    "teamCode": 100010149,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10149.png",
+    "teamId": 38350,
+    "teamName": "弗鲁米嫩"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周三001",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 2192,
+    "leagueMatchCode": 100000450,
+    "leagueMatchColor": "#2a6438",
+    "leagueName": "巴西杯"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104546337,
+   "matchInfoId": 5464987,
+   "matchStatus": 3,
+   "matchTime": 1785976200000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5464987,
+     "playCode": "HDA",
+     "playId": 1237091,
+     "playItemList": [
+      {
+       "odds": 1.87,
+       "oddsChange": 2,
+       "playId": 1237091,
+       "playItemCode": "W",
+       "playItemId": 7123992,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 2.9,
+       "oddsChange": 1,
+       "playId": 1237091,
+       "playItemCode": "D",
+       "playItemId": 7123993,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 4.0,
+       "oddsChange": 1,
+       "playId": 1237091,
+       "playItemCode": "L",
+       "playItemId": 7123994,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 7123994,
+     "resultPlayItemId": 7123994,
+     "sellStatus": 0,
+     "single": 0
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5464987,
+     "playCode": "FBF",
+     "playId": 1237093,
+     "playItemList": [
+      {
+       "odds": 5.5,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WA",
+       "playItemId": 7123998,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 8.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WB",
+       "playItemId": 7123999,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WC",
+       "playItemId": 7124000,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WD",
+       "playItemId": 7124001,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 21.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WE",
+       "playItemId": 7124002,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 37.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WF",
+       "playItemId": 7124003,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "WG",
+       "playItemId": 7124004,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "WH",
+       "playItemId": 7124005,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 110.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WI",
+       "playItemId": 7124006,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WJ",
+       "playItemId": 7124007,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WK",
+       "playItemId": 7124008,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WL",
+       "playItemId": 7124009,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "WM",
+       "playItemId": 7124010,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 1,
+       "playId": 1237093,
+       "playItemCode": "DA",
+       "playItemId": 7124011,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 5.5,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "DB",
+       "playItemId": 7124012,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 18.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "DC",
+       "playItemId": 7124013,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 85.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "DD",
+       "playItemId": 7124014,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 550.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "DE",
+       "playItemId": 7124015,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 9.25,
+       "oddsChange": 1,
+       "playId": 1237093,
+       "playItemCode": "LA",
+       "playItemId": 7124016,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 19.0,
+       "oddsChange": 1,
+       "playId": 1237093,
+       "playItemCode": "LB",
+       "playItemId": 7124017,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 13.5,
+       "oddsChange": 1,
+       "playId": 1237093,
+       "playItemCode": "LC",
+       "playItemId": 7124018,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 2,
+       "playId": 1237093,
+       "playItemCode": "LD",
+       "playItemId": 7124019,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LE",
+       "playItemId": 7124020,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LF",
+       "playItemId": 7124021,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LG",
+       "playItemId": 7124022,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LH",
+       "playItemId": 7124023,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LI",
+       "playItemId": 7124024,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 700.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LJ",
+       "playItemId": 7124025,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 550.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LK",
+       "playItemId": 7124026,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 700.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LL",
+       "playItemId": 7124027,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237093,
+       "playItemCode": "LM",
+       "playItemId": 7124028,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 7124020,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-1",
+     "matchInfoId": 5464987,
+     "playCode": "HHDA",
+     "playId": 1237092,
+     "playItemList": [
+      {
+       "odds": 4.6,
+       "oddsChange": 2,
+       "playId": 1237092,
+       "playItemCode": "W",
+       "playItemId": 7123995,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.1,
+       "oddsChange": 2,
+       "playId": 1237092,
+       "playItemCode": "D",
+       "playItemId": 7123996,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 1.7,
+       "oddsChange": 1,
+       "playId": 1237092,
+       "playItemCode": "L",
+       "playItemId": 7123997,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 7123997,
+     "resultPlayItemId": 7123997,
+     "sellStatus": 0,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5464987,
+     "playCode": "FJQ",
+     "playId": 1237094,
+     "playItemList": [
+      {
+       "odds": 7.5,
+       "oddsChange": 1,
+       "playId": 1237094,
+       "playItemCode": "GA",
+       "playItemId": 7124029,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 3.9,
+       "oddsChange": 1,
+       "playId": 1237094,
+       "playItemCode": "GB",
+       "playItemId": 7124030,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 2.95,
+       "oddsChange": 2,
+       "playId": 1237094,
+       "playItemCode": "GC",
+       "playItemId": 7124031,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 4.3,
+       "oddsChange": 0,
+       "playId": 1237094,
+       "playItemCode": "GD",
+       "playItemId": 7124032,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 7.9,
+       "oddsChange": 1,
+       "playId": 1237094,
+       "playItemCode": "GE",
+       "playItemId": 7124033,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 16.5,
+       "oddsChange": 2,
+       "playId": 1237094,
+       "playItemCode": "GF",
+       "playItemId": 7124034,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 28.0,
+       "oddsChange": 2,
+       "playId": 1237094,
+       "playItemCode": "GG",
+       "playItemId": 7124035,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 50.0,
+       "oddsChange": 2,
+       "playId": 1237094,
+       "playItemCode": "GH",
+       "playItemId": 7124036,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 7124033,
+     "sellStatus": 0,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5464987,
+     "playCode": "FBQC",
+     "playId": 1237095,
+     "playItemList": [
+      {
+       "odds": 3.5,
+       "oddsChange": 1,
+       "playId": 1237095,
+       "playItemCode": "WW",
+       "playItemId": 7124037,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1237095,
+       "playItemCode": "WD",
+       "playItemId": 7124038,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 1,
+       "playId": 1237095,
+       "playItemCode": "WL",
+       "playItemId": 7124039,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 4.1,
+       "oddsChange": 2,
+       "playId": 1237095,
+       "playItemCode": "DW",
+       "playItemId": 7124040,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 3.85,
+       "oddsChange": 2,
+       "playId": 1237095,
+       "playItemCode": "DD",
+       "playItemId": 7124041,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 8.75,
+       "oddsChange": 1,
+       "playId": 1237095,
+       "playItemCode": "DL",
+       "playItemId": 7124042,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 36.0,
+       "oddsChange": 1,
+       "playId": 1237095,
+       "playItemCode": "LW",
+       "playItemId": 7124043,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1237095,
+       "playItemCode": "LD",
+       "playItemId": 7124044,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 7.75,
+       "oddsChange": 1,
+       "playId": 1237095,
+       "playItemCode": "LL",
+       "playItemId": 7124045,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 7124045,
+     "sellStatus": 0,
+     "single": 1
+    }
+   },
+   "single": 0,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 234820
+   },
+   "status": 0,
+   "threadCount": 0
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "guestPosition": "罗甲3",
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 0,
+    "highlight": 0,
+    "homePosition": "芬超1",
+    "homeRedCard": 0,
+    "homeScore": 0,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4602538,
+    "matchInfoId": 5478522,
+    "matchStatus": 1,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "未",
+    "statusEnum": 1,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "克拉约瓦大学",
+    "nanoTeamCode": 23992,
+    "sourceType": 1,
+    "teamCode": 100023992,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_23992.png",
+    "teamId": 52193,
+    "teamName": "克拉约瓦"
+   },
+   "homeTeam": {
+    "fullName": "古比斯",
+    "nanoTeamCode": 10744,
+    "sourceType": 1,
+    "teamCode": 100010744,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10744.png",
+    "teamId": 38945,
+    "teamName": "库奥皮奥"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周四002",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1795,
+    "leagueMatchCode": 100000047,
+    "leagueMatchColor": "#c49a47",
+    "leagueName": "欧罗巴"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602538,
+   "matchInfoId": 5478522,
+   "matchStatus": 1,
+   "matchTime": 1786028400000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478522,
+     "playCode": "HDA",
+     "playId": 1237117,
+     "playItemList": [
+      {
+       "odds": 3.2,
+       "oddsChange": 1,
+       "playId": 1237117,
+       "playItemCode": "W",
+       "playItemId": 7124172,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.16,
+       "oddsChange": 1,
+       "playId": 1237117,
+       "playItemCode": "D",
+       "playItemId": 7124173,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 2.0,
+       "oddsChange": 2,
+       "playId": 1237117,
+       "playItemCode": "L",
+       "playItemId": 7124174,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478522,
+     "playCode": "FBF",
+     "playId": 1237119,
+     "playItemList": [
+      {
+       "odds": 9.75,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WA",
+       "playItemId": 7124178,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 17.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WB",
+       "playItemId": 7124179,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WC",
+       "playItemId": 7124180,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WD",
+       "playItemId": 7124181,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WE",
+       "playItemId": 7124182,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 33.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WF",
+       "playItemId": 7124183,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WG",
+       "playItemId": 7124184,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WH",
+       "playItemId": 7124185,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WI",
+       "playItemId": 7124186,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 350.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WJ",
+       "playItemId": 7124187,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WK",
+       "playItemId": 7124188,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 350.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WL",
+       "playItemId": 7124189,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "WM",
+       "playItemId": 7124190,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 11.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "DA",
+       "playItemId": 7124191,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 6.5,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "DB",
+       "playItemId": 7124192,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 13.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "DC",
+       "playItemId": 7124193,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 70.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "DD",
+       "playItemId": 7124194,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 450.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "DE",
+       "playItemId": 7124195,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LA",
+       "playItemId": 7124196,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LB",
+       "playItemId": 7124197,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LC",
+       "playItemId": 7124198,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 21.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LD",
+       "playItemId": 7124199,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 17.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LE",
+       "playItemId": 7124200,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 27.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LF",
+       "playItemId": 7124201,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LG",
+       "playItemId": 7124202,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LH",
+       "playItemId": 7124203,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 70.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LI",
+       "playItemId": 7124204,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LJ",
+       "playItemId": 7124205,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LK",
+       "playItemId": 7124206,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LL",
+       "playItemId": 7124207,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 0,
+       "playId": 1237119,
+       "playItemCode": "LM",
+       "playItemId": 7124208,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "+1",
+     "matchInfoId": 5478522,
+     "playCode": "HHDA",
+     "playId": 1237118,
+     "playItemList": [
+      {
+       "odds": 1.62,
+       "oddsChange": 1,
+       "playId": 1237118,
+       "playItemCode": "W",
+       "playItemId": 7124175,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.6,
+       "oddsChange": 0,
+       "playId": 1237118,
+       "playItemCode": "D",
+       "playItemId": 7124176,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 4.26,
+       "oddsChange": 2,
+       "playId": 1237118,
+       "playItemCode": "L",
+       "playItemId": 7124177,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478522,
+     "playCode": "FJQ",
+     "playId": 1237120,
+     "playItemList": [
+      {
+       "odds": 11.0,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GA",
+       "playItemId": 7124209,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 4.35,
+       "oddsChange": 2,
+       "playId": 1237120,
+       "playItemCode": "GB",
+       "playItemId": 7124210,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 3.3,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GC",
+       "playItemId": 7124211,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.75,
+       "oddsChange": 1,
+       "playId": 1237120,
+       "playItemCode": "GD",
+       "playItemId": 7124212,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 6.0,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GE",
+       "playItemId": 7124213,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 11.5,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GF",
+       "playItemId": 7124214,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GG",
+       "playItemId": 7124215,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237120,
+       "playItemCode": "GH",
+       "playItemId": 7124216,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478522,
+     "playCode": "FBQC",
+     "playId": 1237121,
+     "playItemList": [
+      {
+       "odds": 5.5,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "WW",
+       "playItemId": 7124217,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "WD",
+       "playItemId": 7124218,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 30.0,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "WL",
+       "playItemId": 7124219,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 7.5,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "DW",
+       "playItemId": 7124220,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 5.05,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "DD",
+       "playItemId": 7124221,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 5.05,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "DL",
+       "playItemId": 7124222,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 38.0,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "LW",
+       "playItemId": 7124223,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "LD",
+       "playItemId": 7124224,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 3.35,
+       "oddsChange": 0,
+       "playId": 1237121,
+       "playItemCode": "LL",
+       "playItemId": 7124225,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    }
+   },
+   "single": 1,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235400
+   },
+   "status": 0,
+   "threadCount": 13
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "guestPosition": "苏超6",
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 0,
+    "highlight": 0,
+    "homePosition": "波兰甲2",
+    "homeRedCard": 0,
+    "homeScore": 0,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4602552,
+    "matchInfoId": 5478536,
+    "matchStatus": 1,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "未",
+    "statusEnum": 1,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "格拉斯哥流浪者",
+    "nanoTeamCode": 10423,
+    "sourceType": 1,
+    "teamCode": 100010423,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10423.png",
+    "teamId": 38624,
+    "teamName": "流浪者"
+   },
+   "homeTeam": {
+    "fullName": "比亚韦斯托克雅盖隆",
+    "nanoTeamCode": 10285,
+    "sourceType": 1,
+    "teamCode": 100010285,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10285.png",
+    "teamId": 38486,
+    "teamName": "比亚韦"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周四003",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1795,
+    "leagueMatchCode": 100000047,
+    "leagueMatchColor": "#c49a47",
+    "leagueName": "欧罗巴"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602552,
+   "matchInfoId": 5478536,
+   "matchStatus": 1,
+   "matchTime": 1786032000000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478536,
+     "playCode": "HDA",
+     "playId": 1237126,
+     "playItemList": [
+      {
+       "odds": 2.65,
+       "oddsChange": 0,
+       "playId": 1237126,
+       "playItemCode": "W",
+       "playItemId": 7124277,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.15,
+       "oddsChange": 0,
+       "playId": 1237126,
+       "playItemCode": "D",
+       "playItemId": 7124278,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 2.3,
+       "oddsChange": 0,
+       "playId": 1237126,
+       "playItemCode": "L",
+       "playItemId": 7124279,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478536,
+     "playCode": "FBF",
+     "playId": 1237128,
+     "playItemList": [
+      {
+       "odds": 9.5,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WA",
+       "playItemId": 7124283,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WB",
+       "playItemId": 7124284,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 8.8,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WC",
+       "playItemId": 7124285,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 32.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WD",
+       "playItemId": 7124286,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 21.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WE",
+       "playItemId": 7124287,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WF",
+       "playItemId": 7124288,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 90.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WG",
+       "playItemId": 7124289,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WH",
+       "playItemId": 7124290,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WI",
+       "playItemId": 7124291,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WJ",
+       "playItemId": 7124292,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WK",
+       "playItemId": 7124293,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WL",
+       "playItemId": 7124294,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 90.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "WM",
+       "playItemId": 7124295,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 13.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "DA",
+       "playItemId": 7124296,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 6.5,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "DB",
+       "playItemId": 7124297,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 12.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "DC",
+       "playItemId": 7124298,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 50.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "DD",
+       "playItemId": 7124299,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "DE",
+       "playItemId": 7124300,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 9.25,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LA",
+       "playItemId": 7124301,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 12.5,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LB",
+       "playItemId": 7124302,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 8.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LC",
+       "playItemId": 7124303,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LD",
+       "playItemId": 7124304,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 19.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LE",
+       "playItemId": 7124305,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 24.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LF",
+       "playItemId": 7124306,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 65.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LG",
+       "playItemId": 7124307,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LH",
+       "playItemId": 7124308,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 70.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LI",
+       "playItemId": 7124309,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LJ",
+       "playItemId": 7124310,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LK",
+       "playItemId": 7124311,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LL",
+       "playItemId": 7124312,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 75.0,
+       "oddsChange": 0,
+       "playId": 1237128,
+       "playItemCode": "LM",
+       "playItemId": 7124313,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "+1",
+     "matchInfoId": 5478536,
+     "playCode": "HHDA",
+     "playId": 1237127,
+     "playItemList": [
+      {
+       "odds": 1.47,
+       "oddsChange": 0,
+       "playId": 1237127,
+       "playItemCode": "W",
+       "playItemId": 7124280,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.95,
+       "oddsChange": 0,
+       "playId": 1237127,
+       "playItemCode": "D",
+       "playItemId": 7124281,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 5.1,
+       "oddsChange": 0,
+       "playId": 1237127,
+       "playItemCode": "L",
+       "playItemId": 7124282,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478536,
+     "playCode": "FJQ",
+     "playId": 1237129,
+     "playItemList": [
+      {
+       "odds": 13.0,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GA",
+       "playItemId": 7124314,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 5.2,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GB",
+       "playItemId": 7124315,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 3.6,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GC",
+       "playItemId": 7124316,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.6,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GD",
+       "playItemId": 7124317,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 5.4,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GE",
+       "playItemId": 7124318,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 9.7,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GF",
+       "playItemId": 7124319,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 19.0,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GG",
+       "playItemId": 7124320,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 28.0,
+       "oddsChange": 0,
+       "playId": 1237129,
+       "playItemCode": "GH",
+       "playItemId": 7124321,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478536,
+     "playCode": "FBQC",
+     "playId": 1237130,
+     "playItemList": [
+      {
+       "odds": 4.4,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "WW",
+       "playItemId": 7124322,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "WD",
+       "playItemId": 7124323,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 29.0,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "WL",
+       "playItemId": 7124324,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 6.4,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "DW",
+       "playItemId": 7124325,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 5.3,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "DD",
+       "playItemId": 7124326,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 5.8,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "DL",
+       "playItemId": 7124327,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 32.0,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "LW",
+       "playItemId": 7124328,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "LD",
+       "playItemId": 7124329,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 3.85,
+       "oddsChange": 0,
+       "playId": 1237130,
+       "playItemCode": "LL",
+       "playItemId": 7124330,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    }
+   },
+   "single": 0,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235400
+   },
+   "status": 0,
+   "threadCount": 19
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "guestPosition": "比甲6",
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 0,
+    "highlight": 0,
+    "homePosition": "希腊超3",
+    "homeRedCard": 0,
+    "homeScore": 0,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4602548,
+    "matchInfoId": 5478529,
+    "matchStatus": 1,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "未",
+    "statusEnum": 1,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "安德莱赫特",
+    "nanoTeamCode": 10293,
+    "sourceType": 1,
+    "teamCode": 100010293,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10293.png",
+    "teamId": 38494,
+    "teamName": "安德莱"
+   },
+   "homeTeam": {
+    "fullName": "塞萨洛尼基",
+    "nanoTeamCode": 11054,
+    "sourceType": 1,
+    "teamCode": 100011054,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_11054.png",
+    "teamId": 39255,
+    "teamName": "塞萨洛"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周四004",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1795,
+    "leagueMatchCode": 100000047,
+    "leagueMatchColor": "#c49a47",
+    "leagueName": "欧罗巴"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602548,
+   "matchInfoId": 5478529,
+   "matchStatus": 1,
+   "matchTime": 1786038300000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478529,
+     "playCode": "HDA",
+     "playId": 1237112,
+     "playItemList": [
+      {
+       "odds": 1.48,
+       "oddsChange": 0,
+       "playId": 1237112,
+       "playItemCode": "W",
+       "playItemId": 7124118,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.8,
+       "oddsChange": 0,
+       "playId": 1237112,
+       "playItemCode": "D",
+       "playItemId": 7124119,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 5.3,
+       "oddsChange": 0,
+       "playId": 1237112,
+       "playItemCode": "L",
+       "playItemId": 7124120,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478529,
+     "playCode": "FBF",
+     "playId": 1237114,
+     "playItemList": [
+      {
+       "odds": 7.2,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WA",
+       "playItemId": 7124124,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 7.75,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WB",
+       "playItemId": 7124125,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 7.2,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WC",
+       "playItemId": 7124126,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 12.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WD",
+       "playItemId": 7124127,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 12.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WE",
+       "playItemId": 7124128,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 23.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WF",
+       "playItemId": 7124129,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WG",
+       "playItemId": 7124130,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 23.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WH",
+       "playItemId": 7124131,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WI",
+       "playItemId": 7124132,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WJ",
+       "playItemId": 7124133,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 50.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WK",
+       "playItemId": 7124134,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 100.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WL",
+       "playItemId": 7124135,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 38.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "WM",
+       "playItemId": 7124136,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "DA",
+       "playItemId": 7124137,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 8.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "DB",
+       "playItemId": 7124138,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "DC",
+       "playItemId": 7124139,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 70.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "DD",
+       "playItemId": 7124140,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 400.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "DE",
+       "playItemId": 7124141,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LA",
+       "playItemId": 7124142,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 29.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LB",
+       "playItemId": 7124143,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LC",
+       "playItemId": 7124144,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LD",
+       "playItemId": 7124145,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LE",
+       "playItemId": 7124146,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LF",
+       "playItemId": 7124147,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LG",
+       "playItemId": 7124148,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LH",
+       "playItemId": 7124149,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LI",
+       "playItemId": 7124150,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 800.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LJ",
+       "playItemId": 7124151,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 550.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LK",
+       "playItemId": 7124152,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 700.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LL",
+       "playItemId": 7124153,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 175.0,
+       "oddsChange": 0,
+       "playId": 1237114,
+       "playItemCode": "LM",
+       "playItemId": 7124154,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-1",
+     "matchInfoId": 5478529,
+     "playCode": "HHDA",
+     "playId": 1237113,
+     "playItemList": [
+      {
+       "odds": 2.55,
+       "oddsChange": 0,
+       "playId": 1237113,
+       "playItemCode": "W",
+       "playItemId": 7124121,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.35,
+       "oddsChange": 0,
+       "playId": 1237113,
+       "playItemCode": "D",
+       "playItemId": 7124122,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 2.28,
+       "oddsChange": 0,
+       "playId": 1237113,
+       "playItemCode": "L",
+       "playItemId": 7124123,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478529,
+     "playCode": "FJQ",
+     "playId": 1237115,
+     "playItemList": [
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GA",
+       "playItemId": 7124155,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 5.3,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GB",
+       "playItemId": 7124156,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 3.6,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GC",
+       "playItemId": 7124157,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.6,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GD",
+       "playItemId": 7124158,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 5.4,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GE",
+       "playItemId": 7124159,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 9.3,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GF",
+       "playItemId": 7124160,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 18.0,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GG",
+       "playItemId": 7124161,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 0,
+       "playId": 1237115,
+       "playItemCode": "GH",
+       "playItemId": 7124162,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478529,
+     "playCode": "FBQC",
+     "playId": 1237116,
+     "playItemList": [
+      {
+       "odds": 2.2,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "WW",
+       "playItemId": 7124163,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 18.0,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "WD",
+       "playItemId": 7124164,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 55.0,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "WL",
+       "playItemId": 7124165,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 4.3,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "DW",
+       "playItemId": 7124166,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 6.5,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "DD",
+       "playItemId": 7124167,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 12.0,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "DL",
+       "playItemId": 7124168,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 25.0,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "LW",
+       "playItemId": 7124169,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 18.0,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "LD",
+       "playItemId": 7124170,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 9.25,
+       "oddsChange": 0,
+       "playId": 1237116,
+       "playItemCode": "LL",
+       "playItemId": 7124171,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    }
+   },
+   "single": 0,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235400
+   },
+   "status": 0,
+   "threadCount": 18
+  },
+  {
+   "bjStatus": 1,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "cornerKick": "",
+    "guestCornerKick": 0,
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 0,
+    "halfScore": "",
+    "highlight": 0,
+    "homeCornerKick": 0,
+    "homeRedCard": 0,
+    "homeScore": 0,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 0,
+    "matchInfoId": 5478519,
+    "matchStatus": 1,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "未",
+    "statusEnum": 8,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "哈茨",
+    "nanoTeamCode": 10040,
+    "sourceType": 1,
+    "teamCode": 100010040,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10040.png",
+    "teamId": 38241,
+    "teamName": "哈茨"
+   },
+   "homeTeam": {
+    "fullName": "本菲卡",
+    "nanoTeamCode": 10146,
+    "sourceType": 1,
+    "teamCode": 100010146,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10146.png",
+    "teamId": 38347,
+    "teamName": "本菲卡"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周四005",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 1795,
+    "leagueMatchCode": 100000047,
+    "leagueMatchColor": "#c49a47",
+    "leagueName": "欧罗巴"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104602535,
+   "matchInfoId": 5478519,
+   "matchStatus": 1,
+   "matchTime": 1786042800000,
+   "playMap": {
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478519,
+     "playCode": "FBF",
+     "playId": 1237123,
+     "playItemList": [
+      {
+       "odds": 9.4,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WA",
+       "playItemId": 7124229,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 6.5,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WB",
+       "playItemId": 7124230,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 9.5,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WC",
+       "playItemId": 7124231,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 6.8,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WD",
+       "playItemId": 7124232,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WE",
+       "playItemId": 7124233,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 28.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WF",
+       "playItemId": 7124234,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 8.5,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WG",
+       "playItemId": 7124235,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WH",
+       "playItemId": 7124236,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WI",
+       "playItemId": 7124237,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WJ",
+       "playItemId": 7124238,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 23.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WK",
+       "playItemId": 7124239,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WL",
+       "playItemId": 7124240,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 8.25,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "WM",
+       "playItemId": 7124241,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 31.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "DA",
+       "playItemId": 7124242,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "DB",
+       "playItemId": 7124243,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 30.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "DC",
+       "playItemId": 7124244,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "DD",
+       "playItemId": 7124245,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 550.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "DE",
+       "playItemId": 7124246,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LA",
+       "playItemId": 7124247,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LB",
+       "playItemId": 7124248,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 40.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LC",
+       "playItemId": 7124249,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 450.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LD",
+       "playItemId": 7124250,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LE",
+       "playItemId": 7124251,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LF",
+       "playItemId": 7124252,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 1000.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LG",
+       "playItemId": 7124253,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 700.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LH",
+       "playItemId": 7124254,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 550.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LI",
+       "playItemId": 7124255,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 1000.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LJ",
+       "playItemId": 7124256,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 1000.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LK",
+       "playItemId": 7124257,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 1000.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LL",
+       "playItemId": 7124258,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 450.0,
+       "oddsChange": 0,
+       "playId": 1237123,
+       "playItemCode": "LM",
+       "playItemId": 7124259,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-2",
+     "matchInfoId": 5478519,
+     "playCode": "HHDA",
+     "playId": 1237122,
+     "playItemList": [
+      {
+       "odds": 1.9,
+       "oddsChange": 2,
+       "playId": 1237122,
+       "playItemCode": "W",
+       "playItemId": 7124226,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 4.1,
+       "oddsChange": 0,
+       "playId": 1237122,
+       "playItemCode": "D",
+       "playItemId": 7124227,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 2.78,
+       "oddsChange": 1,
+       "playId": 1237122,
+       "playItemCode": "L",
+       "playItemId": 7124228,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478519,
+     "playCode": "FJQ",
+     "playId": 1237124,
+     "playItemList": [
+      {
+       "odds": 31.0,
+       "oddsChange": 0,
+       "playId": 1237124,
+       "playItemCode": "GA",
+       "playItemId": 7124260,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 8.7,
+       "oddsChange": 1,
+       "playId": 1237124,
+       "playItemCode": "GB",
+       "playItemId": 7124261,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 5.2,
+       "oddsChange": 1,
+       "playId": 1237124,
+       "playItemCode": "GC",
+       "playItemId": 7124262,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.7,
+       "oddsChange": 2,
+       "playId": 1237124,
+       "playItemCode": "GD",
+       "playItemId": 7124263,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 4.3,
+       "oddsChange": 0,
+       "playId": 1237124,
+       "playItemCode": "GE",
+       "playItemId": 7124264,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 6.0,
+       "oddsChange": 0,
+       "playId": 1237124,
+       "playItemCode": "GF",
+       "playItemId": 7124265,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237124,
+       "playItemCode": "GG",
+       "playItemId": 7124266,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 10.5,
+       "oddsChange": 0,
+       "playId": 1237124,
+       "playItemCode": "GH",
+       "playItemId": 7124267,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5478519,
+     "playCode": "FBQC",
+     "playId": 1237125,
+     "playItemList": [
+      {
+       "odds": 1.37,
+       "oddsChange": 2,
+       "playId": 1237125,
+       "playItemCode": "WW",
+       "playItemId": 7124268,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 34.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "WD",
+       "playItemId": 7124269,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 120.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "WL",
+       "playItemId": 7124270,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 4.25,
+       "oddsChange": 1,
+       "playId": 1237125,
+       "playItemCode": "DW",
+       "playItemId": 7124271,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 1,
+       "playId": 1237125,
+       "playItemCode": "DD",
+       "playItemId": 7124272,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 36.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "DL",
+       "playItemId": 7124273,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 25.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "LW",
+       "playItemId": 7124274,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 34.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "LD",
+       "playItemId": 7124275,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 32.0,
+       "oddsChange": 0,
+       "playId": 1237125,
+       "playItemCode": "LL",
+       "playItemId": 7124276,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    }
+   },
+   "single": 1,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 235400
+   },
+   "status": 0,
+   "threadCount": 13
+  },
+  {
+   "bjStatus": 0,
+   "footballLiveScore": {
+    "cardHighlight": 0,
+    "guestPosition": "巴西甲3",
+    "guestRedCard": 0,
+    "guestScore": 0,
+    "guestYellowCard": 0,
+    "highlight": 0,
+    "homePosition": "巴西甲13",
+    "homeRedCard": 0,
+    "homeScore": 0,
+    "homeYellowCard": 0,
+    "isAH": false,
+    "liveTime": -1,
+    "matchExplain": "",
+    "matchId": 4546344,
+    "matchInfoId": 5465458,
+    "matchStatus": 1,
+    "neutral": 0,
+    "scoreExplain": "",
+    "status": "未",
+    "statusEnum": 1,
+    "totalMin": 90
+   },
+   "guestTeam": {
+    "fullName": "巴拉纳竞技",
+    "nanoTeamCode": 10756,
+    "sourceType": 1,
+    "teamCode": 100010756,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10756.png",
+    "teamId": 38957,
+    "teamName": "巴竞技"
+   },
+   "homeTeam": {
+    "fullName": "维多利亚",
+    "nanoTeamCode": 10205,
+    "sourceType": 1,
+    "teamCode": 100010205,
+    "teamIcon": "https://relottery.ws.126.net/nano_team/snapshot/soccer/5_10205.png",
+    "teamId": 38406,
+    "teamName": "维多利亚"
+   },
+   "isFiveLeague": false,
+   "isMajorMatch": true,
+   "jcNum": "周四001",
+   "jinCaiStatus": 1,
+   "leagueMatch": {
+    "leagueId": 2192,
+    "leagueMatchCode": 100000450,
+    "leagueMatchColor": "#2a6438",
+    "leagueName": "巴西杯"
+   },
+   "lotteryCategoryId": 1,
+   "matchCode": 104546344,
+   "matchInfoId": 5465458,
+   "matchStatus": 1,
+   "matchTime": 1786057200000,
+   "playMap": {
+    "HDA": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5465458,
+     "playCode": "HDA",
+     "playId": 1237086,
+     "playItemList": [
+      {
+       "odds": 2.2,
+       "oddsChange": 1,
+       "playId": 1237086,
+       "playItemCode": "W",
+       "playItemId": 7123938,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.2,
+       "oddsChange": 0,
+       "playId": 1237086,
+       "playItemCode": "D",
+       "playItemId": 7123939,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 2.77,
+       "oddsChange": 2,
+       "playId": 1237086,
+       "playItemCode": "L",
+       "playItemId": 7123940,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 1,
+     "playName": "胜负",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FBF": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5465458,
+     "playCode": "FBF",
+     "playId": 1237088,
+     "playItemList": [
+      {
+       "odds": 7.2,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WA",
+       "playItemId": 7123944,
+       "playItemName": "1:0",
+       "weight": 1
+      },
+      {
+       "odds": 11.0,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WB",
+       "playItemId": 7123945,
+       "playItemName": "2:0",
+       "weight": 2
+      },
+      {
+       "odds": 8.5,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WC",
+       "playItemId": 7123946,
+       "playItemName": "2:1",
+       "weight": 3
+      },
+      {
+       "odds": 24.0,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WD",
+       "playItemId": 7123947,
+       "playItemName": "3:0",
+       "weight": 4
+      },
+      {
+       "odds": 20.0,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WE",
+       "playItemId": 7123948,
+       "playItemName": "3:1",
+       "weight": 5
+      },
+      {
+       "odds": 31.0,
+       "oddsChange": 1,
+       "playId": 1237088,
+       "playItemCode": "WF",
+       "playItemId": 7123949,
+       "playItemName": "3:2",
+       "weight": 6
+      },
+      {
+       "odds": 50.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WG",
+       "playItemId": 7123950,
+       "playItemName": "4:0",
+       "weight": 7
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WH",
+       "playItemId": 7123951,
+       "playItemName": "4:1",
+       "weight": 8
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WI",
+       "playItemId": 7123952,
+       "playItemName": "4:2",
+       "weight": 9
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WJ",
+       "playItemId": 7123953,
+       "playItemName": "5:0",
+       "weight": 10
+      },
+      {
+       "odds": 150.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WK",
+       "playItemId": 7123954,
+       "playItemName": "5:1",
+       "weight": 11
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WL",
+       "playItemId": 7123955,
+       "playItemName": "5:2",
+       "weight": 12
+      },
+      {
+       "odds": 90.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "WM",
+       "playItemId": 7123956,
+       "playItemName": "胜其他",
+       "weight": 13
+      },
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "DA",
+       "playItemId": 7123957,
+       "playItemName": "0:0",
+       "weight": 14
+      },
+      {
+       "odds": 6.3,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "DB",
+       "playItemId": 7123958,
+       "playItemName": "1:1",
+       "weight": 15
+      },
+      {
+       "odds": 15.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "DC",
+       "playItemId": 7123959,
+       "playItemName": "2:2",
+       "weight": 16
+      },
+      {
+       "odds": 60.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "DD",
+       "playItemId": 7123960,
+       "playItemName": "3:3",
+       "weight": 17
+      },
+      {
+       "odds": 300.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "DE",
+       "playItemId": 7123961,
+       "playItemName": "平其他",
+       "weight": 18
+      },
+      {
+       "odds": 8.5,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LA",
+       "playItemId": 7123962,
+       "playItemName": "0:1",
+       "weight": 19
+      },
+      {
+       "odds": 14.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LB",
+       "playItemId": 7123963,
+       "playItemName": "0:2",
+       "weight": 20
+      },
+      {
+       "odds": 9.75,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LC",
+       "playItemId": 7123964,
+       "playItemName": "1:2",
+       "weight": 21
+      },
+      {
+       "odds": 32.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LD",
+       "playItemId": 7123965,
+       "playItemName": "0:3",
+       "weight": 22
+      },
+      {
+       "odds": 26.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LE",
+       "playItemId": 7123966,
+       "playItemName": "1:3",
+       "weight": 23
+      },
+      {
+       "odds": 38.0,
+       "oddsChange": 0,
+       "playId": 1237088,
+       "playItemCode": "LF",
+       "playItemId": 7123967,
+       "playItemName": "2:3",
+       "weight": 24
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LG",
+       "playItemId": 7123968,
+       "playItemName": "0:4",
+       "weight": 25
+      },
+      {
+       "odds": 80.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LH",
+       "playItemId": 7123969,
+       "playItemName": "1:4",
+       "weight": 26
+      },
+      {
+       "odds": 100.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LI",
+       "playItemId": 7123970,
+       "playItemName": "2:4",
+       "weight": 27
+      },
+      {
+       "odds": 350.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LJ",
+       "playItemId": 7123971,
+       "playItemName": "0:5",
+       "weight": 28
+      },
+      {
+       "odds": 250.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LK",
+       "playItemId": 7123972,
+       "playItemName": "1:5",
+       "weight": 29
+      },
+      {
+       "odds": 350.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LL",
+       "playItemId": 7123973,
+       "playItemName": "2:5",
+       "weight": 30
+      },
+      {
+       "odds": 125.0,
+       "oddsChange": 2,
+       "playId": 1237088,
+       "playItemCode": "LM",
+       "playItemId": 7123974,
+       "playItemName": "负其他",
+       "weight": 31
+      }
+     ],
+     "playMetaId": 5,
+     "playName": "比分",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "HHDA": {
+     "bjStatus": 0,
+     "concede": "-1",
+     "matchInfoId": 5465458,
+     "playCode": "HHDA",
+     "playId": 1237087,
+     "playItemList": [
+      {
+       "odds": 5.3,
+       "oddsChange": 1,
+       "playId": 1237087,
+       "playItemCode": "W",
+       "playItemId": 7123941,
+       "playItemName": "主胜",
+       "weight": 1
+      },
+      {
+       "odds": 3.65,
+       "oddsChange": 1,
+       "playId": 1237087,
+       "playItemCode": "D",
+       "playItemId": 7123942,
+       "playItemName": "平",
+       "weight": 2
+      },
+      {
+       "odds": 1.5,
+       "oddsChange": 2,
+       "playId": 1237087,
+       "playItemCode": "L",
+       "playItemId": 7123943,
+       "playItemName": "客胜",
+       "weight": 3
+      }
+     ],
+     "playMetaId": 2,
+     "playName": "让球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 0
+    },
+    "FJQ": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5465458,
+     "playCode": "FJQ",
+     "playId": 1237089,
+     "playItemList": [
+      {
+       "odds": 10.0,
+       "oddsChange": 0,
+       "playId": 1237089,
+       "playItemCode": "GA",
+       "playItemId": 7123975,
+       "playItemName": "0",
+       "weight": 1
+      },
+      {
+       "odds": 4.0,
+       "oddsChange": 2,
+       "playId": 1237089,
+       "playItemCode": "GB",
+       "playItemId": 7123976,
+       "playItemName": "1",
+       "weight": 2
+      },
+      {
+       "odds": 3.2,
+       "oddsChange": 2,
+       "playId": 1237089,
+       "playItemCode": "GC",
+       "playItemId": 7123977,
+       "playItemName": "2",
+       "weight": 3
+      },
+      {
+       "odds": 3.8,
+       "oddsChange": 0,
+       "playId": 1237089,
+       "playItemCode": "GD",
+       "playItemId": 7123978,
+       "playItemName": "3",
+       "weight": 4
+      },
+      {
+       "odds": 6.7,
+       "oddsChange": 1,
+       "playId": 1237089,
+       "playItemCode": "GE",
+       "playItemId": 7123979,
+       "playItemName": "4",
+       "weight": 5
+      },
+      {
+       "odds": 13.5,
+       "oddsChange": 1,
+       "playId": 1237089,
+       "playItemCode": "GF",
+       "playItemId": 7123980,
+       "playItemName": "5",
+       "weight": 6
+      },
+      {
+       "odds": 30.0,
+       "oddsChange": 1,
+       "playId": 1237089,
+       "playItemCode": "GG",
+       "playItemId": 7123981,
+       "playItemName": "6",
+       "weight": 7
+      },
+      {
+       "odds": 45.0,
+       "oddsChange": 1,
+       "playId": 1237089,
+       "playItemCode": "GH",
+       "playItemId": 7123982,
+       "playItemName": "7+",
+       "weight": 8
+      }
+     ],
+     "playMetaId": 6,
+     "playName": "进球",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    },
+    "FBQC": {
+     "bjStatus": 0,
+     "concede": "0",
+     "matchInfoId": 5465458,
+     "playCode": "FBQC",
+     "playId": 1237090,
+     "playItemList": [
+      {
+       "odds": 3.7,
+       "oddsChange": 1,
+       "playId": 1237090,
+       "playItemCode": "WW",
+       "playItemId": 7123983,
+       "playItemName": "胜胜",
+       "weight": 1
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1237090,
+       "playItemCode": "WD",
+       "playItemId": 7123984,
+       "playItemName": "胜平",
+       "weight": 2
+      },
+      {
+       "odds": 38.0,
+       "oddsChange": 0,
+       "playId": 1237090,
+       "playItemCode": "WL",
+       "playItemId": 7123985,
+       "playItemName": "胜负",
+       "weight": 3
+      },
+      {
+       "odds": 5.3,
+       "oddsChange": 1,
+       "playId": 1237090,
+       "playItemCode": "DW",
+       "playItemId": 7123986,
+       "playItemName": "平胜",
+       "weight": 4
+      },
+      {
+       "odds": 4.75,
+       "oddsChange": 0,
+       "playId": 1237090,
+       "playItemCode": "DD",
+       "playItemId": 7123987,
+       "playItemName": "平平",
+       "weight": 5
+      },
+      {
+       "odds": 6.5,
+       "oddsChange": 2,
+       "playId": 1237090,
+       "playItemCode": "DL",
+       "playItemId": 7123988,
+       "playItemName": "平负",
+       "weight": 6
+      },
+      {
+       "odds": 34.0,
+       "oddsChange": 0,
+       "playId": 1237090,
+       "playItemCode": "LW",
+       "playItemId": 7123989,
+       "playItemName": "负胜",
+       "weight": 7
+      },
+      {
+       "odds": 16.0,
+       "oddsChange": 0,
+       "playId": 1237090,
+       "playItemCode": "LD",
+       "playItemId": 7123990,
+       "playItemName": "负平",
+       "weight": 8
+      },
+      {
+       "odds": 5.0,
+       "oddsChange": 2,
+       "playId": 1237090,
+       "playItemCode": "LL",
+       "playItemId": 7123991,
+       "playItemName": "负负",
+       "weight": 9
+      }
+     ],
+     "playMetaId": 7,
+     "playName": "半全场",
+     "resultItemId": 0,
+     "resultPlayItemId": 0,
+     "sellStatus": 1,
+     "single": 1
+    }
+   },
+   "single": 0,
+   "stageInfo": {
+    "groupNum": 0,
+    "roundNum": 0,
+    "stage": 234820
+   },
+   "status": 0,
+   "threadCount": 16
+  }
+ ]
+}

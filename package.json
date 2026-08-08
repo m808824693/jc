@@ -1,7 +1,7 @@
 {
   "name": "football-report",
-  "version": "1.0.0",
-  "description": "足球比赛报告生成：拉取竞彩比赛 + DC 模型预测",
+  "version": "1.1.0",
+  "description": "足球比赛报告：本仓 modules/source + modules/profiles",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -18,12 +18,18 @@
     "generate": "tsx scripts/pipeline.ts && node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "start": "node dist/index.js",
-    "test": "tsc -p tsconfig.json --noEmit"
+    "test:profiles": "tsx tests/smoke-profiles.ts",
+    "test:source": "tsx tests/smoke-source.ts",
+    "test": "pnpm test:profiles && pnpm test:source",
+    "train:league": "python modules/profiles/train/build_league_profiles.py",
+    "train:team": "python modules/profiles/train/build_team_profiles.py",
+    "gen:schema": "tsx modules/profiles/scheme/gen_llm_schema.ts",
+    "gen:schema:source": "tsx modules/source/scheme/gen_llm_schema.ts"
   },
   "keywords": [
     "football",
     "report",
-    "dixon-coles"
+    "odds"
   ],
   "author": "",
   "license": "ISC",
@@ -32,8 +38,7 @@
     "node": ">=18.17"
   },
   "dependencies": {
-    "football-model": "git+https://github.com/chinjiaqing/football-model.git",
-    "football-source": "git+https://github.com/chinjiaqing/football-source.git"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",

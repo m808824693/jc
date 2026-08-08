@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "window": {
+    "mode": "last_n_games",
+    "n_games": 50,
+    "comment": "按比赛日期倒序取该队最近 N 场完赛（有比分）"
+  },
+  "status": {
+    "min_games_ok": 15,
+    "min_games_thin": 1
+  },
+  "totals": {
+    "over_lines": [1.5, 2.5, 3.5, 4.5],
+    "comment": "over15=total>=2 … over45=total>=5"
+  },
+  "goal_buckets": [
+    { "key": "0-15", "min": 0, "max": 15 },
+    { "key": "16-30", "min": 16, "max": 30 },
+    { "key": "31-45", "min": 31, "max": 45 },
+    { "key": "46-60", "min": 46, "max": 60 },
+    { "key": "61-75", "min": 61, "max": 75 },
+    { "key": "76-90+", "min": 76, "max": 200 }
+  ],
+  "blowout_goal_diff": 3,
+  "top_scores_k": 5,
+  "top_scorers_k": 5,
+  "table_split": {
+    "enabled": true,
+    "min_gap": 1
+  },
+  "parse": {
+    "header": ["Header", "header"],
+    "penalty": ["Penalty", "penalty", "Penalty kick"],
+    "set_piece_assist": ["Corner", "corner", "Free-kick", "Free kick", "free-kick", "free kick"]
+  },
+  "back3_or_5_prefixes": ["3", "5"]
+}

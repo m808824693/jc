@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "football-model/league-profile",
+  "title": "LeagueProfile",
+  "description": "联赛实证画像（纯 DuckDB 赛果/事件统计）。不含 DC、赔率、tags。主键=联赛可读名（country + title(name)）。",
+  "type": "object",
+  "required": ["schema_version", "league", "meta"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string", "description": "画像 schema 版本，如 2.0.0" },
+    "league": {
+      "type": "object",
+      "description": "联赛身份（DuckDB competitions 字段）",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "description": "主键：联赛可读名，如 England Premier League" },
+        "country_name": { "type": ["string", "null"] },
+        "type": { "type": ["string", "null"], "description": "如 domestic_league" },
+        "confederation": { "type": ["string", "null"] }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "description": "生成窗口与样本",
+      "properties": {
+        "generated_at": { "type": "string" },
+        "window": {
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string" },
+            "days": { "type": "integer" },
+            "date_from": { "type": "string" },
+            "date_to": { "type": "string" },
+            "min_games": { "type": "integer" }
+          }
+        },
+        "n_games": { "type": "integer", "description": "窗口内完赛场次" },
+        "status": { "type": "string", "enum": ["ok", "thin", "empty"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "results": {
+      "type": "object",
+      "description": "1X2 与进失球结构（比率 0~1）",
+      "properties": {
+        "home_win": { "type": ["number", "null"] },
+        "draw": { "type": ["number", "null"] },
+        "away_win": { "type": ["number", "null"] },
+        "avg_home_goals": { "type": ["number", "null"] },
+        "avg_away_goals": { "type": ["number", "null"] },
+        "avg_total_goals": { "type": ["number", "null"] },
+        "avg_goal_diff_abs": { "type": ["number", "null"] },
+        "clean_sheet_home": { "type": ["number", "null"] },
+        "clean_sheet_away": { "type": ["number", "null"] },
+        "btts": { "type": ["number", "null"] },
+        "home_points_per_game": { "type": ["number", "null"] }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "description": "大小球与总进球分布",
+      "properties": {
+        "over05": { "type": ["number", "null"] },
+        "over15": { "type": ["number", "null"] },
+        "over25": { "type": ["number", "null"] },
+        "over35": { "type": ["number", "null"] },
+        "over45": { "type": ["number", "null"] },
+        "exact_total_share": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "null"] },
+          "description": "键 0..6 / 7+ 的场次占比"
+        }
+      }
+    },
+    "scorelines": {
+      "type": "object",
+      "description": "比分形态",
+      "properties": {
+        "top": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "score": { "type": "string", "description": "如 1-1（主-客）" },
+              "share": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "top_k": { "type": "integer" },
+        "entropy": { "type": ["number", "null"], "description": "比分分布熵，越高越散" },
+        "mode_score": { "type": ["string", "null"] },
+        "one_goal_games": { "type": ["number", "null"] },
+        "blowout_ge3": { "type": ["number", "null"] }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "description": "进球时段",
+      "properties": {
+        "goal_share_by_bucket": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "null"] },
+          "description": "键 0-15 … 76-90+"
+        },
+        "late_goal_share": { "type": ["number", "null"] },
+        "late_goal_match_rate": { "type": ["number", "null"], "description": "≥75′至少一球的场次占比" },
+        "first_half_goal_share": { "type": ["number", "null"] },
+        "n_goal_events": { "type": "integer" }
+      }
+    },
+    "discipline": {
+      "type": "object",
+      "properties": {
+        "yellow_per_game": { "type": ["number", "null"] },
+        "red_per_game": { "type": ["number", "null"] },
+        "foul_yellow_share": { "type": ["number", "null"] }
+      }
+    },
+    "venue": {
+      "type": "object",
+      "properties": {
+        "avg_attendance": { "type": ["number", "null"] },
+        "attendance_fill_rate": { "type": ["number", "null"] }
+      }
+    },
+    "tactics": {
+      "type": "object",
+      "properties": {
+        "formation_coverage": { "type": ["number", "null"] },
+        "top_formations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "formation": { "type": "string" },
+              "share": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "back3_or_5_share": { "type": ["number", "null"] }
+      }
+    },
+    "competitiveness": {
+      "type": "object",
+      "description": "竞争/冷门（赛果定义，非商业竞争力）",
+      "properties": {
+        "position_available_rate": { "type": ["number", "null"] },
+        "upset_rate": { "type": ["number", "null"], "description": "弱队（名次更差且 gap≥3）取胜占比" },
+        "avg_position_gap": { "type": ["number", "null"] },
+        "upset_definition": { "type": "string" }
+      }
+    }
+  }
+}

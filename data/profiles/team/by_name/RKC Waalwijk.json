@@ -1,0 +1,406 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "RKC Waalwijk",
+    "league": "Netherlands Eredivisie"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:18+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 50,
+      "date_from": "2024-03-09",
+      "date_to": "2026-01-15"
+    },
+    "n_games": 50,
+    "n_home": 26,
+    "n_away": 24,
+    "n_domestic_league": 44,
+    "status": "ok",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 0.96,
+      "table_position": 0.88
+    }
+  },
+  "results": {
+    "n": 50,
+    "wins": 12,
+    "draws": 12,
+    "losses": 26,
+    "win_rate": 0.24,
+    "draw_rate": 0.24,
+    "loss_rate": 0.52,
+    "points": 48,
+    "ppg": 0.96,
+    "goals_for": 83,
+    "goals_against": 98,
+    "avg_gf": 1.66,
+    "avg_ga": 1.96,
+    "avg_gd": -0.3,
+    "clean_sheets": 7,
+    "clean_sheet_rate": 0.14,
+    "failed_to_score": 12,
+    "failed_to_score_rate": 0.24,
+    "btts": 33,
+    "btts_rate": 0.66,
+    "vs_stronger": {
+      "n": 41,
+      "wins": 6,
+      "draws": 12,
+      "losses": 23,
+      "ppg": 0.7317,
+      "goals_for": 53,
+      "goals_against": 84,
+      "avg_gf": 1.2927,
+      "avg_ga": 2.0488,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.1463,
+      "btts": 25,
+      "btts_rate": 0.6098,
+      "avg_total_goals": 3.3415,
+      "over_rate": {
+        "over15": 0.9512,
+        "over25": 0.6341,
+        "over35": 0.4146,
+        "over45": 0.2439
+      }
+    },
+    "vs_weaker": {
+      "n": 3,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 2.0,
+      "goals_for": 9,
+      "goals_against": 5,
+      "avg_gf": 3.0,
+      "avg_ga": 1.6667,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 3,
+      "btts_rate": 1.0,
+      "avg_total_goals": 4.6667,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 1.0,
+        "over45": 0.6667
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 83,
+    "goals_per_game": 1.66,
+    "by_bucket": {
+      "0-15": {
+        "n": 12,
+        "share": 0.1446
+      },
+      "16-30": {
+        "n": 10,
+        "share": 0.1205
+      },
+      "31-45": {
+        "n": 11,
+        "share": 0.1325
+      },
+      "46-60": {
+        "n": 12,
+        "share": 0.1446
+      },
+      "61-75": {
+        "n": 16,
+        "share": 0.1928
+      },
+      "76-90+": {
+        "n": 22,
+        "share": 0.2651
+      }
+    },
+    "first_half_n": 33,
+    "first_half_share": 0.3976,
+    "late_n": 22,
+    "late_share": 0.2651,
+    "header_n": 15,
+    "header_share": 0.1807,
+    "penalty_n": 3,
+    "penalty_share": 0.0361,
+    "set_piece_n": 6,
+    "set_piece_share": 0.0723,
+    "top_scorers": [
+      {
+        "player_id": 232015,
+        "name": "Oskar Zawada",
+        "goals": 11,
+        "share": 0.1325
+      },
+      {
+        "player_id": 465326,
+        "name": "Richonell Margaret",
+        "goals": 10,
+        "share": 0.1205
+      },
+      {
+        "player_id": 566911,
+        "name": "Yassin Oukili",
+        "goals": 7,
+        "share": 0.0843
+      },
+      {
+        "player_id": 604813,
+        "name": "David Min",
+        "goals": 7,
+        "share": 0.0843
+      },
+      {
+        "player_id": 376675,
+        "name": "Richard van der Venne",
+        "goals": 5,
+        "share": 0.0602
+      }
+    ],
+    "goals_top1_share": 0.1325
+  },
+  "defense": {
+    "n_conceded_events": 98,
+    "conceded_per_game": 1.96,
+    "by_bucket": {
+      "0-15": {
+        "n": 14,
+        "share": 0.1429
+      },
+      "16-30": {
+        "n": 16,
+        "share": 0.1633
+      },
+      "31-45": {
+        "n": 14,
+        "share": 0.1429
+      },
+      "46-60": {
+        "n": 18,
+        "share": 0.1837
+      },
+      "61-75": {
+        "n": 13,
+        "share": 0.1327
+      },
+      "76-90+": {
+        "n": 23,
+        "share": 0.2347
+      }
+    },
+    "late_n": 23,
+    "late_share": 0.2347,
+    "header_n": 20,
+    "header_share": 0.2041,
+    "penalty_n": 11,
+    "penalty_share": 0.1122
+  },
+  "match_shape": {
+    "avg_total_goals": 3.62,
+    "exact_total": {
+      "0": 2,
+      "1": 0,
+      "2": 13,
+      "3": 10,
+      "4": 10,
+      "5": 11,
+      "6": 1,
+      "7+": 3
+    },
+    "exact_total_rate": {
+      "0": 0.04,
+      "1": 0.0,
+      "2": 0.26,
+      "3": 0.2,
+      "4": 0.2,
+      "5": 0.22,
+      "6": 0.02,
+      "7+": 0.06
+    },
+    "over_rate": {
+      "over15": 0.96,
+      "over25": 0.7,
+      "over35": 0.5,
+      "over45": 0.3
+    },
+    "top_scores": [
+      {
+        "score": "1-2",
+        "n": 6,
+        "rate": 0.12
+      },
+      {
+        "score": "1-1",
+        "n": 6,
+        "rate": 0.12
+      },
+      {
+        "score": "0-2",
+        "n": 5,
+        "rate": 0.1
+      },
+      {
+        "score": "2-3",
+        "n": 5,
+        "rate": 0.1
+      },
+      {
+        "score": "2-2",
+        "n": 4,
+        "rate": 0.08
+      }
+    ],
+    "one_goal_games_n": 12,
+    "one_goal_games_rate": 0.24,
+    "blowout_win_n": 5,
+    "blowout_win_rate": 0.1,
+    "blowout_loss_n": 8,
+    "blowout_loss_rate": 0.16
+  },
+  "tactics": {
+    "formation_n": 50,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "4-3-3 Defending": 26,
+      "4-1-4-1": 1,
+      "4-4-2": 1,
+      "3-5-2": 2,
+      "5-3-2": 1,
+      "4-3-3 Attacking": 7,
+      "3-1-4-2": 2,
+      "3-4-1-2": 3,
+      "4-3-1-2": 5,
+      "4-2-3-1": 1,
+      "4-4-1-1": 1
+    },
+    "formation_rate": {
+      "4-3-3 Defending": 0.52,
+      "4-1-4-1": 0.02,
+      "4-4-2": 0.02,
+      "3-5-2": 0.04,
+      "5-3-2": 0.02,
+      "4-3-3 Attacking": 0.14,
+      "3-1-4-2": 0.04,
+      "3-4-1-2": 0.06,
+      "4-3-1-2": 0.1,
+      "4-2-3-1": 0.02,
+      "4-4-1-1": 0.02
+    },
+    "back3_or_5_n": 8,
+    "back3_or_5_rate": 0.16,
+    "formation_home_counts": {
+      "4-4-2": 1,
+      "4-3-3 Defending": 13,
+      "3-5-2": 1,
+      "4-3-3 Attacking": 5,
+      "3-1-4-2": 1,
+      "3-4-1-2": 2,
+      "4-3-1-2": 2,
+      "4-2-3-1": 1
+    },
+    "formation_home_rate": {
+      "4-4-2": 0.0385,
+      "4-3-3 Defending": 0.5,
+      "3-5-2": 0.0385,
+      "4-3-3 Attacking": 0.1923,
+      "3-1-4-2": 0.0385,
+      "3-4-1-2": 0.0769,
+      "4-3-1-2": 0.0769,
+      "4-2-3-1": 0.0385
+    },
+    "formation_away_counts": {
+      "4-3-3 Defending": 13,
+      "4-1-4-1": 1,
+      "3-5-2": 1,
+      "5-3-2": 1,
+      "4-3-3 Attacking": 2,
+      "3-1-4-2": 1,
+      "3-4-1-2": 1,
+      "4-3-1-2": 3,
+      "4-4-1-1": 1
+    },
+    "formation_away_rate": {
+      "4-3-3 Defending": 0.5417,
+      "4-1-4-1": 0.0417,
+      "3-5-2": 0.0417,
+      "5-3-2": 0.0417,
+      "4-3-3 Attacking": 0.0833,
+      "3-1-4-2": 0.0417,
+      "3-4-1-2": 0.0417,
+      "4-3-1-2": 0.125,
+      "4-4-1-1": 0.0417
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 26,
+      "wins": 9,
+      "draws": 7,
+      "losses": 10,
+      "ppg": 1.3077,
+      "goals_for": 43,
+      "goals_against": 42,
+      "avg_gf": 1.6538,
+      "avg_ga": 1.6154,
+      "clean_sheets": 5,
+      "clean_sheet_rate": 0.1923,
+      "btts": 16,
+      "btts_rate": 0.6154,
+      "avg_total_goals": 3.2692,
+      "over_rate": {
+        "over15": 0.9231,
+        "over25": 0.6923,
+        "over35": 0.4231,
+        "over45": 0.1923
+      }
+    },
+    "away": {
+      "n": 24,
+      "wins": 3,
+      "draws": 5,
+      "losses": 16,
+      "ppg": 0.5833,
+      "goals_for": 40,
+      "goals_against": 56,
+      "avg_gf": 1.6667,
+      "avg_ga": 2.3333,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.0833,
+      "btts": 17,
+      "btts_rate": 0.7083,
+      "avg_total_goals": 4.0,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 0.7083,
+        "over35": 0.5833,
+        "over45": 0.4167
+      }
+    },
+    "domestic_league": {
+      "n": 44,
+      "wins": 8,
+      "draws": 12,
+      "losses": 24,
+      "ppg": 0.8182,
+      "goals_for": 62,
+      "goals_against": 89,
+      "avg_gf": 1.4091,
+      "avg_ga": 2.0227,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.1364,
+      "btts": 28,
+      "btts_rate": 0.6364,
+      "avg_total_goals": 3.4318,
+      "over_rate": {
+        "over15": 0.9545,
+        "over25": 0.6591,
+        "over35": 0.4545,
+        "over45": 0.2727
+      }
+    }
+  }
+}

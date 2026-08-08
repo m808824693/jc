@@ -1,0 +1,406 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Malmö Fotbollförening",
+    "league": "Sweden Allsvenskan"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:33+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 50,
+      "date_from": "2025-05-11",
+      "date_to": "2026-07-04"
+    },
+    "n_games": 50,
+    "n_home": 24,
+    "n_away": 26,
+    "n_domestic_league": 34,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.84,
+      "events_goals": 0.92,
+      "table_position": 0.68
+    }
+  },
+  "results": {
+    "n": 50,
+    "wins": 21,
+    "draws": 11,
+    "losses": 18,
+    "win_rate": 0.42,
+    "draw_rate": 0.22,
+    "loss_rate": 0.36,
+    "points": 74,
+    "ppg": 1.48,
+    "goals_for": 80,
+    "goals_against": 70,
+    "avg_gf": 1.6,
+    "avg_ga": 1.4,
+    "avg_gd": 0.2,
+    "clean_sheets": 15,
+    "clean_sheet_rate": 0.3,
+    "failed_to_score": 11,
+    "failed_to_score_rate": 0.22,
+    "btts": 28,
+    "btts_rate": 0.56,
+    "vs_stronger": {
+      "n": 8,
+      "wins": 1,
+      "draws": 1,
+      "losses": 6,
+      "ppg": 0.5,
+      "goals_for": 12,
+      "goals_against": 21,
+      "avg_gf": 1.5,
+      "avg_ga": 2.625,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 8,
+      "btts_rate": 1.0,
+      "avg_total_goals": 4.125,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 0.875,
+        "over35": 0.75,
+        "over45": 0.5
+      }
+    },
+    "vs_weaker": {
+      "n": 26,
+      "wins": 14,
+      "draws": 8,
+      "losses": 4,
+      "ppg": 1.9231,
+      "goals_for": 48,
+      "goals_against": 26,
+      "avg_gf": 1.8462,
+      "avg_ga": 1.0,
+      "clean_sheets": 11,
+      "clean_sheet_rate": 0.4231,
+      "btts": 13,
+      "btts_rate": 0.5,
+      "avg_total_goals": 2.8462,
+      "over_rate": {
+        "over15": 0.6923,
+        "over25": 0.5,
+        "over35": 0.4231,
+        "over45": 0.2308
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 80,
+    "goals_per_game": 1.6,
+    "by_bucket": {
+      "0-15": {
+        "n": 13,
+        "share": 0.1625
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.1
+      },
+      "31-45": {
+        "n": 19,
+        "share": 0.2375
+      },
+      "46-60": {
+        "n": 14,
+        "share": 0.175
+      },
+      "61-75": {
+        "n": 14,
+        "share": 0.175
+      },
+      "76-90+": {
+        "n": 12,
+        "share": 0.15
+      }
+    },
+    "first_half_n": 40,
+    "first_half_share": 0.5,
+    "late_n": 12,
+    "late_share": 0.15,
+    "header_n": 11,
+    "header_share": 0.1375,
+    "penalty_n": 4,
+    "penalty_share": 0.05,
+    "set_piece_n": 5,
+    "set_piece_share": 0.0625,
+    "top_scorers": [
+      {
+        "player_id": 349300,
+        "name": "Sead Haksabanovic",
+        "goals": 11,
+        "share": 0.1375
+      },
+      {
+        "player_id": 418559,
+        "name": "Erik Botheim",
+        "goals": 8,
+        "share": 0.1
+      },
+      {
+        "player_id": 731771,
+        "name": "Taha Ali",
+        "goals": 7,
+        "share": 0.0875
+      },
+      {
+        "player_id": 927094,
+        "name": "Daníel Gudjohnsen",
+        "goals": 6,
+        "share": 0.075
+      },
+      {
+        "player_id": 125314,
+        "name": "Pontus Jansson",
+        "goals": 5,
+        "share": 0.0625
+      }
+    ],
+    "goals_top1_share": 0.1375
+  },
+  "defense": {
+    "n_conceded_events": 70,
+    "conceded_per_game": 1.4,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.1143
+      },
+      "16-30": {
+        "n": 11,
+        "share": 0.1571
+      },
+      "31-45": {
+        "n": 16,
+        "share": 0.2286
+      },
+      "46-60": {
+        "n": 12,
+        "share": 0.1714
+      },
+      "61-75": {
+        "n": 9,
+        "share": 0.1286
+      },
+      "76-90+": {
+        "n": 14,
+        "share": 0.2
+      }
+    },
+    "late_n": 14,
+    "late_share": 0.2,
+    "header_n": 11,
+    "header_share": 0.1571,
+    "penalty_n": 6,
+    "penalty_share": 0.0857
+  },
+  "match_shape": {
+    "avg_total_goals": 3.0,
+    "exact_total": {
+      "0": 4,
+      "1": 8,
+      "2": 8,
+      "3": 9,
+      "4": 9,
+      "5": 10,
+      "6": 1,
+      "7+": 1
+    },
+    "exact_total_rate": {
+      "0": 0.08,
+      "1": 0.16,
+      "2": 0.16,
+      "3": 0.18,
+      "4": 0.18,
+      "5": 0.2,
+      "6": 0.02,
+      "7+": 0.02
+    },
+    "over_rate": {
+      "over15": 0.76,
+      "over25": 0.6,
+      "over35": 0.42,
+      "over45": 0.24
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 5,
+        "rate": 0.1
+      },
+      {
+        "score": "1-0",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "2-3",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "3-1",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "0-1",
+        "n": 4,
+        "rate": 0.08
+      }
+    ],
+    "one_goal_games_n": 18,
+    "one_goal_games_rate": 0.36,
+    "blowout_win_n": 7,
+    "blowout_win_rate": 0.14,
+    "blowout_loss_n": 5,
+    "blowout_loss_rate": 0.1
+  },
+  "tactics": {
+    "formation_n": 42,
+    "formation_coverage": 0.84,
+    "formation_counts": {
+      "4-4-2": 22,
+      "4-1-4-1": 1,
+      "4-2-3-1": 3,
+      "4-3-3 Attacking": 4,
+      "3-4-2-1": 2,
+      "3-4-1-2": 1,
+      "3-4-3": 3,
+      "5-4-1": 1,
+      "3-5-2 flat": 1,
+      "4-3-1-2": 1,
+      "4-5-1 flat": 3
+    },
+    "formation_rate": {
+      "4-4-2": 0.5238,
+      "4-1-4-1": 0.0238,
+      "4-2-3-1": 0.0714,
+      "4-3-3 Attacking": 0.0952,
+      "3-4-2-1": 0.0476,
+      "3-4-1-2": 0.0238,
+      "3-4-3": 0.0714,
+      "5-4-1": 0.0238,
+      "3-5-2 flat": 0.0238,
+      "4-3-1-2": 0.0238,
+      "4-5-1 flat": 0.0714
+    },
+    "back3_or_5_n": 8,
+    "back3_or_5_rate": 0.1905,
+    "formation_home_counts": {
+      "4-4-2": 10,
+      "4-2-3-1": 2,
+      "4-3-3 Attacking": 3,
+      "3-4-2-1": 1,
+      "3-4-3": 1,
+      "5-4-1": 1,
+      "4-3-1-2": 1,
+      "4-5-1 flat": 1
+    },
+    "formation_home_rate": {
+      "4-4-2": 0.5,
+      "4-2-3-1": 0.1,
+      "4-3-3 Attacking": 0.15,
+      "3-4-2-1": 0.05,
+      "3-4-3": 0.05,
+      "5-4-1": 0.05,
+      "4-3-1-2": 0.05,
+      "4-5-1 flat": 0.05
+    },
+    "formation_away_counts": {
+      "4-4-2": 12,
+      "4-1-4-1": 1,
+      "4-3-3 Attacking": 1,
+      "3-4-2-1": 1,
+      "4-2-3-1": 1,
+      "3-4-1-2": 1,
+      "3-4-3": 2,
+      "3-5-2 flat": 1,
+      "4-5-1 flat": 2
+    },
+    "formation_away_rate": {
+      "4-4-2": 0.5455,
+      "4-1-4-1": 0.0455,
+      "4-3-3 Attacking": 0.0455,
+      "3-4-2-1": 0.0455,
+      "4-2-3-1": 0.0455,
+      "3-4-1-2": 0.0455,
+      "3-4-3": 0.0909,
+      "3-5-2 flat": 0.0455,
+      "4-5-1 flat": 0.0909
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 24,
+      "wins": 10,
+      "draws": 5,
+      "losses": 9,
+      "ppg": 1.4583,
+      "goals_for": 40,
+      "goals_against": 30,
+      "avg_gf": 1.6667,
+      "avg_ga": 1.25,
+      "clean_sheets": 7,
+      "clean_sheet_rate": 0.2917,
+      "btts": 14,
+      "btts_rate": 0.5833,
+      "avg_total_goals": 2.9167,
+      "over_rate": {
+        "over15": 0.7083,
+        "over25": 0.625,
+        "over35": 0.4167,
+        "over45": 0.2083
+      }
+    },
+    "away": {
+      "n": 26,
+      "wins": 11,
+      "draws": 6,
+      "losses": 9,
+      "ppg": 1.5,
+      "goals_for": 40,
+      "goals_against": 40,
+      "avg_gf": 1.5385,
+      "avg_ga": 1.5385,
+      "clean_sheets": 8,
+      "clean_sheet_rate": 0.3077,
+      "btts": 14,
+      "btts_rate": 0.5385,
+      "avg_total_goals": 3.0769,
+      "over_rate": {
+        "over15": 0.8077,
+        "over25": 0.5769,
+        "over35": 0.4231,
+        "over45": 0.2692
+      }
+    },
+    "domestic_league": {
+      "n": 34,
+      "wins": 15,
+      "draws": 9,
+      "losses": 10,
+      "ppg": 1.5882,
+      "goals_for": 60,
+      "goals_against": 47,
+      "avg_gf": 1.7647,
+      "avg_ga": 1.3824,
+      "clean_sheets": 11,
+      "clean_sheet_rate": 0.3235,
+      "btts": 21,
+      "btts_rate": 0.6176,
+      "avg_total_goals": 3.1471,
+      "over_rate": {
+        "over15": 0.7647,
+        "over25": 0.5882,
+        "over35": 0.5,
+        "over45": 0.2941
+      }
+    }
+  }
+}

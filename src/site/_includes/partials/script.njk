@@ -1,5 +1,5 @@
 {% if m.script %}
-<!-- 爆冷分析：大热方向与冷门途径推演（数据来自 _script.json，AI 推演，不构成胜负判断） -->
+<!-- 爆冷分析：市场（赔率看好方）与冷方途径推演（数据来自 _script.json，AI 推演，不构成胜负判断） -->
 <section id="script" class="rise-in rise-in-3 mt-8">
   <div class="panel rounded-3xl p-8">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -10,7 +10,7 @@
 
     <!-- 冷热定位 -->
     <div class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4">
-      <span class="text-xs font-bold tracking-wider text-slate-400">大热</span>
+      <span class="text-xs font-bold tracking-wider text-slate-400">市场</span>
       <span class="rounded-full px-3 py-1 text-xs font-bold {{ m.script.favCls }}">{{ m.script.favorite }}<span class="ml-1 opacity-70">{{ m.script.favSide }}</span></span>
       <span class="text-slate-300">vs</span>
       <span class="text-xs font-bold tracking-wider text-slate-400">冷方</span>

@@ -1,0 +1,386 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Football Club Cincinnati",
+    "league": "United States Major League Soccer"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:46+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 49,
+      "date_from": "2025-02-23",
+      "date_to": "2026-05-24"
+    },
+    "n_games": 49,
+    "n_home": 24,
+    "n_away": 25,
+    "n_domestic_league": 49,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.7959,
+      "events_goals": 0.9796,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 49,
+    "wins": 25,
+    "draws": 10,
+    "losses": 14,
+    "win_rate": 0.5102,
+    "draw_rate": 0.2041,
+    "loss_rate": 0.2857,
+    "points": 85,
+    "ppg": 1.7347,
+    "goals_for": 88,
+    "goals_against": 77,
+    "avg_gf": 1.7959,
+    "avg_ga": 1.5714,
+    "avg_gd": 0.2245,
+    "clean_sheets": 13,
+    "clean_sheet_rate": 0.2653,
+    "failed_to_score": 8,
+    "failed_to_score_rate": 0.1633,
+    "btts": 29,
+    "btts_rate": 0.5918,
+    "vs_stronger": {
+      "n": 11,
+      "wins": 2,
+      "draws": 3,
+      "losses": 6,
+      "ppg": 0.8182,
+      "goals_for": 20,
+      "goals_against": 33,
+      "avg_gf": 1.8182,
+      "avg_ga": 3.0,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 9,
+      "btts_rate": 0.8182,
+      "avg_total_goals": 4.8182,
+      "over_rate": {
+        "over15": 0.9091,
+        "over25": 0.7273,
+        "over35": 0.6364,
+        "over45": 0.6364
+      }
+    },
+    "vs_weaker": {
+      "n": 38,
+      "wins": 23,
+      "draws": 7,
+      "losses": 8,
+      "ppg": 2.0,
+      "goals_for": 68,
+      "goals_against": 44,
+      "avg_gf": 1.7895,
+      "avg_ga": 1.1579,
+      "clean_sheets": 13,
+      "clean_sheet_rate": 0.3421,
+      "btts": 20,
+      "btts_rate": 0.5263,
+      "avg_total_goals": 2.9474,
+      "over_rate": {
+        "over15": 0.6579,
+        "over25": 0.5263,
+        "over35": 0.3158,
+        "over45": 0.2368
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 88,
+    "goals_per_game": 1.7959,
+    "by_bucket": {
+      "0-15": {
+        "n": 10,
+        "share": 0.1136
+      },
+      "16-30": {
+        "n": 11,
+        "share": 0.125
+      },
+      "31-45": {
+        "n": 19,
+        "share": 0.2159
+      },
+      "46-60": {
+        "n": 10,
+        "share": 0.1136
+      },
+      "61-75": {
+        "n": 15,
+        "share": 0.1705
+      },
+      "76-90+": {
+        "n": 23,
+        "share": 0.2614
+      }
+    },
+    "first_half_n": 40,
+    "first_half_share": 0.4545,
+    "late_n": 23,
+    "late_share": 0.2614,
+    "header_n": 6,
+    "header_share": 0.0682,
+    "penalty_n": 8,
+    "penalty_share": 0.0909,
+    "set_piece_n": 10,
+    "set_piece_share": 0.1136,
+    "top_scorers": [
+      {
+        "player_id": 323874,
+        "name": "Evander",
+        "goals": 27,
+        "share": 0.3068
+      },
+      {
+        "player_id": 482072,
+        "name": "Kévin Denkey",
+        "goals": 24,
+        "share": 0.2727
+      },
+      {
+        "player_id": 999302,
+        "name": "Gerardo Valenzuela",
+        "goals": 6,
+        "share": 0.0682
+      },
+      {
+        "player_id": 509916,
+        "name": "Tom Barlow",
+        "goals": 5,
+        "share": 0.0568
+      },
+      {
+        "player_id": 563033,
+        "name": "Pavel Bucha",
+        "goals": 5,
+        "share": 0.0568
+      }
+    ],
+    "goals_top1_share": 0.3068
+  },
+  "defense": {
+    "n_conceded_events": 77,
+    "conceded_per_game": 1.5714,
+    "by_bucket": {
+      "0-15": {
+        "n": 6,
+        "share": 0.0779
+      },
+      "16-30": {
+        "n": 10,
+        "share": 0.1299
+      },
+      "31-45": {
+        "n": 12,
+        "share": 0.1558
+      },
+      "46-60": {
+        "n": 19,
+        "share": 0.2468
+      },
+      "61-75": {
+        "n": 7,
+        "share": 0.0909
+      },
+      "76-90+": {
+        "n": 23,
+        "share": 0.2987
+      }
+    },
+    "late_n": 23,
+    "late_share": 0.2987,
+    "header_n": 15,
+    "header_share": 0.1948,
+    "penalty_n": 7,
+    "penalty_share": 0.0909
+  },
+  "match_shape": {
+    "avg_total_goals": 3.3673,
+    "exact_total": {
+      "0": 1,
+      "1": 13,
+      "2": 7,
+      "3": 9,
+      "4": 3,
+      "5": 5,
+      "6": 6,
+      "7+": 5
+    },
+    "exact_total_rate": {
+      "0": 0.0204,
+      "1": 0.2653,
+      "2": 0.1429,
+      "3": 0.1837,
+      "4": 0.0612,
+      "5": 0.102,
+      "6": 0.1224,
+      "7+": 0.102
+    },
+    "over_rate": {
+      "over15": 0.7143,
+      "over25": 0.5714,
+      "over35": 0.3878,
+      "over45": 0.3265
+    },
+    "top_scores": [
+      {
+        "score": "1-0",
+        "n": 7,
+        "rate": 0.1429
+      },
+      {
+        "score": "0-1",
+        "n": 6,
+        "rate": 0.1224
+      },
+      {
+        "score": "2-1",
+        "n": 6,
+        "rate": 0.1224
+      },
+      {
+        "score": "3-2",
+        "n": 4,
+        "rate": 0.0816
+      },
+      {
+        "score": "3-3",
+        "n": 3,
+        "rate": 0.0612
+      }
+    ],
+    "one_goal_games_n": 25,
+    "one_goal_games_rate": 0.5102,
+    "blowout_win_n": 3,
+    "blowout_win_rate": 0.0612,
+    "blowout_loss_n": 2,
+    "blowout_loss_rate": 0.0408
+  },
+  "tactics": {
+    "formation_n": 39,
+    "formation_coverage": 0.7959,
+    "formation_counts": {
+      "3-5-2": 14,
+      "3-4-1-2": 13,
+      "4-3-3 Defending": 3,
+      "3-5-2 flat": 1,
+      "3-4-2-1": 5,
+      "5-3-2": 2,
+      "3-4-3": 1
+    },
+    "formation_rate": {
+      "3-5-2": 0.359,
+      "3-4-1-2": 0.3333,
+      "4-3-3 Defending": 0.0769,
+      "3-5-2 flat": 0.0256,
+      "3-4-2-1": 0.1282,
+      "5-3-2": 0.0513,
+      "3-4-3": 0.0256
+    },
+    "back3_or_5_n": 36,
+    "back3_or_5_rate": 0.9231,
+    "formation_home_counts": {
+      "3-5-2": 8,
+      "3-4-1-2": 7,
+      "3-4-2-1": 3,
+      "5-3-2": 2,
+      "3-4-3": 1,
+      "4-3-3 Defending": 1
+    },
+    "formation_home_rate": {
+      "3-5-2": 0.3636,
+      "3-4-1-2": 0.3182,
+      "3-4-2-1": 0.1364,
+      "5-3-2": 0.0909,
+      "3-4-3": 0.0455,
+      "4-3-3 Defending": 0.0455
+    },
+    "formation_away_counts": {
+      "3-5-2": 6,
+      "3-4-1-2": 6,
+      "4-3-3 Defending": 2,
+      "3-5-2 flat": 1,
+      "3-4-2-1": 2
+    },
+    "formation_away_rate": {
+      "3-5-2": 0.3529,
+      "3-4-1-2": 0.3529,
+      "4-3-3 Defending": 0.1176,
+      "3-5-2 flat": 0.0588,
+      "3-4-2-1": 0.1176
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 24,
+      "wins": 13,
+      "draws": 4,
+      "losses": 7,
+      "ppg": 1.7917,
+      "goals_for": 47,
+      "goals_against": 33,
+      "avg_gf": 1.9583,
+      "avg_ga": 1.375,
+      "clean_sheets": 7,
+      "clean_sheet_rate": 0.2917,
+      "btts": 13,
+      "btts_rate": 0.5417,
+      "avg_total_goals": 3.3333,
+      "over_rate": {
+        "over15": 0.75,
+        "over25": 0.5833,
+        "over35": 0.2917,
+        "over45": 0.25
+      }
+    },
+    "away": {
+      "n": 25,
+      "wins": 12,
+      "draws": 6,
+      "losses": 7,
+      "ppg": 1.68,
+      "goals_for": 41,
+      "goals_against": 44,
+      "avg_gf": 1.64,
+      "avg_ga": 1.76,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.24,
+      "btts": 16,
+      "btts_rate": 0.64,
+      "avg_total_goals": 3.4,
+      "over_rate": {
+        "over15": 0.68,
+        "over25": 0.56,
+        "over35": 0.48,
+        "over45": 0.4
+      }
+    },
+    "domestic_league": {
+      "n": 49,
+      "wins": 25,
+      "draws": 10,
+      "losses": 14,
+      "ppg": 1.7347,
+      "goals_for": 88,
+      "goals_against": 77,
+      "avg_gf": 1.7959,
+      "avg_ga": 1.5714,
+      "clean_sheets": 13,
+      "clean_sheet_rate": 0.2653,
+      "btts": 29,
+      "btts_rate": 0.5918,
+      "avg_total_goals": 3.3673,
+      "over_rate": {
+        "over15": 0.7143,
+        "over25": 0.5714,
+        "over35": 0.3878,
+        "over45": 0.3265
+      }
+    }
+  }
+}

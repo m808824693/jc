@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Russia Premier Liga",
+    "country_name": "Russia",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 480,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4417,
+    "draw": 0.275,
+    "away_win": 0.2833,
+    "avg_home_goals": 1.4833,
+    "avg_away_goals": 1.1354,
+    "avg_total_goals": 2.6187,
+    "avg_goal_diff_abs": 1.3062,
+    "clean_sheet_home": 0.3312,
+    "clean_sheet_away": 0.225,
+    "btts": 0.5167,
+    "home_points_per_game": 1.6
+  },
+  "totals": {
+    "over05": 0.9271,
+    "over15": 0.75,
+    "over25": 0.4792,
+    "over35": 0.2708,
+    "over45": 0.125,
+    "exact_total_share": {
+      "0": 0.0729,
+      "1": 0.1771,
+      "2": 0.2708,
+      "3": 0.2083,
+      "4": 0.1458,
+      "5": 0.075,
+      "6": 0.0354,
+      "7+": 0.0146
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1479
+      },
+      {
+        "score": "1-0",
+        "share": 0.1062
+      },
+      {
+        "score": "2-1",
+        "share": 0.0875
+      },
+      {
+        "score": "2-0",
+        "share": 0.0792
+      },
+      {
+        "score": "0-0",
+        "share": 0.0729
+      },
+      {
+        "score": "0-1",
+        "share": 0.0708
+      },
+      {
+        "score": "1-2",
+        "share": 0.0583
+      },
+      {
+        "score": "2-2",
+        "share": 0.0479
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.8985,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3708,
+    "blowout_ge3": 0.1479
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1241,
+      "16-30": 0.1472,
+      "31-45": 0.1814,
+      "46-60": 0.1527,
+      "61-75": 0.1655,
+      "76-90+": 0.2291
+    },
+    "late_goal_share": 0.2291,
+    "late_goal_match_rate": 0.4917,
+    "first_half_goal_share": 0.4527,
+    "n_goal_events": 1257
+  },
+  "discipline": {
+    "yellow_per_game": 4.2146,
+    "red_per_game": 0.2458,
+    "foul_yellow_share": 0.7232
+  },
+  "venue": {
+    "avg_attendance": 12894.1,
+    "attendance_fill_rate": 0.9958
+  },
+  "tactics": {
+    "formation_coverage": 0.9979,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.3434
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.2453
+      },
+      {
+        "formation": "3-4-2-1",
+        "share": 0.1441
+      },
+      {
+        "formation": "3-4-3",
+        "share": 0.1002
+      },
+      {
+        "formation": "3-5-2",
+        "share": 0.0501
+      },
+      {
+        "formation": "3-5-2 flat",
+        "share": 0.0261
+      }
+    ],
+    "back3_or_5_share": 0.3591
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.0833,
+    "avg_position_gap": 5.8833,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

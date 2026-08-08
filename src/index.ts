@@ -1,6 +1,6 @@
 // football-report 入口（占位）
 //
-// 后续在此组织「拉取比赛 → DC 模型预测 → 生成报告」主流程。
+// 后续在此组织「拉取比赛 → 画像/走势 → 生成报告」主流程。
 // 当前仅作为 TS 工程的可编译入口，避免 `pnpm build` 无输入报错。
 
 export function main(): void {

@@ -1,0 +1,57 @@
+{% if m.handicap %}
+<!-- 亚盘解读：让球盘走势解读（来自 _handicap_analysis.json，AI 分析） -->
+<section id="handicap" class="rise-in rise-in-4 mt-8">
+  <div class="panel rounded-3xl p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-lg font-black text-slate-800">亚盘解读</h2>
+      <div class="flex items-center gap-3"><span class="panel-head">ASIAN HANDICAP</span></div>
+    </div>
+
+    <!-- 解读主文 -->
+    <div class="mt-5 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50/80 to-white p-6 text-sm leading-relaxed text-slate-700">
+      {{ m.handicap.story }}
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <!-- 共识 独占一行 -->
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs leading-relaxed text-slate-700"><b class="text-emerald-700">共识</b>：{{ m.handicap.consensus }}</div>
+      <!-- 分歧 独占一行 -->
+      <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 text-xs leading-relaxed text-slate-700"><b class="text-amber-700">分歧</b>：{{ m.handicap.divergence }}</div>
+      <!-- 变盘指向 + 定价合理性 一行均分 -->
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-700">
+          <b class="text-slate-800">变盘指向</b>：<span class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ m.handicap.leanCls }}">{{ m.handicap.lean }}</span>
+          <span class="ml-1 {{ m.handicap.strengthCls }}">{{ m.handicap.strength }}</span>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+          <b class="text-slate-800">定价合理性</b>：
+          {% if m.handicap.rationality == '1' %}<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">合理（有据）</span>
+          {% elif m.handicap.rationality == '0' %}<span class="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600">不合理（查无解释）</span>
+          {% else %}—{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- 盘口走势 -->
+    <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600"><b class="text-slate-800">盘口走势</b>：{{ m.handicap.trend }}</div>
+
+    <!-- 操盘模式 -->
+    {% if m.handicap.specs.length %}
+    <div class="mt-5">
+      <div class="text-xs font-bold tracking-wider text-slate-500">操盘模式</div>
+      <div class="mt-3 space-y-3">
+        {% for s in m.handicap.specs %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-black text-slate-800">{{ s.name }}</span>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ s.impactCls }}">{{ s.impact }}</span>
+          </div>
+          <div class="mt-2 text-xs leading-relaxed text-slate-600">{{ s.reason }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

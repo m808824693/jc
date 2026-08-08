@@ -1,0 +1,400 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Al-Ettifaq Football Club",
+    "league": "Saudi Arabia Saudi Pro League"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:41+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 50,
+      "date_from": "2025-02-08",
+      "date_to": "2026-05-21"
+    },
+    "n_games": 50,
+    "n_home": 25,
+    "n_away": 25,
+    "n_domestic_league": 50,
+    "status": "ok",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 0.92,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 50,
+    "wins": 22,
+    "draws": 12,
+    "losses": 16,
+    "win_rate": 0.44,
+    "draw_rate": 0.24,
+    "loss_rate": 0.32,
+    "points": 78,
+    "ppg": 1.56,
+    "goals_for": 73,
+    "goals_against": 72,
+    "avg_gf": 1.46,
+    "avg_ga": 1.44,
+    "avg_gd": 0.02,
+    "clean_sheets": 13,
+    "clean_sheet_rate": 0.26,
+    "failed_to_score": 12,
+    "failed_to_score_rate": 0.24,
+    "btts": 29,
+    "btts_rate": 0.58,
+    "vs_stronger": {
+      "n": 17,
+      "wins": 5,
+      "draws": 4,
+      "losses": 8,
+      "ppg": 1.1176,
+      "goals_for": 19,
+      "goals_against": 35,
+      "avg_gf": 1.1176,
+      "avg_ga": 2.0588,
+      "clean_sheets": 3,
+      "clean_sheet_rate": 0.1765,
+      "btts": 9,
+      "btts_rate": 0.5294,
+      "avg_total_goals": 3.1765,
+      "over_rate": {
+        "over15": 0.7647,
+        "over25": 0.5882,
+        "over35": 0.5882,
+        "over45": 0.2941
+      }
+    },
+    "vs_weaker": {
+      "n": 33,
+      "wins": 17,
+      "draws": 8,
+      "losses": 8,
+      "ppg": 1.7879,
+      "goals_for": 54,
+      "goals_against": 37,
+      "avg_gf": 1.6364,
+      "avg_ga": 1.1212,
+      "clean_sheets": 10,
+      "clean_sheet_rate": 0.303,
+      "btts": 20,
+      "btts_rate": 0.6061,
+      "avg_total_goals": 2.7576,
+      "over_rate": {
+        "over15": 0.7879,
+        "over25": 0.5152,
+        "over35": 0.2727,
+        "over45": 0.1515
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 73,
+    "goals_per_game": 1.46,
+    "by_bucket": {
+      "0-15": {
+        "n": 10,
+        "share": 0.137
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.1096
+      },
+      "31-45": {
+        "n": 11,
+        "share": 0.1507
+      },
+      "46-60": {
+        "n": 15,
+        "share": 0.2055
+      },
+      "61-75": {
+        "n": 10,
+        "share": 0.137
+      },
+      "76-90+": {
+        "n": 19,
+        "share": 0.2603
+      }
+    },
+    "first_half_n": 29,
+    "first_half_share": 0.3973,
+    "late_n": 19,
+    "late_share": 0.2603,
+    "header_n": 10,
+    "header_share": 0.137,
+    "penalty_n": 8,
+    "penalty_share": 0.1096,
+    "set_piece_n": 2,
+    "set_piece_share": 0.0274,
+    "top_scorers": [
+      {
+        "player_id": 49499,
+        "name": "Georginio Wijnaldum",
+        "goals": 24,
+        "share": 0.3288
+      },
+      {
+        "player_id": 631923,
+        "name": "Khalid Al-Ghannam",
+        "goals": 13,
+        "share": 0.1781
+      },
+      {
+        "player_id": 229004,
+        "name": "Moussa Dembélé",
+        "goals": 9,
+        "share": 0.1233
+      },
+      {
+        "player_id": 188470,
+        "name": "Francisco Calvo",
+        "goals": 4,
+        "share": 0.0548
+      },
+      {
+        "player_id": 213605,
+        "name": "Vitinho",
+        "goals": 4,
+        "share": 0.0548
+      }
+    ],
+    "goals_top1_share": 0.3288
+  },
+  "defense": {
+    "n_conceded_events": 72,
+    "conceded_per_game": 1.44,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.1111
+      },
+      "16-30": {
+        "n": 7,
+        "share": 0.0972
+      },
+      "31-45": {
+        "n": 19,
+        "share": 0.2639
+      },
+      "46-60": {
+        "n": 10,
+        "share": 0.1389
+      },
+      "61-75": {
+        "n": 17,
+        "share": 0.2361
+      },
+      "76-90+": {
+        "n": 11,
+        "share": 0.1528
+      }
+    },
+    "late_n": 11,
+    "late_share": 0.1528,
+    "header_n": 9,
+    "header_share": 0.125,
+    "penalty_n": 11,
+    "penalty_share": 0.1528
+  },
+  "match_shape": {
+    "avg_total_goals": 2.9,
+    "exact_total": {
+      "0": 4,
+      "1": 7,
+      "2": 12,
+      "3": 8,
+      "4": 9,
+      "5": 8,
+      "6": 0,
+      "7+": 2
+    },
+    "exact_total_rate": {
+      "0": 0.08,
+      "1": 0.14,
+      "2": 0.24,
+      "3": 0.16,
+      "4": 0.18,
+      "5": 0.16,
+      "6": 0.0,
+      "7+": 0.04
+    },
+    "over_rate": {
+      "over15": 0.78,
+      "over25": 0.54,
+      "over35": 0.38,
+      "over45": 0.2
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 6,
+        "rate": 0.12
+      },
+      {
+        "score": "2-1",
+        "n": 5,
+        "rate": 0.1
+      },
+      {
+        "score": "0-0",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "2-0",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "1-0",
+        "n": 4,
+        "rate": 0.08
+      }
+    ],
+    "one_goal_games_n": 22,
+    "one_goal_games_rate": 0.44,
+    "blowout_win_n": 1,
+    "blowout_win_rate": 0.02,
+    "blowout_loss_n": 4,
+    "blowout_loss_rate": 0.08
+  },
+  "tactics": {
+    "formation_n": 50,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "4-2-3-1": 23,
+      "3-4-2-1": 5,
+      "4-4-2 double 6": 4,
+      "3-5-2 flat": 4,
+      "5-3-2": 9,
+      "5-4-1": 1,
+      "4-4-2": 1,
+      "4-4-1-1": 1,
+      "4-3-3 Defending": 1,
+      "3-4-3": 1
+    },
+    "formation_rate": {
+      "4-2-3-1": 0.46,
+      "3-4-2-1": 0.1,
+      "4-4-2 double 6": 0.08,
+      "3-5-2 flat": 0.08,
+      "5-3-2": 0.18,
+      "5-4-1": 0.02,
+      "4-4-2": 0.02,
+      "4-4-1-1": 0.02,
+      "4-3-3 Defending": 0.02,
+      "3-4-3": 0.02
+    },
+    "back3_or_5_n": 20,
+    "back3_or_5_rate": 0.4,
+    "formation_home_counts": {
+      "4-2-3-1": 14,
+      "3-5-2 flat": 2,
+      "5-3-2": 5,
+      "4-4-2 double 6": 1,
+      "3-4-2-1": 3
+    },
+    "formation_home_rate": {
+      "4-2-3-1": 0.56,
+      "3-5-2 flat": 0.08,
+      "5-3-2": 0.2,
+      "4-4-2 double 6": 0.04,
+      "3-4-2-1": 0.12
+    },
+    "formation_away_counts": {
+      "4-2-3-1": 9,
+      "3-4-2-1": 2,
+      "4-4-2 double 6": 3,
+      "5-3-2": 4,
+      "5-4-1": 1,
+      "3-5-2 flat": 2,
+      "4-4-2": 1,
+      "4-4-1-1": 1,
+      "4-3-3 Defending": 1,
+      "3-4-3": 1
+    },
+    "formation_away_rate": {
+      "4-2-3-1": 0.36,
+      "3-4-2-1": 0.08,
+      "4-4-2 double 6": 0.12,
+      "5-3-2": 0.16,
+      "5-4-1": 0.04,
+      "3-5-2 flat": 0.08,
+      "4-4-2": 0.04,
+      "4-4-1-1": 0.04,
+      "4-3-3 Defending": 0.04,
+      "3-4-3": 0.04
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 25,
+      "wins": 11,
+      "draws": 8,
+      "losses": 6,
+      "ppg": 1.64,
+      "goals_for": 34,
+      "goals_against": 33,
+      "avg_gf": 1.36,
+      "avg_ga": 1.32,
+      "clean_sheets": 9,
+      "clean_sheet_rate": 0.36,
+      "btts": 14,
+      "btts_rate": 0.56,
+      "avg_total_goals": 2.68,
+      "over_rate": {
+        "over15": 0.72,
+        "over25": 0.52,
+        "over35": 0.32,
+        "over45": 0.2
+      }
+    },
+    "away": {
+      "n": 25,
+      "wins": 11,
+      "draws": 4,
+      "losses": 10,
+      "ppg": 1.48,
+      "goals_for": 39,
+      "goals_against": 39,
+      "avg_gf": 1.56,
+      "avg_ga": 1.56,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.16,
+      "btts": 15,
+      "btts_rate": 0.6,
+      "avg_total_goals": 3.12,
+      "over_rate": {
+        "over15": 0.84,
+        "over25": 0.56,
+        "over35": 0.44,
+        "over45": 0.2
+      }
+    },
+    "domestic_league": {
+      "n": 50,
+      "wins": 22,
+      "draws": 12,
+      "losses": 16,
+      "ppg": 1.56,
+      "goals_for": 73,
+      "goals_against": 72,
+      "avg_gf": 1.46,
+      "avg_ga": 1.44,
+      "clean_sheets": 13,
+      "clean_sheet_rate": 0.26,
+      "btts": 29,
+      "btts_rate": 0.58,
+      "avg_total_goals": 2.9,
+      "over_rate": {
+        "over15": 0.78,
+        "over25": 0.54,
+        "over35": 0.38,
+        "over45": 0.2
+      }
+    }
+  }
+}

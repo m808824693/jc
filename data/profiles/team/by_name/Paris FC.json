@@ -1,0 +1,386 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Paris FC",
+    "league": "France Ligue 1"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:55+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 34,
+      "date_from": "2025-08-17",
+      "date_to": "2026-05-17"
+    },
+    "n_games": 34,
+    "n_home": 17,
+    "n_away": 17,
+    "n_domestic_league": 34,
+    "status": "ok",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 0.8824,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 34,
+    "wins": 11,
+    "draws": 11,
+    "losses": 12,
+    "win_rate": 0.3235,
+    "draw_rate": 0.3235,
+    "loss_rate": 0.3529,
+    "points": 44,
+    "ppg": 1.2941,
+    "goals_for": 47,
+    "goals_against": 50,
+    "avg_gf": 1.3824,
+    "avg_ga": 1.4706,
+    "avg_gd": -0.0882,
+    "clean_sheets": 8,
+    "clean_sheet_rate": 0.2353,
+    "failed_to_score": 9,
+    "failed_to_score_rate": 0.2647,
+    "btts": 21,
+    "btts_rate": 0.6176,
+    "vs_stronger": {
+      "n": 21,
+      "wins": 3,
+      "draws": 7,
+      "losses": 11,
+      "ppg": 0.7619,
+      "goals_for": 24,
+      "goals_against": 39,
+      "avg_gf": 1.1429,
+      "avg_ga": 1.8571,
+      "clean_sheets": 3,
+      "clean_sheet_rate": 0.1429,
+      "btts": 13,
+      "btts_rate": 0.619,
+      "avg_total_goals": 3.0,
+      "over_rate": {
+        "over15": 0.7143,
+        "over25": 0.5714,
+        "over35": 0.3333,
+        "over45": 0.2857
+      }
+    },
+    "vs_weaker": {
+      "n": 13,
+      "wins": 8,
+      "draws": 4,
+      "losses": 1,
+      "ppg": 2.1538,
+      "goals_for": 23,
+      "goals_against": 11,
+      "avg_gf": 1.7692,
+      "avg_ga": 0.8462,
+      "clean_sheets": 5,
+      "clean_sheet_rate": 0.3846,
+      "btts": 8,
+      "btts_rate": 0.6154,
+      "avg_total_goals": 2.6154,
+      "over_rate": {
+        "over15": 0.7692,
+        "over25": 0.5385,
+        "over35": 0.3077,
+        "over45": 0.1538
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 47,
+    "goals_per_game": 1.3824,
+    "by_bucket": {
+      "0-15": {
+        "n": 7,
+        "share": 0.1489
+      },
+      "16-30": {
+        "n": 9,
+        "share": 0.1915
+      },
+      "31-45": {
+        "n": 5,
+        "share": 0.1064
+      },
+      "46-60": {
+        "n": 5,
+        "share": 0.1064
+      },
+      "61-75": {
+        "n": 7,
+        "share": 0.1489
+      },
+      "76-90+": {
+        "n": 14,
+        "share": 0.2979
+      }
+    },
+    "first_half_n": 21,
+    "first_half_share": 0.4468,
+    "late_n": 14,
+    "late_share": 0.2979,
+    "header_n": 2,
+    "header_share": 0.0426,
+    "penalty_n": 5,
+    "penalty_share": 0.1064,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 739769,
+        "name": "Ilan Kebbal",
+        "goals": 9,
+        "share": 0.1915
+      },
+      {
+        "player_id": 435492,
+        "name": "Alimami Gory",
+        "goals": 5,
+        "share": 0.1064
+      },
+      {
+        "player_id": 463620,
+        "name": "Willem Geubbels",
+        "goals": 5,
+        "share": 0.1064
+      },
+      {
+        "player_id": 414908,
+        "name": "Marshall Munetsi",
+        "goals": 4,
+        "share": 0.0851
+      },
+      {
+        "player_id": 745461,
+        "name": "Luca Koleosho",
+        "goals": 3,
+        "share": 0.0638
+      }
+    ],
+    "goals_top1_share": 0.1915
+  },
+  "defense": {
+    "n_conceded_events": 50,
+    "conceded_per_game": 1.4706,
+    "by_bucket": {
+      "0-15": {
+        "n": 3,
+        "share": 0.06
+      },
+      "16-30": {
+        "n": 9,
+        "share": 0.18
+      },
+      "31-45": {
+        "n": 9,
+        "share": 0.18
+      },
+      "46-60": {
+        "n": 10,
+        "share": 0.2
+      },
+      "61-75": {
+        "n": 6,
+        "share": 0.12
+      },
+      "76-90+": {
+        "n": 13,
+        "share": 0.26
+      }
+    },
+    "late_n": 13,
+    "late_share": 0.26,
+    "header_n": 9,
+    "header_share": 0.18,
+    "penalty_n": 8,
+    "penalty_share": 0.16
+  },
+  "match_shape": {
+    "avg_total_goals": 2.8529,
+    "exact_total": {
+      "0": 4,
+      "1": 5,
+      "2": 6,
+      "3": 8,
+      "4": 3,
+      "5": 5,
+      "6": 2,
+      "7+": 1
+    },
+    "exact_total_rate": {
+      "0": 0.1176,
+      "1": 0.1471,
+      "2": 0.1765,
+      "3": 0.2353,
+      "4": 0.0882,
+      "5": 0.1471,
+      "6": 0.0588,
+      "7+": 0.0294
+    },
+    "over_rate": {
+      "over15": 0.7353,
+      "over25": 0.5588,
+      "over35": 0.3235,
+      "over45": 0.2353
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 5,
+        "rate": 0.1471
+      },
+      {
+        "score": "1-2",
+        "n": 4,
+        "rate": 0.1176
+      },
+      {
+        "score": "0-0",
+        "n": 4,
+        "rate": 0.1176
+      },
+      {
+        "score": "2-1",
+        "n": 3,
+        "rate": 0.0882
+      },
+      {
+        "score": "0-1",
+        "n": 3,
+        "rate": 0.0882
+      }
+    ],
+    "one_goal_games_n": 15,
+    "one_goal_games_rate": 0.4412,
+    "blowout_win_n": 2,
+    "blowout_win_rate": 0.0588,
+    "blowout_loss_n": 3,
+    "blowout_loss_rate": 0.0882
+  },
+  "tactics": {
+    "formation_n": 34,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "4-3-3 Attacking": 17,
+      "4-2-3-1": 6,
+      "5-4-1": 6,
+      "3-4-3": 1,
+      "4-5-1 flat": 2,
+      "4-4-1-1": 1,
+      "4-4-2 double 6": 1
+    },
+    "formation_rate": {
+      "4-3-3 Attacking": 0.5,
+      "4-2-3-1": 0.1765,
+      "5-4-1": 0.1765,
+      "3-4-3": 0.0294,
+      "4-5-1 flat": 0.0588,
+      "4-4-1-1": 0.0294,
+      "4-4-2 double 6": 0.0294
+    },
+    "back3_or_5_n": 7,
+    "back3_or_5_rate": 0.2059,
+    "formation_home_counts": {
+      "4-3-3 Attacking": 9,
+      "4-2-3-1": 3,
+      "3-4-3": 1,
+      "5-4-1": 2,
+      "4-5-1 flat": 1,
+      "4-4-1-1": 1
+    },
+    "formation_home_rate": {
+      "4-3-3 Attacking": 0.5294,
+      "4-2-3-1": 0.1765,
+      "3-4-3": 0.0588,
+      "5-4-1": 0.1176,
+      "4-5-1 flat": 0.0588,
+      "4-4-1-1": 0.0588
+    },
+    "formation_away_counts": {
+      "4-2-3-1": 3,
+      "4-3-3 Attacking": 8,
+      "5-4-1": 4,
+      "4-5-1 flat": 1,
+      "4-4-2 double 6": 1
+    },
+    "formation_away_rate": {
+      "4-2-3-1": 0.1765,
+      "4-3-3 Attacking": 0.4706,
+      "5-4-1": 0.2353,
+      "4-5-1 flat": 0.0588,
+      "4-4-2 double 6": 0.0588
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 17,
+      "wins": 7,
+      "draws": 4,
+      "losses": 6,
+      "ppg": 1.4706,
+      "goals_for": 28,
+      "goals_against": 27,
+      "avg_gf": 1.6471,
+      "avg_ga": 1.5882,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.2353,
+      "btts": 9,
+      "btts_rate": 0.5294,
+      "avg_total_goals": 3.2353,
+      "over_rate": {
+        "over15": 0.7647,
+        "over25": 0.6471,
+        "over35": 0.4706,
+        "over45": 0.3529
+      }
+    },
+    "away": {
+      "n": 17,
+      "wins": 4,
+      "draws": 7,
+      "losses": 6,
+      "ppg": 1.1176,
+      "goals_for": 19,
+      "goals_against": 23,
+      "avg_gf": 1.1176,
+      "avg_ga": 1.3529,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.2353,
+      "btts": 12,
+      "btts_rate": 0.7059,
+      "avg_total_goals": 2.4706,
+      "over_rate": {
+        "over15": 0.7059,
+        "over25": 0.4706,
+        "over35": 0.1765,
+        "over45": 0.1176
+      }
+    },
+    "domestic_league": {
+      "n": 34,
+      "wins": 11,
+      "draws": 11,
+      "losses": 12,
+      "ppg": 1.2941,
+      "goals_for": 47,
+      "goals_against": 50,
+      "avg_gf": 1.3824,
+      "avg_ga": 1.4706,
+      "clean_sheets": 8,
+      "clean_sheet_rate": 0.2353,
+      "btts": 21,
+      "btts_rate": 0.6176,
+      "avg_total_goals": 2.8529,
+      "over_rate": {
+        "over15": 0.7353,
+        "over25": 0.5588,
+        "over35": 0.3235,
+        "over45": 0.2353
+      }
+    }
+  }
+}

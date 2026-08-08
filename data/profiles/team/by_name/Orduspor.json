@@ -1,0 +1,344 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Orduspor",
+    "league": "Türkiye Super Lig"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:55+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 34,
+      "date_from": "2012-08-19",
+      "date_to": "2013-05-18"
+    },
+    "n_games": 34,
+    "n_home": 17,
+    "n_away": 17,
+    "n_domestic_league": 34,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.0,
+      "events_goals": 0.9118,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 34,
+    "wins": 6,
+    "draws": 11,
+    "losses": 17,
+    "win_rate": 0.1765,
+    "draw_rate": 0.3235,
+    "loss_rate": 0.5,
+    "points": 29,
+    "ppg": 0.8529,
+    "goals_for": 35,
+    "goals_against": 51,
+    "avg_gf": 1.0294,
+    "avg_ga": 1.5,
+    "avg_gd": -0.4706,
+    "clean_sheets": 6,
+    "clean_sheet_rate": 0.1765,
+    "failed_to_score": 13,
+    "failed_to_score_rate": 0.3824,
+    "btts": 18,
+    "btts_rate": 0.5294,
+    "vs_stronger": {
+      "n": 22,
+      "wins": 2,
+      "draws": 4,
+      "losses": 16,
+      "ppg": 0.4545,
+      "goals_for": 18,
+      "goals_against": 37,
+      "avg_gf": 0.8182,
+      "avg_ga": 1.6818,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.0909,
+      "btts": 11,
+      "btts_rate": 0.5,
+      "avg_total_goals": 2.5,
+      "over_rate": {
+        "over15": 0.7273,
+        "over25": 0.3636,
+        "over35": 0.1818,
+        "over45": 0.1818
+      }
+    },
+    "vs_weaker": {
+      "n": 12,
+      "wins": 4,
+      "draws": 7,
+      "losses": 1,
+      "ppg": 1.5833,
+      "goals_for": 17,
+      "goals_against": 14,
+      "avg_gf": 1.4167,
+      "avg_ga": 1.1667,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.3333,
+      "btts": 7,
+      "btts_rate": 0.5833,
+      "avg_total_goals": 2.5833,
+      "over_rate": {
+        "over15": 0.8333,
+        "over25": 0.4167,
+        "over35": 0.3333,
+        "over45": 0.1667
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 35,
+    "goals_per_game": 1.0294,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.2286
+      },
+      "16-30": {
+        "n": 4,
+        "share": 0.1143
+      },
+      "31-45": {
+        "n": 6,
+        "share": 0.1714
+      },
+      "46-60": {
+        "n": 3,
+        "share": 0.0857
+      },
+      "61-75": {
+        "n": 9,
+        "share": 0.2571
+      },
+      "76-90+": {
+        "n": 5,
+        "share": 0.1429
+      }
+    },
+    "first_half_n": 18,
+    "first_half_share": 0.5143,
+    "late_n": 5,
+    "late_share": 0.1429,
+    "header_n": 10,
+    "header_share": 0.2857,
+    "penalty_n": 4,
+    "penalty_share": 0.1143,
+    "set_piece_n": 3,
+    "set_piece_share": 0.0857,
+    "top_scorers": [
+      {
+        "player_id": 46658,
+        "name": "Bogdan Stancu",
+        "goals": 10,
+        "share": 0.2857
+      },
+      {
+        "player_id": 29387,
+        "name": "Hasan Kabze",
+        "goals": 5,
+        "share": 0.1429
+      },
+      {
+        "player_id": 20346,
+        "name": "David Barral",
+        "goals": 4,
+        "share": 0.1143
+      },
+      {
+        "player_id": 30476,
+        "name": "Samil Cinaz",
+        "goals": 4,
+        "share": 0.1143
+      },
+      {
+        "player_id": 9339,
+        "name": "Ali Camdali",
+        "goals": 3,
+        "share": 0.0857
+      }
+    ],
+    "goals_top1_share": 0.2857
+  },
+  "defense": {
+    "n_conceded_events": 51,
+    "conceded_per_game": 1.5,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.1569
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.0196
+      },
+      "31-45": {
+        "n": 11,
+        "share": 0.2157
+      },
+      "46-60": {
+        "n": 10,
+        "share": 0.1961
+      },
+      "61-75": {
+        "n": 10,
+        "share": 0.1961
+      },
+      "76-90+": {
+        "n": 11,
+        "share": 0.2157
+      }
+    },
+    "late_n": 11,
+    "late_share": 0.2157,
+    "header_n": 16,
+    "header_share": 0.3137,
+    "penalty_n": 1,
+    "penalty_share": 0.0196
+  },
+  "match_shape": {
+    "avg_total_goals": 2.5294,
+    "exact_total": {
+      "0": 3,
+      "1": 5,
+      "2": 13,
+      "3": 5,
+      "4": 2,
+      "5": 4,
+      "6": 2,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0882,
+      "1": 0.1471,
+      "2": 0.3824,
+      "3": 0.1471,
+      "4": 0.0588,
+      "5": 0.1176,
+      "6": 0.0588,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over15": 0.7647,
+      "over25": 0.3824,
+      "over35": 0.2353,
+      "over45": 0.1765
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 6,
+        "rate": 0.1765
+      },
+      {
+        "score": "0-1",
+        "n": 5,
+        "rate": 0.1471
+      },
+      {
+        "score": "0-2",
+        "n": 4,
+        "rate": 0.1176
+      },
+      {
+        "score": "0-0",
+        "n": 3,
+        "rate": 0.0882
+      },
+      {
+        "score": "1-2",
+        "n": 3,
+        "rate": 0.0882
+      }
+    ],
+    "one_goal_games_n": 13,
+    "one_goal_games_rate": 0.3824,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.0294
+  },
+  "tactics": {
+    "formation_n": 0,
+    "formation_coverage": 0.0,
+    "formation_counts": {},
+    "formation_rate": {},
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": null,
+    "formation_home_counts": {},
+    "formation_home_rate": {},
+    "formation_away_counts": {},
+    "formation_away_rate": {}
+  },
+  "splits": {
+    "home": {
+      "n": 17,
+      "wins": 6,
+      "draws": 4,
+      "losses": 7,
+      "ppg": 1.2941,
+      "goals_for": 26,
+      "goals_against": 28,
+      "avg_gf": 1.5294,
+      "avg_ga": 1.6471,
+      "clean_sheets": 3,
+      "clean_sheet_rate": 0.1765,
+      "btts": 11,
+      "btts_rate": 0.6471,
+      "avg_total_goals": 3.1765,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 0.5294,
+        "over35": 0.3529,
+        "over45": 0.2353
+      }
+    },
+    "away": {
+      "n": 17,
+      "wins": 0,
+      "draws": 7,
+      "losses": 10,
+      "ppg": 0.4118,
+      "goals_for": 9,
+      "goals_against": 23,
+      "avg_gf": 0.5294,
+      "avg_ga": 1.3529,
+      "clean_sheets": 3,
+      "clean_sheet_rate": 0.1765,
+      "btts": 7,
+      "btts_rate": 0.4118,
+      "avg_total_goals": 1.8824,
+      "over_rate": {
+        "over15": 0.5294,
+        "over25": 0.2353,
+        "over35": 0.1176,
+        "over45": 0.1176
+      }
+    },
+    "domestic_league": {
+      "n": 34,
+      "wins": 6,
+      "draws": 11,
+      "losses": 17,
+      "ppg": 0.8529,
+      "goals_for": 35,
+      "goals_against": 51,
+      "avg_gf": 1.0294,
+      "avg_ga": 1.5,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.1765,
+      "btts": 18,
+      "btts_rate": 0.5294,
+      "avg_total_goals": 2.5294,
+      "over_rate": {
+        "over15": 0.7647,
+        "over25": 0.3824,
+        "over35": 0.2353,
+        "over45": 0.1765
+      }
+    }
+  }
+}

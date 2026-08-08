@@ -9,7 +9,13 @@ dist/
 # 运行时生成的数据
 today-*.json
 .data/
+# 保留 .data 目录结构说明时可提交 .gitkeep；duckdb 体积大勿提交
+!.data/.gitkeep
 temp/
+# Python
+__pycache__/
+*.pyc
+.venv/
 
 # 日志
 *.log

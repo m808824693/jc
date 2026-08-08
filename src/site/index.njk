@@ -22,7 +22,7 @@ title: 竞彩预测中心
   <div class="mx-auto max-w-7xl">
     <p class="rise-in mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-xs font-bold tracking-[0.25em] text-emerald-700 shadow-sm"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>FOOTBALL INTELLIGENCE</p>
     <h1 class="rise-in rise-in-1 text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl"><span class="text-slate-800">每一场对决，</span><br /><span class="text-gradient">都值得被数据照亮</span></h1>
-    <p class="rise-in rise-in-2 mt-6 max-w-2xl text-base leading-relaxed text-slate-500 md:text-lg">自动拉取每日赛程，模型推演胜平负，追踪赔率走势，赛后自动归档复盘。</p>
+    <p class="rise-in rise-in-2 mt-6 max-w-2xl text-base leading-relaxed text-slate-500 md:text-lg">自动拉取每日赛程，汇总赔率与球队画像，追踪走势与情报，赛后自动归档复盘。</p>
   </div>
 </section>
 
@@ -94,8 +94,8 @@ title: 竞彩预测中心
           <a href="{{ it.path }}" class="flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[11px] text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-700">
             <span class="tnum shrink-0">{{ it.no }}</span>
             <span class="min-w-0 flex-1 truncate">{{ it.home }} vs {{ it.away }}</span>
-            {% if it.has_model %}<span class="shrink-0 rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-700">模型</span>
-            {% else %}<span class="shrink-0 rounded bg-slate-100 px-1 text-[9px] text-slate-500">仅市场</span>{% endif %}
+            {% if it.has_profile %}<span class="shrink-0 rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-700">画像</span>
+            {% else %}<span class="shrink-0 rounded bg-slate-100 px-1 text-[9px] text-slate-500">市场</span>{% endif %}
           </a>
           {% endfor %}
         </div>
@@ -108,6 +108,5 @@ title: 竞彩预测中心
 <footer class="border-t border-slate-200/80 px-6 py-10">
   <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
     <div class="flex items-center gap-2.5 text-sm text-slate-500"><span class="grid h-6 w-6 place-items-center rounded-md bg-emerald-100 text-xs">⚽</span><span>© 2026 Football Report · 自动生成</span></div>
-    <p class="text-xs leading-relaxed text-slate-400">本项目仅作AI模型训练，不做购买推荐 · 购买彩票请到线下彩票站 · 未满 18 周岁不得参与购彩</p>
   </div>
 </footer>

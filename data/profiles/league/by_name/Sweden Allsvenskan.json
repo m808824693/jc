@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Sweden Allsvenskan",
+    "country_name": "Sweden",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 329,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.3921,
+    "draw": 0.2371,
+    "away_win": 0.3708,
+    "avg_home_goals": 1.5502,
+    "avg_away_goals": 1.3921,
+    "avg_total_goals": 2.9422,
+    "avg_goal_diff_abs": 1.3982,
+    "clean_sheet_home": 0.2584,
+    "clean_sheet_away": 0.231,
+    "btts": 0.5562,
+    "home_points_per_game": 1.4134
+  },
+  "totals": {
+    "over05": 0.9544,
+    "over15": 0.8024,
+    "over25": 0.535,
+    "over35": 0.3131,
+    "over45": 0.1733,
+    "exact_total_share": {
+      "0": 0.0456,
+      "1": 0.152,
+      "2": 0.2675,
+      "3": 0.2219,
+      "4": 0.1398,
+      "5": 0.0912,
+      "6": 0.0365,
+      "7+": 0.0456
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1368
+      },
+      {
+        "score": "0-1",
+        "share": 0.0942
+      },
+      {
+        "score": "2-0",
+        "share": 0.0851
+      },
+      {
+        "score": "1-2",
+        "share": 0.079
+      },
+      {
+        "score": "2-1",
+        "share": 0.0608
+      },
+      {
+        "score": "1-0",
+        "share": 0.0578
+      },
+      {
+        "score": "3-0",
+        "share": 0.0486
+      },
+      {
+        "score": "0-2",
+        "share": 0.0456
+      }
+    ],
+    "top_k": 8,
+    "entropy": 3.0199,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3799,
+    "blowout_ge3": 0.1641
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1271,
+      "16-30": 0.1498,
+      "31-45": 0.1622,
+      "46-60": 0.1725,
+      "61-75": 0.1663,
+      "76-90+": 0.2221
+    },
+    "late_goal_share": 0.2221,
+    "late_goal_match_rate": 0.538,
+    "first_half_goal_share": 0.439,
+    "n_goal_events": 968
+  },
+  "discipline": {
+    "yellow_per_game": 3.7021,
+    "red_per_game": 0.0973,
+    "foul_yellow_share": 0.78
+  },
+  "venue": {
+    "avg_attendance": 11307.3,
+    "attendance_fill_rate": 0.8754
+  },
+  "tactics": {
+    "formation_coverage": 0.7386,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.2695
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.2613
+      },
+      {
+        "formation": "3-4-3",
+        "share": 0.1708
+      },
+      {
+        "formation": "4-4-2",
+        "share": 0.1317
+      },
+      {
+        "formation": "5-4-1",
+        "share": 0.0309
+      },
+      {
+        "formation": "4-1-4-1",
+        "share": 0.0288
+      }
+    ],
+    "back3_or_5_share": 0.2613
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1033,
+    "avg_position_gap": 5.9149,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Slovenia",
+    "league": "Uefa Euro"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:40:23+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 7,
+      "date_from": "2010-06-13",
+      "date_to": "2024-07-01"
+    },
+    "n_games": 7,
+    "n_home": 4,
+    "n_away": 3,
+    "n_domestic_league": 0,
+    "status": "thin",
+    "coverage": {
+      "formation": 0.0,
+      "events_goals": 0.7143,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 7,
+    "wins": 1,
+    "draws": 4,
+    "losses": 2,
+    "win_rate": 0.1429,
+    "draw_rate": 0.5714,
+    "loss_rate": 0.2857,
+    "points": 7,
+    "ppg": 1.0,
+    "goals_for": 5,
+    "goals_against": 8,
+    "avg_gf": 0.7143,
+    "avg_ga": 1.1429,
+    "avg_gd": -0.4286,
+    "clean_sheets": 2,
+    "clean_sheet_rate": 0.2857,
+    "failed_to_score": 3,
+    "failed_to_score_rate": 0.4286,
+    "btts": 3,
+    "btts_rate": 0.4286,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 5,
+    "goals_per_game": 0.7143,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.2
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.2
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 1,
+        "share": 0.2
+      },
+      "76-90+": {
+        "n": 2,
+        "share": 0.4
+      }
+    },
+    "first_half_n": 2,
+    "first_half_share": 0.4,
+    "late_n": 2,
+    "late_share": 0.4,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 507403,
+        "name": "Zan Karnicnik",
+        "goals": 1,
+        "share": 0.2
+      },
+      {
+        "player_id": 174522,
+        "name": "Erik Janza",
+        "goals": 1,
+        "share": 0.2
+      },
+      {
+        "player_id": 26105,
+        "name": "Valter Birsa",
+        "goals": 1,
+        "share": 0.2
+      },
+      {
+        "player_id": 34639,
+        "name": null,
+        "goals": 1,
+        "share": 0.2
+      },
+      {
+        "player_id": 26946,
+        "name": "Robert Koren",
+        "goals": 1,
+        "share": 0.2
+      }
+    ],
+    "goals_top1_share": 0.2
+  },
+  "defense": {
+    "n_conceded_events": 5,
+    "conceded_per_game": 0.7143,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 2,
+        "share": 0.4
+      },
+      "31-45": {
+        "n": 0,
+        "share": 0.0
+      },
+      "46-60": {
+        "n": 1,
+        "share": 0.2
+      },
+      "61-75": {
+        "n": 0,
+        "share": 0.0
+      },
+      "76-90+": {
+        "n": 2,
+        "share": 0.4
+      }
+    },
+    "late_n": 2,
+    "late_share": 0.4,
+    "header_n": 2,
+    "header_share": 0.4,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 1.8571,
+    "exact_total": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.1429,
+      "1": 0.2857,
+      "2": 0.2857,
+      "3": 0.1429,
+      "4": 0.1429,
+      "5": 0.0,
+      "6": 0.0,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over15": 0.5714,
+      "over25": 0.2857,
+      "over35": 0.1429,
+      "over45": 0.0
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 2,
+        "rate": 0.2857
+      },
+      {
+        "score": "0-3",
+        "n": 1,
+        "rate": 0.1429
+      },
+      {
+        "score": "0-0",
+        "n": 1,
+        "rate": 0.1429
+      },
+      {
+        "score": "0-1",
+        "n": 1,
+        "rate": 0.1429
+      },
+      {
+        "score": "2-2",
+        "n": 1,
+        "rate": 0.1429
+      }
+    ],
+    "one_goal_games_n": 2,
+    "one_goal_games_rate": 0.2857,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.1429
+  },
+  "tactics": {
+    "formation_n": 0,
+    "formation_coverage": 0.0,
+    "formation_counts": {},
+    "formation_rate": {},
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": null,
+    "formation_home_counts": {},
+    "formation_home_rate": {},
+    "formation_away_counts": {},
+    "formation_away_rate": {}
+  },
+  "splits": {
+    "home": {
+      "n": 4,
+      "wins": 0,
+      "draws": 3,
+      "losses": 1,
+      "ppg": 0.75,
+      "goals_for": 4,
+      "goals_against": 5,
+      "avg_gf": 1.0,
+      "avg_ga": 1.25,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 3,
+      "btts_rate": 0.75,
+      "avg_total_goals": 2.25,
+      "over_rate": {
+        "over15": 0.75,
+        "over25": 0.25,
+        "over35": 0.25,
+        "over45": 0.0
+      }
+    },
+    "away": {
+      "n": 3,
+      "wins": 1,
+      "draws": 1,
+      "losses": 1,
+      "ppg": 1.3333,
+      "goals_for": 1,
+      "goals_against": 3,
+      "avg_gf": 0.3333,
+      "avg_ga": 1.0,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.6667,
+      "btts": 0,
+      "btts_rate": 0.0,
+      "avg_total_goals": 1.3333,
+      "over_rate": {
+        "over15": 0.3333,
+        "over25": 0.3333,
+        "over35": 0.0,
+        "over45": 0.0
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

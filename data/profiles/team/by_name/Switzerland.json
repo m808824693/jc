@@ -1,0 +1,318 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Switzerland",
+    "league": "World Cup"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:51+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 39,
+      "date_from": "2006-06-13",
+      "date_to": "2026-06-24"
+    },
+    "n_games": 39,
+    "n_home": 18,
+    "n_away": 21,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.0769,
+      "events_goals": 0.8974,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 39,
+    "wins": 16,
+    "draws": 10,
+    "losses": 13,
+    "win_rate": 0.4103,
+    "draw_rate": 0.2564,
+    "loss_rate": 0.3333,
+    "points": 58,
+    "ppg": 1.4872,
+    "goals_for": 64,
+    "goals_against": 63,
+    "avg_gf": 1.641,
+    "avg_ga": 1.6154,
+    "avg_gd": 0.0256,
+    "clean_sheets": 11,
+    "clean_sheet_rate": 0.2821,
+    "failed_to_score": 10,
+    "failed_to_score_rate": 0.2564,
+    "btts": 21,
+    "btts_rate": 0.5385,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 51,
+    "goals_per_game": 1.3077,
+    "by_bucket": {
+      "0-15": {
+        "n": 5,
+        "share": 0.098
+      },
+      "16-30": {
+        "n": 7,
+        "share": 0.1373
+      },
+      "31-45": {
+        "n": 6,
+        "share": 0.1176
+      },
+      "46-60": {
+        "n": 12,
+        "share": 0.2353
+      },
+      "61-75": {
+        "n": 6,
+        "share": 0.1176
+      },
+      "76-90+": {
+        "n": 15,
+        "share": 0.2941
+      }
+    },
+    "first_half_n": 18,
+    "first_half_share": 0.3529,
+    "late_n": 15,
+    "late_share": 0.2941,
+    "header_n": 10,
+    "header_share": 0.1961,
+    "penalty_n": 3,
+    "penalty_share": 0.0588,
+    "set_piece_n": 6,
+    "set_piece_share": 0.1176,
+    "top_scorers": [
+      {
+        "player_id": 86792,
+        "name": "Xherdan Shaqiri",
+        "goals": 10,
+        "share": 0.1961
+      },
+      {
+        "player_id": 237662,
+        "name": "Breel Embolo",
+        "goals": 6,
+        "share": 0.1176
+      },
+      {
+        "player_id": 109256,
+        "name": "Haris Seferovic",
+        "goals": 4,
+        "share": 0.0784
+      },
+      {
+        "player_id": 345886,
+        "name": "Rubén Vargas",
+        "goals": 3,
+        "share": 0.0588
+      },
+      {
+        "player_id": 927353,
+        "name": "Johan Manzambi",
+        "goals": 3,
+        "share": 0.0588
+      }
+    ],
+    "goals_top1_share": 0.1961
+  },
+  "defense": {
+    "n_conceded_events": 43,
+    "conceded_per_game": 1.1026,
+    "by_bucket": {
+      "0-15": {
+        "n": 3,
+        "share": 0.0698
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.186
+      },
+      "31-45": {
+        "n": 4,
+        "share": 0.093
+      },
+      "46-60": {
+        "n": 7,
+        "share": 0.1628
+      },
+      "61-75": {
+        "n": 10,
+        "share": 0.2326
+      },
+      "76-90+": {
+        "n": 11,
+        "share": 0.2558
+      }
+    },
+    "late_n": 11,
+    "late_share": 0.2558,
+    "header_n": 13,
+    "header_share": 0.3023,
+    "penalty_n": 1,
+    "penalty_share": 0.0233
+  },
+  "match_shape": {
+    "avg_total_goals": 3.2564,
+    "exact_total": {
+      "0": 3,
+      "1": 8,
+      "2": 10,
+      "3": 7,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7+": 5
+    },
+    "exact_total_rate": {
+      "0": 0.0769,
+      "1": 0.2051,
+      "2": 0.2564,
+      "3": 0.1795,
+      "4": 0.0769,
+      "5": 0.0513,
+      "6": 0.0256,
+      "7+": 0.1282
+    },
+    "over_rate": {
+      "over15": 0.7179,
+      "over25": 0.4615,
+      "over35": 0.2821,
+      "over45": 0.2051
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 6,
+        "rate": 0.1538
+      },
+      {
+        "score": "0-1",
+        "n": 5,
+        "rate": 0.1282
+      },
+      {
+        "score": "2-0",
+        "n": 4,
+        "rate": 0.1026
+      },
+      {
+        "score": "2-1",
+        "n": 3,
+        "rate": 0.0769
+      },
+      {
+        "score": "1-0",
+        "n": 3,
+        "rate": 0.0769
+      }
+    ],
+    "one_goal_games_n": 15,
+    "one_goal_games_rate": 0.3846,
+    "blowout_win_n": 2,
+    "blowout_win_rate": 0.0513,
+    "blowout_loss_n": 4,
+    "blowout_loss_rate": 0.1026
+  },
+  "tactics": {
+    "formation_n": 3,
+    "formation_coverage": 0.0769,
+    "formation_counts": {
+      "4-2-3-1": 1,
+      "4-3-3 Attacking": 2
+    },
+    "formation_rate": {
+      "4-2-3-1": 0.3333,
+      "4-3-3 Attacking": 0.6667
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-2-3-1": 1,
+      "4-3-3 Attacking": 1
+    },
+    "formation_home_rate": {
+      "4-2-3-1": 0.5,
+      "4-3-3 Attacking": 0.5
+    },
+    "formation_away_counts": {
+      "4-3-3 Attacking": 1
+    },
+    "formation_away_rate": {
+      "4-3-3 Attacking": 1.0
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 18,
+      "wins": 8,
+      "draws": 4,
+      "losses": 6,
+      "ppg": 1.5556,
+      "goals_for": 31,
+      "goals_against": 28,
+      "avg_gf": 1.7222,
+      "avg_ga": 1.5556,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.3333,
+      "btts": 10,
+      "btts_rate": 0.5556,
+      "avg_total_goals": 3.2778,
+      "over_rate": {
+        "over15": 0.7778,
+        "over25": 0.5556,
+        "over35": 0.3333,
+        "over45": 0.2222
+      }
+    },
+    "away": {
+      "n": 21,
+      "wins": 8,
+      "draws": 6,
+      "losses": 7,
+      "ppg": 1.4286,
+      "goals_for": 33,
+      "goals_against": 35,
+      "avg_gf": 1.5714,
+      "avg_ga": 1.6667,
+      "clean_sheets": 5,
+      "clean_sheet_rate": 0.2381,
+      "btts": 11,
+      "btts_rate": 0.5238,
+      "avg_total_goals": 3.2381,
+      "over_rate": {
+        "over15": 0.6667,
+        "over25": 0.381,
+        "over35": 0.2381,
+        "over45": 0.1905
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

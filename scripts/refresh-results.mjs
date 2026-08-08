@@ -1,13 +1,13 @@
 /**
  * 快速刷新赛果：只更新 .data/pipeline-<date>.json 中的 finished / score / half 字段，
- * 其余字段（trend / model / odds / team_profile 等）原样保留。
+ * 其余字段（trend / odds / team_profile / club_profile 等）原样保留。
  * 用于结算前拿到最新赛果，无需重跑全量 pipeline。
  *
  * 用法：pnpm results [YYYY-MM-DD]   （默认北京时间今日）
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { getMatches } from 'football-source';
+import { getMatches } from '../modules/source/index.js';
 
 function todayCn() {
   return new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })

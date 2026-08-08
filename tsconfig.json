@@ -16,6 +16,6 @@
     "noEmit": true,
     "outDir": "dist"
   },
-  "include": ["src/**/*.ts", "scripts/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*.ts", "scripts/**/*.ts", "modules/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist", "modules/**/gen_llm_schema.ts"]
 }

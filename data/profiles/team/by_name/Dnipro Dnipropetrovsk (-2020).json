@@ -1,0 +1,372 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Dnipro Dnipropetrovsk (-2020)",
+    "league": "Ukraine Premier Liga"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:39:26+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 50,
+      "date_from": "2016-03-01",
+      "date_to": "2017-07-09"
+    },
+    "n_games": 50,
+    "n_home": 24,
+    "n_away": 26,
+    "n_domestic_league": 42,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.96,
+      "events_goals": 0.88,
+      "table_position": 0.84
+    }
+  },
+  "results": {
+    "n": 50,
+    "wins": 21,
+    "draws": 14,
+    "losses": 15,
+    "win_rate": 0.42,
+    "draw_rate": 0.28,
+    "loss_rate": 0.3,
+    "points": 77,
+    "ppg": 1.54,
+    "goals_for": 73,
+    "goals_against": 59,
+    "avg_gf": 1.46,
+    "avg_ga": 1.18,
+    "avg_gd": 0.28,
+    "clean_sheets": 18,
+    "clean_sheet_rate": 0.36,
+    "failed_to_score": 15,
+    "failed_to_score_rate": 0.3,
+    "btts": 21,
+    "btts_rate": 0.42,
+    "vs_stronger": {
+      "n": 33,
+      "wins": 9,
+      "draws": 13,
+      "losses": 11,
+      "ppg": 1.2121,
+      "goals_for": 36,
+      "goals_against": 41,
+      "avg_gf": 1.0909,
+      "avg_ga": 1.2424,
+      "clean_sheets": 9,
+      "clean_sheet_rate": 0.2727,
+      "btts": 16,
+      "btts_rate": 0.4848,
+      "avg_total_goals": 2.3333,
+      "over_rate": {
+        "over15": 0.7273,
+        "over25": 0.3636,
+        "over35": 0.2121,
+        "over45": 0.1515
+      }
+    },
+    "vs_weaker": {
+      "n": 9,
+      "wins": 7,
+      "draws": 1,
+      "losses": 1,
+      "ppg": 2.4444,
+      "goals_for": 20,
+      "goals_against": 6,
+      "avg_gf": 2.2222,
+      "avg_ga": 0.6667,
+      "clean_sheets": 6,
+      "clean_sheet_rate": 0.6667,
+      "btts": 2,
+      "btts_rate": 0.2222,
+      "avg_total_goals": 2.8889,
+      "over_rate": {
+        "over15": 0.7778,
+        "over25": 0.5556,
+        "over35": 0.3333,
+        "over45": 0.2222
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 63,
+    "goals_per_game": 1.26,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.127
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.127
+      },
+      "31-45": {
+        "n": 9,
+        "share": 0.1429
+      },
+      "46-60": {
+        "n": 11,
+        "share": 0.1746
+      },
+      "61-75": {
+        "n": 11,
+        "share": 0.1746
+      },
+      "76-90+": {
+        "n": 15,
+        "share": 0.2381
+      }
+    },
+    "first_half_n": 25,
+    "first_half_share": 0.3968,
+    "late_n": 15,
+    "late_share": 0.2381,
+    "header_n": 5,
+    "header_share": 0.0794,
+    "penalty_n": 8,
+    "penalty_share": 0.127,
+    "set_piece_n": 2,
+    "set_piece_share": 0.0317,
+    "top_scorers": [
+      {
+        "player_id": 343537,
+        "name": "Artem Dovbyk",
+        "goals": 6,
+        "share": 0.0952
+      },
+      {
+        "player_id": 248932,
+        "name": "Vladyslav Kochergin",
+        "goals": 6,
+        "share": 0.0952
+      },
+      {
+        "player_id": 24049,
+        "name": "Ruslan Rotan",
+        "goals": 6,
+        "share": 0.0952
+      },
+      {
+        "player_id": 192347,
+        "name": "John Jairo Ruiz",
+        "goals": 6,
+        "share": 0.0952
+      },
+      {
+        "player_id": 308436,
+        "name": "Denys Balanyuk",
+        "goals": 5,
+        "share": 0.0794
+      }
+    ],
+    "goals_top1_share": 0.0952
+  },
+  "defense": {
+    "n_conceded_events": 50,
+    "conceded_per_game": 1.0,
+    "by_bucket": {
+      "0-15": {
+        "n": 6,
+        "share": 0.12
+      },
+      "16-30": {
+        "n": 9,
+        "share": 0.18
+      },
+      "31-45": {
+        "n": 6,
+        "share": 0.12
+      },
+      "46-60": {
+        "n": 6,
+        "share": 0.12
+      },
+      "61-75": {
+        "n": 14,
+        "share": 0.28
+      },
+      "76-90+": {
+        "n": 9,
+        "share": 0.18
+      }
+    },
+    "late_n": 9,
+    "late_share": 0.18,
+    "header_n": 8,
+    "header_share": 0.16,
+    "penalty_n": 1,
+    "penalty_share": 0.02
+  },
+  "match_shape": {
+    "avg_total_goals": 2.64,
+    "exact_total": {
+      "0": 4,
+      "1": 10,
+      "2": 15,
+      "3": 9,
+      "4": 3,
+      "5": 8,
+      "6": 0,
+      "7+": 1
+    },
+    "exact_total_rate": {
+      "0": 0.08,
+      "1": 0.2,
+      "2": 0.3,
+      "3": 0.18,
+      "4": 0.06,
+      "5": 0.16,
+      "6": 0.0,
+      "7+": 0.02
+    },
+    "over_rate": {
+      "over15": 0.72,
+      "over25": 0.42,
+      "over35": 0.24,
+      "over45": 0.18
+    },
+    "top_scores": [
+      {
+        "score": "1-1",
+        "n": 9,
+        "rate": 0.18
+      },
+      {
+        "score": "1-0",
+        "n": 6,
+        "rate": 0.12
+      },
+      {
+        "score": "0-1",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "0-0",
+        "n": 4,
+        "rate": 0.08
+      },
+      {
+        "score": "0-3",
+        "n": 3,
+        "rate": 0.06
+      }
+    ],
+    "one_goal_games_n": 18,
+    "one_goal_games_rate": 0.36,
+    "blowout_win_n": 7,
+    "blowout_win_rate": 0.14,
+    "blowout_loss_n": 5,
+    "blowout_loss_rate": 0.1
+  },
+  "tactics": {
+    "formation_n": 48,
+    "formation_coverage": 0.96,
+    "formation_counts": {
+      "4-1-4-1": 1,
+      "4-2-3-1": 44,
+      "4-4-2": 1,
+      "3-4-2-1": 1,
+      "4-4-2 double 6": 1
+    },
+    "formation_rate": {
+      "4-1-4-1": 0.0208,
+      "4-2-3-1": 0.9167,
+      "4-4-2": 0.0208,
+      "3-4-2-1": 0.0208,
+      "4-4-2 double 6": 0.0208
+    },
+    "back3_or_5_n": 1,
+    "back3_or_5_rate": 0.0208,
+    "formation_home_counts": {
+      "4-2-3-1": 21,
+      "4-4-2 double 6": 1
+    },
+    "formation_home_rate": {
+      "4-2-3-1": 0.9545,
+      "4-4-2 double 6": 0.0455
+    },
+    "formation_away_counts": {
+      "4-1-4-1": 1,
+      "4-2-3-1": 23,
+      "4-4-2": 1,
+      "3-4-2-1": 1
+    },
+    "formation_away_rate": {
+      "4-1-4-1": 0.0385,
+      "4-2-3-1": 0.8846,
+      "4-4-2": 0.0385,
+      "3-4-2-1": 0.0385
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 24,
+      "wins": 11,
+      "draws": 7,
+      "losses": 6,
+      "ppg": 1.6667,
+      "goals_for": 39,
+      "goals_against": 22,
+      "avg_gf": 1.625,
+      "avg_ga": 0.9167,
+      "clean_sheets": 11,
+      "clean_sheet_rate": 0.4583,
+      "btts": 10,
+      "btts_rate": 0.4167,
+      "avg_total_goals": 2.5417,
+      "over_rate": {
+        "over15": 0.75,
+        "over25": 0.375,
+        "over35": 0.25,
+        "over45": 0.25
+      }
+    },
+    "away": {
+      "n": 26,
+      "wins": 10,
+      "draws": 7,
+      "losses": 9,
+      "ppg": 1.4231,
+      "goals_for": 34,
+      "goals_against": 37,
+      "avg_gf": 1.3077,
+      "avg_ga": 1.4231,
+      "clean_sheets": 7,
+      "clean_sheet_rate": 0.2692,
+      "btts": 11,
+      "btts_rate": 0.4231,
+      "avg_total_goals": 2.7308,
+      "over_rate": {
+        "over15": 0.6923,
+        "over25": 0.4615,
+        "over35": 0.2308,
+        "over45": 0.1154
+      }
+    },
+    "domestic_league": {
+      "n": 42,
+      "wins": 16,
+      "draws": 14,
+      "losses": 12,
+      "ppg": 1.4762,
+      "goals_for": 56,
+      "goals_against": 47,
+      "avg_gf": 1.3333,
+      "avg_ga": 1.119,
+      "clean_sheets": 15,
+      "clean_sheet_rate": 0.3571,
+      "btts": 18,
+      "btts_rate": 0.4286,
+      "avg_total_goals": 2.4524,
+      "over_rate": {
+        "over15": 0.7381,
+        "over25": 0.4048,
+        "over35": 0.2381,
+        "over45": 0.1667
+      }
+    }
+  }
+}

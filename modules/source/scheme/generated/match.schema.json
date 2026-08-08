@@ -1,0 +1,232 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "match_no": {
+        "type": "string",
+        "description": "竞彩编号（如 \"周三002\"）"
+      },
+      "source": {
+        "type": "string",
+        "const": "netease",
+        "description": "数据来源（当前唯一来源：网易）"
+      },
+      "source_id": {
+        "type": "string",
+        "description": "网易 matchInfoId（源内唯一 id，去重 / 回溯用）"
+      },
+      "league": {
+        "type": "string",
+        "description": "联赛名称（中文）"
+      },
+      "home": {
+        "type": "string",
+        "description": "主队名（中文）"
+      },
+      "away": {
+        "type": "string",
+        "description": "客队名（中文）"
+      },
+      "kickoff_ms": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "开赛时间，UTC+8 毫秒时间戳（Date.now() 同基准）；未知时为 null"
+      },
+      "kickoff_cn": {
+        "type": "string",
+        "description": "开赛时间可读串（冗余展示用，如 \"2026-08-06 19:35\"）；未知为 \"\""
+      },
+      "match_status": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991,
+        "description": "网易 matchStatus：1=未开赛，3=完赛（赛况判断以本字段为准）"
+      },
+      "finished": {
+        "type": "boolean",
+        "description": "是否完赛（matchStatus===3）"
+      },
+      "score": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "home": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "主队进球数"
+              },
+              "away": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "客队进球数"
+              }
+            },
+            "required": [
+              "home",
+              "away"
+            ],
+            "additionalProperties": false,
+            "description": "比分（主队进球 : 客队进球）"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "全场比分 {home,away}；未完赛为 null"
+      },
+      "half_score": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "home": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "主队进球数"
+              },
+              "away": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "客队进球数"
+              }
+            },
+            "required": [
+              "home",
+              "away"
+            ],
+            "additionalProperties": false,
+            "description": "比分（主队进球 : 客队进球）"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "半场比分 {home,away}；未完赛为 null"
+      },
+      "odds": {
+        "type": "object",
+        "properties": {
+          "hda": {
+            "description": "胜平负（不让球）；该玩法未开盘时缺失",
+            "type": "object",
+            "properties": {
+              "主胜": {
+                "type": "number",
+                "description": "主队获胜的赔率（欧赔 decimal）"
+              },
+              "平": {
+                "type": "number",
+                "description": "双方战平的赔率"
+              },
+              "客胜": {
+                "type": "number",
+                "description": "客队获胜的赔率"
+              }
+            },
+            "required": [
+              "主胜",
+              "平",
+              "客胜"
+            ],
+            "additionalProperties": false
+          },
+          "hhad": {
+            "description": "让球胜平负；未开盘时缺失",
+            "type": "object",
+            "properties": {
+              "主胜": {
+                "type": "number",
+                "description": "让球后主队获胜的赔率"
+              },
+              "平": {
+                "type": "number",
+                "description": "让球后双方战平的赔率"
+              },
+              "客胜": {
+                "type": "number",
+                "description": "让球后客队获胜的赔率"
+              },
+              "goal_line": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "让球数：+n=主受让 n 球（如 +1 表示主队+1球后判胜负），-n=主让 n 球；可正可负，负数不代表「无让球」"
+              }
+            },
+            "required": [
+              "主胜",
+              "平",
+              "客胜"
+            ],
+            "additionalProperties": false
+          },
+          "crs": {
+            "description": "比分；未开盘时缺失",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "fjq": {
+            "description": "总进球；未开盘时缺失",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "fbqc": {
+            "description": "半全场；未开盘时缺失",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "五玩法赔率集合（见 odds 定义）"
+      }
+    },
+    "required": [
+      "match_no",
+      "source",
+      "source_id",
+      "league",
+      "home",
+      "away",
+      "kickoff_ms",
+      "kickoff_cn",
+      "match_status",
+      "finished",
+      "score",
+      "half_score",
+      "odds"
+    ],
+    "additionalProperties": false,
+    "description": "比赛列表单条记录：网易竞彩归一化后的标准结构"
+  },
+  "description": "比赛列表：NormalizedMatch 的数组，按任意顺序；可为空数组"
+}

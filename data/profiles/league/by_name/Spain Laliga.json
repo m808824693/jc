@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Spain Laliga",
+    "country_name": "Spain",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 760,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4671,
+    "draw": 0.25,
+    "away_win": 0.2829,
+    "avg_home_goals": 1.5132,
+    "avg_away_goals": 1.1434,
+    "avg_total_goals": 2.6566,
+    "avg_goal_diff_abs": 1.2434,
+    "clean_sheet_home": 0.2987,
+    "clean_sheet_away": 0.1947,
+    "btts": 0.5539,
+    "home_points_per_game": 1.6513
+  },
+  "totals": {
+    "over05": 0.9526,
+    "over15": 0.7526,
+    "over25": 0.4934,
+    "over35": 0.2474,
+    "over45": 0.1316,
+    "exact_total_share": {
+      "0": 0.0474,
+      "1": 0.2,
+      "2": 0.2592,
+      "3": 0.2461,
+      "4": 0.1158,
+      "5": 0.075,
+      "6": 0.0382,
+      "7+": 0.0184
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1513
+      },
+      {
+        "score": "1-0",
+        "share": 0.1276
+      },
+      {
+        "score": "2-1",
+        "share": 0.0987
+      },
+      {
+        "score": "1-2",
+        "share": 0.0842
+      },
+      {
+        "score": "0-1",
+        "share": 0.0724
+      },
+      {
+        "score": "2-0",
+        "share": 0.0618
+      },
+      {
+        "score": "0-0",
+        "share": 0.0474
+      },
+      {
+        "score": "0-2",
+        "share": 0.0461
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.8513,
+    "mode_score": "1-1",
+    "one_goal_games": 0.4421,
+    "blowout_ge3": 0.1303
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1218,
+      "16-30": 0.1283,
+      "31-45": 0.1833,
+      "46-60": 0.155,
+      "61-75": 0.1679,
+      "76-90+": 0.2437
+    },
+    "late_goal_share": 0.2437,
+    "late_goal_match_rate": 0.5,
+    "first_half_goal_share": 0.4334,
+    "n_goal_events": 2019
+  },
+  "discipline": {
+    "yellow_per_game": 4.3684,
+    "red_per_game": 0.2408,
+    "foul_yellow_share": 0.7139
+  },
+  "venue": {
+    "avg_attendance": 30484.2,
+    "attendance_fill_rate": 1.0
+  },
+  "tactics": {
+    "formation_coverage": 1.0,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.4276
+      },
+      {
+        "formation": "4-4-2",
+        "share": 0.1533
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.1112
+      },
+      {
+        "formation": "5-4-1",
+        "share": 0.077
+      },
+      {
+        "formation": "4-1-4-1",
+        "share": 0.0559
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.0507
+      }
+    ],
+    "back3_or_5_share": 0.1757
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1316,
+    "avg_position_gap": 7.2658,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

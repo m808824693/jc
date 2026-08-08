@@ -1,0 +1,277 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Isloch Minsk Region",
+    "league": "Uefa Conference League Qualifying"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:40:36+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 2,
+      "date_from": "2024-07-11",
+      "date_to": "2024-07-18"
+    },
+    "n_games": 2,
+    "n_home": 1,
+    "n_away": 1,
+    "n_domestic_league": 0,
+    "status": "thin",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 2,
+    "wins": 1,
+    "draws": 0,
+    "losses": 1,
+    "win_rate": 0.5,
+    "draw_rate": 0.0,
+    "loss_rate": 0.5,
+    "points": 3,
+    "ppg": 1.5,
+    "goals_for": 3,
+    "goals_against": 5,
+    "avg_gf": 1.5,
+    "avg_ga": 2.5,
+    "avg_gd": -1.0,
+    "clean_sheets": 1,
+    "clean_sheet_rate": 0.5,
+    "failed_to_score": 0,
+    "failed_to_score_rate": 0.0,
+    "btts": 1,
+    "btts_rate": 0.5,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 1,
+    "goals_per_game": 0.5,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 1,
+        "share": 1.0
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 0,
+        "share": 0.0
+      },
+      "76-90+": {
+        "n": 0,
+        "share": 0.0
+      }
+    },
+    "first_half_n": 1,
+    "first_half_share": 1.0,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 351725,
+        "name": null,
+        "goals": 1,
+        "share": 1.0
+      }
+    ],
+    "goals_top1_share": 1.0
+  },
+  "defense": {
+    "n_conceded_events": 1,
+    "conceded_per_game": 0.5,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 0,
+        "share": 0.0
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 0,
+        "share": 0.0
+      },
+      "76-90+": {
+        "n": 1,
+        "share": 1.0
+      }
+    },
+    "late_n": 1,
+    "late_share": 1.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 4.0,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7+": 1
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.5,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7+": 0.5
+    },
+    "over_rate": {
+      "over15": 0.5,
+      "over25": 0.5,
+      "over35": 0.5,
+      "over45": 0.5
+    },
+    "top_scores": [
+      {
+        "score": "2-5",
+        "n": 1,
+        "rate": 0.5
+      },
+      {
+        "score": "1-0",
+        "n": 1,
+        "rate": 0.5
+      }
+    ],
+    "one_goal_games_n": 1,
+    "one_goal_games_rate": 0.5,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.5
+  },
+  "tactics": {
+    "formation_n": 2,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "3-5-2": 1,
+      "3-4-1-2": 1
+    },
+    "formation_rate": {
+      "3-5-2": 0.5,
+      "3-4-1-2": 0.5
+    },
+    "back3_or_5_n": 2,
+    "back3_or_5_rate": 1.0,
+    "formation_home_counts": {
+      "3-5-2": 1
+    },
+    "formation_home_rate": {
+      "3-5-2": 1.0
+    },
+    "formation_away_counts": {
+      "3-4-1-2": 1
+    },
+    "formation_away_rate": {
+      "3-4-1-2": 1.0
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 0.0,
+      "goals_for": 2,
+      "goals_against": 5,
+      "avg_gf": 2.0,
+      "avg_ga": 5.0,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 1,
+      "btts_rate": 1.0,
+      "avg_total_goals": 7.0,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 1.0,
+        "over45": 1.0
+      }
+    },
+    "away": {
+      "n": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "ppg": 3.0,
+      "goals_for": 1,
+      "goals_against": 0,
+      "avg_gf": 1.0,
+      "avg_ga": 0.0,
+      "clean_sheets": 1,
+      "clean_sheet_rate": 1.0,
+      "btts": 0,
+      "btts_rate": 0.0,
+      "avg_total_goals": 1.0,
+      "over_rate": {
+        "over15": 0.0,
+        "over25": 0.0,
+        "over35": 0.0,
+        "over45": 0.0
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

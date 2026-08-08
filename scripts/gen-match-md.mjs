@@ -23,7 +23,6 @@ const readJson = (no, suffix) => {
 };
 
 const pct = (v) => (v == null ? '—' : `${(+v).toFixed(1)}%`);
-const pctF = (v) => (v == null ? '—' : `${(+(v) * 100).toFixed(1)}%`);  // 小数(0-1)→百分比
 const num = (v, d = 2) => (v == null ? '—' : (+v).toFixed(d));
 /** 比率：已是百分数(>1)则直接格式化，否则按 0-1 小数转换 */
 const ratePct = (v, d = 1) => {
@@ -87,66 +86,44 @@ for (const m of matches) {
   lines.push(`| ${hda['主胜'] ?? '—'} (${pct(imp['主胜'])}) | ${hda['平'] ?? '—'} (${pct(imp['平'])}) | ${hda['客胜'] ?? '—'} (${pct(imp['客胜'])}) |`);
   lines.push('');
 
-  // 模型预测
-  const md = m.model || {};
-  if (md && !md.error) {
-    lines.push('## 模型预测');
-    lines.push('');
-    lines.push(`| 主胜 | 平 | 客胜 | λ主 | λ客 |`);
-    lines.push(`| --- | --- | --- | --- | --- |`);
-    lines.push(`| ${pct(md.p_home)} | ${pct(md.p_draw)} | ${pct(md.p_away)} | ${num(md.lambda_home)} | ${num(md.lambda_away)} |`);
-    if (md.handicap) {
-      const h = md.handicap;
-      lines.push(`\n> 让球概率：主 ${pctF(h.pHome)} / 平 ${pctF(h.pDraw)} / 客 ${pctF(h.pAway)}`);
-    }
-    if (md.metrics) {
-      const mt = md.metrics;
-      const parts = [];
-      if (mt.over15 != null) parts.push(`大1.5球 ${pctF(mt.over15)}`);
-      if (mt.over25 != null) parts.push(`大2.5球 ${pctF(mt.over25)}`);
-      if (mt.over35 != null) parts.push(`大3.5球 ${pctF(mt.over35)}`);
-      if (mt.btts != null) parts.push(`双方进球 ${pctF(mt.btts)}`);
-      if (mt.cleanHome != null) parts.push(`主零封 ${pctF(mt.cleanHome)}`);
-      if (mt.cleanAway != null) parts.push(`客零封 ${pctF(mt.cleanAway)}`);
-      if (parts.length) lines.push(`\n> ${parts.join(' · ')}`);
-      if (mt.scoreTop?.length) {
-        lines.push(`\n> 预测比分 TOP：${mt.scoreTop.map((s) => `${s.score}(${pct(s.p)})`).join('、')}`);
-      }
-    }
-    lines.push('');
-  } else if (md?.error) {
-    lines.push('## 模型预测');
-    lines.push('');
-    lines.push(`> ⚠️ ${md.error}`);
-    lines.push('');
-  }
-
-  // 联赛画像（club_profile，有则写；无画像联赛跳过）
+  // 联赛画像（实证）
   const club = m.club_profile;
   if (club && typeof club === 'object') {
     lines.push('## 联赛画像');
     lines.push('');
-    lines.push('> 背景参考：实力均衡度 / 爆冷 / 进球风格；**不直接推出本场赛果**。');
+    lines.push(`> 样本 ${club.n ?? '—'} 场 · 联赛实证画像`);
     lines.push('');
-    lines.push('| 指标 | 值 |');
-    lines.push('| --- | --- |');
-    if (club.avg_1x2_entropy != null) lines.push(`| 熵（实力均衡度） | ${num(club.avg_1x2_entropy, 2)} |`);
-    if (club.rank_upset_rate != null) lines.push(`| 爆冷率 | ${ratePct(club.rank_upset_rate, 0)} |`);
-    if (club.cold_premium != null) {
-      const cp = +club.cold_premium;
-      lines.push(`| 冷门溢价 | ${Number.isNaN(cp) ? '—' : `${(cp * 100).toFixed(1)}%`} |`);
+    if (club.home_win != null || club.draw != null || club.away_win != null) {
+      lines.push('**胜平负结构**');
+      lines.push(`- 主胜 ${ratePct(club.home_win)} · 平局 ${ratePct(club.draw)} · 客胜 ${ratePct(club.away_win)}`);
+      lines.push('');
     }
-    if (club.late_goal_rate != null) lines.push(`| 晚进球率 | ${ratePct(club.late_goal_rate, 1)} |`);
-    if (club.comeback_rate != null) lines.push(`| 逆转率 | ${ratePct(club.comeback_rate, 1)} |`);
-    if (club.goal_scale) {
-      const gs = club.goal_scale;
-      lines.push(`| 进球缩放 主/客 | ${num(gs.home, 3)} / ${num(gs.away, 3)} |`);
+    if (club.avg_total_goals != null || club.btts != null) {
+      lines.push('**进球 · 攻防**');
+      lines.push('| 主队场均 | 客队场均 | 场均总进球 | 双方进球率 | 主队零封 | 客队零封 |');
+      lines.push('| --- | --- | --- | --- | --- | --- |');
+      lines.push(`| ${num(club.avg_home_goals, 2)} | ${num(club.avg_away_goals, 2)} | ${num(club.avg_total_goals, 2)} | ${ratePct(club.btts)} | ${ratePct(club.clean_sheet_home)} | ${ratePct(club.clean_sheet_away)} |`);
+      lines.push('');
     }
-    if (club.n != null) lines.push(`| 样本 n | ${club.n} |`);
-    if (club.corr_over25 != null) lines.push(`| corr over2.5 | ${num(club.corr_over25, 3)} |`);
-    if (club.corr_btts != null) lines.push(`| corr BTTS | ${num(club.corr_btts, 3)} |`);
-    if (club.corr_avg_goals != null) lines.push(`| corr 场均进球 | ${num(club.corr_avg_goals, 3)} |`);
-    lines.push('');
+    if (club.over25 != null || club.one_goal_games != null) {
+      lines.push('**大小球 · 竞争力**');
+      lines.push('| 大2.5 | 大3.5 | 大4.5 | 一球分胜负 | 平均排名差 | 排名冷门率 | 主队场均积分 | 净胜3+球 |');
+      lines.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
+      lines.push(`| ${ratePct(club.over25)} | ${ratePct(club.over35)} | ${ratePct(club.over45)} | ${ratePct(club.one_goal_games)} | ${num(club.avg_position_gap, 2)} | ${ratePct(club.rank_upset_rate)} | ${num(club.home_points_per_game, 2)} | ${ratePct(club.blowout_ge3)} |`);
+      lines.push('');
+    }
+    if (Array.isArray(club.top_scores) && club.top_scores.length) {
+      lines.push(`**常见比分**：${club.top_scores.slice(0, 6).map((s) => `${s.score} ${ratePct(s.share)}`).join(' · ')}`);
+      lines.push('');
+    }
+    const gb = fmtTimeMap(club.goal_share_by_bucket);
+    if (gb) {
+      lines.push(`**进球时段分布**：${gb}`);
+      if (club.first_half_goal_share != null || club.late_goal_match_rate != null) {
+        lines.push(`- 上半场进球占比 ${ratePct(club.first_half_goal_share)} · 76+ 进球场次占比 ${ratePct(club.late_goal_match_rate)}`);
+      }
+      lines.push('');
+    }
   }
 
   // 球队画像（team_profile 主/客，有哪侧写哪侧）
@@ -155,21 +132,50 @@ for (const m of matches) {
     if (!side || typeof side !== 'object') return false;
     lines.push(`### ${title}：${name ?? '—'}`);
     lines.push('');
-    lines.push('| 阵型 | 场均进球 | 场均失球 | 零封率 | 五后卫占比 | 样本 |');
-    lines.push('| --- | --- | --- | --- | --- | --- |');
-    lines.push(`| ${side.formation ?? '—'} | ${side.gpg != null ? num(side.gpg, 2) : '—'} | ${side.gcg != null ? num(side.gcg, 2) : '—'} | ${ratePct(side.cs_pct)} | ${ratePct(side.back5_pct)} | ${side.n ?? '—'} |`);
+    lines.push('| 阵型 | 胜率 | 场均进球 | 场均失球 | 零封率 | 双方进球 | 大2.5 | 大3.5 | 大4.5 | 样本 |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    lines.push(`| ${side.formation ?? '—'} | ${ratePct(side.win_rate)} | ${num(side.gpg, 2)} | ${num(side.gcg, 2)} | ${ratePct(side.cs_pct)} | ${ratePct(side.btts_rate)} | ${ratePct(side.over25)} | ${ratePct(side.over35)} | ${ratePct(side.over45)} | ${side.n ?? '—'} |`);
     lines.push('');
+    const att = side.attack;
+    const dfn = side.defense;
+    if (att || dfn) {
+      lines.push('**攻防细节**：');
+      if (att) {
+        const parts = [`场均 ${num(att.goals_per_game, 2)}`, `上半场 ${ratePct(att.first_half_share)}`, `76+ ${ratePct(att.late_share)}`, `头球 ${ratePct(att.header_share)}`, `点球 ${ratePct(att.penalty_share)}`, `定位球 ${ratePct(att.set_piece_share)}`];
+        lines.push(`- 进攻：${parts.filter((x) => !x.endsWith('—')).join(' · ')}`);
+      }
+      if (dfn) {
+        const parts = [`场均 ${num(dfn.conceded_per_game, 2)}`, `76+ ${ratePct(dfn.late_share)}`, `头球 ${ratePct(dfn.header_share)}`];
+        lines.push(`- 防守：${parts.filter((x) => !x.endsWith('—')).join(' · ')}`);
+      }
+      lines.push('');
+    }
+    const sp = side.splits;
+    if (sp && (sp.home || sp.away)) {
+      const fmtSplit = (label, s) => (s && s.n ? `${label} ${ratePct(s.win_rate)}胜 · 进/失 ${num(s.avg_gf, 2)}/${num(s.avg_ga, 2)}（${s.n}场）` : null);
+      const hm = fmtSplit('主', sp.home);
+      const aw = fmtSplit('客', sp.away);
+      if (hm || aw) {
+        lines.push(`**主客拆分**：${[hm, aw].filter(Boolean).join(' ｜ ')}`);
+        lines.push('');
+      }
+    }
+    const top = side.match_shape?.top_scores;
+    if (Array.isArray(top) && top.length) {
+      lines.push(`**常见比分**：${top.slice(0, 3).map((s) => `${s.score}（${s.n}场 · ${ratePct(s.rate)}）`).join(' · ')}`);
+      lines.push('');
+    }
     const tags = fmtTags(side.tags);
     if (tags.length) {
       lines.push('**风格标签**：');
       for (const t of tags) lines.push(t);
       lines.push('');
     }
-    const att = fmtTimeMap(side.attack_by_time);
-    const def = fmtTimeMap(side.defense_by_time);
-    if (att) lines.push(`- **进球时段**：${att}`);
-    if (def) lines.push(`- **失球时段**：${def}`);
-    if (att || def) lines.push('');
+    const at = fmtTimeMap(side.attack_by_time);
+    const dt = fmtTimeMap(side.defense_by_time);
+    if (at) lines.push(`- **进球时段**：${at}`);
+    if (dt) lines.push(`- **失球时段**：${dt}`);
+    if (at || dt) lines.push('');
     return true;
   };
   if (tp && (tp.home || tp.away)) {
@@ -180,24 +186,6 @@ for (const m of matches) {
     if (!hasH && !hasA) {
       // 理论不会进：两侧都空则不写章节头——已由 if 挡住
     }
-  }
-
-  // 走势（主流公司 init→latest）
-  if (trend && trend.companies?.length) {
-    lines.push('## 赔率走势（主流公司）');
-    lines.push('');
-    lines.push('| 公司 | 初-主 | 初-平 | 初-客 | 即-主 | 即-平 | 即-客 |');
-    lines.push('| --- | --- | --- | --- | --- | --- | --- |');
-    // 精选主流公司（按名称关键字匹配），未命中则取前 8 家
-    const KEY = ['竞彩', '36', '澳', '立', 'Pinna', 'BetVic', '易', '伟', '12', '18', 'Bwi', 'Cora', '利', '明', '盈', 'IBC', '博天', '10', 'Interwet', 'Crow'];
-    let picks = trend.companies.filter((c) => KEY.some((k) => (c.name || '').includes(k)));
-    if (!picks.length) picks = trend.companies.slice(0, 8);
-    for (const c of picks) {
-      const i = c.init || {}, l = c.latest || {};
-      lines.push(`| ${c.name} | ${i.h ?? '—'} | ${i.d ?? '—'} | ${i.a ?? '—'} | ${l.h ?? '—'} | ${l.d ?? '—'} | ${l.a ?? '—'} |`);
-    }
-    if (trend.latest_update) lines.push(`\n> 最新更新：${trend.latest_update}`);
-    lines.push('');
   }
 
   // 情报（按维度分组）
@@ -245,11 +233,37 @@ for (const m of matches) {
     lines.push('');
   }
 
+  // 亚盘解读（让球盘走势解读，读 _handicap_analysis.json）
+  const handicap = readJson(no, '_handicap_analysis.json');
+  if (handicap && typeof handicap === 'object') {
+    lines.push('## 亚盘解读');
+    lines.push('');
+    lines.push(`- **共识**：${handicap.consensus ?? '—'}`);
+    lines.push(`- **分歧**：${handicap.divergence ?? '—'}`);
+    if (handicap.lean) lines.push(`- **变盘指向**：${handicap.lean}（${handicap.lean_strength ?? '—'}）`);
+    if (handicap.rationality != null) {
+      const r = handicap.rationality === '1' ? '合理（有据）' : handicap.rationality === '0' ? '不合理（查无解释）' : String(handicap.rationality);
+      lines.push(`- **定价合理性**：${r}`);
+    }
+    if (handicap.trend) lines.push(`- **盘口走势**：${handicap.trend}`);
+    if (Array.isArray(handicap.operation_speculations) && handicap.operation_speculations.length) {
+      lines.push('');
+      lines.push('**操盘模式**：');
+      for (const obj of handicap.operation_speculations) {
+        const entry = Object.entries(obj)[0] ?? [];
+        const info = entry[1] ?? {};
+        lines.push(`- **${entry[0] ?? '—'}**（利好${info.impact ?? '—'}）：${info.reason ?? ''}`);
+      }
+    }
+    if (handicap.story) { lines.push(''); lines.push(`**解读**：${handicap.story}`); }
+    lines.push('');
+  }
+
   // 比赛剧本
   if (script) {
     lines.push('## 比赛剧本');
     lines.push('');
-    lines.push(`- **热门方**：${script.favorite ?? '—'}`);
+    lines.push(`- **市场方**：${script.favorite ?? '—'}`);
     lines.push(`- **冷门方**：${script.underdog ?? '—'}`);
     if (script.process_paths?.length) {
       lines.push('');

@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Saudi Arabia Saudi Pro League",
+    "country_name": "Saudi Arabia",
+    "type": "domestic_league",
+    "confederation": "asien"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 612,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4395,
+    "draw": 0.2075,
+    "away_win": 0.3529,
+    "avg_home_goals": 1.5735,
+    "avg_away_goals": 1.4052,
+    "avg_total_goals": 2.9788,
+    "avg_goal_diff_abs": 1.4788,
+    "clean_sheet_home": 0.2696,
+    "clean_sheet_away": 0.2075,
+    "btts": 0.567,
+    "home_points_per_game": 1.5261
+  },
+  "totals": {
+    "over05": 0.9559,
+    "over15": 0.7958,
+    "over25": 0.5654,
+    "over35": 0.3546,
+    "over45": 0.1912,
+    "exact_total_share": {
+      "0": 0.0441,
+      "1": 0.1601,
+      "2": 0.2304,
+      "3": 0.2108,
+      "4": 0.1634,
+      "5": 0.1176,
+      "6": 0.0441,
+      "7+": 0.0294
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1062
+      },
+      {
+        "score": "1-0",
+        "share": 0.0948
+      },
+      {
+        "score": "2-1",
+        "share": 0.085
+      },
+      {
+        "score": "1-2",
+        "share": 0.0768
+      },
+      {
+        "score": "2-0",
+        "share": 0.0735
+      },
+      {
+        "score": "0-1",
+        "share": 0.0654
+      },
+      {
+        "score": "0-2",
+        "share": 0.0507
+      },
+      {
+        "score": "3-1",
+        "share": 0.049
+      }
+    ],
+    "top_k": 8,
+    "entropy": 3.0726,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3954,
+    "blowout_ge3": 0.165
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1195,
+      "16-30": 0.1184,
+      "31-45": 0.1891,
+      "46-60": 0.1716,
+      "61-75": 0.1497,
+      "76-90+": 0.2516
+    },
+    "late_goal_share": 0.2516,
+    "late_goal_match_rate": 0.567,
+    "first_half_goal_share": 0.4271,
+    "n_goal_events": 1824
+  },
+  "discipline": {
+    "yellow_per_game": 4.0539,
+    "red_per_game": 0.2255,
+    "foul_yellow_share": 0.763
+  },
+  "venue": {
+    "avg_attendance": 8122.4,
+    "attendance_fill_rate": 0.9918
+  },
+  "tactics": {
+    "formation_coverage": 1.0,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.3685
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.1242
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.0792
+      },
+      {
+        "formation": "4-1-4-1",
+        "share": 0.0629
+      },
+      {
+        "formation": "5-4-1",
+        "share": 0.0605
+      },
+      {
+        "formation": "4-4-2",
+        "share": 0.0482
+      }
+    ],
+    "back3_or_5_share": 0.2582
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1013,
+    "avg_position_gap": 6.598,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

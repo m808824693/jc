@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Türkiye Super Lig",
+    "country_name": "Türkiye",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 648,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4552,
+    "draw": 0.2608,
+    "away_win": 0.284,
+    "avg_home_goals": 1.5617,
+    "avg_away_goals": 1.2407,
+    "avg_total_goals": 2.8025,
+    "avg_goal_diff_abs": 1.3086,
+    "clean_sheet_home": 0.3056,
+    "clean_sheet_away": 0.2207,
+    "btts": 0.5556,
+    "home_points_per_game": 1.6265
+  },
+  "totals": {
+    "over05": 0.9182,
+    "over15": 0.7654,
+    "over25": 0.5417,
+    "over35": 0.3117,
+    "over45": 0.1651,
+    "exact_total_share": {
+      "0": 0.0818,
+      "1": 0.1528,
+      "2": 0.2238,
+      "3": 0.2299,
+      "4": 0.1466,
+      "5": 0.1019,
+      "6": 0.0386,
+      "7+": 0.0247
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1235
+      },
+      {
+        "score": "2-1",
+        "share": 0.0972
+      },
+      {
+        "score": "1-0",
+        "share": 0.0926
+      },
+      {
+        "score": "0-0",
+        "share": 0.0818
+      },
+      {
+        "score": "1-2",
+        "share": 0.0648
+      },
+      {
+        "score": "0-1",
+        "share": 0.0602
+      },
+      {
+        "score": "2-0",
+        "share": 0.0586
+      },
+      {
+        "score": "3-1",
+        "share": 0.0478
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.997,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3935,
+    "blowout_ge3": 0.1543
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1268,
+      "16-30": 0.1351,
+      "31-45": 0.1792,
+      "46-60": 0.1577,
+      "61-75": 0.1637,
+      "76-90+": 0.2376
+    },
+    "late_goal_share": 0.2376,
+    "late_goal_match_rate": 0.517,
+    "first_half_goal_share": 0.441,
+    "n_goal_events": 1814
+  },
+  "discipline": {
+    "yellow_per_game": 4.6451,
+    "red_per_game": 0.216,
+    "foul_yellow_share": 0.6581
+  },
+  "venue": {
+    "avg_attendance": 12656.8,
+    "attendance_fill_rate": 0.7855
+  },
+  "tactics": {
+    "formation_coverage": 0.9985,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.4444
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.279
+      },
+      {
+        "formation": "3-4-1-2",
+        "share": 0.0595
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.0587
+      },
+      {
+        "formation": "3-4-2-1",
+        "share": 0.044
+      },
+      {
+        "formation": "3-1-4-2",
+        "share": 0.044
+      }
+    ],
+    "back3_or_5_share": 0.204
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1219,
+    "avg_position_gap": 6.6944,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

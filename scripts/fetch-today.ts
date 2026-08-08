@@ -5,9 +5,8 @@
 //   pnpm fetch:today 2026-08-06      # 指定销售日（YYYY-MM-DD）
 //   tsx scripts/fetch-today.ts       # 等价
 //
-// 说明：football-source 为纯 ESM 包，本脚本以 .ts 形式经 tsx 运行；
-// date 是「销售日/业务日」，不等于开赛日，当日可购买场次的开赛时间可能跨到次日。
-import { getMatches, type NormalizedMatch } from "football-source";
+// 说明：本仓 modules/source；date 是销售日/业务日，不等于开赛日。
+import { getMatches, type NormalizedMatch } from "../modules/source/index.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

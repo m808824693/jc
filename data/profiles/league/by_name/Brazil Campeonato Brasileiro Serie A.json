@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Brazil Campeonato Brasileiro Serie A",
+    "country_name": "Brazil",
+    "type": "domestic_league",
+    "confederation": "amerika"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:37:17+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 557,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4991,
+    "draw": 0.2621,
+    "away_win": 0.2388,
+    "avg_home_goals": 1.535,
+    "avg_away_goals": 1.0323,
+    "avg_total_goals": 2.5673,
+    "avg_goal_diff_abs": 1.2603,
+    "clean_sheet_home": 0.3537,
+    "clean_sheet_away": 0.1993,
+    "btts": 0.5081,
+    "home_points_per_game": 1.7594
+  },
+  "totals": {
+    "over05": 0.939,
+    "over15": 0.7379,
+    "over25": 0.474,
+    "over35": 0.2478,
+    "over45": 0.1149,
+    "exact_total_share": {
+      "0": 0.061,
+      "1": 0.2011,
+      "2": 0.2639,
+      "3": 0.2262,
+      "4": 0.1329,
+      "5": 0.07,
+      "6": 0.0395,
+      "7+": 0.0054
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-0",
+        "share": 0.1293
+      },
+      {
+        "score": "1-1",
+        "share": 0.1293
+      },
+      {
+        "score": "2-1",
+        "share": 0.1023
+      },
+      {
+        "score": "2-0",
+        "share": 0.0952
+      },
+      {
+        "score": "0-1",
+        "share": 0.0718
+      },
+      {
+        "score": "0-0",
+        "share": 0.061
+      },
+      {
+        "score": "1-2",
+        "share": 0.061
+      },
+      {
+        "score": "2-2",
+        "share": 0.0575
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.817,
+    "mode_score": "1-0",
+    "one_goal_games": 0.4075,
+    "blowout_ge3": 0.1257
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1273,
+      "16-30": 0.142,
+      "31-45": 0.1804,
+      "46-60": 0.1671,
+      "61-75": 0.1524,
+      "76-90+": 0.2308
+    },
+    "late_goal_share": 0.2308,
+    "late_goal_match_rate": 0.4865,
+    "first_half_goal_share": 0.4497,
+    "n_goal_events": 1430
+  },
+  "discipline": {
+    "yellow_per_game": 4.8169,
+    "red_per_game": 0.2729,
+    "foul_yellow_share": 0.6836
+  },
+  "venue": {
+    "avg_attendance": 25580.1,
+    "attendance_fill_rate": 1.0
+  },
+  "tactics": {
+    "formation_coverage": 1.0,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.5512
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.1158
+      },
+      {
+        "formation": "3-4-2-1",
+        "share": 0.0646
+      },
+      {
+        "formation": "4-4-2",
+        "share": 0.0521
+      },
+      {
+        "formation": "4-1-4-1",
+        "share": 0.0368
+      },
+      {
+        "formation": "3-4-1-2",
+        "share": 0.0296
+      }
+    ],
+    "back3_or_5_share": 0.1643
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1311,
+    "avg_position_gap": 7.4165,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

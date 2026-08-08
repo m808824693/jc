@@ -1,0 +1,392 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Puebla FC",
+    "league": "Mexico Liga Mx Clausura"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:40:04+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 26,
+      "date_from": "2025-01-13",
+      "date_to": "2026-04-25"
+    },
+    "n_games": 26,
+    "n_home": 12,
+    "n_away": 14,
+    "n_domestic_league": 26,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.9615,
+      "events_goals": 0.8846,
+      "table_position": 1.0
+    }
+  },
+  "results": {
+    "n": 26,
+    "wins": 3,
+    "draws": 5,
+    "losses": 18,
+    "win_rate": 0.1154,
+    "draw_rate": 0.1923,
+    "loss_rate": 0.6923,
+    "points": 14,
+    "ppg": 0.5385,
+    "goals_for": 19,
+    "goals_against": 45,
+    "avg_gf": 0.7308,
+    "avg_ga": 1.7308,
+    "avg_gd": -1.0,
+    "clean_sheets": 4,
+    "clean_sheet_rate": 0.1538,
+    "failed_to_score": 12,
+    "failed_to_score_rate": 0.4615,
+    "btts": 13,
+    "btts_rate": 0.5,
+    "vs_stronger": {
+      "n": 22,
+      "wins": 1,
+      "draws": 4,
+      "losses": 17,
+      "ppg": 0.3182,
+      "goals_for": 15,
+      "goals_against": 42,
+      "avg_gf": 0.6818,
+      "avg_ga": 1.9091,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.0909,
+      "btts": 11,
+      "btts_rate": 0.5,
+      "avg_total_goals": 2.5909,
+      "over_rate": {
+        "over15": 0.7273,
+        "over25": 0.5455,
+        "over35": 0.2727,
+        "over45": 0.1364
+      }
+    },
+    "vs_weaker": {
+      "n": 4,
+      "wins": 2,
+      "draws": 1,
+      "losses": 1,
+      "ppg": 1.75,
+      "goals_for": 4,
+      "goals_against": 3,
+      "avg_gf": 1.0,
+      "avg_ga": 0.75,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.5,
+      "btts": 2,
+      "btts_rate": 0.5,
+      "avg_total_goals": 1.75,
+      "over_rate": {
+        "over15": 0.5,
+        "over25": 0.5,
+        "over35": 0.0,
+        "over45": 0.0
+      }
+    }
+  },
+  "attack": {
+    "n_goal_events": 19,
+    "goals_per_game": 0.7308,
+    "by_bucket": {
+      "0-15": {
+        "n": 7,
+        "share": 0.3684
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.0526
+      },
+      "31-45": {
+        "n": 3,
+        "share": 0.1579
+      },
+      "46-60": {
+        "n": 3,
+        "share": 0.1579
+      },
+      "61-75": {
+        "n": 1,
+        "share": 0.0526
+      },
+      "76-90+": {
+        "n": 4,
+        "share": 0.2105
+      }
+    },
+    "first_half_n": 11,
+    "first_half_share": 0.5789,
+    "late_n": 4,
+    "late_share": 0.2105,
+    "header_n": 6,
+    "header_share": 0.3158,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 4,
+    "set_piece_share": 0.2105,
+    "top_scorers": [
+      {
+        "player_id": 857491,
+        "name": "Edgar Guerra",
+        "goals": 3,
+        "share": 0.1579
+      },
+      {
+        "player_id": 577489,
+        "name": "Emiliano Gómez",
+        "goals": 2,
+        "share": 0.1053
+      },
+      {
+        "player_id": 797702,
+        "name": "Esteban Lozano",
+        "goals": 2,
+        "share": 0.1053
+      },
+      {
+        "player_id": 322696,
+        "name": "Facundo Waller",
+        "goals": 2,
+        "share": 0.1053
+      },
+      {
+        "player_id": 400194,
+        "name": "Ricardo Marín",
+        "goals": 2,
+        "share": 0.1053
+      }
+    ],
+    "goals_top1_share": 0.1579
+  },
+  "defense": {
+    "n_conceded_events": 45,
+    "conceded_per_game": 1.7308,
+    "by_bucket": {
+      "0-15": {
+        "n": 2,
+        "share": 0.0444
+      },
+      "16-30": {
+        "n": 4,
+        "share": 0.0889
+      },
+      "31-45": {
+        "n": 7,
+        "share": 0.1556
+      },
+      "46-60": {
+        "n": 8,
+        "share": 0.1778
+      },
+      "61-75": {
+        "n": 10,
+        "share": 0.2222
+      },
+      "76-90+": {
+        "n": 14,
+        "share": 0.3111
+      }
+    },
+    "late_n": 14,
+    "late_share": 0.3111,
+    "header_n": 7,
+    "header_share": 0.1556,
+    "penalty_n": 6,
+    "penalty_share": 0.1333
+  },
+  "match_shape": {
+    "avg_total_goals": 2.4615,
+    "exact_total": {
+      "0": 3,
+      "1": 5,
+      "2": 4,
+      "3": 8,
+      "4": 3,
+      "5": 3,
+      "6": 0,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.1154,
+      "1": 0.1923,
+      "2": 0.1538,
+      "3": 0.3077,
+      "4": 0.1154,
+      "5": 0.1154,
+      "6": 0.0,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over15": 0.6923,
+      "over25": 0.5385,
+      "over35": 0.2308,
+      "over45": 0.1154
+    },
+    "top_scores": [
+      {
+        "score": "1-2",
+        "n": 6,
+        "rate": 0.2308
+      },
+      {
+        "score": "0-1",
+        "n": 4,
+        "rate": 0.1538
+      },
+      {
+        "score": "0-0",
+        "n": 3,
+        "rate": 0.1154
+      },
+      {
+        "score": "1-1",
+        "n": 2,
+        "rate": 0.0769
+      },
+      {
+        "score": "2-3",
+        "n": 2,
+        "rate": 0.0769
+      }
+    ],
+    "one_goal_games_n": 14,
+    "one_goal_games_rate": 0.5385,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 3,
+    "blowout_loss_rate": 0.1154
+  },
+  "tactics": {
+    "formation_n": 25,
+    "formation_coverage": 0.9615,
+    "formation_counts": {
+      "4-1-4-1": 10,
+      "5-4-1": 1,
+      "3-4-3": 2,
+      "3-4-2-1": 1,
+      "5-3-2": 4,
+      "4-2-3-1": 2,
+      "4-3-3 Attacking": 1,
+      "3-5-2 flat": 1,
+      "3-4-1-2": 3
+    },
+    "formation_rate": {
+      "4-1-4-1": 0.4,
+      "5-4-1": 0.04,
+      "3-4-3": 0.08,
+      "3-4-2-1": 0.04,
+      "5-3-2": 0.16,
+      "4-2-3-1": 0.08,
+      "4-3-3 Attacking": 0.04,
+      "3-5-2 flat": 0.04,
+      "3-4-1-2": 0.12
+    },
+    "back3_or_5_n": 12,
+    "back3_or_5_rate": 0.48,
+    "formation_home_counts": {
+      "4-1-4-1": 4,
+      "3-4-3": 1,
+      "3-4-2-1": 1,
+      "5-3-2": 4,
+      "4-3-3 Attacking": 1,
+      "3-4-1-2": 1
+    },
+    "formation_home_rate": {
+      "4-1-4-1": 0.3333,
+      "3-4-3": 0.0833,
+      "3-4-2-1": 0.0833,
+      "5-3-2": 0.3333,
+      "4-3-3 Attacking": 0.0833,
+      "3-4-1-2": 0.0833
+    },
+    "formation_away_counts": {
+      "4-1-4-1": 6,
+      "5-4-1": 1,
+      "4-2-3-1": 2,
+      "3-5-2 flat": 1,
+      "3-4-1-2": 2,
+      "3-4-3": 1
+    },
+    "formation_away_rate": {
+      "4-1-4-1": 0.4615,
+      "5-4-1": 0.0769,
+      "4-2-3-1": 0.1538,
+      "3-5-2 flat": 0.0769,
+      "3-4-1-2": 0.1538,
+      "3-4-3": 0.0769
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 12,
+      "wins": 2,
+      "draws": 3,
+      "losses": 7,
+      "ppg": 0.75,
+      "goals_for": 11,
+      "goals_against": 21,
+      "avg_gf": 0.9167,
+      "avg_ga": 1.75,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.1667,
+      "btts": 7,
+      "btts_rate": 0.5833,
+      "avg_total_goals": 2.6667,
+      "over_rate": {
+        "over15": 0.75,
+        "over25": 0.6667,
+        "over35": 0.3333,
+        "over45": 0.0833
+      }
+    },
+    "away": {
+      "n": 14,
+      "wins": 1,
+      "draws": 2,
+      "losses": 11,
+      "ppg": 0.3571,
+      "goals_for": 8,
+      "goals_against": 24,
+      "avg_gf": 0.5714,
+      "avg_ga": 1.7143,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.1429,
+      "btts": 6,
+      "btts_rate": 0.4286,
+      "avg_total_goals": 2.2857,
+      "over_rate": {
+        "over15": 0.6429,
+        "over25": 0.4286,
+        "over35": 0.1429,
+        "over45": 0.1429
+      }
+    },
+    "domestic_league": {
+      "n": 26,
+      "wins": 3,
+      "draws": 5,
+      "losses": 18,
+      "ppg": 0.5385,
+      "goals_for": 19,
+      "goals_against": 45,
+      "avg_gf": 0.7308,
+      "avg_ga": 1.7308,
+      "clean_sheets": 4,
+      "clean_sheet_rate": 0.1538,
+      "btts": 13,
+      "btts_rate": 0.5,
+      "avg_total_goals": 2.4615,
+      "over_rate": {
+        "over15": 0.6923,
+        "over25": 0.5385,
+        "over35": 0.2308,
+        "over45": 0.1154
+      }
+    }
+  }
+}

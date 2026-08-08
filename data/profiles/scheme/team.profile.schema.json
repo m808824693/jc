@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "football-model/team-profile",
+  "title": "TeamProfile",
+  "description": "球队实证画像（纯 DuckDB）。近 N 场完赛统计。不含 DC、赔率、tags。主键=球队名称（duckdb clubs.name / games club_name）。比分方向 own-opp。",
+  "type": "object",
+  "required": ["schema_version", "team", "meta"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "team": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": ["string", "null"], "description": "主键：duckdb 实际球队名称，如 AC Milan" },
+        "league": { "type": ["string", "null"], "description": "所属联赛可读名，如 England Premier League，可联查联赛画像" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "generated_at": { "type": "string" },
+        "window": {
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string", "description": "last_n_games" },
+            "n_games_requested": { "type": "integer" },
+            "n_games_used": { "type": "integer" },
+            "date_from": { "type": ["string", "null"] },
+            "date_to": { "type": ["string", "null"] }
+          }
+        },
+        "n_games": { "type": "integer" },
+        "n_home": { "type": "integer" },
+        "n_away": { "type": "integer" },
+        "n_domestic_league": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ok", "thin", "empty"] },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "null"] },
+          "description": "formation / events_goals / table_position 等可用率"
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "description": "队视角战绩与进失球",
+      "properties": {
+        "n": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "win_rate": { "type": ["number", "null"] },
+        "draw_rate": { "type": ["number", "null"] },
+        "loss_rate": { "type": ["number", "null"] },
+        "points": { "type": "integer" },
+        "ppg": { "type": ["number", "null"] },
+        "goals_for": { "type": "integer" },
+        "goals_against": { "type": "integer" },
+        "avg_gf": { "type": ["number", "null"] },
+        "avg_ga": { "type": ["number", "null"] },
+        "avg_gd": { "type": ["number", "null"] },
+        "clean_sheets": { "type": "integer" },
+        "clean_sheet_rate": { "type": ["number", "null"] },
+        "failed_to_score": { "type": "integer" },
+        "failed_to_score_rate": { "type": ["number", "null"] },
+        "btts": { "type": "integer" },
+        "btts_rate": { "type": ["number", "null"] },
+        "vs_stronger": { "$ref": "#/$defs/splitBlock", "description": "对手联赛排名更好时" },
+        "vs_weaker": { "$ref": "#/$defs/splitBlock", "description": "对手联赛排名更差时" }
+      }
+    },
+    "attack": {
+      "type": "object",
+      "description": "本队进球事件结构",
+      "properties": {
+        "n_goal_events": { "type": "integer" },
+        "goals_per_game": { "type": ["number", "null"] },
+        "by_bucket": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "n": { "type": "integer" },
+              "share": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "first_half_n": { "type": "integer" },
+        "first_half_share": { "type": ["number", "null"] },
+        "late_n": { "type": "integer" },
+        "late_share": { "type": ["number", "null"], "description": "76-90+ 进球占比" },
+        "header_n": { "type": "integer" },
+        "header_share": { "type": ["number", "null"] },
+        "penalty_n": { "type": "integer" },
+        "penalty_share": { "type": ["number", "null"] },
+        "set_piece_n": { "type": "integer" },
+        "set_piece_share": { "type": ["number", "null"] },
+        "top_scorers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "player_id": { "type": "integer" },
+              "name": { "type": ["string", "null"] },
+              "goals": { "type": "integer" },
+              "share": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "goals_top1_share": { "type": ["number", "null"] }
+      }
+    },
+    "defense": {
+      "type": "object",
+      "description": "失球事件结构",
+      "properties": {
+        "n_conceded_events": { "type": "integer" },
+        "conceded_per_game": { "type": ["number", "null"] },
+        "by_bucket": { "type": "object", "additionalProperties": true },
+        "late_n": { "type": "integer" },
+        "late_share": { "type": ["number", "null"] },
+        "header_n": { "type": "integer" },
+        "header_share": { "type": ["number", "null"] },
+        "penalty_n": { "type": "integer" },
+        "penalty_share": { "type": ["number", "null"] }
+      }
+    },
+    "match_shape": {
+      "type": "object",
+      "description": "场面总进球与比分形态",
+      "properties": {
+        "avg_total_goals": { "type": ["number", "null"] },
+        "exact_total": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" },
+          "description": "总进球个数计数 0..6 / 7+"
+        },
+        "exact_total_rate": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "null"] }
+        },
+        "over_rate": {
+          "type": "object",
+          "description": "over15/over25/over35/over45 = 总进球≥2/3/4/5 的场次占比",
+          "properties": {
+            "over15": { "type": ["number", "null"] },
+            "over25": { "type": ["number", "null"] },
+            "over35": { "type": ["number", "null"] },
+            "over45": { "type": ["number", "null"] }
+          },
+          "additionalProperties": { "type": ["number", "null"] }
+        },
+        "top_scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "score": { "type": "string", "description": "own-opp，如 2-1" },
+              "n": { "type": "integer" },
+              "rate": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "one_goal_games_n": { "type": "integer" },
+        "one_goal_games_rate": { "type": ["number", "null"] },
+        "blowout_win_n": { "type": "integer" },
+        "blowout_win_rate": { "type": ["number", "null"] },
+        "blowout_loss_n": { "type": "integer" },
+        "blowout_loss_rate": { "type": ["number", "null"] }
+      }
+    },
+    "tactics": {
+      "type": "object",
+      "properties": {
+        "formation_n": { "type": "integer" },
+        "formation_coverage": { "type": ["number", "null"] },
+        "formation_counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "formation_rate": { "type": "object", "additionalProperties": { "type": ["number", "null"] } },
+        "back3_or_5_n": { "type": "integer" },
+        "back3_or_5_rate": { "type": ["number", "null"] },
+        "formation_home_counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "formation_home_rate": { "type": "object", "additionalProperties": { "type": ["number", "null"] } },
+        "formation_away_counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "formation_away_rate": { "type": "object", "additionalProperties": { "type": ["number", "null"] } }
+      }
+    },
+    "splits": {
+      "type": "object",
+      "description": "home / away / domestic_league 精简切片",
+      "properties": {
+        "home": { "$ref": "#/$defs/splitBlock" },
+        "away": { "$ref": "#/$defs/splitBlock" },
+        "domestic_league": { "$ref": "#/$defs/splitBlock" }
+      }
+    }
+  },
+  "$defs": {
+    "splitBlock": {
+      "type": ["object", "null"],
+      "properties": {
+        "n": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "ppg": { "type": ["number", "null"] },
+        "goals_for": { "type": "integer" },
+        "goals_against": { "type": "integer" },
+        "avg_gf": { "type": ["number", "null"] },
+        "avg_ga": { "type": ["number", "null"] },
+        "clean_sheets": { "type": "integer" },
+        "clean_sheet_rate": { "type": ["number", "null"] },
+        "btts": { "type": "integer" },
+        "btts_rate": { "type": ["number", "null"] },
+        "avg_total_goals": { "type": ["number", "null"] },
+        "over_rate": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}

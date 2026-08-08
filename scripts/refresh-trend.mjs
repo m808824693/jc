@@ -1,6 +1,6 @@
 // 重新拉取未开赛比赛的最新赔率走势，更新 data/<date>/<match_no>_trend.json
 // 用法: node scripts/refresh-trend.mjs <date> [match_no...]
-import { getMatches, getTrend } from 'football-source';
+import { getMatches, getTrend } from '../modules/source/index.js';
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -19,7 +19,7 @@ async function main() {
 
   for (const m of targets) {
     try {
-      const trend = await getTrend(date, m.match_no, { timeout: 15000 });
+      const trend = await getTrend(date, m.match_no, { timeoutMs: 15000 });
       const row = {
         companies: trend.companies.map((c) => ({
           name: c.name, name_en: c.name_en, major: !!c.major,

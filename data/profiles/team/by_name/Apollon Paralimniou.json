@@ -1,0 +1,344 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Apollon Paralimniou",
+    "league": "Greece Kypello Elladas"
+  },
+  "meta": {
+    "generated_at": "2026-08-09T04:40:10+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 50,
+      "n_games_used": 18,
+      "date_from": "2018-08-26",
+      "date_to": "2024-08-31"
+    },
+    "n_games": 18,
+    "n_home": 7,
+    "n_away": 11,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.9444,
+      "events_goals": 0.8889,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 18,
+    "wins": 9,
+    "draws": 2,
+    "losses": 7,
+    "win_rate": 0.5,
+    "draw_rate": 0.1111,
+    "loss_rate": 0.3889,
+    "points": 29,
+    "ppg": 1.6111,
+    "goals_for": 49,
+    "goals_against": 48,
+    "avg_gf": 2.7222,
+    "avg_ga": 2.6667,
+    "avg_gd": 0.0556,
+    "clean_sheets": 4,
+    "clean_sheet_rate": 0.2222,
+    "failed_to_score": 2,
+    "failed_to_score_rate": 0.1111,
+    "btts": 12,
+    "btts_rate": 0.6667,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 31,
+    "goals_per_game": 1.7222,
+    "by_bucket": {
+      "0-15": {
+        "n": 8,
+        "share": 0.2581
+      },
+      "16-30": {
+        "n": 2,
+        "share": 0.0645
+      },
+      "31-45": {
+        "n": 6,
+        "share": 0.1935
+      },
+      "46-60": {
+        "n": 3,
+        "share": 0.0968
+      },
+      "61-75": {
+        "n": 6,
+        "share": 0.1935
+      },
+      "76-90+": {
+        "n": 6,
+        "share": 0.1935
+      }
+    },
+    "first_half_n": 16,
+    "first_half_share": 0.5161,
+    "late_n": 6,
+    "late_share": 0.1935,
+    "header_n": 2,
+    "header_share": 0.0645,
+    "penalty_n": 4,
+    "penalty_share": 0.129,
+    "set_piece_n": 2,
+    "set_piece_share": 0.0645,
+    "top_scorers": [
+      {
+        "player_id": 707891,
+        "name": null,
+        "goals": 4,
+        "share": 0.129
+      },
+      {
+        "player_id": 931577,
+        "name": null,
+        "goals": 4,
+        "share": 0.129
+      },
+      {
+        "player_id": 631527,
+        "name": null,
+        "goals": 4,
+        "share": 0.129
+      },
+      {
+        "player_id": 62460,
+        "name": "Georgios Georgiadis",
+        "goals": 4,
+        "share": 0.129
+      },
+      {
+        "player_id": 616959,
+        "name": null,
+        "goals": 4,
+        "share": 0.129
+      }
+    ],
+    "goals_top1_share": 0.129
+  },
+  "defense": {
+    "n_conceded_events": 34,
+    "conceded_per_game": 1.8889,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.0294
+      },
+      "16-30": {
+        "n": 8,
+        "share": 0.2353
+      },
+      "31-45": {
+        "n": 5,
+        "share": 0.1471
+      },
+      "46-60": {
+        "n": 6,
+        "share": 0.1765
+      },
+      "61-75": {
+        "n": 4,
+        "share": 0.1176
+      },
+      "76-90+": {
+        "n": 10,
+        "share": 0.2941
+      }
+    },
+    "late_n": 10,
+    "late_share": 0.2941,
+    "header_n": 1,
+    "header_share": 0.0294,
+    "penalty_n": 4,
+    "penalty_share": 0.1176
+  },
+  "match_shape": {
+    "avg_total_goals": 5.3889,
+    "exact_total": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 3,
+      "4": 6,
+      "5": 3,
+      "6": 2,
+      "7+": 3
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0556,
+      "3": 0.1667,
+      "4": 0.3333,
+      "5": 0.1667,
+      "6": 0.1111,
+      "7+": 0.1667
+    },
+    "over_rate": {
+      "over15": 1.0,
+      "over25": 0.9444,
+      "over35": 0.7778,
+      "over45": 0.4444
+    },
+    "top_scores": [
+      {
+        "score": "4-0",
+        "n": 3,
+        "rate": 0.1667
+      },
+      {
+        "score": "1-4",
+        "n": 2,
+        "rate": 0.1111
+      },
+      {
+        "score": "1-3",
+        "n": 1,
+        "rate": 0.0556
+      },
+      {
+        "score": "3-0",
+        "n": 1,
+        "rate": 0.0556
+      },
+      {
+        "score": "10-9",
+        "n": 1,
+        "rate": 0.0556
+      }
+    ],
+    "one_goal_games_n": 5,
+    "one_goal_games_rate": 0.2778,
+    "blowout_win_n": 4,
+    "blowout_win_rate": 0.2222,
+    "blowout_loss_n": 4,
+    "blowout_loss_rate": 0.2222
+  },
+  "tactics": {
+    "formation_n": 17,
+    "formation_coverage": 0.9444,
+    "formation_counts": {
+      "4-2-3-1": 6,
+      "3-5-2": 3,
+      "4-3-3": 1,
+      "5-3-2": 1,
+      "4-5-1": 2,
+      "4-2-4": 1,
+      "5-4-1": 1,
+      "4-4-2": 2
+    },
+    "formation_rate": {
+      "4-2-3-1": 0.3529,
+      "3-5-2": 0.1765,
+      "4-3-3": 0.0588,
+      "5-3-2": 0.0588,
+      "4-5-1": 0.1176,
+      "4-2-4": 0.0588,
+      "5-4-1": 0.0588,
+      "4-4-2": 0.1176
+    },
+    "back3_or_5_n": 5,
+    "back3_or_5_rate": 0.2941,
+    "formation_home_counts": {
+      "3-5-2": 2,
+      "4-2-3-1": 1,
+      "4-3-3": 1,
+      "5-4-1": 1,
+      "4-4-2": 2
+    },
+    "formation_home_rate": {
+      "3-5-2": 0.2857,
+      "4-2-3-1": 0.1429,
+      "4-3-3": 0.1429,
+      "5-4-1": 0.1429,
+      "4-4-2": 0.2857
+    },
+    "formation_away_counts": {
+      "4-2-3-1": 5,
+      "3-5-2": 1,
+      "5-3-2": 1,
+      "4-5-1": 2,
+      "4-2-4": 1
+    },
+    "formation_away_rate": {
+      "4-2-3-1": 0.5,
+      "3-5-2": 0.1,
+      "5-3-2": 0.1,
+      "4-5-1": 0.2,
+      "4-2-4": 0.1
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 7,
+      "wins": 3,
+      "draws": 2,
+      "losses": 2,
+      "ppg": 1.5714,
+      "goals_for": 16,
+      "goals_against": 13,
+      "avg_gf": 2.2857,
+      "avg_ga": 1.8571,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.2857,
+      "btts": 4,
+      "btts_rate": 0.5714,
+      "avg_total_goals": 4.1429,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 0.8571,
+        "over35": 0.5714,
+        "over45": 0.1429
+      }
+    },
+    "away": {
+      "n": 11,
+      "wins": 6,
+      "draws": 0,
+      "losses": 5,
+      "ppg": 1.6364,
+      "goals_for": 33,
+      "goals_against": 35,
+      "avg_gf": 3.0,
+      "avg_ga": 3.1818,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.1818,
+      "btts": 8,
+      "btts_rate": 0.7273,
+      "avg_total_goals": 6.1818,
+      "over_rate": {
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 0.9091,
+        "over45": 0.6364
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}
