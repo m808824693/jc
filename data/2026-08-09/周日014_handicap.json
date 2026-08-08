@@ -3,7 +3,7 @@
   "home": "哥德堡",
   "away": "卡尔马",
   "league": "瑞超",
-  "fetched_at": "2026-08-08T23:27:02.316Z",
+  "fetched_at": "2026-08-08T23:35:06.988Z",
   "by_line": {
     "0": [
       {
@@ -121,8 +121,8 @@
           "away": 0.82
         },
         "now": {
-          "home": 0.76,
-          "away": 0.99
+          "home": 0.77,
+          "away": 1
         },
         "stopped": false
       },

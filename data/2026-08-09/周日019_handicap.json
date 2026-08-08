@@ -3,7 +3,7 @@
   "home": "克里斯蒂",
   "away": "莫尔德",
   "league": "挪超",
-  "fetched_at": "2026-08-08T23:27:05.198Z",
+  "fetched_at": "2026-08-08T23:35:09.014Z",
   "by_line": {
     "0": [
       {
@@ -211,8 +211,8 @@
           "away": 0.79
         },
         "now": {
-          "home": 0.75,
-          "away": 1.17
+          "home": 0.74,
+          "away": 1.19
         },
         "stopped": false
       },
@@ -273,8 +273,8 @@
           "away": 0.98
         },
         "now": {
-          "home": 1,
-          "away": 0.88
+          "home": 0.99,
+          "away": 0.89
         },
         "stopped": false
       },
@@ -369,8 +369,8 @@
           "away": 0.87
         },
         "now": {
-          "home": 0.95,
-          "away": 0.83
+          "home": 0.94,
+          "away": 0.84
         },
         "stopped": false
       },

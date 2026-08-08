@@ -3,7 +3,7 @@
   "home": "圣保利",
   "away": "菲尔特",
   "league": "德乙",
-  "fetched_at": "2026-08-08T23:27:00.170Z",
+  "fetched_at": "2026-08-08T23:35:03.289Z",
   "by_line": {
     "0": [
       {
@@ -51,8 +51,8 @@
           "away": 1.41
         },
         "now": {
-          "home": 1.53,
-          "away": 0.48
+          "home": 1.49,
+          "away": 0.5
         },
         "stopped": false
       },
@@ -63,8 +63,8 @@
           "away": 0.55
         },
         "now": {
-          "home": 1.51,
-          "away": 0.56
+          "home": 1.49,
+          "away": 0.57
         },
         "stopped": false
       },
@@ -75,8 +75,8 @@
           "away": 0.57
         },
         "now": {
-          "home": 1.56,
-          "away": 0.53
+          "home": 1.57,
+          "away": 0.54
         },
         "stopped": false
       },
@@ -137,8 +137,8 @@
           "away": 0.56
         },
         "now": {
-          "home": 0.59,
-          "away": 1.27
+          "home": 0.58,
+          "away": 1.29
         },
         "stopped": false
       },
@@ -185,8 +185,8 @@
           "away": 1.31
         },
         "now": {
-          "home": 0.66,
-          "away": 1.31
+          "home": 0.65,
+          "away": 1.33
         },
         "stopped": false
       },
@@ -210,7 +210,7 @@
         },
         "now": {
           "home": 0.64,
-          "away": 1.32
+          "away": 1.33
         },
         "stopped": false
       }
@@ -271,8 +271,8 @@
           "away": 0.83
         },
         "now": {
-          "home": 0.83,
-          "away": 0.97
+          "home": 0.81,
+          "away": 0.98
         },
         "stopped": false
       },
@@ -331,8 +331,8 @@
           "away": 0.87
         },
         "now": {
-          "home": 0.84,
-          "away": 0.97
+          "home": 0.83,
+          "away": 0.98
         },
         "stopped": false
       },
@@ -343,8 +343,8 @@
           "away": 1.03
         },
         "now": {
-          "home": 0.87,
-          "away": 0.98
+          "home": 0.88,
+          "away": 0.99
         },
         "stopped": false
       },
@@ -417,8 +417,8 @@
           "away": 1.04
         },
         "now": {
-          "home": 1.06,
-          "away": 0.71
+          "home": 1.04,
+          "away": 0.72
         },
         "stopped": false
       },
@@ -489,7 +489,7 @@
           "away": 0.79
         },
         "now": {
-          "home": 1.11,
+          "home": 1.12,
           "away": 0.76
         },
         "stopped": false

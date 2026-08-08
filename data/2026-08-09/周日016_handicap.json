@@ -3,7 +3,7 @@
   "home": "汉坎",
   "away": "奥勒松",
   "league": "挪超",
-  "fetched_at": "2026-08-08T23:27:03.373Z",
+  "fetched_at": "2026-08-08T23:35:07.808Z",
   "by_line": {
     "0": [
       {
@@ -115,6 +115,18 @@
         "stopped": false
       },
       {
+        "company": "盈*",
+        "first": {
+          "home": 1.42,
+          "away": 0.6
+        },
+        "now": {
+          "home": 0.61,
+          "away": 1.4
+        },
+        "stopped": false
+      },
+      {
         "company": "18*",
         "first": {
           "home": 1.35,
@@ -211,8 +223,8 @@
           "away": 0.83
         },
         "now": {
-          "home": 0.88,
-          "away": 1
+          "home": 0.87,
+          "away": 1.01
         },
         "stopped": false
       },
@@ -295,8 +307,8 @@
           "away": 1.05
         },
         "now": {
-          "home": 0.87,
-          "away": 1.03
+          "home": 0.86,
+          "away": 1.04
         },
         "stopped": false
       },
@@ -529,18 +541,6 @@
         "now": {
           "home": 1.43,
           "away": 0.55
-        },
-        "stopped": false
-      },
-      {
-        "company": "盈*",
-        "first": {
-          "home": 1.42,
-          "away": 0.6
-        },
-        "now": {
-          "home": 1.4,
-          "away": 0.61
         },
         "stopped": false
       },

@@ -3,7 +3,7 @@
   "home": "国际图尔",
   "away": "拉赫蒂",
   "league": "芬超",
-  "fetched_at": "2026-08-08T23:27:01.732Z",
+  "fetched_at": "2026-08-08T23:35:06.169Z",
   "by_line": {
     "0": [
       {
@@ -63,8 +63,8 @@
           "away": 0.49
         },
         "now": {
-          "home": 1.69,
-          "away": 0.49
+          "home": 1.66,
+          "away": 0.5
         },
         "stopped": false
       },
@@ -223,8 +223,8 @@
           "away": 0.84
         },
         "now": {
-          "home": 0.93,
-          "away": 0.95
+          "home": 0.91,
+          "away": 0.97
         },
         "stopped": false
       },
@@ -235,8 +235,8 @@
           "away": 0.8
         },
         "now": {
-          "home": 0.9,
-          "away": 0.9
+          "home": 0.88,
+          "away": 0.93
         },
         "stopped": false
       },
@@ -319,7 +319,7 @@
           "away": 0.77
         },
         "now": {
-          "home": 0.86,
+          "home": 0.85,
           "away": 0.91
         },
         "stopped": false

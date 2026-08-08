@@ -3,7 +3,7 @@
   "home": "弗拉门戈",
   "away": "维多利亚",
   "league": "巴甲",
-  "fetched_at": "2026-08-08T23:27:08.237Z",
+  "fetched_at": "2026-08-08T23:35:11.005Z",
   "by_line": {
     "1": [
       {
@@ -99,8 +99,8 @@
           "away": 0.68
         },
         "now": {
-          "home": 1.25,
-          "away": 0.7
+          "home": 1.23,
+          "away": 0.71
         },
         "stopped": false
       },
@@ -319,8 +319,8 @@
           "away": 0.96
         },
         "now": {
-          "home": 0.95,
-          "away": 0.93
+          "home": 0.94,
+          "away": 0.94
         },
         "stopped": false
       },
@@ -416,7 +416,7 @@
         },
         "now": {
           "home": 0.89,
-          "away": 0.89
+          "away": 0.9
         },
         "stopped": false
       },

@@ -50,16 +50,34 @@ const SCRIPTS = [
 
 // 市场侧：crs（比分玩法）推零封/Top，fjq（总进球）推大小球，hda（胜平负）推主平客
 // 注意：implied() 返回的已是百分比（0~100），此处不要再 ×100
-function scriptsFromMarket(odds: any) {
+function crsCellsOf(odds: any): { h: number; a: number; p: number }[] {
   const ipCrs = odds.crs ? implied(odds.crs) : null;
+  if (!ipCrs) return [];
+  return Object.entries(ipCrs)
+    .map(([k, v]) => {
+      const m2 = k.match(/^(\d+):(\d+)$/);
+      return m2 ? { h: +m2[1], a: +m2[2], p: v as number } : null;
+    })
+    .filter((x): x is { h: number; a: number; p: number } => x != null);
+}
+
+/** 市场 TOP5：比分（crs 反推）+ 总进球数（fjq 反推），均按去水隐含概率排序 */
+function marketTop5(odds: any): { scores: { score: string; p: number }[]; goals: { goals: string; p: number }[] } {
+  const crsCells = crsCellsOf(odds);
+  const scores = [...crsCells].sort((x, y) => y.p - x.p).slice(0, 5)
+    .map((c) => ({ score: `${c.h}:${c.a}`, p: +(c.p).toFixed(1) }));
+  const ipFjq = odds.fjq ? implied(odds.fjq) : null;
+  const goals = ipFjq
+    ? Object.entries(ipFjq).map(([k, v]) => ({ goals: k, p: +(v as number).toFixed(1) }))
+        .sort((a, b) => b.p - a.p).slice(0, 5)
+    : [];
+  return { scores, goals };
+}
+
+function scriptsFromMarket(odds: any) {
   const ipFjq = odds.fjq ? implied(odds.fjq) : null;
   const ipHda = odds.hda ? implied(odds.hda) : null;
-  const crsCells = ipCrs
-    ? Object.entries(ipCrs).map(([k, v]) => {
-        const m2 = k.match(/^(\d+):(\d+)$/);
-        return m2 ? { h: +m2[1], a: +m2[2], p: v as number } : null;
-      }).filter((x): x is { h: number; a: number; p: number } => x != null)
-    : [];
+  const crsCells = crsCellsOf(odds);
   const fjqRange = (from: number, to: number) => ipFjq
     ? Object.entries(ipFjq).filter(([k]) => {
         const g = k === '7+' ? 7 : Number(k);
@@ -309,6 +327,7 @@ for (const m of matches) {
 
   // --- 市场反推 ---
   row.implied = { hda: m.odds.hda ? implied(m.odds.hda) : null };
+  row.market_top = marketTop5(m.odds);
 
   // --- 剧本比分（仅市场）---
   const scriptsMarket = scriptsFromMarket(m.odds);

@@ -3,7 +3,7 @@
   "home": "哈尔姆斯",
   "away": "盖斯",
   "league": "瑞超",
-  "fetched_at": "2026-08-08T23:27:01.944Z",
+  "fetched_at": "2026-08-08T23:35:06.614Z",
   "by_line": {
     "0": [
       {
@@ -357,8 +357,8 @@
           "away": 0.81
         },
         "now": {
-          "home": 0.95,
-          "away": 0.8
+          "home": 0.96,
+          "away": 0.81
         },
         "stopped": false
       },

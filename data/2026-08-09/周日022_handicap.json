@@ -3,7 +3,7 @@
   "home": "摩雷伦斯",
   "away": "布拉加",
   "league": "葡超",
-  "fetched_at": "2026-08-08T23:27:07.044Z",
+  "fetched_at": "2026-08-08T23:35:10.217Z",
   "by_line": {
     "0": [
       {
@@ -77,8 +77,8 @@
           "away": 0.51
         },
         "now": {
-          "home": 0.53,
-          "away": 1.58
+          "home": 0.54,
+          "away": 1.56
         },
         "stopped": false
       },
@@ -249,8 +249,8 @@
           "away": 0.96
         },
         "now": {
-          "home": 0.99,
-          "away": 0.89
+          "home": 1,
+          "away": 0.88
         },
         "stopped": false
       },
@@ -345,7 +345,7 @@
           "away": 0.82
         },
         "now": {
-          "home": 0.94,
+          "home": 0.95,
           "away": 0.84
         },
         "stopped": false

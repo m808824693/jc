@@ -3,7 +3,7 @@
   "home": "兹沃勒",
   "away": "阿贾克斯",
   "league": "荷甲",
-  "fetched_at": "2026-08-08T23:27:01.082Z",
+  "fetched_at": "2026-08-08T23:35:04.892Z",
   "by_line": {
     "-2": [
       {
@@ -135,8 +135,8 @@
           "away": 1.28
         },
         "now": {
-          "home": 0.68,
-          "away": 1.28
+          "home": 0.69,
+          "away": 1.26
         },
         "stopped": false
       },
@@ -209,8 +209,8 @@
           "away": 0.82
         },
         "now": {
-          "home": 0.85,
-          "away": 1.03
+          "home": 0.86,
+          "away": 1.02
         },
         "stopped": false
       },
@@ -221,8 +221,8 @@
           "away": 0.9
         },
         "now": {
-          "home": 0.8,
-          "away": 1
+          "home": 0.83,
+          "away": 0.98
         },
         "stopped": false
       },
@@ -513,8 +513,8 @@
           "away": 0.61
         },
         "now": {
-          "home": 1.38,
-          "away": 0.62
+          "home": 1.42,
+          "away": 0.6
         },
         "stopped": false
       },

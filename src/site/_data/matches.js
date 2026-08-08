@@ -109,6 +109,13 @@ function buildMatch(m) {
     view.fav = { name: fav.label, p: fav.ip, odd: fav.odd };
   }
 
+  // 市场 TOP5：比分（crs）+ 总进球数（fjq）
+  const mt = m.market_top || {};
+  view.marketTop = {
+    scores: (mt.scores ?? []).map((s) => ({ score: s.score, p: `${s.p}%` })),
+    goals: (mt.goals ?? []).map((g) => ({ goals: g.goals, p: `${g.p}%` })),
+  };
+
   // 走势（公司 tab + 解读 + 共识）
   const t = m.trend;
   if (t && !t.error && t.companies?.length) {

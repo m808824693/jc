@@ -3,7 +3,7 @@
   "home": "海伦芬",
   "away": "特温特",
   "league": "荷甲",
-  "fetched_at": "2026-08-08T23:27:02.852Z",
+  "fetched_at": "2026-08-08T23:35:07.357Z",
   "by_line": {
     "0": [
       {
@@ -109,8 +109,8 @@
           "away": 1.09
         },
         "now": {
-          "home": 1.17,
-          "away": 0.75
+          "home": 1.16,
+          "away": 0.76
         },
         "stopped": false
       },
@@ -343,8 +343,8 @@
           "away": 0.88
         },
         "now": {
-          "home": 0.88,
-          "away": 1
+          "home": 0.87,
+          "away": 1.01
         },
         "stopped": false
       },
@@ -355,8 +355,8 @@
           "away": 0.88
         },
         "now": {
-          "home": 0.85,
-          "away": 0.95
+          "home": 0.83,
+          "away": 0.98
         },
         "stopped": false
       },
@@ -525,8 +525,8 @@
           "away": 0.58
         },
         "now": {
-          "home": 1.47,
-          "away": 0.58
+          "home": 1.44,
+          "away": 0.59
         },
         "stopped": false
       },
