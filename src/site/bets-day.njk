@@ -106,6 +106,12 @@ eleventyComputed:
                   {% if e.note %}<div class="mt-1 text-[11px] leading-relaxed text-slate-500">{{ e.note }}</div>{% endif %}
                 </div>
                 {% endfor %}
+                {% if row.notes %}
+                <div class="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2">
+                  <div class="text-[9px] font-bold tracking-wider text-amber-600">备注 / 剧本分歧</div>
+                  <div class="mt-0.5 text-[11px] leading-relaxed text-slate-600">{{ row.notes }}</div>
+                </div>
+                {% endif %}
               </div>
             </td>
           </tr>
