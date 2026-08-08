@@ -259,9 +259,14 @@ for (const m of matches) {
   const club = leagueKey ? getClubProfile(leagueKey) : null;
   row.club_profile = club
     ? {
-        avg_goals: +club.calibration.avg_goals.toFixed(2),
-        btts: +club.calibration.btts.toFixed(3),
-        over25: +club.calibration.over25.toFixed(3),
+        // 以下 corr_* 是模型校准偏差（calibration correction，多为 0/±0.0x），不是联赛基准统计，勿当均值使用
+        corr_avg_goals: +club.calibration.avg_goals.toFixed(3),
+        corr_btts: +club.calibration.btts.toFixed(3),
+        corr_over25: +club.calibration.over25.toFixed(3),
+        // 主客进球缩放：模型在该联赛的主/客进球校正系数（>1 模型低估、<1 高估），联赛进攻风格参考
+        goal_scale: club.calibration.goal_scale
+          ? { home: +club.calibration.goal_scale.home.toFixed(3), away: +club.calibration.goal_scale.away.toFixed(3) }
+          : null,
         rank_upset_rate: club.upset.rank_upset_rate == null ? null : +(club.upset.rank_upset_rate * 100).toFixed(1),
         cold_premium: club.upset.cold_premium == null ? null : +club.upset.cold_premium.toFixed(3),
         late_goal_rate: club.chaos.late_goal_rate == null ? null : +(club.chaos.late_goal_rate * 100).toFixed(1),

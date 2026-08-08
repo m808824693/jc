@@ -439,7 +439,7 @@ function buildMatch(m) {
     ? {
         league: m.league,
         rank_upset: m.club_profile.rank_upset_rate != null ? m.club_profile.rank_upset_rate + '%' : '—',
-        cold: m.club_profile.cold_premium != null ? '+' + (m.club_profile.cold_premium * 100).toFixed(1) + '%' : '—',
+        cold: m.club_profile.cold_premium != null ? (m.club_profile.cold_premium * 100).toFixed(1) + '%' : '—',
         late: m.club_profile.late_goal_rate != null ? m.club_profile.late_goal_rate + '%' : '—',
         comeback: m.club_profile.comeback_rate != null ? m.club_profile.comeback_rate + '%' : '—',
         entropy: m.club_profile.avg_1x2_entropy,
