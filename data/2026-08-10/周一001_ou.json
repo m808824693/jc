@@ -3,7 +3,7 @@
   "home": "天狼星",
   "away": "布鲁马波",
   "league": "瑞超",
-  "fetched_at": "2026-08-10T08:18:37.917Z",
+  "fetched_at": "2026-08-10T08:47:43.962Z",
   "by_line": {
     "3": [
       {
@@ -57,8 +57,8 @@
         },
         "now": {
           "line": 4,
-          "home": 1.49,
-          "away": 0.55
+          "home": 1.51,
+          "away": 0.54
         },
         "stopped": false
       },
@@ -71,8 +71,8 @@
         },
         "now": {
           "line": 3,
-          "home": 0.56,
-          "away": 1.49
+          "home": 0.55,
+          "away": 1.5
         },
         "stopped": false
       }
@@ -87,8 +87,8 @@
         },
         "now": {
           "line": 4,
-          "home": 1.61,
-          "away": 0.52
+          "home": 1.58,
+          "away": 0.53
         },
         "stopped": false
       }
@@ -236,7 +236,7 @@
         "now": {
           "line": 3.25,
           "home": 0.73,
-          "away": 1.07
+          "away": 1.08
         },
         "stopped": false
       },
@@ -248,9 +248,9 @@
           "away": 1.09
         },
         "now": {
-          "line": 3.75,
-          "home": 1.19,
-          "away": 0.74
+          "line": 3.25,
+          "home": 0.78,
+          "away": 1.13
         },
         "stopped": false
       },
@@ -276,9 +276,9 @@
           "away": 1.09
         },
         "now": {
-          "line": 3.75,
-          "home": 1.25,
-          "away": 0.7
+          "line": 3.25,
+          "home": 0.78,
+          "away": 1.13
         },
         "stopped": false
       },
@@ -319,8 +319,8 @@
         },
         "now": {
           "line": 3.25,
-          "home": 0.71,
-          "away": 1.06
+          "home": 0.72,
+          "away": 1.05
         },
         "stopped": false
       },
@@ -377,8 +377,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.9,
-          "away": 0.97
+          "home": 0.92,
+          "away": 0.95
         },
         "stopped": false
       },
@@ -405,8 +405,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.96,
-          "away": 0.87
+          "home": 0.94,
+          "away": 0.89
         },
         "stopped": false
       },
@@ -433,8 +433,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 1,
-          "away": 0.9
+          "home": 0.98,
+          "away": 0.92
         },
         "stopped": false
       },
@@ -461,8 +461,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.99,
-          "away": 0.91
+          "home": 0.98,
+          "away": 0.92
         },
         "stopped": false
       },
@@ -475,8 +475,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.99,
-          "away": 0.91
+          "home": 0.97,
+          "away": 0.93
         },
         "stopped": false
       },
@@ -489,8 +489,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.94,
-          "away": 0.94
+          "home": 0.96,
+          "away": 0.92
         },
         "stopped": false
       },
@@ -503,8 +503,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.9,
-          "away": 0.84
+          "home": 0.88,
+          "away": 0.86
         },
         "stopped": false
       },
@@ -531,7 +531,7 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.98,
+          "home": 0.97,
           "away": 0.88
         },
         "stopped": false
@@ -573,8 +573,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.85,
-          "away": 0.85
+          "home": 0.91,
+          "away": 0.83
         },
         "stopped": false
       },
@@ -601,8 +601,8 @@
         },
         "now": {
           "line": 3.5,
-          "home": 0.93,
-          "away": 0.88
+          "home": 0.94,
+          "away": 0.87
         },
         "stopped": false
       }
@@ -659,7 +659,7 @@
         },
         "now": {
           "line": 3.75,
-          "home": 1.2,
+          "home": 1.19,
           "away": 0.68
         },
         "stopped": false
@@ -673,8 +673,8 @@
         },
         "now": {
           "line": 3.75,
-          "home": 1.13,
-          "away": 0.69
+          "home": 1.12,
+          "away": 0.7
         },
         "stopped": false
       },
@@ -687,8 +687,8 @@
         },
         "now": {
           "line": 3.75,
-          "home": 1.19,
-          "away": 0.74
+          "home": 1.25,
+          "away": 0.7
         },
         "stopped": false
       },
@@ -714,9 +714,9 @@
           "away": 0.69
         },
         "now": {
-          "line": 3.25,
-          "home": 0.74,
-          "away": 1.19
+          "line": 3.75,
+          "home": 1.25,
+          "away": 0.7
         },
         "stopped": false
       },
@@ -742,9 +742,9 @@
           "away": 0.68
         },
         "now": {
-          "line": 3.25,
-          "home": 0.73,
-          "away": 1.17
+          "line": 3.75,
+          "home": 1.17,
+          "away": 0.73
         },
         "stopped": false
       },
@@ -757,8 +757,8 @@
         },
         "now": {
           "line": 3.75,
-          "home": 1.15,
-          "away": 0.66
+          "home": 1.13,
+          "away": 0.67
         },
         "stopped": false
       },
@@ -771,7 +771,7 @@
         },
         "now": {
           "line": 3.75,
-          "home": 1.22,
+          "home": 1.21,
           "away": 0.69
         },
         "stopped": false
