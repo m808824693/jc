@@ -1,0 +1,13 @@
+# 临时测试：验证 GitHub schedule 通道是否工作（验证后删除）
+name: schedule-probe
+
+on:
+  schedule:
+    - cron: '50 9 * * *'   # UTC 09:50 = 北京 17:50（一次性观察）
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "schedule OK $(date -u)"
