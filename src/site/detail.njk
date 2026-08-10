@@ -13,23 +13,16 @@ eleventyComputed:
 <nav class="side-nav" aria-label="页面导航">
   <a href="#match" class="nav-item">比赛信息</a>
   <a href="#profile" class="nav-item">球队画像</a>
-  <a href="#scripts" class="nav-item">剧本比分<span class="text-emerald-500">*</span></a>
-  {% if m.intel %}<a href="#intel" class="nav-item">情报检索<span class="text-emerald-500">*</span></a>{% endif %}
-  {% if m.marketStory %}<a href="#market" class="nav-item">市场故事<span class="text-emerald-500">*</span></a>{% endif %}
-  {% if m.handicap %}<a href="#handicap" class="nav-item">亚盘解读<span class="text-emerald-500">*</span></a>{% endif %}
-  {% if m.script %}<a href="#script" class="nav-item">爆冷分析<span class="text-emerald-500">*</span></a>{% endif %}
-  {% if m.prediction %}<a href="#prediction" class="nav-item">我方预测<span class="text-indigo-500">*</span></a>{% endif %}
-  <button type="button" onclick="history.back()" class="nav-item nav-back w-full">← 首页</button>
+  {% if m.signals %}<a href="#signals" class="nav-item">欧赔信号</a>{% endif %}
+  {% if m.signals %}<a href="#script" class="nav-item">剧本预测</a>{% endif %}
+  <button type="button" onclick="history.length > 1 ? history.back() : (location.href = '../index.html')" class="nav-item nav-back w-full">← 返回上一页</button>
 </nav>
-<main class="mx-auto max-w-6xl px-5 pb-24 pt-28">
+<main class="mx-auto max-w-7xl px-5 pb-24 pt-28">
   {% include "partials/header-card.njk" %}
   {% include "partials/profile.njk" %}
-  {% include "partials/scripts.njk" %}
-  {% include "partials/intel.njk" %}
-  {% include "partials/market-story.njk" %}
-  {% include "partials/handicap-analysis.njk" %}
-  {% include "partials/script.njk" %}
-  {% include "partials/prediction.njk" %}
+  {% include "partials/odds-trend.njk" %}
+  {% include "partials/signals.njk" %}
+  {% include "partials/script-prediction.njk" %}
 </main>
 <script>
   // 侧边锚点导航：滚动高亮当前区块

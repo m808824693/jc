@@ -12,14 +12,14 @@
     <p class="mt-1 text-xs text-slate-400">按公司切换查看各自走势 · 主胜（绿）/平局（黄）/客胜（蓝）</p>
     <div class="mt-6 flex flex-wrap gap-2">
       {% for c in m.trend.companies %}
-      <button type="button" class="month-pill co-pill {% if loop.index == 1 %}is-active{% endif %} shrink-0 rounded-full px-4 py-1.5 text-xs {% if loop.index == 1 %}font-semibold{% else %}font-semibold text-slate-500{% endif %}" onclick="switchCompany('{{ c.id }}', this)">{{ c.name }}{% if c.major %}<span class="ml-1.5 rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-700">主</span>{% endif %}</button>
+      <button type="button" class="month-pill co-pill {% if loop.index == 1 %}is-active{% endif %} shrink-0 rounded-full px-4 py-1.5 text-xs {% if loop.index == 1 %}font-semibold{% else %}font-semibold text-slate-500{% endif %}" onclick="switchCompany('{{ c.id }}', this)">公司 {{ loop.index }}{% if c.major %}<span class="ml-1.5 rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-700">主</span>{% endif %}</button>
       {% endfor %}
     </div>
     {% for c in m.trend.companies %}
     <div id="{{ c.id }}" class="company-panel mt-5 {% if loop.index != 1 %}hidden{% endif %}">
       <div class="rounded-2xl border border-slate-200 bg-white p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
-          <span class="text-sm font-bold text-slate-800">{{ c.name }}{% if c.major %} <span class="ml-1 text-[10px] font-medium text-slate-400">major</span>{% endif %}</span>
+          <span class="text-sm font-bold text-slate-800">公司 {{ loop.index }}{% if c.major %} <span class="ml-1 text-[10px] font-medium text-emerald-600">主要公司</span>{% endif %}</span>
           <span class="tnum text-xs text-slate-500">初 <b class="text-slate-700">{{ c.init.h }}</b> / <b class="text-slate-700">{{ c.init.d }}</b> / <b class="text-slate-700">{{ c.init.a }}</b> → 临 <b class="text-emerald-700">{{ c.latest.h }}</b> / <b class="text-amber-600">{{ c.latest.d }}</b> / <b class="text-sky-700">{{ c.latest.a }}</b></span>
         </div>
         <div class="mt-2 flex flex-wrap gap-4 px-1 text-[11px] text-slate-500">

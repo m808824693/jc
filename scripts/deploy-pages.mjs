@@ -9,6 +9,10 @@ import { join } from 'node:path';
 
 const REPO = 'https://github.com/chinjiaqing/jc-daily-report.git';
 const PUSH = process.argv.includes('--push');
+// CI（GitHub Actions）跨仓库推送：存在 DEPLOY_TOKEN 时用 token URL；本地保持原样走本机凭据
+const PUSH_URL = process.env.DEPLOY_TOKEN
+  ? `https://x-access-token:${process.env.DEPLOY_TOKEN}@github.com/chinjiaqing/jc-daily-report.git`
+  : REPO;
 const run = (cmd, opts = {}) => execSync(cmd, { stdio: 'inherit', ...opts });
 
 // 1. 复制构建产物（保留 docs/.git 历史，只清空其余内容）
@@ -38,6 +42,11 @@ run(`git commit -m "build: ${date} 每日报告" --allow-empty`, { cwd: 'docs' }
 
 // 4. push（仅 --push；首次需已配置 GitHub 凭据）
 if (PUSH) {
+  if (process.env.DEPLOY_TOKEN) {
+    // CI 模式：注入身份 + 用 token URL 覆盖 push 远端（fetch 仍用公开 URL）
+    run('git config user.email "actions@github.com" && git config user.name "GitHub Actions"', { cwd: 'docs' });
+    run(`git remote set-url --push origin ${PUSH_URL}`, { cwd: 'docs' });
+  }
   console.log('[deploy:pages] 推送 → jc-daily-report ...');
   run('git push -u origin main', { cwd: 'docs' });
   console.log('[deploy:pages] 完成，Pages 将自动更新。');

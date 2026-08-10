@@ -1,117 +1,71 @@
-# 每日报告生成流程（PROCESS）
+# 每日报告生成流程（PROCESS · 纯脚本版）
 
-> 八步流水线：拉数据 → 情报检索(AI) → 市场分析(AI) → 比赛剧本(AI) → 生成比赛复盘md → 操盘手下注(AI) → 本地构建 → 推送 GitHub。
-> 赛后另有**结算与下注复盘**步骤，两者放一起、不放在本流水线内：详见 `结算流程.md`（结算 → 复盘，复盘按 `prompts/复盘.md`）。
-> 注意区分：本流程步骤 5 的「比赛复盘 md」是单场比赛报告（gen:md，不含下注信息）；「下注复盘」在结算流程.md。
-> 在 WorkBuddy 中可直接说「**执行今日流程**」，即按本文档顺序执行。
->
-> **2026-08-09**：`football-source` / `football-model` 已改为本仓模块  
-> `modules/source`、`modules/profiles` 为仓库内模块。
+> **2026-08-10 重构**：移除全部 AI 步骤（情报检索 / 市场分析 / 比赛剧本 / 操盘手下注 / 赛后复盘），
+> 本项目为**纯脚本化流水线**，不依赖 AI：拉数据 → 计算欧赔信号 → 构建站点。
+> 旧 AI 产物（prompts/、data/bets、data/predictions、data/reviews、下注页面）已全部移除。
 
-## 前置条件
+## 概念：售卖日（购买日）≠ 开赛日
 
-- 项目根：`F:\workspace\football-service\football-report`
-- 依赖：`pnpm i`（含 `zod`；**无** git 依赖 football-source/model）
-- 命令需用托管 Node：`C:/Users/chinj/.workbuddy/binaries/node/versions/22.22.2/node.exe`；
-  pnpm 为 shell 脚本需 `bash ".../pnpm"` 包裹；node exe 直接调用（勿加 bash 前缀）
-- git 已配置远程仓库与凭据（第 6 步 push 需要）
+- 竞彩番号按**售卖日**编号：`周日001` = 售卖日期为周日（即 08-09），序号 001。
+- 参数日期就是**售卖日**（购买日）：`pnpm daily 2026-08-09` → 拉取「周日*」全部场次（周日001~024）。
+- 售卖日场次**可能包含次日开赛**的比赛（如周日售卖、周一凌晨开踢）；pipeline 按番号前缀筛选（`周日*`），
+  同一售卖日列表里混入的其它日番号（如周六末班场）会被剔除。
+- 一场比赛的完整链路：售卖日拉数据 → 欧赔走势在开赛前持续可刷新（`pnpm refresh:trend`）→ 赛后 `pnpm results` 更新赛果。
 
-## 步骤 1：拉比赛 + 赔率走势（脚本）
+## 一键流程
 
 ```bash
-cd F:/workspace/football-service/football-report
-pnpm pipeline          # 等价：tsx scripts/pipeline.ts（默认取北京时间今日销售日，可传日期参数）
+pnpm daily [YYYY-MM-DD]    # 参数 = 售卖日（购买日，默认北京时间今日）
 ```
 
-产物：
-- `.data/pipeline-<date>.json`（比赛列表 + 赔率/隐含概率 + 联赛/球队画像 + 市场剧本比分 + 走势；**不含 DC 比分预测**）
-- `data/<date>/<match_no>_trend.json`（每场走势，供市场分析与比赛剧本）
+等价于依次执行：
 
-## 步骤 2：情报检索（AI 步骤）
+| 步骤 | 命令（daily 内部） | 说明 |
+| --- | --- | --- |
+| 1. 拉取该日比赛 | `tsx scripts/pipeline.ts <date>` | 网易列表 → 竞彩番号筛选（剔除跨日场次） |
+| 2. 拉取该日欧赔走势 | 同上（pipeline 内 `getTrend`） | 逐场 titan 欧赔走势存 `data/<date>/<no>_trend.json` |
+| 3. 脚本化计算档位&方向 | 同上（pipeline 内 `modules/signals`） | 共识/走势/评分/三档/组合 + 剧本预测，写入 `signals`/`script_pred` |
+| 4. build 构建 html | `node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs` | 两步构建：详情页 → 首页/每日汇总 |
 
-对**每场比赛**逐场执行：读 `prompts/情报检索.md`（联网检索 6 大维度：阵容伤停/交易补强/赛事战意/赛程体能/近期状态/场外天气），
-严格遵守其输出 JSON 结构，写入：
-`data/<date>/<match_no>_intel.json`（match_no 如 `周五001`；目录用当日日期）
-
-## 步骤 3：分析市场（AI 步骤）
-
-对每场执行：读 `prompts/市场分析.md`，输入为该场的 `_intel.json` + `_trend.json` + `prompts/庄家操盘.md`，
-按输出结构写入：`data/<date>/<match_no>_market.json`
-
-## 步骤 4：比赛剧本（AI 步骤）
-
-对每场执行：读 `prompts/比赛剧本.md`（爆冷途径推演，不判胜负），输入为该场在 `.data/pipeline-<date>.json`
-中的记录（比赛玩法赔率/隐含概率 + 联赛画像 + 球队画像 + 市场剧本比分）+ `_market.json` + `_trend.json` + `_intel.json`，
-按输出结构写入：`data/<date>/<match_no>_script.json`（渲染层按该文件存在与否显示「比赛剧本」模块）
-
-## 步骤 5：生成比赛复盘 Markdown（脚本）
-
-汇总每场比赛的全部分析（不含下注信息）为独立 md，方便后续复盘查询。
+## 分步命令
 
 ```bash
-pnpm gen:md [日期]    # 等价：node scripts/gen-match-md.mjs [YYYY-MM-DD]（默认今日）
+pnpm pipeline [date]                 # 拉数据 + 计算信号（数据层）
+pnpm render                          # 构建 html（详情页 + 首页 + 每日汇总）
+REPORT_DATE=YYYY-MM-DD pnpm render   # 指定历史日期构建
+pnpm results [date]                  # 赛后刷新赛果（只更新 finished/score/half）
+pnpm refresh:trend [date]            # 刷新未开赛比赛的欧赔走势
+pnpm deploy:pages [--push]           # 部署 GitHub Pages
 ```
 
-- 读取 `.data/pipeline-<date>.json` + 每场的 `_trend.json` / `_intel.json` / `_market.json` / `_script.json`（缺哪段跳哪段）
-- 产物：`data/<date>/<match_no>.md`（每场一个文件）
-- 内容：基本信息(联赛/开赛/比分) → 赔率与隐含概率 → 联赛/球队画像 → 赔率走势(主流公司初-即) → 情报检索(按6维度分组) → 市场分析(共识/分歧/倾向/操盘推测/市场故事) → 比赛剧本(过程路径/爆冷路径/过程叙述)
-- **不含下注信息**；幂等，可重复执行覆盖
-- 赛后重跑 `pnpm pipeline` 刷新赛果后再 `pnpm gen:md` 可补上比分
+## 数据流
 
-## 步骤 6：操盘手下注（AI 决策步骤）
-
-读 `prompts/操盘手.md`（含 `prompts/竞彩玩法.md` 玩法知识），输入为当日全部比赛的报告
-（`_intel.json` / `_trend.json` / `_market.json` / `_script.json` + pipeline 赔率/画像）+ `bank.json`（资金账本），
-独立思考后输出下注单：`data/bets/<date>_bets.json`。
-资金纪律：**当日下注总金额 ≤ 剩余本金 10%**；禁止无脑选赔率最大方。
-
-## 步骤 7：本地构建（脚本）
-
-```bash
-pnpm render           # 两步构建：先生成比赛 html，再生成首页（node scripts/run-eleventy.mjs detail && ...）
+```
+网易 getMatches ─┐
+titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘）→ modules/signals（档位&方向）
+                 └→ .data/pipeline-<date>.json（每场含 signals + script_pred）
+                       → src/site/_data/matches.js（视图层，只做映射不做算法）
+                       → eleventy → output/
 ```
 
-产物：`output/index.html` + `output/<date>/*.html`（情报/市场故事/比赛剧本模块按对应 json 存在与否自动显示）
+## 产出
 
-## 步骤 8：推送 GitHub（需确认）
+- `.data/pipeline-<date>.json`：每场含 `signals`（三档/评分/组合/走势）+ `script_pred`（剧本 TOP3）
+- `data/<date>/*_trend.json`、`*_handicap.json`、`*_ou.json`：原始数据
+- `output/<date>/<no>_<home>_<away>.html`：比赛详情页（画像 / 欧赔走势 / 欧赔信号 / 剧本预测）
+- `output/daily/<date>.html`：每日汇总页（逐场信号 + 赛后命中验证）
+- `output/index.html`：首页（当日汇总入口 + 历史归档）
 
-产物推送到**独立仓库** `https://github.com/chinjiaqing/jc-daily-report.git`（专门存放 Pages 产物，`docs/` 为其独立 git 仓库）。
+## 模块
 
-**注意**：GitHub 直连可能超时（网络环境限制），推送前先设置本地代理（在 git bash 中执行）：
+| 模块 | 职责 |
+| --- | --- |
+| `modules/source` | 取数：网易比赛列表、titan 欧赔走势/亚盘（`NormalizedTrend` 标准化） |
+| `modules/profiles` | 实证画像：联赛画像 + 球队画像（duckdb 训练产物） |
+| `modules/signals` | 欧赔信号算法：`odds/` 共识/走势/评分/三档/组合/剧本 + 解释器；`asian/` 预留亚盘信号 |
 
-```bash
-pnpm deploy:pages                                       # output/ → docs/ + .nojekyll，自动 commit（不推）
-https_proxy=http://127.0.0.1:7897 pnpm deploy:pages --push   # 经代理 push 到 jc-daily-report
-```
+## 三档口径（modules/signals/odds/score.ts）
 
-- `docs/` 首次执行时自动 `git init -b main` 并配置 remote（后续复用）
-- 代理端口 `7897` 是本地代理默认值；若你的代理端口不同，替换环境变量即可
-- GitHub Pages 配置：jc-daily-report 仓库 → Settings → Pages → Deploy from a branch → **main / "/"（根目录）**
-- 推送后 Pages 自动更新，无需其他操作
-
-## 失败与重跑
-
-- 任一步失败：修复后从该步重跑即可（各步幂等，产物按文件名覆盖）
-- 情报/市场/剧本/下注某场失败：只重跑该场，不必全量
-- 重新拉取会覆盖当日 trend/intel/market/script 文件；构建总以最新产物为准
-
-## 赛后结算与复盘（详见 结算流程.md）
-
-比赛结束后（次日或当晚）执行，跟踪与归档下注结果，**结算后按 `prompts/复盘.md` 复盘**。
-本流水线内不展开复盘细节，完整流程（刷新赛果 → 结算 → 渲染推送 → 复盘）见 `结算流程.md`：
-
-```bash
-pnpm settle [日期]    # 等价：tsx scripts/settle.ts [YYYY-MM-DD]
-```
-
-- 读 `data/bets/<date>_bets.json`（下注单）→ 对照 pipeline 赛果判定每注（单关/串关 legs）
-- 回填每注 `status`（won/lost/void）与 `payout`，更新 `bank.json`（余额/累计投入/回报/命中率）
-- 幂等：已结算注单跳过，可重复执行；无下注单则提示跳过
-- 当日下注限额：`bank.json.daily.limit_today` = 余额 × 10%，由 settle 每次滚动更新
-
-## 备注
-
-- 提示词中的数据引用与输出路径统一为**相对项目根的路径**（如 `data\{YYYY-MM-DD}\{周五001}_intel.json`），执行时以项目根为工作目录；移动整个项目目录无需改提示词（勿回退为绝对路径）
-- 市场分析引用的走势文件是 `_trend.json`（非 `_intel.json`），已修正
-- 比赛剧本输出 `_script.json`，渲染层尚未接入（数据就绪后需在 matches.js + 模板中按 `_market.json` 同模式添加）
-- **预测**不在本八步内：独立见 `预测流程.md`（`prompts/预测师.md` → `data/predictions/{date}_predictions.json` → 详情页末「我方预测」）；操盘手不得推翻预测
+- **稳**：共识概率 ≥45% 且评分 ≥60 → 市场看好，共识方向可信任（历史命中约 73%）
+- **爆冷**：共识概率 ≥45% 但评分 <60 → 有倾向但信号打架，**建议放弃**（不预测必冷）
+- **可疑**：共识概率 <45% → 市场无方向，参考**组合判定**（主不败/客不败/分胜负，历史命中约 74%）

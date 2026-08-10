@@ -3,168 +3,34 @@
   "home": "阿尔克马",
   "away": "海牙",
   "league": "荷甲",
-  "fetched_at": "2026-08-08T23:35:00.141Z",
+  "fetched_at": "2026-08-10T07:17:06.359Z",
   "by_line": {
     "0": [
       {
-        "company": "1x*",
-        "first": {
-          "home": 1.22,
-          "away": 0.68
-        },
-        "now": {
-          "home": null,
-          "away": null
-        },
-        "stopped": false
-      }
-    ],
-    "1": [
-      {
-        "company": "Crow*",
-        "first": {
-          "home": 0.6,
-          "away": 1.4
-        },
-        "now": {
-          "home": 0.57,
-          "away": 1.47
-        },
-        "stopped": false
-      },
-      {
-        "company": "36*",
-        "first": {
-          "home": 0.47,
-          "away": 1.6
-        },
-        "now": {
-          "home": 0.55,
-          "away": 1.38
-        },
-        "stopped": false
-      },
-      {
-        "company": "伟*",
-        "first": {
-          "home": 1.44,
-          "away": 0.54
-        },
-        "now": {
-          "home": 0.48,
-          "away": 1.6
-        },
-        "stopped": false
-      },
-      {
-        "company": "明*",
-        "first": {
-          "home": 0.47,
-          "away": 1.81
-        },
-        "now": {
-          "home": 0.55,
-          "away": 1.58
-        },
-        "stopped": false
-      },
-      {
-        "company": "12*",
-        "first": {
-          "home": 0.56,
-          "away": 1.49
-        },
-        "now": {
-          "home": 0.57,
-          "away": 1.53
-        },
-        "stopped": false
-      },
-      {
-        "company": "利*",
-        "first": {
-          "home": 1.49,
-          "away": 0.59
-        },
-        "now": {
-          "home": 0.54,
-          "away": 1.61
-        },
-        "stopped": false
-      },
-      {
-        "company": "盈*",
-        "first": {
-          "home": 0.57,
-          "away": 1.49
-        },
-        "now": {
-          "home": 0.54,
-          "away": 1.56
-        },
-        "stopped": false
-      },
-      {
-        "company": "平*",
-        "first": {
-          "home": 1.4,
-          "away": 0.56
-        },
-        "now": {
-          "home": 0.54,
-          "away": 1.58
-        },
-        "stopped": false
-      },
-      {
         "company": "Interwet*",
         "first": {
-          "home": 0.6,
-          "away": 1.2
-        },
-        "now": {
-          "home": 0.5,
-          "away": 1.4
-        },
-        "stopped": false
-      }
-    ],
-    "2": [
-      {
-        "company": "Interwet*",
-        "first": {
-          "home": 1.55,
-          "away": 0.45
-        },
-        "now": {
-          "home": 1.55,
-          "away": 0.45
-        },
-        "stopped": false
-      }
-    ],
-    "0.5": [
-      {
-        "company": "Interwet*",
-        "first": {
+          "line": 0,
           "home": 0.27,
           "away": 2.4
         },
         "now": {
+          "line": 0.5,
           "home": 0.35,
           "away": 1.95
         },
         "stopped": false
       }
     ],
-    "1.25": [
+    "1": [
       {
         "company": "澳*",
         "first": {
+          "line": 1,
           "home": 0.64,
           "away": 1.14
         },
         "now": {
+          "line": 1.25,
           "home": 0.72,
           "away": 1.06
         },
@@ -173,22 +39,40 @@
       {
         "company": "Crow*",
         "first": {
+          "line": 1,
           "home": 0.81,
           "away": 1.07
         },
         "now": {
+          "line": 1.25,
           "home": 0.8,
           "away": 1.09
         },
         "stopped": false
       },
       {
+        "company": "Crow*",
+        "first": {
+          "line": 1,
+          "home": 0.6,
+          "away": 1.4
+        },
+        "now": {
+          "line": 1,
+          "home": 0.57,
+          "away": 1.47
+        },
+        "stopped": false
+      },
+      {
         "company": "36*",
         "first": {
+          "line": 1,
           "home": 1.07,
           "away": 0.72
         },
         "now": {
+          "line": 1.25,
           "home": 0.75,
           "away": 1.05
         },
@@ -197,10 +81,12 @@
       {
         "company": "易*",
         "first": {
+          "line": 1,
           "home": 0.75,
           "away": 1.07
         },
         "now": {
+          "line": 1.25,
           "home": 0.78,
           "away": 1.16
         },
@@ -209,168 +95,12 @@
       {
         "company": "伟*",
         "first": {
-          "home": 1.14,
-          "away": 0.68
-        },
-        "now": {
-          "home": 0.7,
-          "away": 1.12
-        },
-        "stopped": false
-      },
-      {
-        "company": "明*",
-        "first": {
-          "home": 0.74,
-          "away": 1.16
-        },
-        "now": {
-          "home": 0.76,
-          "away": 1.19
-        },
-        "stopped": false
-      },
-      {
-        "company": "12*",
-        "first": {
-          "home": 0.74,
-          "away": 1.16
-        },
-        "now": {
-          "home": 0.76,
-          "away": 1.19
-        },
-        "stopped": false
-      },
-      {
-        "company": "利*",
-        "first": {
-          "home": 0.81,
-          "away": 1.09
-        },
-        "now": {
-          "home": 0.78,
-          "away": 1.16
-        },
-        "stopped": false
-      },
-      {
-        "company": "盈*",
-        "first": {
-          "home": 1.09,
-          "away": 0.73
-        },
-        "now": {
-          "home": 0.78,
-          "away": 1.13
-        },
-        "stopped": false
-      },
-      {
-        "company": "18*",
-        "first": {
-          "home": 1.07,
-          "away": 0.71
-        },
-        "now": {
-          "home": 0.78,
-          "away": 1.03
-        },
-        "stopped": false
-      },
-      {
-        "company": "平*",
-        "first": {
-          "home": 1.13,
-          "away": 0.71
-        },
-        "now": {
-          "home": 0.76,
-          "away": 1.14
-        },
-        "stopped": false
-      },
-      {
-        "company": "香港马*",
-        "first": {
-          "home": 0.97,
-          "away": 0.8
-        },
-        "now": {
-          "home": 0.77,
-          "away": 1.04
-        },
-        "stopped": true
-      },
-      {
-        "company": "1x*",
-        "first": {
-          "home": 1.75,
-          "away": 0.47
-        },
-        "now": {
-          "home": 0.71,
-          "away": 1.16
-        },
-        "stopped": false
-      }
-    ],
-    "1.5": [
-      {
-        "company": "澳*",
-        "first": {
-          "home": 0.94,
-          "away": 0.84
-        },
-        "now": {
-          "home": 0.98,
-          "away": 0.8
-        },
-        "stopped": true
-      },
-      {
-        "company": "Crow*",
-        "first": {
-          "home": 1.06,
-          "away": 0.82
-        },
-        "now": {
-          "home": 1.04,
-          "away": 0.85
-        },
-        "stopped": true
-      },
-      {
-        "company": "36*",
-        "first": {
-          "home": 0.8,
-          "away": 1
-        },
-        "now": {
-          "home": 0.95,
-          "away": 0.85
-        },
-        "stopped": false
-      },
-      {
-        "company": "易*",
-        "first": {
-          "home": 1.01,
-          "away": 0.8
-        },
-        "now": {
-          "home": 1.01,
-          "away": 0.91
-        },
-        "stopped": true
-      },
-      {
-        "company": "伟*",
-        "first": {
+          "line": 1,
           "home": 0.88,
           "away": 0.97
         },
         "now": {
+          "line": 1.5,
           "home": 0.96,
           "away": 0.89
         },
@@ -379,70 +109,96 @@
       {
         "company": "明*",
         "first": {
-          "home": 1.04,
-          "away": 0.84
+          "line": 1,
+          "home": 0.74,
+          "away": 1.16
         },
         "now": {
-          "home": 0.99,
-          "away": 0.93
+          "line": 1.25,
+          "home": 0.76,
+          "away": 1.19
         },
-        "stopped": true
+        "stopped": false
       },
       {
         "company": "12*",
         "first": {
-          "home": 1.04,
-          "away": 0.84
+          "line": 1,
+          "home": 0.74,
+          "away": 1.16
         },
         "now": {
-          "home": 1.02,
-          "away": 0.9
+          "line": 1.25,
+          "home": 0.76,
+          "away": 1.19
         },
-        "stopped": true
+        "stopped": false
       },
       {
         "company": "利*",
         "first": {
-          "home": 1.08,
-          "away": 0.82
+          "line": 1,
+          "home": 0.81,
+          "away": 1.09
         },
         "now": {
-          "home": 1.01,
-          "away": 0.91
+          "line": 1.25,
+          "home": 0.78,
+          "away": 1.16
+        },
+        "stopped": false
+      },
+      {
+        "company": "利*",
+        "first": {
+          "line": 1,
+          "home": 0.75,
+          "away": 1.17
+        },
+        "now": {
+          "line": 1.75,
+          "home": 1.29,
+          "away": 0.69
         },
         "stopped": false
       },
       {
         "company": "盈*",
         "first": {
-          "home": 0.82,
-          "away": 1
+          "line": 1,
+          "home": 1.09,
+          "away": 0.73
         },
         "now": {
-          "home": 1,
-          "away": 0.9
+          "line": 1.25,
+          "home": 0.78,
+          "away": 1.13
         },
-        "stopped": true
+        "stopped": false
       },
       {
         "company": "18*",
         "first": {
-          "home": 0.79,
-          "away": 0.96
+          "line": 1,
+          "home": 1.07,
+          "away": 0.71
         },
         "now": {
-          "home": 1,
-          "away": 0.81
+          "line": 1.25,
+          "home": 0.78,
+          "away": 1.03
         },
         "stopped": false
       },
       {
         "company": "平*",
         "first": {
+          "line": 1,
           "home": 0.85,
           "away": 0.96
         },
         "now": {
+          "line": 1.5,
           "home": 0.99,
           "away": 0.9
         },
@@ -451,10 +207,12 @@
       {
         "company": "威*",
         "first": {
+          "line": 1,
           "home": 0.84,
           "away": 0.8
         },
         "now": {
+          "line": 1.5,
           "home": 0.95,
           "away": 0.75
         },
@@ -463,84 +221,102 @@
       {
         "company": "Interwet*",
         "first": {
+          "line": 1,
           "home": 1.05,
           "away": 0.7
         },
         "now": {
+          "line": 1.5,
           "home": 0.9,
           "away": 0.8
         },
         "stopped": true
-      },
+      }
+    ],
+    "0.25": [
       {
-        "company": "1x*",
+        "company": "36*",
         "first": {
-          "home": 1.63,
-          "away": 0.51
+          "line": 0.25,
+          "home": 0.47,
+          "away": 1.6
         },
         "now": {
-          "home": 0.94,
-          "away": 0.94
+          "line": 1,
+          "home": 0.55,
+          "away": 1.38
         },
         "stopped": false
       }
     ],
-    "1.75": [
-      {
-        "company": "澳*",
-        "first": {
-          "home": 1.24,
-          "away": 0.54
-        },
-        "now": {
-          "home": 1.18,
-          "away": 0.6
-        },
-        "stopped": false
-      },
-      {
-        "company": "Crow*",
-        "first": {
-          "home": 1.29,
-          "away": 0.65
-        },
-        "now": {
-          "home": 1.29,
-          "away": 0.66
-        },
-        "stopped": false
-      },
+    "0.5": [
       {
         "company": "36*",
         "first": {
+          "line": 0.5,
           "home": 0.62,
           "away": 1.25
         },
         "now": {
+          "line": 1.75,
           "home": 1.2,
           "away": 0.65
         },
         "stopped": false
       },
       {
-        "company": "易*",
+        "company": "18*",
         "first": {
-          "home": 1.19,
-          "away": 0.65
+          "line": 0.5,
+          "home": 0.63,
+          "away": 1.2
         },
         "now": {
-          "home": 1.29,
-          "away": 0.69
+          "line": 1.75,
+          "home": 1.31,
+          "away": 0.61
+        },
+        "stopped": false
+      },
+      {
+        "company": "Interwet*",
+        "first": {
+          "line": 0.5,
+          "home": 0.6,
+          "away": 1.2
+        },
+        "now": {
+          "line": 1,
+          "home": 0.5,
+          "away": 1.4
+        },
+        "stopped": false
+      }
+    ],
+    "0.75": [
+      {
+        "company": "36*",
+        "first": {
+          "line": 0.75,
+          "home": 0.8,
+          "away": 1
+        },
+        "now": {
+          "line": 1.5,
+          "home": 0.95,
+          "away": 0.85
         },
         "stopped": false
       },
       {
         "company": "伟*",
         "first": {
+          "line": 0.75,
           "home": 0.63,
           "away": 1.24
         },
         "now": {
+          "line": 1.75,
           "home": 1.19,
           "away": 0.65
         },
@@ -549,10 +325,282 @@
       {
         "company": "明*",
         "first": {
+          "line": 0.75,
+          "home": 0.47,
+          "away": 1.81
+        },
+        "now": {
+          "line": 1,
+          "home": 0.55,
+          "away": 1.58
+        },
+        "stopped": false
+      },
+      {
+        "company": "12*",
+        "first": {
+          "line": 0.75,
+          "home": 0.56,
+          "away": 1.49
+        },
+        "now": {
+          "line": 1,
+          "home": 0.57,
+          "away": 1.53
+        },
+        "stopped": false
+      },
+      {
+        "company": "盈*",
+        "first": {
+          "line": 0.75,
+          "home": 0.82,
+          "away": 1
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1,
+          "away": 0.9
+        },
+        "stopped": true
+      },
+      {
+        "company": "盈*",
+        "first": {
+          "line": 0.75,
+          "home": 0.57,
+          "away": 1.49
+        },
+        "now": {
+          "line": 1,
+          "home": 0.54,
+          "away": 1.56
+        },
+        "stopped": false
+      },
+      {
+        "company": "18*",
+        "first": {
+          "line": 0.75,
+          "home": 0.79,
+          "away": 0.96
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1,
+          "away": 0.81
+        },
+        "stopped": false
+      },
+      {
+        "company": "平*",
+        "first": {
+          "line": 0.75,
+          "home": 0.65,
+          "away": 1.25
+        },
+        "now": {
+          "line": 1.75,
+          "home": 1.27,
+          "away": 0.68
+        },
+        "stopped": false
+      }
+    ],
+    "1.25": [
+      {
+        "company": "澳*",
+        "first": {
+          "line": 1.25,
+          "home": 0.94,
+          "away": 0.84
+        },
+        "now": {
+          "line": 1.5,
+          "home": 0.98,
+          "away": 0.8
+        },
+        "stopped": true
+      },
+      {
+        "company": "Crow*",
+        "first": {
+          "line": 1.25,
+          "home": 1.06,
+          "away": 0.82
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1.04,
+          "away": 0.85
+        },
+        "stopped": true
+      },
+      {
+        "company": "易*",
+        "first": {
+          "line": 1.25,
+          "home": 1.01,
+          "away": 0.8
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1.01,
+          "away": 0.91
+        },
+        "stopped": true
+      },
+      {
+        "company": "伟*",
+        "first": {
+          "line": 1.25,
+          "home": 1.14,
+          "away": 0.68
+        },
+        "now": {
+          "line": 1.25,
+          "home": 0.7,
+          "away": 1.12
+        },
+        "stopped": false
+      },
+      {
+        "company": "明*",
+        "first": {
+          "line": 1.25,
+          "home": 1.04,
+          "away": 0.84
+        },
+        "now": {
+          "line": 1.5,
+          "home": 0.99,
+          "away": 0.93
+        },
+        "stopped": true
+      },
+      {
+        "company": "12*",
+        "first": {
+          "line": 1.25,
+          "home": 1.04,
+          "away": 0.84
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1.02,
+          "away": 0.9
+        },
+        "stopped": true
+      },
+      {
+        "company": "利*",
+        "first": {
+          "line": 1.25,
+          "home": 1.08,
+          "away": 0.82
+        },
+        "now": {
+          "line": 1.5,
+          "home": 1.01,
+          "away": 0.91
+        },
+        "stopped": false
+      },
+      {
+        "company": "平*",
+        "first": {
+          "line": 1.25,
+          "home": 1.13,
+          "away": 0.71
+        },
+        "now": {
+          "line": 1.25,
+          "home": 0.76,
+          "away": 1.14
+        },
+        "stopped": false
+      },
+      {
+        "company": "香港马*",
+        "first": {
+          "line": 1.25,
+          "home": 0.97,
+          "away": 0.8
+        },
+        "now": {
+          "line": 1.25,
+          "home": 0.77,
+          "away": 1.04
+        },
+        "stopped": true
+      }
+    ],
+    "1.5": [
+      {
+        "company": "澳*",
+        "first": {
+          "line": 1.5,
+          "home": 1.24,
+          "away": 0.54
+        },
+        "now": {
+          "line": 1.75,
+          "home": 1.18,
+          "away": 0.6
+        },
+        "stopped": false
+      },
+      {
+        "company": "Crow*",
+        "first": {
+          "line": 1.5,
+          "home": 1.29,
+          "away": 0.65
+        },
+        "now": {
+          "line": 1.75,
+          "home": 1.29,
+          "away": 0.66
+        },
+        "stopped": false
+      },
+      {
+        "company": "易*",
+        "first": {
+          "line": 1.5,
+          "home": 1.19,
+          "away": 0.65
+        },
+        "now": {
+          "line": 1.75,
+          "home": 1.29,
+          "away": 0.69
+        },
+        "stopped": false
+      },
+      {
+        "company": "伟*",
+        "first": {
+          "line": 1.5,
+          "home": 1.44,
+          "away": 0.54
+        },
+        "now": {
+          "line": 1,
+          "home": 0.48,
+          "away": 1.6
+        },
+        "stopped": false
+      },
+      {
+        "company": "明*",
+        "first": {
+          "line": 1.5,
           "home": 1.23,
           "away": 0.69
         },
         "now": {
+          "line": 1.75,
           "home": 1.25,
           "away": 0.72
         },
@@ -561,60 +609,114 @@
       {
         "company": "12*",
         "first": {
+          "line": 1.5,
           "home": 1.23,
           "away": 0.69
         },
         "now": {
+          "line": 1.75,
           "home": 1.25,
           "away": 0.72
         },
         "stopped": false
       },
       {
-        "company": "利*",
-        "first": {
-          "home": 0.75,
-          "away": 1.17
-        },
-        "now": {
-          "home": 1.29,
-          "away": 0.69
-        },
-        "stopped": false
-      },
-      {
         "company": "盈*",
         "first": {
+          "line": 1.5,
           "home": 1.28,
           "away": 0.66
         },
         "now": {
+          "line": 1.75,
           "home": 1.25,
           "away": 0.7
         },
         "stopped": false
       },
       {
-        "company": "18*",
+        "company": "平*",
         "first": {
-          "home": 0.63,
-          "away": 1.2
+          "line": 1.5,
+          "home": 1.4,
+          "away": 0.56
         },
         "now": {
-          "home": 1.31,
-          "away": 0.61
+          "line": 1,
+          "home": 0.54,
+          "away": 1.58
         },
         "stopped": false
       },
       {
-        "company": "平*",
+        "company": "Interwet*",
         "first": {
-          "home": 0.65,
-          "away": 1.25
+          "line": 1.5,
+          "home": 1.55,
+          "away": 0.45
         },
         "now": {
-          "home": 1.27,
+          "line": 2,
+          "home": 1.55,
+          "away": 0.45
+        },
+        "stopped": false
+      },
+      {
+        "company": "1x*",
+        "first": {
+          "line": 1.5,
+          "home": 1.63,
+          "away": 0.51
+        },
+        "now": {
+          "line": 1.5,
+          "home": 0.94,
+          "away": 0.94
+        },
+        "stopped": false
+      },
+      {
+        "company": "1x*",
+        "first": {
+          "line": 1.5,
+          "home": 1.75,
+          "away": 0.47
+        },
+        "now": {
+          "line": 1.25,
+          "home": 0.71,
+          "away": 1.16
+        },
+        "stopped": false
+      }
+    ],
+    "1.75": [
+      {
+        "company": "利*",
+        "first": {
+          "line": 1.75,
+          "home": 1.49,
+          "away": 0.59
+        },
+        "now": {
+          "line": 1,
+          "home": 0.54,
+          "away": 1.61
+        },
+        "stopped": false
+      },
+      {
+        "company": "1x*",
+        "first": {
+          "line": 1.75,
+          "home": 1.22,
           "away": 0.68
+        },
+        "now": {
+          "line": 0,
+          "home": null,
+          "away": null
         },
         "stopped": false
       }

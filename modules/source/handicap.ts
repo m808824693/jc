@@ -97,15 +97,24 @@ export function parseHandicapJson(raw: unknown): HandicapData {
 }
 
 /**
- * 拉取单场亚盘让球赔率。
+ * 拉取单场让球/大小球赔率（titan007 HandicapDataInterface）。
  * @param tid  titan007 比赛 id（与 getTrend 同源，可由 resolveTitanId 获得）
+ * @param opts.oddskind 盘口类型：0 = 亚盘让球（默认，drawOdds=让球数）；1 = 大小球/进球数（drawOdds=大小球线）
  * @param opts.timeoutMs 超时（毫秒），默认 20000
+ *
+ * 大小球（oddskind=1）语义：
+ *   drawOdds          = 大小球盘口线（总进球数），如 2.25 / 2.5 / 2 / 1.75
+ *   homeOdds          = 大球水位（上盘）
+ *   awayOdds          = 小球水位（下盘）
+ *   first*Odds        = 该盘口线初盘水位，*Odds = 即时水位（低水 = 该方向更被看好）
+ *   details[]         = 该公司的多条大小球线（num 为线序号）
  */
 export async function getHandicap(
   tid: string,
-  opts: { timeoutMs?: number } = {}
+  opts: { timeoutMs?: number; oddskind?: 0 | 1 } = {}
 ): Promise<HandicapData> {
-  const url = `${EP}?scheid=${encodeURIComponent(tid)}&type=1&oddskind=0&isHalf=0&flesh=${Date.now()}`;
+  const oddskind = opts.oddskind ?? 0;
+  const url = `${EP}?scheid=${encodeURIComponent(tid)}&type=1&oddskind=${oddskind}&isHalf=0&flesh=${Date.now()}`;
   const text = await get(url, {
     headers: {
       "User-Agent": UA_IPHONE,
@@ -125,29 +134,46 @@ export async function getHandicap(
 
 // ── 归一化（供 pipeline 落盘 _handicap.json，亚盘分析手册的输入格式） ──
 
+/** 单条记录的盘口+水位（line=让球数/大小球线，home=主队/大球水，away=客队/小球水） */
+export interface HandicapWater {
+  /** 盘口/线值：让球数（正=主队让球，负=主队受让，0=平手）或大小球线 */
+  line: number | null;
+  home: number | null;
+  away: number | null;
+}
+
 /** 归一化后某档位桶内的一家公司记录 */
 export interface HandicapLineItem {
   company: string;
-  first: { home: number | null; away: number | null };
-  now: { home: number | null; away: number | null };
+  /** 初盘（开盘时）盘口+水位 */
+  first: HandicapWater;
+  /** 即时（当前）盘口+水位：与 first.line 对比即可判定升盘/降盘 */
+  now: HandicapWater;
   stopped: boolean;
 }
 
-/** 归一化后的亚盘语义数据：按让球档位（line）分桶 */
+/** 归一化后的亚盘语义数据：按【初盘档位（line）】分桶 */
 export interface HandicapNormalized {
   match_no: string;
   home: string | null;
   away: string | null;
   league: string | null;
   fetched_at: string;
-  /** key = 让球数（字符串）：0=平手，正=主队让球，负=主队受让（客队让球） */
+  /**
+   * key = 初盘让球数/线值（字符串）：0=平手，正=主队让球，负=主队受让（客队让球）。
+   * 桶内每条 first.line = 该桶档位（初盘），now.line = 即时档位（可能已升降）。
+   */
   by_line: Record<string, HandicapLineItem[]>;
 }
 
 /**
- * 归一化：把原始亚盘数据按【即时让球档位（line）】分桶。
- * 桶内每家公司一条：first=初盘水位，now=即时水位，stopped=是否封盘。
- * drawOdds=null 视为 0（平手盘）。
+ * 归一化：把原始亚盘数据按【初盘让球档位（firstDrawOdds）】分桶。
+ * 桶内每家公司一条：first=初盘盘口+水位，now=即时盘口+水位，stopped=是否封盘。
+ * firstDrawOdds=null 视为 0（平手盘）。
+ *
+ * 设计要点：按初盘分桶后，桶内对比 first.line（=桶 key）与 now.line 即可判定
+ * 该公司盘口是升（now.line > first.line，让球加深）还是降（now.line < first.line，让球变浅）；
+ * 水位变化看 first.home/away → now.home/away。
  */
 export function normalizeHandicap(
   data: HandicapData,
@@ -156,12 +182,11 @@ export function normalizeHandicap(
   const byLine: Record<string, HandicapLineItem[]> = {};
   for (const c of data.companies) {
     for (const d of c.details) {
-      const line = d.drawOdds ?? 0;
-      const key = String(line);
+      const key = String(d.firstDrawOdds ?? 0); // 按初盘档位分桶
       (byLine[key] ??= []).push({
         company: c.nameCn || c.nameEn || String(c.companyId),
-        first: { home: d.firstHomeOdds, away: d.firstAwayOdds },
-        now: { home: d.homeOdds, away: d.awayOdds },
+        first: { line: d.firstDrawOdds ?? 0, home: d.firstHomeOdds, away: d.firstAwayOdds },
+        now: { line: d.drawOdds ?? 0, home: d.homeOdds, away: d.awayOdds },
         stopped: d.isStopLive,
       });
     }

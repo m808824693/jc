@@ -6,7 +6,7 @@
  *   modules/source   — 网易列表 + titan 走势
  *   modules/profiles — 实证画像查表（汇总进 md）
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getMatches, getTrend, getHandicap, normalizeHandicap, resolveTitanId } from '../modules/source/index.js';
 import {
@@ -16,6 +16,8 @@ import {
   resolveLeagueKey,
   resolveTeamKey,
 } from '../modules/profiles/index.js';
+import { oddsSignals, evoOf, over1Count } from '../modules/signals/index.js';
+import { scriptPrediction } from '../modules/signals/odds/script.js';
 
 function todayCn(): string {
   return new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai' })
@@ -103,6 +105,47 @@ function scriptsFromMarket(odds: any) {
   });
 }
 
+/* ---------- 欧赔信号：档位&方向（算法在 modules/signals，此处仅展平供模板） ---------- */
+function computeSignals(trend: any) {
+  const sig = oddsSignals(trend as any);
+  const cons = sig.consensus;
+  const tr = sig.trend;
+  const sc = sig.score;
+  const cb = sig.combo;
+  const disp = (v: number) => (v >= 0 ? '+' : '') + v.toFixed(2);
+  return {
+    cons: cons.dir,
+    cons_prob: +cons.prob.toFixed(1),
+    implied: { h: +cons.implied.h.toFixed(1), d: +cons.implied.d.toFixed(1), a: +cons.implied.a.toFixed(1) },
+    spread: +cons.spread.toFixed(1),
+    agree_rate: Math.round(cons.agree_rate * 100),
+    kelly_std_max: +cons.kelly_std_max.toFixed(3),
+    kelly_std_cons: +cons.kelly_std.toFixed(3),
+    trend: {
+      dir: tr.dir,
+      delta_p: tr.delta_p,
+      delta_p_disp: disp(tr.delta_p),
+      same_rate: Math.round(tr.same_rate * 100),
+      strength: tr.strength,
+      fuzzy: tr.fuzzy,
+      mov: {
+        h: tr.mov.主胜, d: tr.mov.平, a: tr.mov.客胜,
+        h_disp: disp(tr.mov.主胜), d_disp: disp(tr.mov.平), a_disp: disp(tr.mov.客胜),
+      },
+    },
+    score: sc.score,
+    tier: sc.tier,
+    evo: evoOf(trend as any),
+    over1_n: over1Count(trend as any, sc.cons),
+    breakdown: sc.breakdown,
+    combo: { dir: cb.dir, prob: cb.prob, combos: cb.combos },
+    tierText:
+      sc.tier === '稳' ? '市场明确看好且信号一致，共识方向可信任（历史命中 73%）'
+      : sc.tier === '爆冷' ? '市场有倾向但信号打架（走势背离/被抬价/临场分化），共识方向不可信，建议放弃'
+      : '共识概率不足 45%，市场本身没方向，不下重注；参考组合判定',
+  };
+}
+
 /* ================== main ================== */
 const argv = process.argv.slice(2);
 const SKIP_TREND = argv.includes('--skip-trend');
@@ -127,6 +170,16 @@ console.log(`目标比赛 ${matches.length} 场（番号 ${targetWeekday}*）\n`
 if (matches.length === 0) {
   console.error(`!! 销售日 ${date} 无「${targetWeekday}*」场次，终止流程`);
   process.exit(1);
+}
+
+// --- 幂等：读历史分析；已完赛且已分析过的场次跳过重拉走势/亚盘/重算信号（赛果仍用最新列表值）---
+const existing = new Map<string, any>();
+const existingFile = join('.data', `pipeline-${date}.json`);
+if (existsSync(existingFile)) {
+  for (const r of JSON.parse(readFileSync(existingFile, 'utf8')) as any[]) {
+    existing.set(r.match_no, r);
+  }
+  console.log(`已读取历史分析 ${existing.size} 场（幂等复用基础）`);
 }
 
 const report: any[] = [];
@@ -336,6 +389,17 @@ for (const m of matches) {
     market: scriptsMarket[i],
   }));
 
+  // --- 幂等跳过：已完赛 && 已有分析 → 复用历史（不重拉走势/亚盘/信号）---
+  const prev = existing.get(m.match_no);
+  const reuse = m.finished && !!prev && !!prev.signals && !prev.signals.error;
+  if (reuse) {
+    row.trend = prev.trend;
+    row.handicap = prev.handicap;
+    row.ou = prev.ou;
+    row.signals = prev.signals;
+    row.script_pred = prev.script_pred;
+    row.reused = true;
+  } else {
   // --- 欧赔走势 ---
   if (SKIP_TREND) {
     row.trend = { skipped: true };
@@ -343,11 +407,17 @@ for (const m of matches) {
     try {
       const trend = await getTrend(date, m.match_no, { timeoutMs: 15000 });
       row.trend = {
+        source: 'titan',
+        source_id: trend.source_id ?? '',
+        match_no: m.match_no,
+        match: { league: m.league, home: m.home, away: m.away, kickoff_cn: m.kickoff_cn },
         companies: trend.companies.map((c) => ({
-          name: c.name, major: c.major,
+          id: c.id, name: c.name, name_en: c.name_en, major: !!c.major,
           init: c.init, latest: c.latest, keilly: c.keilly.slice(0, 3),
-          points: c.points.map((p) => ({ time: p.time, h: p.h, d: p.d, a: p.a })),
+          update: c.update ?? '', points: c.points.map((p) => ({ time: p.time, h: p.h, d: p.d, a: p.a })),
         })),
+        kept_n: trend.companies.length,
+        passed_n: 0,
         latest_update: trend.latest_update,
         fetched_at: new Intl.DateTimeFormat('zh-CN', {
           timeZone: 'Asia/Shanghai', hour12: false,
@@ -361,18 +431,33 @@ for (const m of matches) {
     }
   }
 
-  // --- 亚盘让球（归一化后落盘，供亚盘分析）---
+  // --- 亚盘让球 + 大小球（oddskind 0/1，归一化后落盘）---
   try {
     const { tid } = await resolveTitanId(date, m.match_no);
-    const hc = await getHandicap(tid, { timeoutMs: 15000 });
-    const norm = normalizeHandicap(hc, {
-      match_no: m.match_no, home: m.home, away: m.away, league: m.league,
-    });
-    row.handicap = norm;
+    const [hc, ou] = await Promise.all([
+      getHandicap(tid, { timeoutMs: 15000, oddskind: 0 }),
+      getHandicap(tid, { timeoutMs: 15000, oddskind: 1 }),
+    ]);
+    const meta = { match_no: m.match_no, home: m.home, away: m.away, league: m.league };
+    row.handicap = normalizeHandicap(hc, meta);
+    row.ou = normalizeHandicap(ou, meta);
     mkdirSync(join('data', date), { recursive: true });
-    writeFileSync(join('data', date, `${m.match_no}_handicap.json`), JSON.stringify(norm, null, 2));
+    writeFileSync(join('data', date, `${m.match_no}_handicap.json`), JSON.stringify(row.handicap, null, 2));
+    writeFileSync(join('data', date, `${m.match_no}_ou.json`), JSON.stringify(row.ou, null, 2));
   } catch (e: any) {
     row.handicap = { error: e?.message ?? String(e) };
+    row.ou = { error: e?.message ?? String(e) };
+  }
+
+  // --- 欧赔信号：脚本化档位&方向 + 剧本预测 ---
+  try {
+    if (row.trend && !row.trend.error && row.trend.companies?.length) {
+      row.signals = computeSignals(row.trend);
+      row.script_pred = scriptPrediction(row.signals, row.crs_odds);
+    }
+  } catch (e: any) {
+    row.signals = { error: e?.message ?? String(e) };
+  }
   }
 
   // --- 摘要打印 ---
@@ -383,7 +468,8 @@ for (const m of matches) {
   const hasTp = !!(row.team_profile?.home || row.team_profile?.away);
   const t = row.trend?.error ? `走势 ✗` : `走势 ${row.trend?.companies?.length ?? 0}家`;
   const h = row.handicap?.error ? `亚盘 ✗` : `亚盘 ${row.handicap?.by_line ? Object.keys(row.handicap.by_line).length + '档' : '—'}`;
-  console.log(`${m.match_no} ${m.league} ${m.home} vs ${m.away} | ${m.finished ? `已赛 ${m.score?.home}:${m.score?.away}` : m.kickoff_cn} | ${p} | 画像${hasTp ? '✓' : '—'} | ${t} | ${h}`);
+  const o = row.ou?.error ? `大小球 ✗` : `大小球 ${row.ou?.by_line ? Object.keys(row.ou.by_line).length + '线' : '—'}`;
+  console.log(`${m.match_no} ${m.league} ${m.home} vs ${m.away} | ${m.finished ? `已赛 ${m.score?.home}:${m.score?.away}` : m.kickoff_cn} | ${p} | 画像${hasTp ? '✓' : '—'} | ${t} | ${h} | ${o}${row.reused ? ' ⏭复用' : ''}`);
   report.push(row);
 }
 

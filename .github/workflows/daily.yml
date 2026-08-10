@@ -1,0 +1,49 @@
+# 每日竞彩数据报告：拉数据 → 算信号 → 构建 → 推送 public 展示仓库
+# 触发：北京时间 12:30 / 17:00 / 21:00（三次，越晚临场赔率越准）+ 手动
+# 幂等：已完赛且已分析过的场次自动跳过重拉/重算（pipeline 内实现）
+# 依赖 Secret：JC_DEPLOY_PAT（fine-grained PAT，仅授权 jc-daily-report 的 Contents: write）
+
+name: daily
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # 北京 12:30：拉当天比赛 + 早盘
+    - cron: '0 9 * * *'    # 北京 17:00：刷新临场走势
+    - cron: '0 13 * * *'   # 北京 21:00：临场最新，构建 + 部署
+  workflow_dispatch:
+
+# 同一时刻只跑一个（三次定时可能重叠时排队不互踩）
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm（版本读 packageManager）
+        uses: pnpm/action-setup@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 拉取比赛 + 计算欧赔信号
+        run: pnpm pipeline
+
+      - name: 构建 html（详情页 + 每日汇总 + 首页）
+        run: pnpm render
+
+      - name: 部署 → public 展示仓库（jc-daily-report）
+        run: node scripts/deploy-pages.mjs --push
+        env:
+          DEPLOY_TOKEN: ${{ secrets.JC_DEPLOY_PAT }}
