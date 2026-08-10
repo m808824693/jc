@@ -15,7 +15,7 @@ eleventyComputed:
     <div class="mt-2 flex flex-wrap items-center gap-3">
       <h1 class="text-3xl font-black tracking-tight text-slate-800 md:text-4xl">{{ d.date }} · 每日汇总</h1>
       <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">{{ d.weekday }} · {{ d.n }} 场</span>
-      {% if d.judged > 0 %}<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">赛后命中 {{ d.hitN }}/{{ d.judged }}</span>{% endif %}
+      {% if d.judged > 0 %}<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">命中 {{ d.hitN }}/{{ d.judged }}</span>{% endif %}
     </div>
     <p class="mt-2 text-xs text-slate-400">{% if d.updated %}数据更新：{{ d.updated }}{% else %}欧赔信号脚本化计算（初盘/最新赔率/凯利指数）{% endif %}</p>
   </div>
@@ -56,10 +56,9 @@ eleventyComputed:
               <th class="whitespace-nowrap px-4 py-3">番号</th>
               <th class="whitespace-nowrap px-4 py-3">对阵</th>
               <th class="whitespace-nowrap min-w-[13rem] px-4 py-3">胜平负概率（去水）</th>
-              <th class="whitespace-nowrap px-4 py-3">三档</th>
-              <th class="whitespace-nowrap px-4 py-3">评分</th>
-              <th class="whitespace-nowrap px-4 py-3">市场</th>
+              <th class="whitespace-nowrap px-4 py-3">欧指信心</th>
               <th class="whitespace-nowrap min-w-[10rem] px-4 py-3">推测</th>
+              <th class="whitespace-nowrap min-w-[8rem] px-4 py-3">亚盘判定</th>
               <th class="whitespace-nowrap px-4 py-3">赛果</th>
               <th class="whitespace-nowrap px-4 py-3">验证</th>
             </tr>
@@ -89,15 +88,34 @@ eleventyComputed:
               <td class="whitespace-nowrap px-4 py-3.5">
                 <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {% if r.tier == '稳' %}bg-emerald-100 text-emerald-700{% elif r.tier == '爆冷' %}bg-amber-100 text-amber-700{% else %}bg-slate-100 text-slate-600{% endif %}">{{ '胶着' if r.tier == '可疑' else r.tier }}</span>
               </td>
-              <td class="tnum whitespace-nowrap px-4 py-3.5 font-black {% if r.score >= 60 %}text-emerald-600{% elif r.score < 0 %}text-rose-500{% else %}text-slate-700{% endif %}">{{ r.score }}</td>
-              <td class="whitespace-nowrap px-4 py-3.5 font-semibold text-slate-700">{{ r.combo }}</td>
               <td class="whitespace-nowrap px-4 py-3.5">
+                {% if r.scriptIsGl %}
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-sky-100 px-1.5 py-px text-[10px] font-black text-sky-700 ring-1 ring-sky-200">让球</span>
+                  <span class="tnum text-[11px] font-bold text-slate-700">{{ r.asian.glTxt }}</span>
+                  <b class="text-[11px] text-sky-700">买【{{ r.asian.glBuy }}】</b>
+                </div>
+                {% else %}
                 <b class="text-slate-800">{{ r.scriptName }}</b>
+                {% endif %}
                 <span class="tnum mt-0.5 block font-bold text-indigo-700">{{ r.scriptTop }}</span>
               </td>
-              <td class="tnum whitespace-nowrap px-4 py-3.5 text-base font-black text-slate-800">{{ r.result or '—' }}</td>
               <td class="whitespace-nowrap px-4 py-3.5">
-                {% if r.hit %}<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {% if r.hit.hit %}bg-emerald-100 text-emerald-700{% else %}bg-rose-50 text-rose-600{% endif %}">{{ r.hit.txt }}</span>
+                {% if r.asian %}
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-700">{{ r.asian.domLabel }}</span>
+                  {% if r.asian.rel %}<span class="rounded bg-sky-50 px-1.5 py-px text-[10px] font-bold text-sky-600 ring-1 ring-sky-100">{{ r.asian.rel }}</span>{% endif %}
+                </div>
+                {% if r.asian.fMainTxt and r.asian.fMainTxt != '—' %}<div class="tnum mt-0.5 text-[10.5px] font-bold text-slate-500">(初){{ r.asian.fMainTxt }} --&gt; {{ r.asian.nMainTxt }}</div>{% endif %}
+                {% if r.asian.expText %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">趋势：{{ r.asian.expText }}</div>{% endif %}
+                {% else %}<span class="text-slate-300">—</span>{% endif %}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3.5">
+                <div class="tnum text-base font-black text-slate-800">{{ r.result or '—' }}</div>
+                {% if r.asian.glActual %}<div class="tnum mt-0.5 text-[11px] font-semibold text-sky-600">让球后 {{ r.asian.glActual }}</div>{% endif %}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3.5">
+                {% if r.hit %}<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {% if r.hit.hit %}bg-emerald-100 text-emerald-700{% else %}bg-rose-50 text-rose-600{% endif %}">{{ '命中' if r.hit.hit else '未命中' }}</span>
                 {% else %}<span class="text-slate-300">未开赛</span>{% endif %}
               </td>
             </tr>

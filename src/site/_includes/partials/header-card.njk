@@ -17,8 +17,8 @@
   <div class="mt-8 text-center md:mt-10">
     <div class="flex items-center justify-center gap-x-5 md:gap-x-8">
       <div class="min-w-0 flex-1 text-right">
-        <div class="truncate text-2xl font-black leading-tight text-slate-800 md:text-4xl">{{ m.home }}</div>
-        <div class="mt-1.5 text-[11px] font-bold text-emerald-600">主队</div>
+        <div class="truncate text-2xl font-black leading-tight text-slate-800 md:text-4xl">{{ m.home }}{% if m.glSuffix %}<span class="tnum text-base font-bold text-sky-600 md:text-xl">{{ m.glSuffix }}</span>{% endif %}</div>
+        <div class="mt-1.5 text-[11px] font-bold text-emerald-600">主队{% if m.glType %} · {{ m.glType }}{% endif %}</div>
       </div>
       <div class="shrink-0">
         {% if m.finished %}

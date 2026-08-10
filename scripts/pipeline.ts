@@ -16,7 +16,7 @@ import {
   resolveLeagueKey,
   resolveTeamKey,
 } from '../modules/profiles/index.js';
-import { oddsSignals, evoOf, over1Count } from '../modules/signals/index.js';
+import { oddsSignals, evoOf, over1Count, buildHandicapFlow, asianSignals } from '../modules/signals/index.js';
 import { scriptPrediction } from '../modules/signals/odds/script.js';
 
 function todayCn(): string {
@@ -25,6 +25,24 @@ function todayCn(): string {
     .split('/')
     .map((p) => p.padStart(2, '0'))
     .join('-');
+}
+
+/** 旧数据回退：normalizeHandicap 的 by_line（按初盘档分桶，桶内 first/now）→ 流水 items */
+function flowOfNormalized(hc: any): any[] {
+  const items: any[] = [];
+  const bl = hc?.by_line ?? {};
+  for (const bucket of Object.values(bl) as any[]) {
+    for (const it of bucket) {
+      items.push({
+        company: it.company,
+        first: { line: it.first?.line ?? 0, home: it.first?.home ?? null, away: it.first?.away ?? null },
+        now: { line: it.now?.line ?? 0, home: it.now?.home ?? null, away: it.now?.away ?? null },
+        steps: 2,
+        stopped: it.stopped,
+      });
+    }
+  }
+  return items;
 }
 
 /* ---------- 市场赔率 → 隐含概率（归一） ---------- */
@@ -398,13 +416,19 @@ for (const m of matches) {
   // --- 幂等跳过：已完赛 && 已有分析 → 复用历史（不重拉走势/亚盘/信号）---
   const prev = existing.get(m.match_no);
   const reuse = m.finished && !!prev && !!prev.signals && !prev.signals.error;
+  // 有 quads（四象限图数据）才算完整；版本 v3（expText 箭头格式）；M1/M2 档还需有 glBuy（让球方向），否则重算
+  const asianOk = !!prev?.asian?.ok && prev?.asian?.v === 3 && !!prev?.asian?.quads &&
+    (prev?.asian?.glBuy != null || !['M1', 'M2'].includes(prev?.asian?.dom));
   if (reuse) {
     row.trend = prev.trend;
-    row.handicap = prev.handicap;
-    row.ou = prev.ou;
     row.signals = prev.signals;
-    row.script_pred = prev.script_pred;
     row.reused = true;
+    // 亚盘：复用场且有正常 asian（流水口径）→ 整体复用；否则下方重拉原始数据（by_line 分桶口径不可用于 asian 判定）
+    if (asianOk) {
+      row.handicap = prev.handicap;
+      row.ou = prev.ou;
+      row.asian = prev.asian;
+    }
   } else {
   // --- 欧赔走势 ---
   if (SKIP_TREND) {
@@ -436,34 +460,55 @@ for (const m of matches) {
       row.trend = { error: e?.message ?? String(e) };
     }
   }
-
-  // --- 亚盘让球 + 大小球（oddskind 0/1，归一化后落盘）---
-  try {
-    const { tid } = await resolveTitanId(date, m.match_no);
-    const [hc, ou] = await Promise.all([
-      getHandicap(tid, { timeoutMs: 15000, oddskind: 0 }),
-      getHandicap(tid, { timeoutMs: 15000, oddskind: 1 }),
-    ]);
-    const meta = { match_no: m.match_no, home: m.home, away: m.away, league: m.league };
-    row.handicap = normalizeHandicap(hc, meta);
-    row.ou = normalizeHandicap(ou, meta);
-    mkdirSync(join('data', date), { recursive: true });
-    writeFileSync(join('data', date, `${m.match_no}_handicap.json`), JSON.stringify(row.handicap, null, 2));
-    writeFileSync(join('data', date, `${m.match_no}_ou.json`), JSON.stringify(row.ou, null, 2));
-  } catch (e: any) {
-    row.handicap = { error: e?.message ?? String(e) };
-    row.ou = { error: e?.message ?? String(e) };
   }
 
-  // --- 欧赔信号：脚本化档位&方向 + 剧本预测 ---
-  try {
-    if (row.trend && !row.trend.error && row.trend.companies?.length) {
-      row.signals = computeSignals(row.trend);
-      row.script_pred = scriptPrediction(row.signals, row.crs_odds);
+  // --- 亚盘让球 + 大小球（oddskind 0/1，归一化后落盘）+ 亚盘信号（流水建模）---
+  // 复用场且 asian 正常 → 上面已复用；否则（新场/复用但缺 asian）此处重拉原始数据 → 流水口径判定
+  if (!row.asian?.ok) {
+    try {
+      const { tid } = await resolveTitanId(date, m.match_no);
+      const [hc, ou] = await Promise.all([
+        getHandicap(tid, { timeoutMs: 15000, oddskind: 0 }),
+        getHandicap(tid, { timeoutMs: 15000, oddskind: 1 }),
+      ]);
+      const meta = { match_no: m.match_no, home: m.home, away: m.away, league: m.league };
+      row.handicap = normalizeHandicap(hc, meta);
+      row.ou = normalizeHandicap(ou, meta);
+      // 亚盘信号：流水建模 → 主流判定 → 竞彩让球买卖（纯脚本）
+      const flow = buildHandicapFlow(hc);
+      row.asian = asianSignals(flow, {
+        home: m.home, away: m.away,
+        goalLine: m.odds.hhad?.goal_line ?? null,
+        score: m.score ?? null,
+      });
+      mkdirSync(join('data', date), { recursive: true });
+      writeFileSync(join('data', date, `${m.match_no}_handicap.json`), JSON.stringify(row.handicap, null, 2));
+      writeFileSync(join('data', date, `${m.match_no}_ou.json`), JSON.stringify(row.ou, null, 2));
+    } catch (e: any) {
+      row.handicap = { error: e?.message ?? String(e) };
+      row.ou = { error: e?.message ?? String(e) };
+      row.asian = { ok: false, error: e?.message ?? String(e) };
     }
-  } catch (e: any) {
-    row.signals = { error: e?.message ?? String(e) };
   }
+
+  // --- 欧赔信号：脚本化档位&方向（新品场计算，复用场已就绪）---
+  if (!reuse) {
+    try {
+      if (row.trend && !row.trend.error && row.trend.companies?.length) {
+        row.signals = computeSignals(row.trend);
+      }
+    } catch (e: any) {
+      row.signals = { error: e?.message ?? String(e) };
+    }
+  }
+  // --- 剧本预测（组合方案：稳=欧赔方向；胶着爆冷=让球方向；Q4=欧赔方向）---
+  // 复用场与新品场统一重算（复用场 signals/asian 已就绪：asianOk 复用 / 否则上方已重拉）
+  if (row.signals && !row.signals.error) {
+    try {
+      row.script_pred = scriptPrediction(row.signals, row.crs_odds, row.asian?.ok ? row.asian : null);
+    } catch (e: any) {
+      row.script_pred = prev?.script_pred ?? null;
+    }
   }
 
   // 信号计算时间：复用场保持历史（回填 trend.fetched_at），新算场用本次 runAt
@@ -480,7 +525,8 @@ for (const m of matches) {
   const t = row.trend?.error ? `走势 ✗` : `走势 ${row.trend?.companies?.length ?? 0}家`;
   const h = row.handicap?.error ? `亚盘 ✗` : `亚盘 ${row.handicap?.by_line ? Object.keys(row.handicap.by_line).length + '档' : '—'}`;
   const o = row.ou?.error ? `大小球 ✗` : `大小球 ${row.ou?.by_line ? Object.keys(row.ou.by_line).length + '线' : '—'}`;
-  console.log(`${m.match_no} ${m.league} ${m.home} vs ${m.away} | ${m.finished ? `已赛 ${m.score?.home}:${m.score?.away}` : m.kickoff_cn} | ${p} | 画像${hasTp ? '✓' : '—'} | ${t} | ${h} | ${o}${row.reused ? ' ⏭复用' : ''}`);
+  const a = row.asian?.ok ? `亚盘信号 ${row.asian.domLabel}${row.asian.glBuy ? `·${row.asian.glBuy}` : ''}` : `亚盘信号 ✗`;
+  console.log(`${m.match_no} ${m.league} ${m.home} vs ${m.away} | ${m.finished ? `已赛 ${m.score?.home}:${m.score?.away}` : m.kickoff_cn} | ${p} | 画像${hasTp ? '✓' : '—'} | ${t} | ${h} | ${o} | ${a}${row.reused ? ' ⏭复用' : ''}`);
   report.push(row);
 }
 

@@ -37,6 +37,15 @@ export {
 } from "./odds/interpreter.js";
 export { impliedProb, mean, stddev, dirOf, maxProb, type Dir3 } from "./shared/stats.js";
 
+// 亚盘信号（流水建模 + 主流判定 + 竞彩让球买卖方向）
+export {
+  buildHandicapFlow,
+  asianSignals,
+  QLABEL as AsianQLabel,
+  type FlowItem,
+  type AsianSignal,
+} from "./asian/index.js";
+
 import { consensusSignal } from "./odds/consensus.js";
 import { trendSignal } from "./odds/trend.js";
 import { scoreSignal } from "./odds/score.js";

@@ -76,6 +76,176 @@ function implied(odds) {
   return out;
 }
 
+/* ---------- 亚盘信号视图映射（pipeline 预计算 row.asian → 模板字段） ---------- */
+function mapAsian(a) {
+  if (!a) return null;
+  return {
+    ok: !!a.ok,
+    error: a.error ?? null,
+    fMainTxt: a.fMainTxt ?? '—',
+    nMainTxt: a.nMainTxt ?? '—',
+    fWater: a.fWater,
+    nWater: a.nWater,
+    fCnt: a.fCnt ?? 0,
+    nCnt: a.nCnt ?? 0,
+    total: a.total ?? 0,
+    mv: a.mv ?? '—',
+    dom: a.dom ?? null,
+    domLabel: a.domLabel ?? '—',
+    domDesc: a.domDesc ?? '',
+    settleSide: a.settleSide ?? '—',
+    settleLine: a.settleLine ?? 0,
+    expText: a.expText ?? null,
+    settleRes: a.settleRes ?? null,
+    expHit: a.expHit ?? null,
+    glTxt: a.glTxt ?? '—',
+    glBuy: a.glBuy ?? null,
+    glActual: a.glActual ?? null,
+    glHit: a.glHit ?? null,
+    rel: a.rel ?? null,
+    quads: a.quads ?? { Q1: 0, Q2: 0, Q3: 0, Q4: 0, M1: 0, M2: 0, M0: 0 },
+    flipN: a.flipN ?? 0,
+  };
+}
+
+/** 旧数据回退：handicap.by_line → asian 信号（与 pipeline 内联口径一致） */
+function computeAsianFallback(m) {
+  const items = [];
+  const bl = m.handicap?.by_line ?? {};
+  for (const bucket of Object.values(bl)) {
+    for (const it of bucket) {
+      items.push({
+        company: it.company,
+        first: { line: it.first?.line ?? 0, home: it.first?.home ?? null, away: it.first?.away ?? null },
+        now: { line: it.now?.line ?? 0, home: it.now?.home ?? null, away: it.now?.away ?? null },
+        steps: 2,
+        stopped: it.stopped,
+      });
+    }
+  }
+  return asianInline(items, {
+    home: m.home, away: m.away,
+    goalLine: m.odds_hhad?.goal_line ?? null,
+    score: m.score ?? null,
+  });
+}
+
+/** 内联版亚盘信号（算法与 modules/signals/asian 一致，供旧 pipeline 数据回退） */
+function asianInline(flow, opts) {
+  const isBad = (v) => typeof v !== 'number' || Number.isNaN(v) || v < 0.2 || v > 3;
+  const CN_LINE = { 0: '平手', 0.25: '平半', 0.5: '半球', 0.75: '半一', 1: '一球', 1.25: '一球/球半', 1.5: '球半', 1.75: '球半/两球', 2: '两球', 2.25: '两球/两球半', 2.5: '两球半', 2.75: '两球半/三球', 3: '三球', 3.5: '三球半', 3.75: '三球半/四球', 4: '四球' };
+  const lineTxt = (l) => { const a = Math.abs(l); const t = CN_LINE[a] ?? `${a}`; return l > 0 ? `主让${t}` : l < 0 ? `客让${t}` : '平手'; };
+  const QUAD_MAP = { '升盘|降水': 'Q1', '降盘|降水': 'Q2', '降盘|升水': 'Q3', '升盘|升水': 'Q4', '稳盘|降水': 'M1', '稳盘|升水': 'M2', '稳盘|平': 'M0' };
+  const QLABEL = { Q1: '强看好', Q2: '以退为进', Q3: '明确看淡', Q4: '强撑矛盾', M1: '温和流入', M2: '温和流出', M0: '无态度' };
+  const out = { ok: false, error: '无有效流水' };
+  if (!flow.length) return out;
+  const fCnt = {}, nCnt = {}, fW = {}, nW = {};
+  for (const it of flow) {
+    const fl = String(it.first.line ?? 0), nl = String(it.now.line ?? 0);
+    fCnt[fl] = (fCnt[fl] ?? 0) + 1; nCnt[nl] = (nCnt[nl] ?? 0) + 1;
+    (fW[fl] ??= { h: 0, a: 0, hn: 0, an: 0 }); (nW[nl] ??= { h: 0, a: 0, hn: 0, an: 0 });
+    if (!isBad(it.first.home)) { fW[fl].h += it.first.home; fW[fl].hn++; }
+    if (!isBad(it.first.away)) { fW[fl].a += it.first.away; fW[fl].an++; }
+    if (!isBad(it.now.home)) { nW[nl].h += it.now.home; nW[nl].hn++; }
+    if (!isBad(it.now.away)) { nW[nl].a += it.now.away; nW[nl].an++; }
+  }
+  const fMain = +Object.entries(fCnt).sort((a, b) => b[1] - a[1])[0][0];
+  const nMain = +Object.entries(nCnt).sort((a, b) => b[1] - a[1])[0][0];
+  const avg = (w) => ({ h: w.hn ? +(w.h / w.hn).toFixed(2) : null, a: w.an ? +(w.a / w.an).toFixed(2) : null });
+  const fMainW = avg(fW[String(fMain)]), nMainW = avg(nW[String(nMain)]);
+  // 四象限家数分布（SVG 图用）
+  const QUAD_DIST = { Q1: 0, Q2: 0, Q3: 0, Q4: 0, M1: 0, M2: 0, M0: 0 };
+  let flipN = 0;
+  for (const it of flow) {
+    const f = it.first.line ?? 0, nw = it.now.line ?? 0;
+    const fA = Math.abs(f), nA = Math.abs(nw);
+    let m2;
+    if (fA !== nA) m2 = nA > fA ? '升盘' : '降盘';
+    else if (f !== nw) m2 = '换边';
+    else m2 = '稳盘';
+    if (m2 === '换边') { flipN++; continue; }
+    const dir = f !== 0 ? f : nw;
+    const side = dir > 0 ? 'home' : 'away';
+    const w0 = it.first[side], w1 = it.now[side];
+    let wv = '平';
+    if (w0 != null && w1 != null && !isBad(w0) && !isBad(w1)) { const dw = w1 - w0; if (dw <= -0.02) wv = '降水'; else if (dw >= 0.02) wv = '升水'; }
+    const q = QUAD_MAP[`${m2}|${wv}`] ?? 'M0';
+    QUAD_DIST[q] = (QUAD_DIST[q] ?? 0) + 1;
+  }
+  const fa = Math.abs(fMain), na = Math.abs(nMain);
+  let mv;
+  if (fMain * nMain < 0) mv = '换边';
+  else if (fa !== na) mv = na > fa ? '升盘' : '降盘';
+  else mv = '稳盘';
+  let dom = null;
+  if (mv !== '换边') {
+    const side = fMain !== 0 ? (fMain > 0 ? 'home' : 'away') : (nMain > 0 ? 'home' : 'away');
+    const w0 = side === 'home' ? fMainW.h : fMainW.a;
+    const w1 = side === 'home' ? nMainW.h : nMainW.a;
+    let wv = '平';
+    if (w0 != null && w1 != null && !isBad(w0) && !isBad(w1)) { const dw = w1 - w0; if (dw <= -0.02) wv = '降水'; else if (dw >= 0.02) wv = '升水'; }
+    dom = QUAD_MAP[`${mv}|${wv}`] ?? 'M0';
+  }
+  const domDesc = mv === '换边' ? `${lineTxt(fMain)} → ${lineTxt(nMain)}（换边·让球方易主）` : `${lineTxt(fMain)} → ${lineTxt(nMain)}（${mv}）`;
+  const settleLine = !dom ? fMain : (nMain !== 0 ? nMain : fMain);
+  const d = opts.score ? opts.score.home - opts.score.away : null;
+  const settleRes = d == null ? null : (() => {
+    if (settleLine > 0) { if (d > settleLine) return '赢'; if (d === settleLine) return '走'; return '输'; }
+    if (settleLine < 0) { if (d < settleLine) return '赢'; if (d === settleLine) return '走'; return '输'; }
+    return d > 0 ? '主胜' : d < 0 ? '客胜' : '平';
+  })();
+  const favIsHome = settleLine > 0;
+  const favName = favIsHome ? opts.home : opts.away;
+  let expText = null, expWin = null, expHit = null;
+  // 预期方向：只看判定（未开赛也给方向）；格式「态度 → 结果」
+  if (dom === 'Q1') { expText = `看好${favName} → 赢盘`; expWin = '赢'; }
+  else if (dom && ['Q2', 'Q3', 'Q4'].includes(dom)) { expText = `看衰${favName} → 输盘`; expWin = '输'; }
+  else if (!dom) { expText = `换边：看衰初盘让球方${favName} → 输盘`; expWin = '输'; }
+  else if (dom === 'M1') { expText = `温和流入：资金小步买${favName}，盘口未动（弱信号，偏${favName}赢盘）`; expWin = '赢'; }
+  else if (dom === 'M2') { expText = `温和流出：资金小步撤${favName}，盘口未动（弱信号，偏${favName}输盘）`; expWin = '输'; }
+  else if (dom === 'M0') { expText = '盘口水位平稳，市场无态度'; }
+  // 命中验证：需要赛果
+  if (expWin && d != null) expHit = settleRes === '走' ? null : settleRes === expWin;
+  const gl = opts.goalLine ?? null;
+  const glTxt = gl == null ? '—' : gl > 0 ? `主受让${gl}` : gl < 0 ? `主让${-gl}` : '平手';
+  let homeStrong = null;
+  if (dom === null) homeStrong = favIsHome ? false : true;
+  else if (dom === 'Q1') homeStrong = favIsHome;
+  else if (['Q2', 'Q3', 'Q4'].includes(dom)) homeStrong = favIsHome ? false : true;
+  else if (dom === 'M1') homeStrong = favIsHome;
+  else if (dom === 'M2') homeStrong = favIsHome ? false : true;
+  let glBuy = null, glActual = null, glHit = null;
+  if (gl != null && homeStrong != null) {
+    glBuy = homeStrong ? '让主胜/让平' : '让平/让负';
+    if (d != null) {   // 让球后实际与命中：需要赛果
+      const dg = d + gl;
+      glActual = dg > 0 ? '主胜' : dg < 0 ? '客胜' : '平';
+      glHit = homeStrong ? glActual !== '客胜' : glActual !== '主胜';
+    }
+  }
+  const asSide = settleLine > 0 ? '主' : settleLine < 0 ? '客' : null;
+  const glSide = gl != null ? (gl < 0 ? '主' : gl > 0 ? '客' : null) : null;
+  let rel = null;
+  if (asSide && glSide && asSide === glSide) {
+    const gd = Math.abs(gl), ad = Math.abs(settleLine);
+    if (Math.abs(gd - ad) < 0.01) rel = '持平';
+    else rel = gd > ad ? '官方激进' : '官方保守';
+  } else if (asSide && glSide) rel = '方向相反';
+  return {
+    ok: true, error: null,
+    ok: true, v: 3,
+    fMain, nMain, fMainTxt: lineTxt(fMain), nMainTxt: lineTxt(nMain),
+    fWater: fMainW, nWater: nMainW,
+    fCnt: fCnt[String(fMain)], nCnt: nCnt[String(nMain)], total: flow.length,
+    mv, dom, domLabel: dom ? QLABEL[dom] : '换边', domDesc,
+    settleLine, settleSide: favIsHome ? '主' : '客',
+    expText, settleRes, expHit,
+    gl, glTxt, glBuy, glActual, glHit,
+    rel, officialDir: null,
+    quads: QUAD_DIST, flipN,
+  };
+}
+
 /* ---------- 展示视图构建 ---------- */
 function buildMatch(m) {
   const view = {
@@ -88,6 +258,9 @@ function buildMatch(m) {
     finished: !!m.finished,
     score: m.score,
     half: m.half,
+    // 让球括号：正=主受让(+N)，负=主让球(-N)，0/无=空
+    glSuffix: m.odds_hhad?.goal_line ? (m.odds_hhad.goal_line > 0 ? `(+${m.odds_hhad.goal_line})` : `(${m.odds_hhad.goal_line})`) : '',
+    glType: m.odds_hhad?.goal_line ? (m.odds_hhad.goal_line > 0 ? '受让' : '让球') : '',
   };
 
   // 胜平负 · 市场（隐含概率最高项作热门）
@@ -133,7 +306,14 @@ function buildMatch(m) {
       || (trendSrc?.fetched_at ? trendSrc.fetched_at.slice(0, 16) : '')
       || '';
   }
-  view.scriptPrediction = m.script_pred ?? buildScriptPrediction(view.signals, m.crs_odds);
+  view.scriptPrediction = m.script_pred ?? (() => {
+    // 组合方案：亚盘信号（回退内联）传入剧本预测
+    const as = m.asian && m.asian.ok ? mapAsian(m.asian) : (m.handicap?.by_line ? mapAsian(computeAsianFallback(m)) : null);
+    return buildScriptPrediction(view.signals, m.crs_odds, as);
+  })();
+
+  // ===== 亚盘信号（pipeline 脚本化预计算 row.asian；旧数据回退内联计算）=====
+  view.asian = m.asian && m.asian.ok ? mapAsian(m.asian) : (m.handicap?.by_line ? mapAsian(computeAsianFallback(m)) : null);
 
   // 走势（公司 tab + 解读 + 共识）
   const t = m.trend;
@@ -521,27 +701,45 @@ function topScoresByDir(crsOdds, dirSet, n = 3) {
   return pool.slice(0, n);
 }
 
-/** 生成剧本预测 */
-function buildScriptPrediction(sig, crsOdds) {
+/** 生成剧本预测（组合方案：稳=欧赔方向；胶着爆冷=让球方向，含 Q4） */
+function buildScriptPrediction(sig, crsOdds, asian) {
   if (!sig) return null;
+  const glBuy = asian?.glBuy ?? null;
   let type, label, dirSet, desc;
   if (sig.tier === '稳') {
     type = '市场方向剧本';
     label = `市场看好${sig.cons}（共识概率 ${sig.cons_prob}%）`;
     dirSet = [sig.cons];
-    desc = '评分 ≥60 且共识概率 ≥45%，市场信号一致，按共识方向给出比分剧本';
-  } else if (sig.tier === '可疑') {
-    type = '组合方向剧本';
-    label = `组合判定：${sig.combo.dir}（组合概率 ${sig.combo.prob}%）`;
-    dirSet = comboDirSet(sig.combo.dir);
-    desc = '单方向无法判定，用组合方向（主不败/客不败/分胜负）给出比分剧本（历史命中 74%）';
+    desc = '稳档：评分 ≥60 且共识概率 ≥45%，市场信号一致，按欧赔共识方向给出比分剧本（历史命中 67%）';
+  } else if (sig.tier === '可疑' || sig.tier === '爆冷') {
+    // 胶着/爆冷（含 Q4）→ 让球方向（亚盘推导买卖）；细分验证：Q4+稳 欧赔70%>让球50%、Q4+爆冷 让球83%>欧赔50%
+    if (glBuy === '让主胜/让平') {
+      type = '让球方向剧本';
+      label = `让球看主不败（亚盘推导：${glBuy}）`;
+      dirSet = ['主胜', '平'];
+      desc = '胶着/爆冷档欧赔信号打架，切换亚盘让球方向（历史 85%）：看主不败，给出比分剧本';
+    } else if (glBuy === '让平/让负') {
+      type = '让球方向剧本';
+      label = `让球看客不败（亚盘推导：${glBuy}）`;
+      dirSet = ['客胜', '平'];
+      desc = '胶着/爆冷档欧赔信号打架，切换亚盘让球方向（历史 85%）：看客不败，给出比分剧本';
+    } else if (sig.tier === '可疑') {
+      type = '组合方向剧本';
+      label = `组合判定：${sig.combo.dir}（组合概率 ${sig.combo.prob}%）`;
+      dirSet = comboDirSet(sig.combo.dir);
+      desc = '单方向无法判定，用组合方向（主不败/客不败/分胜负）给出比分剧本（历史命中 74%）';
+    } else {
+      const reverse = sig.cons === '主胜' ? '客不败' : sig.cons === '客胜' ? '主不败' : '分胜负';
+      type = '冷门剧本';
+      label = `冷门剧本：市场看好${sig.cons}但信号打架，看${reverse}（${sig.cons}难出）`;
+      dirSet = comboDirSet(reverse);
+      desc = '评分 <60，市场看好方向打不出概率高（历史 69%），按非市场方向的组合（反向补集，含平局）给出比分剧本';
+    }
   } else {
-    type = '冷门剧本';
-    // 反向组合 = 非共识方向的补集（含平局），避免只给反向单点与组合判定矛盾
-    const reverse = sig.cons === '主胜' ? '客不败' : sig.cons === '客胜' ? '主不败' : '分胜负';
-    label = `冷门剧本：市场看好${sig.cons}但信号打架，看${reverse}（${sig.cons}难出）`;
-    dirSet = comboDirSet(reverse);
-    desc = '评分 <60，市场看好方向打不出概率高（历史 69%），按非市场方向的组合（反向补集，含平局）给出比分剧本';
+    type = '市场方向剧本';
+    label = `市场看好${sig.cons}（共识概率 ${sig.cons_prob}%）`;
+    dirSet = [sig.cons];
+    desc = '按欧赔共识方向给出比分剧本';
   }
   const top = topScoresByDir(crsOdds, dirSet, 3);
   return {
@@ -588,9 +786,23 @@ function actualOf(m) {
   return m.score.home > m.score.away ? '主胜' : m.score.home < m.score.away ? '客胜' : '平局';
 }
 
-/** 三档命中判定：稳=看好打出 / 爆冷=看好打不出 / 可疑=组合方向命中 */
-function hitOf(sig, actual) {
+/** 组合方案命中判定：稳=欧赔方向 / 胶着爆冷+Q4=欧赔方向 / 胶着爆冷+非Q4=让球方向 */
+function hitOf(sig, actual, asian) {
   if (!sig || !actual) return null;
+  const glBuy = asian?.glBuy ?? null;
+  // 稳 → 欧赔方向（含 Q4+稳）
+  if (sig.tier === '稳') {
+    const hit = actual === sig.cons;
+    return { hit, txt: hit ? '√ 看好打出' : '× 看好未打出' };
+  }
+  // 胶着/爆冷（含 Q4）→ 让球方向（用让球后结算 glHit，非胜平负 actual！）
+  if (glBuy === '让主胜/让平' || glBuy === '让平/让负') {
+    const side = glBuy === '让主胜/让平' ? '主不败' : '客不败';
+    if (asian?.glHit === true) return { hit: true, txt: `√ 让球命中(${side})` };
+    if (asian?.glHit === false) return { hit: false, txt: '× 让球未中' };
+    return null; // 未开赛/走盘无让球结算
+  }
+  // 无亚盘判定 → 回退旧逻辑
   if (sig.tier === '稳') return { hit: actual === sig.cons, txt: actual === sig.cons ? '√ 看好打出' : '× 看好未打出' };
   if (sig.tier === '爆冷') return { hit: actual !== sig.cons, txt: actual !== sig.cons ? '√ 爆冷' : '× 未爆冷' };
   const cdir = sig.combo ? sig.combo.dir : null;
@@ -598,11 +810,14 @@ function hitOf(sig, actual) {
   return { hit: ok, txt: ok ? '√ 方向命中' : '× 方向未中' };
 }
 
-/** 剧本方向：稳→共识方向 / 胶着→组合方向 / 爆冷→共识打不出的替代组合（纯方向词，无包装） */
-function scriptNameOf(sig) {
+/** 剧本方向（组合方案）：稳→欧赔方向 / 胶着爆冷（含Q4）→让球方向（纯方向词） */
+function scriptNameOf(sig, asian) {
   if (!sig) return '—';
   const DIR_NAME = { 主胜: '主胜', 平: '平局', 客胜: '客胜' };
+  const glBuy = asian?.glBuy ?? null;
   if (sig.tier === '稳') return DIR_NAME[sig.cons] ?? sig.cons;
+  if (glBuy === '让主胜/让平') return '主不败';
+  if (glBuy === '让平/让负') return '客不败';
   if (sig.tier === '可疑') return sig.combo?.dir ?? '';
   return sig.cons === '主胜' ? '客不败' : sig.cons === '客胜' ? '主不败' : '分胜负';
 }
@@ -618,12 +833,18 @@ function dailyRow(m, dateStr) {
   }
   const sig = m.signals && !m.signals.error ? m.signals : (trendSrc ? buildOddsSignals(trendSrc, m.crs_odds) : null);
   if (!sig) return null;
-  const script = m.script_pred ?? buildScriptPrediction(sig, m.crs_odds);
+  // 亚盘信号：pipeline 预计算优先，旧数据回退内联（组合方案剧本/验证依赖）
+  const asian = m.asian && m.asian.ok ? mapAsian(m.asian) : (m.handicap?.by_line ? mapAsian(computeAsianFallback(m)) : null);
+  const script = m.script_pred ?? buildScriptPrediction(sig, m.crs_odds, asian);
   const ip = sig.implied;
   const odds = liveOddsOf(trendSrc ? trendSrc.companies : (m.trend?.companies || []));
+  const glHitTxt = asian?.glHit === true ? '√ 让球命中' : asian?.glHit === false ? '× 让球未命中' : null;
+  // 对阵列：主队后加让球括号（正=主受让(+N)，负=主让球(-N)）
+  const gl = m.odds_hhad?.goal_line ?? null;
+  const match = gl ? `${m.home}(${gl > 0 ? '+' + gl : gl}) vs ${m.away}` : `${m.home} vs ${m.away}`;
   return {
     no: m.match_no,
-    match: `${m.home} vs ${m.away}`,
+    match,
     league: m.league,
     kickoff: m.kickoff_cn ?? '',
     ip: ip ? `${ip.h}% / ${ip.d}% / ${ip.a}%` : '—',
@@ -631,14 +852,34 @@ function dailyRow(m, dateStr) {
     tier: sig.tier,
     score: sig.score,
     combo: sig.combo ? `${sig.combo.dir} ${sig.combo.prob}%` : '—',
-    scriptName: scriptNameOf(sig),
+    scriptName: scriptNameOf(sig, asian),
     scriptTop: script && script.top && script.top.length ? script.top.map((t) => t.score).join(' / ') : '—',
+    // 推测列是否走「让球玩法」：胶着/爆冷（含 Q4）+ 有让球买卖（稳仍走欧赔方向）
+    scriptIsGl: !!((sig.tier === '可疑' || sig.tier === '爆冷') && asian?.glBuy),
     odds: odds ? `${odds.h} / ${odds.d} / ${odds.a}` : '—',
     oddsSrc: odds ? odds.src : '',
     result: m.finished && m.score ? `${m.score.home}:${m.score.away}` : '',
-    hit: hitOf(sig, actualOf(m)),
+    hit: hitOf(sig, actualOf(m), asian),
     updated_at: m.signal_updated_at || (m.trend?.fetched_at ? m.trend.fetched_at.slice(0, 16) : ''),
     path: `${dateStr}/${m.match_no}_${m.home}_${m.away}.html`,
+    // 亚盘 / 让球预测
+    asian: asian ? {
+      domLabel: asian.domLabel,
+      domDesc: asian.domDesc,
+      fMainTxt: asian.fMainTxt,
+      nMainTxt: asian.nMainTxt,
+      expText: asian.expText,
+      settleRes: asian.settleRes,
+      expHit: asian.expHit,
+      glTxt: asian.glTxt,
+      glBuy: asian.glBuy,
+      glActual: asian.glActual,
+      glHit: asian.glHit,
+      rel: asian.rel,
+      quads: asian.quads,
+      flipN: asian.flipN,
+    } : null,
+    glHitTxt,
   };
 }
 
@@ -693,10 +934,11 @@ try {
     const rows = data.map((m) => dailyRow(m, dStr)).filter(Boolean);
     if (!rows.length) continue;
     const stat = { 稳: 0, 爆冷: 0, 可疑: 0 };
-    let hitN = 0, judged = 0;
+    let hitN = 0, judged = 0, glHitN = 0, glJudged = 0;
     for (const r of rows) {
       stat[r.tier] = (stat[r.tier] || 0) + 1;
       if (r.hit) { judged++; if (r.hit.hit) hitN++; }
+      if (r.glHitTxt) { glJudged++; if (r.asian?.glHit) glHitN++; }
     }
     dailyPages.push({
       date: dStr,
@@ -705,6 +947,7 @@ try {
       n: rows.length,
       stat,
       hitN, judged,
+      glHitN, glJudged,
       // 当日最新信号计算时间（各场 updated_at 取最大；已完赛复用场保持历史时间）
       updated: rows.map((r) => r.updated_at).filter(Boolean).sort().pop() || '',
     });

@@ -3,7 +3,7 @@
   "home": "弗鲁米嫩",
   "away": "达伽马",
   "league": "巴西杯",
-  "fetched_at": "2026-08-10T07:18:31.410Z",
+  "fetched_at": "2026-08-10T14:35:48.571Z",
   "by_line": {
     "0": [
       {
@@ -18,6 +18,7 @@
           "home": 0.45,
           "away": 1.68
         },
+        "modify_time": "1785976159",
         "stopped": false
       },
       {
@@ -32,6 +33,7 @@
           "home": 0.43,
           "away": 1.66
         },
+        "modify_time": "1785982577",
         "stopped": false
       },
       {
@@ -46,6 +48,7 @@
           "home": 0.49,
           "away": 1.69
         },
+        "modify_time": "1785981860",
         "stopped": false
       },
       {
@@ -60,6 +63,7 @@
           "home": 0.5,
           "away": 1.4
         },
+        "modify_time": "1785952938",
         "stopped": false
       },
       {
@@ -74,6 +78,7 @@
           "home": 0.78,
           "away": 1.13
         },
+        "modify_time": "1785983080",
         "stopped": true
       },
       {
@@ -88,6 +93,7 @@
           "home": 0.49,
           "away": 1.81
         },
+        "modify_time": "1785982985",
         "stopped": false
       },
       {
@@ -102,6 +108,7 @@
           "home": null,
           "away": null
         },
+        "modify_time": "1785982803",
         "stopped": false
       }
     ],
@@ -118,6 +125,7 @@
           "home": 0.49,
           "away": 1.73
         },
+        "modify_time": "1785982474",
         "stopped": false
       },
       {
@@ -132,6 +140,7 @@
           "home": 2.2,
           "away": 0.3
         },
+        "modify_time": "1785973611",
         "stopped": false
       }
     ],
@@ -148,6 +157,7 @@
           "home": null,
           "away": null
         },
+        "modify_time": "1785981854",
         "stopped": false
       }
     ],
@@ -164,6 +174,7 @@
           "home": 0.46,
           "away": 1.32
         },
+        "modify_time": "1785962872",
         "stopped": false
       },
       {
@@ -178,6 +189,7 @@
           "home": 0.82,
           "away": 1.06
         },
+        "modify_time": "1785983019",
         "stopped": false
       },
       {
@@ -192,6 +204,7 @@
           "home": 0.75,
           "away": 1.05
         },
+        "modify_time": "1785976157",
         "stopped": false
       },
       {
@@ -206,6 +219,7 @@
           "home": 0.72,
           "away": 1.02
         },
+        "modify_time": "1785982744",
         "stopped": false
       },
       {
@@ -220,6 +234,7 @@
           "home": 1.23,
           "away": 0.71
         },
+        "modify_time": "1785983084",
         "stopped": false
       },
       {
@@ -234,6 +249,7 @@
           "home": 1.19,
           "away": 0.74
         },
+        "modify_time": "1785983071",
         "stopped": false
       },
       {
@@ -248,6 +264,7 @@
           "home": 0.79,
           "away": 1.12
         },
+        "modify_time": "1785982544",
         "stopped": false
       },
       {
@@ -262,6 +279,7 @@
           "home": 1.44,
           "away": 0.56
         },
+        "modify_time": "1785983080",
         "stopped": false
       },
       {
@@ -276,6 +294,7 @@
           "home": 1.16,
           "away": 0.74
         },
+        "modify_time": "1785982880",
         "stopped": false
       },
       {
@@ -290,6 +309,7 @@
           "home": 0.84,
           "away": 0.97
         },
+        "modify_time": "1785974835",
         "stopped": false
       }
     ],
@@ -306,6 +326,7 @@
           "home": 0.8,
           "away": 0.98
         },
+        "modify_time": "1785982480",
         "stopped": true
       },
       {
@@ -320,6 +341,7 @@
           "home": 1.09,
           "away": 0.79
         },
+        "modify_time": "1785983442",
         "stopped": true
       },
       {
@@ -334,6 +356,7 @@
           "home": 1.05,
           "away": 0.75
         },
+        "modify_time": "1785983176",
         "stopped": true
       },
       {
@@ -348,6 +371,7 @@
           "home": 1.08,
           "away": 0.77
         },
+        "modify_time": "1785982915",
         "stopped": true
       },
       {
@@ -362,6 +386,7 @@
           "home": 1.06,
           "away": 0.76
         },
+        "modify_time": "1785982784",
         "stopped": true
       },
       {
@@ -376,6 +401,7 @@
           "home": 0.82,
           "away": 1.08
         },
+        "modify_time": "1785983035",
         "stopped": false
       },
       {
@@ -390,6 +416,7 @@
           "home": 0.84,
           "away": 1.06
         },
+        "modify_time": "1785983087",
         "stopped": true
       },
       {
@@ -404,6 +431,7 @@
           "home": 1.11,
           "away": 0.8
         },
+        "modify_time": "1785982976",
         "stopped": false
       },
       {
@@ -418,6 +446,7 @@
           "home": 0.88,
           "away": 1
         },
+        "modify_time": "1785983094",
         "stopped": true
       },
       {
@@ -432,6 +461,7 @@
           "home": 0.78,
           "away": 1.03
         },
+        "modify_time": "1785983200",
         "stopped": false
       },
       {
@@ -446,6 +476,7 @@
           "home": 0.84,
           "away": 1.06
         },
+        "modify_time": "1785982949",
         "stopped": false
       },
       {
@@ -460,6 +491,7 @@
           "home": 0.69,
           "away": 0.92
         },
+        "modify_time": "1785976218",
         "stopped": true
       },
       {
@@ -474,6 +506,7 @@
           "home": 1.1,
           "away": 0.65
         },
+        "modify_time": "1785983193",
         "stopped": false
       }
     ],
@@ -490,6 +523,7 @@
           "home": 1.1,
           "away": 0.68
         },
+        "modify_time": "1785962872",
         "stopped": false
       },
       {
@@ -504,6 +538,7 @@
           "home": 1.44,
           "away": 0.57
         },
+        "modify_time": "1785975361",
         "stopped": false
       },
       {
@@ -518,6 +553,7 @@
           "home": 1.38,
           "away": 0.55
         },
+        "modify_time": "1785976158",
         "stopped": false
       },
       {
@@ -532,6 +568,7 @@
           "home": 1.42,
           "away": 0.51
         },
+        "modify_time": "1785982660",
         "stopped": false
       },
       {
@@ -546,6 +583,7 @@
           "home": null,
           "away": null
         },
+        "modify_time": "1785982175",
         "stopped": false
       },
       {
@@ -560,6 +598,7 @@
           "home": 1.53,
           "away": 0.55
         },
+        "modify_time": "1785982167",
         "stopped": false
       },
       {
@@ -574,6 +613,7 @@
           "home": null,
           "away": null
         },
+        "modify_time": "1785981295",
         "stopped": false
       },
       {
@@ -588,6 +628,7 @@
           "home": 1.12,
           "away": 0.77
         },
+        "modify_time": "1785982767",
         "stopped": false
       },
       {
@@ -602,6 +643,7 @@
           "home": 1.49,
           "away": 0.55
         },
+        "modify_time": "1785982146",
         "stopped": false
       },
       {
@@ -616,6 +658,7 @@
           "home": 1.1,
           "away": 0.73
         },
+        "modify_time": "1785983080",
         "stopped": false
       },
       {
@@ -630,6 +673,7 @@
           "home": 1.58,
           "away": 0.53
         },
+        "modify_time": "1785982484",
         "stopped": false
       }
     ]

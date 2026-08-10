@@ -3,7 +3,7 @@
   "home": "圣克拉拉",
   "away": "葡国民",
   "league": "葡超",
-  "fetched_at": "2026-08-10T08:47:44.422Z",
+  "fetched_at": "2026-08-10T14:37:05.717Z",
   "by_line": {
     "0": [
       {
@@ -15,9 +15,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.6,
-          "away": 0.49
+          "home": 1.9,
+          "away": 0.41
         },
+        "modify_time": "1786371120",
         "stopped": false
       },
       {
@@ -29,9 +30,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.56,
-          "away": 1.55
+          "home": 0.62,
+          "away": 1.4
         },
+        "modify_time": "1786371907",
         "stopped": false
       },
       {
@@ -43,9 +45,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.6,
-          "away": 0.45
+          "home": 1.65,
+          "away": 0.43
         },
+        "modify_time": "1786369499",
         "stopped": false
       },
       {
@@ -57,9 +60,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.61,
-          "away": 1.44
+          "home": 0.65,
+          "away": 1.35
         },
+        "modify_time": "1786372378",
         "stopped": false
       },
       {
@@ -70,10 +74,11 @@
           "away": 1.57
         },
         "now": {
-          "line": 1.5,
-          "home": 2.15,
-          "away": 0.28
+          "line": 0,
+          "home": 0.32,
+          "away": 2.67
         },
+        "modify_time": "1786371681",
         "stopped": false
       }
     ],
@@ -87,9 +92,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.42,
-          "away": 0.53
+          "home": 1.68,
+          "away": 0.45
         },
+        "modify_time": "1786369290",
         "stopped": false
       },
       {
@@ -101,9 +107,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.49,
-          "away": 0.59
+          "home": 1.85,
+          "away": 0.46
         },
+        "modify_time": "1786371136",
         "stopped": false
       },
       {
@@ -115,9 +122,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.56,
-          "away": 0.54
+          "home": 1.78,
+          "away": 0.46
         },
+        "modify_time": "1786371145",
         "stopped": false
       },
       {
@@ -129,9 +137,10 @@
         },
         "now": {
           "line": 0,
-          "home": 0.33,
-          "away": 2.05
+          "home": 0.3,
+          "away": 2.35
         },
+        "modify_time": "1786363587",
         "stopped": false
       }
     ],
@@ -145,9 +154,10 @@
         },
         "now": {
           "line": 1.5,
-          "home": 2.5,
-          "away": 0.3
+          "home": 2.65,
+          "away": 0.27
         },
+        "modify_time": "1786371380",
         "stopped": false
       }
     ],
@@ -164,6 +174,7 @@
           "home": 0.58,
           "away": 1.2
         },
+        "modify_time": "1786347791",
         "stopped": false
       },
       {
@@ -175,9 +186,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.59,
-          "away": 1.42
+          "home": 0.61,
+          "away": 1.38
         },
+        "modify_time": "1786368161",
         "stopped": false
       },
       {
@@ -188,10 +200,11 @@
           "away": 1.03
         },
         "now": {
-          "line": 0.75,
-          "home": 1.05,
-          "away": 0.8
+          "line": 0.5,
+          "home": 0.8,
+          "away": 1.05
         },
+        "modify_time": "1786372438",
         "stopped": false
       },
       {
@@ -203,9 +216,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.55,
-          "away": 1.38
+          "home": 0.58,
+          "away": 1.35
         },
+        "modify_time": "1786369288",
         "stopped": false
       },
       {
@@ -217,9 +231,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.56,
-          "away": 1.46
+          "home": 0.61,
+          "away": 1.35
         },
+        "modify_time": "1786371255",
         "stopped": false
       },
       {
@@ -231,9 +246,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.81,
-          "away": 1.07
+          "home": 0.9,
+          "away": 0.97
         },
+        "modify_time": "1786372307",
         "stopped": false
       },
       {
@@ -245,9 +261,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.12,
-          "away": 0.81
+          "home": 1.23,
+          "away": 0.73
         },
+        "modify_time": "1786371211",
         "stopped": false
       },
       {
@@ -259,9 +276,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.12,
-          "away": 0.81
+          "home": 1.23,
+          "away": 0.73
         },
+        "modify_time": "1786371186",
         "stopped": false
       },
       {
@@ -273,9 +291,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.6,
-          "away": 1.47
+          "home": 0.64,
+          "away": 1.38
         },
+        "modify_time": "1786370584",
         "stopped": false
       },
       {
@@ -287,9 +306,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.08,
-          "away": 0.82
+          "home": 1.2,
+          "away": 0.73
         },
+        "modify_time": "1786371301",
         "stopped": false
       },
       {
@@ -301,9 +321,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.11,
-          "away": 0.73
+          "home": 1.14,
+          "away": 0.71
         },
+        "modify_time": "1786372368",
         "stopped": false
       },
       {
@@ -315,9 +336,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.82,
-          "away": 1.09
+          "home": 0.92,
+          "away": 0.97
         },
+        "modify_time": "1786371906",
         "stopped": false
       },
       {
@@ -329,9 +351,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.17,
-          "away": 0.68
+          "home": 1.12,
+          "away": 0.71
         },
+        "modify_time": "1786371123",
         "stopped": false
       },
       {
@@ -346,6 +369,7 @@
           "home": 0.85,
           "away": 0.85
         },
+        "modify_time": "1786369422",
         "stopped": false
       }
     ],
@@ -362,6 +386,7 @@
           "home": 0.8,
           "away": 0.98
         },
+        "modify_time": "1786347790",
         "stopped": false
       },
       {
@@ -373,9 +398,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.81,
-          "away": 1.08
+          "home": 0.9,
+          "away": 0.99
         },
+        "modify_time": "1786370201",
         "stopped": false
       },
       {
@@ -387,9 +413,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.8,
-          "away": 1.06
+          "home": 0.9,
+          "away": 0.95
         },
+        "modify_time": "1786371845",
         "stopped": false
       },
       {
@@ -401,9 +428,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.05,
-          "away": 0.76
+          "home": 1.19,
+          "away": 0.67
         },
+        "modify_time": "1786372307",
         "stopped": false
       },
       {
@@ -415,9 +443,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.8,
-          "away": 1.13
+          "home": 0.91,
+          "away": 1.01
         },
+        "modify_time": "1786371318",
         "stopped": false
       },
       {
@@ -429,9 +458,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.8,
-          "away": 1.13
+          "home": 0.91,
+          "away": 1.01
         },
+        "modify_time": "1786371287",
         "stopped": false
       },
       {
@@ -443,9 +473,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.83,
-          "away": 1.09
+          "home": 0.93,
+          "away": 0.99
         },
+        "modify_time": "1786371808",
         "stopped": false
       },
       {
@@ -457,9 +488,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.16,
-          "away": 0.78
+          "home": 1.26,
+          "away": 0.71
         },
+        "modify_time": "1786371861",
         "stopped": false
       },
       {
@@ -471,9 +503,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.83,
-          "away": 1.07
+          "home": 0.88,
+          "away": 1.02
         },
+        "modify_time": "1786371300",
         "stopped": false
       },
       {
@@ -485,9 +518,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.6,
-          "away": 1.34
+          "home": 0.58,
+          "away": 1.39
         },
+        "modify_time": "1786371660",
         "stopped": false
       },
       {
@@ -499,9 +533,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.08,
-          "away": 0.81
+          "home": 1.23,
+          "away": 0.7
         },
+        "modify_time": "1786371907",
         "stopped": false
       },
       {
@@ -513,9 +548,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.85,
+          "home": 0.83,
           "away": 0.95
         },
+        "modify_time": "1786369498",
         "stopped": false
       }
     ],
@@ -532,6 +568,7 @@
           "home": 1.1,
           "away": 0.68
         },
+        "modify_time": "1786027686",
         "stopped": false
       },
       {
@@ -543,9 +580,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.09,
-          "away": 0.8
+          "home": 1.2,
+          "away": 0.72
         },
+        "modify_time": "1786369943",
         "stopped": false
       },
       {
@@ -556,10 +594,11 @@
           "away": 0.68
         },
         "now": {
-          "line": 0.5,
-          "home": 0.8,
-          "away": 1.05
+          "line": 0.75,
+          "home": 1.15,
+          "away": 0.68
         },
+        "modify_time": "1786369286",
         "stopped": false
       },
       {
@@ -571,9 +610,10 @@
         },
         "now": {
           "line": 0.75,
-          "home": 1.1,
-          "away": 0.76
+          "home": 1.22,
+          "away": 0.68
         },
+        "modify_time": "1786371917",
         "stopped": false
       },
       {
@@ -585,9 +625,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.53,
-          "away": 1.48
+          "home": 0.59,
+          "away": 1.35
         },
+        "modify_time": "1786372307",
         "stopped": false
       },
       {
@@ -599,9 +640,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.59,
-          "away": 1.49
+          "home": 0.61,
+          "away": 1.44
         },
+        "modify_time": "1786371065",
         "stopped": false
       },
       {
@@ -613,9 +655,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.59,
-          "away": 1.49
+          "home": 0.61,
+          "away": 1.44
         },
+        "modify_time": "1786371034",
         "stopped": false
       },
       {
@@ -627,9 +670,10 @@
         },
         "now": {
           "line": 0.25,
-          "home": 0.58,
-          "away": 1.47
+          "home": 0.63,
+          "away": 1.36
         },
+        "modify_time": "1786371302",
         "stopped": false
       },
       {
@@ -641,9 +685,10 @@
         },
         "now": {
           "line": 0.5,
-          "home": 0.79,
-          "away": 1.03
+          "home": 0.86,
+          "away": 0.94
         },
+        "modify_time": "1786372368",
         "stopped": false
       },
       {
@@ -655,9 +700,10 @@
         },
         "now": {
           "line": 1,
-          "home": 1.58,
-          "away": 0.54
+          "home": 1.9,
+          "away": 0.45
         },
+        "modify_time": "1786371907",
         "stopped": false
       }
     ]

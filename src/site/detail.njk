@@ -19,6 +19,7 @@ eleventyComputed:
   <a href="#profile" onclick="navAnchor(event)" class="nav-item">球队画像</a>
   <a href="#trend" onclick="navAnchor(event)" class="nav-item">欧赔走势</a>
   {% if m.signals %}<a href="#signals" onclick="navAnchor(event)" class="nav-item">欧赔信号</a>{% endif %}
+  {% if m.asian and m.asian.ok %}<a href="#asian" onclick="navAnchor(event)" class="nav-item">亚盘分析</a>{% endif %}
   {% if m.signals %}<a href="#script" onclick="navAnchor(event)" class="nav-item">剧本预测</a>{% endif %}
   <button type="button" onclick="history.length > 1 ? history.back() : (location.href = '../index.html')" class="nav-item nav-back w-full">← 返回上一页</button>
 </nav>
@@ -27,6 +28,7 @@ eleventyComputed:
   {% include "partials/profile.njk" %}
   {% include "partials/odds-trend.njk" %}
   {% include "partials/signals.njk" %}
+  {% include "partials/asian-analysis.njk" %}
   {% include "partials/script-prediction.njk" %}
 </main>
 <script>

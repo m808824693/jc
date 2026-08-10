@@ -42,18 +42,18 @@ pnpm deploy:pages [--push]           # 部署 GitHub Pages
 
 ```
 网易 getMatches ─┐
-titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘）→ modules/signals（档位&方向）
-                 └→ .data/pipeline-<date>.json（每场含 signals + script_pred）
+titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘+亚盘信号）→ modules/signals（档位&方向 + 亚盘）
+                 └→ .data/pipeline-<date>.json（每场含 signals + script_pred + asian）
                        → src/site/_data/matches.js（视图层，只做映射不做算法）
                        → eleventy → output/
 ```
 
 ## 产出
 
-- `.data/pipeline-<date>.json`：每场含 `signals`（三档/评分/组合/走势）+ `script_pred`（剧本 TOP3）
+- `.data/pipeline-<date>.json`：每场含 `signals`（三档/评分/组合/走势）+ `script_pred`（剧本 TOP3）+ `asian`（亚盘信号）
 - `data/<date>/*_trend.json`、`*_handicap.json`、`*_ou.json`：原始数据
-- `output/<date>/<no>_<home>_<away>.html`：比赛详情页（画像 / 欧赔走势 / 欧赔信号 / 剧本预测）
-- `output/daily/<date>.html`：每日汇总页（逐场信号 + 赛后命中验证）
+- `output/<date>/<no>_<home>_<away>.html`：比赛详情页（画像 / 欧赔走势 / 欧赔信号 / **亚盘分析** / 剧本预测）
+- `output/daily/<date>.html`：每日汇总页（逐场信号 + **让球预测列** + 赛后命中/让球命中验证）
 - `output/index.html`：首页（当日汇总入口 + 历史归档）
 
 ## 模块
@@ -62,7 +62,36 @@ titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘）�
 | --- | --- |
 | `modules/source` | 取数：网易比赛列表、titan 欧赔走势/亚盘（`NormalizedTrend` 标准化） |
 | `modules/profiles` | 实证画像：联赛画像 + 球队画像（duckdb 训练产物） |
-| `modules/signals` | 欧赔信号算法：`odds/` 共识/走势/评分/三档/组合/剧本 + 解释器；`asian/` 预留亚盘信号 |
+| `modules/signals` | 欧赔信号算法：`odds/` 共识/走势/评分/三档/组合/剧本 + 解释器；`asian/` 亚盘信号（流水建模 + 主流判定 + 竞彩让球买卖） |
+
+## 亚盘信号口径（modules/signals/asian）
+
+- **流水建模**：titan `details[]` = 每家公司盘口变化流水（num=流水槽位）；初盘=modify_time 最早、临盘=最新；单条流水（无变化）源头过滤
+- **主流判定**：初盘市场主流档 → 临盘市场主流档（众数档位 + 平均水位），不数各象限家数
+- **命中口径**：Q1 强看好=预期让球方赢盘；Q2 以退为进/Q3 明确看淡/Q4 强撑矛盾/换边=预期让球方输盘（换边=初盘让球方被抛弃）
+- **竞彩让球买卖**：亚盘判定推导主队态度 → 看好主队买【让主胜/让平】、看衰主队买【让平/让负】（不读官方让球赔率，那等于复读盘口）
+- **官方激进规则**：官方让球数 > 临盘主流深度 = 官方高估强队 → 买受让方不败（历史 7 天 ~90%）；官方与亚盘同向 ~91%
+- 历史验证（08-03~08-09，76 场）：亚盘判定 64%、竞彩让球买卖 78%、官方激进 90%
+
+## 组合预测方案（最优策略，08-10 定稿）
+
+多策略对比（76 场）后选定：**稳档信欧赔、胶着爆冷一律信让球（含 Q4）**，组合命中 **79%**（60/76）。
+
+| 场景 | 预测方向 | 剧本类型 | 历史命中 |
+| --- | --- | --- | --- |
+| 欧赔**稳**档 | 欧赔共识方向（单点） | 市场方向剧本 | 67% |
+| 胶着/爆冷（**含 Q4 强撑矛盾**） | 让球方向（主不败/客不败） | 让球方向剧本 | 胶着 84% / 爆冷 91% |
+| 无亚盘判定（回退） | 组合判定 / 冷门剧本 | 旧逻辑 | — |
+
+**Q4 修正（08-10 晚）**：原规则「Q4 切回欧赔方向」被周六024（爆冷+Q4，推客胜未中、让球命中）证伪。细分验证 Q4 17 场：**Q4+稳 欧赔70%>让球50%（稳档信欧赔）；Q4+爆冷 让球83%>欧赔50%** → 非稳档一律让球方向。修正后爆冷档命中 64%→91%、总命中 76%→79%。
+
+关键对比数据（76 场）：
+- 全欧赔方向 53%（单点）vs 全让球方向 76%（区间）——**单点/区间口径不同，不能直接比命中率**
+- 按档位：稳档 欧赔67%>让球58%；爆冷档 欧赔36%/让球91%；胶着档 欧赔47%/让球83%
+- 按象限：Q2 让球84%>欧赔49%；**Q4 细分：稳档欧赔70%>让球50%、爆冷档让球83%>欧赔50%**；换边 让球62%>欧赔54%
+- **官方与亚盘同向场 让球90% vs 欧赔45%；背离场 欧赔62% vs 让球55%**（官方同向/背离是比档位更强的分流维度，候选策略未启用）
+
+实现：`modules/signals/odds/script.ts`（scriptPrediction 增加 asian 参数）+ `scripts/pipeline.ts`（复用场重算 script_pred）+ `src/site/_data/matches.js`（buildScriptPrediction/hitOf/scriptNameOf 同步组合方案）。验证列口径：稳/Q4=欧赔方向命中；胶着爆冷=让球方向命中（主不败/客不败）。
 
 ## 三档口径（modules/signals/odds/score.ts）
 
