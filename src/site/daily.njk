@@ -66,10 +66,10 @@ eleventyComputed:
           </thead>
           <tbody>
             {% for r in d.rows %}
-            <tr class="border-b border-slate-100 align-top hover:bg-slate-50/80 {% if r.hit and r.hit.hit %}bg-emerald-50{% endif %}">
-              <td class="tnum whitespace-nowrap px-4 py-3.5"><a href="../{{ r.path }}" class="font-black text-slate-800 transition hover:text-emerald-600">{{ r.no }}</a></td>
+            <tr onclick="location.href='../{{ r.path }}'" title="点击查看详情" class="cursor-pointer border-b border-slate-100 align-top transition hover:bg-emerald-50/60 {% if r.hit and r.hit.hit %}bg-emerald-50{% endif %}">
+              <td class="tnum whitespace-nowrap px-4 py-3.5"><a href="../{{ r.path }}" onclick="event.stopPropagation()" class="font-black text-slate-800 transition hover:text-emerald-600">{{ r.no }}</a></td>
               <td class="whitespace-nowrap px-4 py-3.5">
-                <a href="../{{ r.path }}" class="font-bold text-slate-800 transition hover:text-emerald-600">{{ r.match }}</a>
+                <a href="../{{ r.path }}" onclick="event.stopPropagation()" class="font-bold text-slate-800 transition hover:text-emerald-600">{{ r.match }}</a>
                 <div class="mt-1 flex items-center gap-1.5">
                   <span class="rounded bg-emerald-50 px-1.5 py-px text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-100">{{ r.league }}</span>
                   {% if r.kickoff %}<span class="text-[11px] text-slate-400">{{ r.kickoff }}</span>{% endif %}

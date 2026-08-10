@@ -592,7 +592,7 @@ function actualOf(m) {
 function hitOf(sig, actual) {
   if (!sig || !actual) return null;
   if (sig.tier === '稳') return { hit: actual === sig.cons, txt: actual === sig.cons ? '✔ 看好打出' : '✘ 看好未打出' };
-  if (sig.tier === '爆冷') return { hit: actual !== sig.cons, txt: actual !== sig.cons ? '✔ 看好未打出' : '✘ 看好了居然打出' };
+  if (sig.tier === '爆冷') return { hit: actual !== sig.cons, txt: actual !== sig.cons ? '√ 爆冷' : '× 未爆冷' };
   const cdir = sig.combo ? sig.combo.dir : null;
   const ok = cdir === '主不败' ? actual !== '客胜' : cdir === '客不败' ? actual !== '主胜' : actual !== '平局';
   return { hit: ok, txt: ok ? '✔ 组合命中' : '✘ 组合未中' };
