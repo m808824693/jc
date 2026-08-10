@@ -149,6 +149,8 @@ export interface HandicapLineItem {
   first: HandicapWater;
   /** 即时（当前）盘口+水位：与 first.line 对比即可判定升盘/降盘 */
   now: HandicapWater;
+  /** 该盘最后修改时间（titan modifyTime 原值，UTC；可做"更新落后"清洗） */
+  modify_time: string;
   stopped: boolean;
 }
 
@@ -168,25 +170,41 @@ export interface HandicapNormalized {
 
 /**
  * 归一化：把原始亚盘数据按【初盘让球档位（firstDrawOdds）】分桶。
- * 桶内每家公司一条：first=初盘盘口+水位，now=即时盘口+水位，stopped=是否封盘。
+ * 桶内每家公司一条：first=初盘盘口+水位，now=即时盘口+水位，modify_time=最后修改时间，stopped=是否封盘。
  * firstDrawOdds=null 视为 0（平手盘）。
  *
  * 设计要点：按初盘分桶后，桶内对比 first.line（=桶 key）与 now.line 即可判定
  * 该公司盘口是升（now.line > first.line，让球加深）还是降（now.line < first.line，让球变浅）；
  * 水位变化看 first.home/away → now.home/away。
+ *
+ * 数据清洗（脏记录剔除，与欧赔 source 层过滤同级）：
+ *   ① 无名公司（nameCn/nameEn/companyId 全空）→ 剔除（titan 返回的占位坏行，如水位 0.01/22）
+ *   ② 水位合理性：任一有效数字水位超出 [WATER_MIN, WATER_MAX] → 剔除整条
  */
 export function normalizeHandicap(
   data: HandicapData,
   meta: { match_no?: string; home?: string | null; away?: string | null; league?: string | null } = {}
 ): HandicapNormalized {
+  // 港式水位合理窗口：正常 0.5~1.5，深盘受让方可低至 0.2，>3 视为坏数据
+  const WATER_MIN = 0.2;
+  const WATER_MAX = 3;
+  const waterOk = (w: number | null): boolean =>
+    w == null || Number.isNaN(w) || (w >= WATER_MIN && w <= WATER_MAX);
+  const itemOk = (d: HandicapDetail): boolean =>
+    !!d && waterOk(d.firstHomeOdds) && waterOk(d.firstAwayOdds) && waterOk(d.homeOdds) && waterOk(d.awayOdds);
+
   const byLine: Record<string, HandicapLineItem[]> = {};
   for (const c of data.companies) {
+    const company = c.nameCn || c.nameEn || String(c.companyId);
+    if (!company) continue; // ① 无名脏记录剔除
     for (const d of c.details) {
+      if (!itemOk(d)) continue; // ② 水位越界剔除
       const key = String(d.firstDrawOdds ?? 0); // 按初盘档位分桶
       (byLine[key] ??= []).push({
-        company: c.nameCn || c.nameEn || String(c.companyId),
+        company,
         first: { line: d.firstDrawOdds ?? 0, home: d.firstHomeOdds, away: d.firstAwayOdds },
         now: { line: d.drawOdds ?? 0, home: d.homeOdds, away: d.awayOdds },
+        modify_time: d.modifyTime ?? '',
         stopped: d.isStopLive,
       });
     }
