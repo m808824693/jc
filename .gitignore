@@ -8,8 +8,9 @@ dist/
 
 # 运行时生成的数据
 today-*.json
-# .data/ pipeline 快照由 CI 维护在独立分支 pipeline-data（main 不跟踪，避免双写入者推送冲突）
+# .data/ 仅 pipeline-*.json 快照需提交 git（CI 构建历史归档）；duckdb.exe/训练库体积大勿提交
 .data/*
+!.data/pipeline-*.json
 temp/
 # Python
 __pycache__/
