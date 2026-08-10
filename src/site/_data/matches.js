@@ -591,11 +591,11 @@ function actualOf(m) {
 /** 三档命中判定：稳=看好打出 / 爆冷=看好打不出 / 可疑=组合方向命中 */
 function hitOf(sig, actual) {
   if (!sig || !actual) return null;
-  if (sig.tier === '稳') return { hit: actual === sig.cons, txt: actual === sig.cons ? '✔ 看好打出' : '✘ 看好未打出' };
+  if (sig.tier === '稳') return { hit: actual === sig.cons, txt: actual === sig.cons ? '√ 看好打出' : '× 看好未打出' };
   if (sig.tier === '爆冷') return { hit: actual !== sig.cons, txt: actual !== sig.cons ? '√ 爆冷' : '× 未爆冷' };
   const cdir = sig.combo ? sig.combo.dir : null;
   const ok = cdir === '主不败' ? actual !== '客胜' : cdir === '客不败' ? actual !== '主胜' : actual !== '平局';
-  return { hit: ok, txt: ok ? '✔ 组合命中' : '✘ 组合未中' };
+  return { hit: ok, txt: ok ? '√ 组合命中' : '× 组合未中' };
 }
 
 /** 剧本方向：稳→共识方向 / 胶着→组合方向 / 爆冷→共识打不出的替代组合（纯方向词，无包装） */
