@@ -35,7 +35,10 @@ if (!existsSync('docs/.git')) {
   run(`git remote add origin ${REPO}`, { cwd: 'docs' });
 }
 
-// 3. commit
+// 3. commit（CI 模式：先注入 git 身份，否则 commit 报 "Author identity unknown"）
+if (process.env.DEPLOY_TOKEN) {
+  run('git config user.email "actions@github.com" && git config user.name "GitHub Actions"', { cwd: 'docs' });
+}
 run('git add -A', { cwd: 'docs' });
 const date = new Date().toISOString().slice(0, 10);
 run(`git commit -m "build: ${date} 每日报告" --allow-empty`, { cwd: 'docs' });
@@ -43,12 +46,14 @@ run(`git commit -m "build: ${date} 每日报告" --allow-empty`, { cwd: 'docs' }
 // 4. push（仅 --push；首次需已配置 GitHub 凭据）
 if (PUSH) {
   if (process.env.DEPLOY_TOKEN) {
-    // CI 模式：注入身份 + 用 token URL 覆盖 push 远端（fetch 仍用公开 URL）
-    run('git config user.email "actions@github.com" && git config user.name "GitHub Actions"', { cwd: 'docs' });
+    // CI 模式：token URL 覆盖 push 远端（fetch 仍用公开 URL）+ force（每次全新 init，历史分叉）
     run(`git remote set-url --push origin ${PUSH_URL}`, { cwd: 'docs' });
+    console.log('[deploy:pages] CI 模式：force 推送（产物快照覆盖）→ jc-daily-report ...');
+    run('git push -u origin main --force', { cwd: 'docs' });
+  } else {
+    console.log('[deploy:pages] 推送 → jc-daily-report ...');
+    run('git push -u origin main', { cwd: 'docs' });
   }
-  console.log('[deploy:pages] 推送 → jc-daily-report ...');
-  run('git push -u origin main', { cwd: 'docs' });
   console.log('[deploy:pages] 完成，Pages 将自动更新。');
 } else {
   console.log('[deploy:pages] 已 commit，未推送。确认无误后执行：pnpm deploy:pages --push');
