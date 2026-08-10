@@ -5306,7 +5306,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "平",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 2,
@@ -10556,11 +10556,6 @@
       "tier": "可疑",
       "top": [
         {
-          "score": "1:1",
-          "odds": 6,
-          "p": 12.7
-        },
-        {
           "score": "1:0",
           "odds": 8,
           "p": 9.5
@@ -10569,6 +10564,11 @@
           "score": "2:1",
           "odds": 8.25,
           "p": 9.2
+        },
+        {
+          "score": "2:0",
+          "odds": 11,
+          "p": 6.9
         }
       ],
       "cons": "主胜",
@@ -15371,7 +15371,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "客胜",
       "glHit": false,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -20564,7 +20564,7 @@
       "glBuy": "让平/让负",
       "glActual": "客胜",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -25641,7 +25641,7 @@
       "glBuy": "让平/让负",
       "glActual": "客胜",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -35137,7 +35137,7 @@
       "glBuy": "让平/让负",
       "glActual": "平",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -40331,14 +40331,14 @@
           "p": 10.6
         },
         {
-          "score": "1:1",
-          "odds": 7.5,
-          "p": 10.3
-        },
-        {
           "score": "1:0",
           "odds": 11,
           "p": 7
+        },
+        {
+          "score": "2:0",
+          "odds": 13,
+          "p": 5.9
         }
       ],
       "cons": "主胜",
@@ -45527,7 +45527,7 @@
       "glBuy": "让平/让负",
       "glActual": "平",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -45547,11 +45547,6 @@
       "tier": "稳",
       "top": [
         {
-          "score": "2:0",
-          "odds": 7,
-          "p": 11
-        },
-        {
           "score": "1:0",
           "odds": 7.5,
           "p": 10.2
@@ -45560,6 +45555,11 @@
           "score": "2:1",
           "odds": 7.5,
           "p": 10.2
+        },
+        {
+          "score": "3:2",
+          "odds": 21,
+          "p": 3.7
         }
       ],
       "cons": "主胜",
@@ -50924,11 +50924,6 @@
       "tier": "可疑",
       "top": [
         {
-          "score": "1:1",
-          "odds": 5.75,
-          "p": 13.2
-        },
-        {
           "score": "1:2",
           "odds": 7.25,
           "p": 10.5
@@ -50937,6 +50932,11 @@
           "score": "0:1",
           "odds": 8,
           "p": 9.5
+        },
+        {
+          "score": "0:2",
+          "odds": 11,
+          "p": 6.9
         }
       ],
       "cons": "客胜",

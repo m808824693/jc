@@ -83,7 +83,7 @@
         <div class="rounded-2xl border p-4 {% if a.dom == 'Q1' %}border-emerald-200 bg-emerald-50{% elif a.dom == 'Q3' %}border-red-100 bg-red-50{% elif a.dom == 'Q2' or a.dom == 'Q4' %}border-amber-200 bg-amber-50{% elif a.dom == null %}border-indigo-200 bg-indigo-50{% else %}border-slate-200 bg-slate-50{% endif %}">
           <div class="flex items-center justify-between gap-2">
             <div class="text-[10px] font-bold tracking-wider text-slate-500">主流判定</div>
-            {% if a.rel %}<span class="rounded-full px-2 py-0.5 text-[10px] font-bold {% if a.rel == '官方激进' %}bg-emerald-100 text-emerald-700{% elif a.rel == '方向相反' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600{% endif %}">{{ a.rel }}</span>{% endif %}
+            {% if a.rel %}<span class="rounded-full px-2 py-0.5 text-[10px] font-bold {% if a.rel == '强力信号' %}bg-emerald-100 text-emerald-700{% elif a.rel == '方向相反' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600{% endif %}">{% if a.rel == '强力信号' %}★ {% endif %}{{ a.rel }}</span>{% endif %}
           </div>
           <div class="mt-1 text-lg font-black text-slate-800">{{ a.domLabel }}{% if a.dom == 'Q1' or a.dom == 'Q2' or a.dom == 'Q3' or a.dom == 'Q4' %} ★{% endif %}</div>
           <div class="mt-0.5 text-[10px] font-bold text-slate-500">{{ a.domDesc }}</div>
@@ -111,7 +111,7 @@
             {% elif a.glHit == false %}<span class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-black text-white">× 让球未命中</span>{% endif %}
             {% else %}<span class="text-slate-400">未开赛</span>{% endif %}
           </p>
-          <p class="mt-1 text-[10px] leading-4 text-slate-400">买卖方向由亚盘判定推导（看好主队→让主胜/让平，看衰主队→让平/让负），历史 ~80%；官方激进=机会信号 ~90%。</p>
+          <p class="mt-1 text-[10px] leading-4 text-slate-400">买卖方向由亚盘判定推导（看好主队→让主胜/让平，看衰主队→让平/让负），历史 ~80%；强力信号=机会信号 ~90%。</p>
         </div>
         <!-- 背离象限解读（紧凑并排，mt-auto 贴底使右列与左列 SVG 等高） -->
         <div class="mt-auto rounded-2xl border border-slate-200 bg-white p-3.5">

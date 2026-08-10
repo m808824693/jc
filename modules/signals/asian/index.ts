@@ -81,7 +81,7 @@ export interface AsianSignal {
   glActual: string | null;       // 让球后实际：主胜/平/客胜
   glHit: boolean | null;         // true=命中 false=未中 null=未开赛/无判定
   /* 官方 vs 市场 */
-  rel: string | null;            // 官方激进/官方保守/持平/方向相反
+  rel: string | null;            // 强力信号/一般信号/持平/方向相反
   officialDir: string | null;    // 官方让球盘隐含方向（去水最高项）
   /* 四象限家数分布（SVG 图） */
   quads: Record<string, number>; // Q1..Q4/M0..M2 家数
@@ -263,7 +263,7 @@ export function asianSignals(
   if (asSide && glSide && asSide === glSide) {
     const gd = Math.abs(gl!), ad = Math.abs(settleLine);
     if (Math.abs(gd - ad) < 0.01) rel = '持平';
-    else rel = gd > ad ? '官方激进' : '官方保守';
+    else rel = gd > ad ? '强力信号' : '一般信号';
   } else if (asSide && glSide) rel = '方向相反';
 
   return {

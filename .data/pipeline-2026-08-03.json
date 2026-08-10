@@ -5001,7 +5001,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "主胜",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -10614,7 +10614,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "客胜",
       "glHit": false,
-      "rel": "官方保守",
+      "rel": "一般信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -10634,19 +10634,19 @@
       "tier": "稳",
       "top": [
         {
-          "score": "0:2",
-          "odds": 6.75,
-          "p": 11.1
-        },
-        {
           "score": "1:2",
           "odds": 7,
           "p": 10.7
         },
         {
-          "score": "0:3",
-          "odds": 8,
-          "p": 9.4
+          "score": "0:1",
+          "odds": 9.5,
+          "p": 7.9
+        },
+        {
+          "score": "2:3",
+          "odds": 21,
+          "p": 3.6
         }
       ],
       "cons": "客胜",
@@ -21069,7 +21069,7 @@
       "glBuy": "让平/让负",
       "glActual": "主胜",
       "glHit": false,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -21089,11 +21089,6 @@
       "tier": "稳",
       "top": [
         {
-          "score": "2:0",
-          "odds": 5,
-          "p": 14.4
-        },
-        {
           "score": "1:0",
           "odds": 5.25,
           "p": 13.7
@@ -21102,6 +21097,11 @@
           "score": "2:1",
           "odds": 6.5,
           "p": 11
+        },
+        {
+          "score": "3:2",
+          "odds": 35,
+          "p": 2.1
         }
       ],
       "cons": "主胜",

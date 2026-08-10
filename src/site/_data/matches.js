@@ -229,7 +229,7 @@ function asianInline(flow, opts) {
   if (asSide && glSide && asSide === glSide) {
     const gd = Math.abs(gl), ad = Math.abs(settleLine);
     if (Math.abs(gd - ad) < 0.01) rel = '持平';
-    else rel = gd > ad ? '官方激进' : '官方保守';
+    else rel = gd > ad ? '强力信号' : '一般信号';
   } else if (asSide && glSide) rel = '方向相反';
   return {
     ok: true, error: null,
@@ -701,6 +701,31 @@ function topScoresByDir(crsOdds, dirSet, n = 3) {
   return pool.slice(0, n);
 }
 
+/** 让球玩法结算条件过滤 topN 比分（方案 A，与 script.ts 同构）：
+ *  让主胜/让平 → 主净胜 ≥ -goalLine；让平/让负 → 主净胜 ≤ -goalLine；候选不足补方向内其余 */
+function topScoresByGl(crsOdds, glBuy, goalLine, dirSet, n = 3) {
+  if (!crsOdds || typeof crsOdds !== 'object') return [];
+  const inv = {};
+  let sum = 0;
+  for (const [k, v] of Object.entries(crsOdds)) {
+    if (typeof v === 'number' && v > 0 && /^\d+:\d+$/.test(k)) { inv[k] = 1 / v; sum += 1 / v; }
+  }
+  if (!sum) return [];
+  const entries = Object.entries(inv).filter(([k]) => dirSet.includes(scoreDir(k)));
+  let ok = entries, rest = [];
+  if (goalLine != null) {
+    const cond = (k) => {
+      const [h, a] = k.split(':').map(Number);
+      const net = h - a;
+      return glBuy === '让主胜/让平' ? net >= -goalLine : net <= -goalLine;
+    };
+    ok = entries.filter(([k]) => cond(k));
+    rest = entries.filter(([k]) => !cond(k));
+  }
+  const mk = ([k, iv]) => ({ score: k, odds: crsOdds[k], p: +(iv / sum * 100).toFixed(1) });
+  return [...ok.sort((a, b) => b[1] - a[1]), ...rest.sort((a, b) => b[1] - a[1])].slice(0, n).map(mk);
+}
+
 /** 生成剧本预测（组合方案：稳=欧赔方向；胶着爆冷=让球方向，含 Q4） */
 function buildScriptPrediction(sig, crsOdds, asian) {
   if (!sig) return null;
@@ -741,7 +766,7 @@ function buildScriptPrediction(sig, crsOdds, asian) {
     dirSet = [sig.cons];
     desc = '按欧赔共识方向给出比分剧本';
   }
-  const top = topScoresByDir(crsOdds, dirSet, 3);
+  const top = glBuy ? topScoresByGl(crsOdds, glBuy, asian?.gl ?? null, dirSet, 3) : topScoresByDir(crsOdds, dirSet, 3);
   return {
     type, label, desc, tier: sig.tier,
     top: top.map((t) => ({ ...t, odds: t.odds.toFixed(2) })),
@@ -926,6 +951,7 @@ const months = [...new Set(archive.map((x) => x.date.slice(0, 7)))].sort().rever
 
 /* 每日汇总页数据：读全部 .data/pipeline-*.json */
 const dailyPages = [];
+const totalStats = { hitN: 0, judged: 0, glHitN: 0, glJudged: 0 }; // 全历史累计（已完赛可验证）
 try {
   const files = readdirSync('.data').filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
   for (const f of files) {
@@ -938,8 +964,10 @@ try {
     for (const r of rows) {
       stat[r.tier] = (stat[r.tier] || 0) + 1;
       if (r.hit) { judged++; if (r.hit.hit) hitN++; }
-      if (r.glHitTxt) { glJudged++; if (r.asian?.glHit) glHitN++; }
+      if (r.scriptIsGl && r.asian?.glHit != null) { glJudged++; if (r.asian.glHit) glHitN++; }
     }
+    totalStats.hitN += hitN; totalStats.judged += judged;
+    totalStats.glHitN += glHitN; totalStats.glJudged += glJudged;
     dailyPages.push({
       date: dStr,
       weekday: WD[new Date(dStr + 'T12:00:00').getDay()],
@@ -960,6 +988,7 @@ export default {
   archive,
   months,
   dailyPages,
+  totalStats,
   today: date,
   weekday: WD,
   total: list.length,

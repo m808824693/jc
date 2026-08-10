@@ -5197,7 +5197,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "主胜",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -10195,7 +10195,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "主胜",
       "glHit": true,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,
@@ -20500,7 +20500,7 @@
       "glBuy": "让主胜/让平",
       "glActual": "主胜",
       "glHit": true,
-      "rel": "官方保守",
+      "rel": "一般信号",
       "officialDir": null,
       "quads": {
         "Q1": 3,
@@ -25790,7 +25790,7 @@
       "glBuy": "让平/让负",
       "glActual": "主胜",
       "glHit": false,
-      "rel": "官方激进",
+      "rel": "强力信号",
       "officialDir": null,
       "quads": {
         "Q1": 0,

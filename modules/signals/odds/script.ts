@@ -54,6 +54,8 @@ export interface ScriptAsianInput {
   dom: string | null;
   /** 竞彩让球买卖方向：让主胜/让平 | 让平/让负 | null=无 */
   glBuy: string | null;
+  /** 竞彩官方让球数（goal_line：正=主受让、负=主让球），让球结算条件过滤比分用 */
+  gl?: number | null;
 }
 
 /** 比分方向归类：主胜比分 / 平局比分 / 客胜比分 */
@@ -98,6 +100,51 @@ export function topScoresByDir(
 }
 
 /**
+ * 让球玩法结算条件过滤 topN 比分（方案 A，2026-08-11 落地）：
+ *   让主胜/让平 → 让球后 ≥0 → 主净胜 ≥ -goalLine（主让1 含 1:0/2:1 等主胜1球）
+ *   让平/让负   → 让球后 ≤0 → 主净胜 ≤ -goalLine（主受让1 排除平局，只留客胜2球+）
+ * 相比 dirSet 近似（客不败={客胜,平}），消除「平局无条件混入」的假命中：
+ *   主让1 时平局=让负未中、主受让1 时平局=让主胜未中，均不应进候选。
+ * 候选不足 n 个时按方向集合补足（保持 topN 恒有输出）。
+ */
+export function topScoresByGl(
+  crsOdds: Record<string, number> | null | undefined,
+  glBuy: string,
+  goalLine: number | null,
+  dirSet: Dir3[],
+  n = 3
+): ScriptScore[] {
+  if (!crsOdds || typeof crsOdds !== "object") return [];
+  const inv: Record<string, number> = {};
+  let sum = 0;
+  for (const [k, v] of Object.entries(crsOdds)) {
+    if (typeof v === "number" && v > 0 && /^\d+:\d+$/.test(k)) {
+      inv[k] = 1 / v;
+      sum += 1 / v;
+    }
+  }
+  if (!sum) return [];
+  const entries = Object.entries(inv).filter(([k]) => dirSet.includes(scoreDir(k)));
+  let ok: [string, number][] = entries;
+  let rest: [string, number][] = [];
+  if (goalLine != null) {
+    const cond = (k: string) => {
+      const [h, a] = k.split(":").map((x) => +x);
+      const net = h - a;
+      return glBuy === "让主胜/让平" ? net >= -goalLine : net <= -goalLine;
+    };
+    ok = entries.filter(([k]) => cond(k));
+    rest = entries.filter(([k]) => !cond(k));
+  }
+  const mk = ([k, iv]: [string, number]): ScriptScore => ({
+    score: k,
+    odds: crsOdds[k],
+    p: +(iv / sum * 100).toFixed(1),
+  });
+  return [...ok.sort((a, b) => b[1] - a[1]), ...rest.sort((a, b) => b[1] - a[1])].slice(0, n).map(mk);
+}
+
+/**
  * 生成剧本预测（组合预测方案）：
  *   稳              → 欧赔方向剧本（共识方向）
  *   胶着/爆冷（含 Q4）→ 让球方向剧本（亚盘推导：主不败/客不败，历史 85%）
@@ -115,6 +162,7 @@ export function scriptPrediction(
   if (!sig || !crsOdds) return null;
   let type: string, label: string, dirSet: Dir3[], desc: string;
   const glBuy = asian?.glBuy ?? null;
+  const gl = asian?.gl ?? null;
 
   if (sig.tier === "稳") {
     type = "市场方向剧本";
@@ -157,7 +205,8 @@ export function scriptPrediction(
     desc = "按欧赔共识方向给出比分剧本";
   }
 
-  const top = topScoresByDir(crsOdds, dirSet, 3);
+  // 比分 top3：让球方向场按让球结算条件过滤（方案 A，含主胜1球/排除无效平局），其余按方向集合
+  const top = glBuy ? topScoresByGl(crsOdds, glBuy, gl, dirSet, 3) : topScoresByDir(crsOdds, dirSet, 3);
   return {
     type,
     label,
