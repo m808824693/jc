@@ -100,20 +100,25 @@ function parseArrayVar(raw: string, name: string): string[] {
 }
 
 /**
- * '2026,08-1,06,06,27,00' → 北京时间 Date（UTC+8）。
- * 月日段形如 "08-1" + "06" 拼成 08-06。
+ * 解析 titan game.update（UTC）：形如 '2026,08-1,09,08,27,00'。
+ * 实测字段含义：年=2026、月=08、日=09（"-1" 为日段残留标记，忽略）、时=08、分=27、秒=00
+ * （对应走势点 time '08-09 17:01' 与列表行 '20260809170000' 均为 UTC，该解析=UTC 08-09 08:27 = 北京 16:27）。
+ * 返回「北京时间墙钟」Date：解析出的 UTC 时刻 +8h 存储，fmtCn 按 UTC getter 显示即北京时间。
+ * 防御：字段越界（格式变体导致错位，如 '08-9,23' 曾误解析出 08-25）→ 返回 null，不参与时间过滤。
  */
 function parseTitanUtc(s: string): Date | null {
-  const m = /(\d{4}),(\d{2})-\d,(\d{2}),(\d{2}),(\d{2}),(\d{2})/.exec(s ?? "");
+  const m = /(\d{4}),(\d{1,2})-\d{1,2},(\d{1,2}),(\d{1,2}),(\d{1,2}),?(\d{2})?/.exec(s ?? "");
   if (!m) return null;
-  const utc = Date.UTC(
-    Number(m[1]),
-    Number(m[2]) - 1,
-    Number(m[3]),
-    Number(m[4]),
-    Number(m[5]),
-    Number(m[6])
-  );
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const hh = Number(m[4]);
+  const mm = Number(m[5]);
+  const ss = Number(m[6] ?? "0");
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mm > 59 || ss > 59) {
+    return null;
+  }
+  const utc = Date.UTC(y, mo - 1, d, hh, mm, ss);
   return Number.isNaN(utc) ? null : new Date(utc + 8 * 3600 * 1000);
 }
 
