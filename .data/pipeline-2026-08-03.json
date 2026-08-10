@@ -4946,7 +4946,9 @@
       "cons": "客胜",
       "cons_prob": 46.6,
       "score": 57
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   },
   {
     "match_no": "周一002",
@@ -10466,7 +10468,9 @@
       "cons": "客胜",
       "cons_prob": 67.1,
       "score": 83
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   },
   {
     "match_no": "周一003",
@@ -15471,7 +15475,9 @@
       "cons": "主胜",
       "cons_prob": 60.2,
       "score": 35
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   },
   {
     "match_no": "周一004",
@@ -20788,6 +20794,8 @@
       "cons": "主胜",
       "cons_prob": 56.7,
       "score": 98
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   }
 ]

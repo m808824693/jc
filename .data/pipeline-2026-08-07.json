@@ -5261,7 +5261,9 @@
       "cons": "客胜",
       "cons_prob": 41.5,
       "score": -7
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五002",
@@ -10379,7 +10381,9 @@
       "cons": "主胜",
       "cons_prob": 39.5,
       "score": 20
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五003",
@@ -15149,7 +15153,9 @@
       "cons": "主胜",
       "cons_prob": 46.4,
       "score": 73
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五004",
@@ -20259,7 +20265,9 @@
       "cons": "主胜",
       "cons_prob": 42.9,
       "score": -8
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五005",
@@ -25253,7 +25261,9 @@
       "cons": "客胜",
       "cons_prob": 37.3,
       "score": 40
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五006",
@@ -29834,7 +29844,9 @@
       "cons": "客胜",
       "cons_prob": 59.1,
       "score": 82
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五007",
@@ -34631,7 +34643,9 @@
       "cons": "客胜",
       "cons_prob": 38.6,
       "score": 40
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五008",
@@ -39736,7 +39750,9 @@
       "cons": "主胜",
       "cons_prob": 41.6,
       "score": 25
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五009",
@@ -44857,7 +44873,9 @@
       "cons": "主胜",
       "cons_prob": 54.9,
       "score": 73
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   },
   {
     "match_no": "周五010",
@@ -50141,6 +50159,8 @@
       "cons": "客胜",
       "cons_prob": 39,
       "score": 8
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:16"
   }
 ]

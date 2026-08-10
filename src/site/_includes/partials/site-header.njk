@@ -7,7 +7,7 @@
     <a href="../index.html" class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 text-sm text-white shadow-md shadow-emerald-500/25">⚽</span>
       <span class="text-sm font-bold tracking-wide text-slate-800">FOOTBALL REPORT</span></a>
     <div class="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-500">
-      {% if m %}<span class="tnum font-bold text-emerald-600">{{ m.match_no }}</span><span class="text-slate-300">·</span>{{ m.date }}
+      {% if m %}<span>数据更新：{% if m.signals and m.signals.updated_at %}{{ m.signals.updated_at }}{% else %}{{ m.date }}{% endif %}</span>
       {% elif d %}<span class="tnum font-bold text-emerald-600">{{ d.weekday }}</span><span class="text-slate-300">·</span>{{ d.date }}{% endif %}</div>
   </div>
 </header>

@@ -172,6 +172,12 @@ if (matches.length === 0) {
   process.exit(1);
 }
 
+// --- 本次运行时刻（北京时间，到分）——作为新算场次的「信号计算时间」；已完赛复用场保留历史时间 ---
+const runAt = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai', hour12: false,
+  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+}).format(new Date()).replace(/\//g, '-');
+
 // --- 幂等：读历史分析；已完赛且已分析过的场次跳过重拉走势/亚盘/重算信号（赛果仍用最新列表值）---
 const existing = new Map<string, any>();
 const existingFile = join('.data', `pipeline-${date}.json`);
@@ -459,6 +465,11 @@ for (const m of matches) {
     row.signals = { error: e?.message ?? String(e) };
   }
   }
+
+  // 信号计算时间：复用场保持历史（回填 trend.fetched_at），新算场用本次 runAt
+  row.signal_updated_at = reuse
+    ? (prev.signal_updated_at ?? (prev.trend?.fetched_at ? prev.trend.fetched_at.slice(0, 16) : runAt))
+    : runAt;
 
   // --- 摘要打印 ---
   const imp = row.implied?.hda;

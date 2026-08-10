@@ -7,7 +7,7 @@
       <h2 class="text-lg font-black text-slate-800">欧赔信号</h2>
       <span class="panel-head">ODDS SIGNALS</span>
     </div>
-    <p class="mt-1 text-xs text-slate-400">本地静态计算（初盘/最新赔率/凯利指数）</p>
+    <p class="mt-1 text-xs text-slate-400">{% if s.updated_at %}数据更新：{{ s.updated_at }}{% else %}本地静态计算（初盘/最新赔率/凯利指数）{% endif %}</p>
 
     <!-- 三档结论卡 -->
     <div class="mt-5 grid gap-3 lg:grid-cols-3">

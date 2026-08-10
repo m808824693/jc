@@ -126,6 +126,13 @@ function buildMatch(m) {
     } catch { trendSrc = null; }
   }
   view.signals = m.signals && !m.signals.error ? m.signals : (trendSrc ? buildOddsSignals(trendSrc, m.crs_odds) : null);
+  // 信号计算时间（pipeline 新字段；旧数据回退 trend.fetched_at）
+  if (view.signals) {
+    view.signals.updated_at = m.signal_updated_at
+      || (m.trend?.fetched_at ? m.trend.fetched_at.slice(0, 16) : '')
+      || (trendSrc?.fetched_at ? trendSrc.fetched_at.slice(0, 16) : '')
+      || '';
+  }
   view.scriptPrediction = m.script_pred ?? buildScriptPrediction(view.signals, m.crs_odds);
 
   // 走势（公司 tab + 解读 + 共识）
@@ -630,6 +637,7 @@ function dailyRow(m, dateStr) {
     oddsSrc: odds ? odds.src : '',
     result: m.finished && m.score ? `${m.score.home}:${m.score.away}` : '',
     hit: hitOf(sig, actualOf(m)),
+    updated_at: m.signal_updated_at || (m.trend?.fetched_at ? m.trend.fetched_at.slice(0, 16) : ''),
     path: `${dateStr}/${m.match_no}_${m.home}_${m.away}.html`,
   };
 }
@@ -697,6 +705,8 @@ try {
       n: rows.length,
       stat,
       hitN, judged,
+      // 当日最新信号计算时间（各场 updated_at 取最大；已完赛复用场保持历史时间）
+      updated: rows.map((r) => r.updated_at).filter(Boolean).sort().pop() || '',
     });
   }
 } catch { /* 忽略 */ }

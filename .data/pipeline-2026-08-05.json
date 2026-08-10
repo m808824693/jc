@@ -5410,7 +5410,9 @@
       "cons": "主胜",
       "cons_prob": 52.4,
       "score": 10
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   },
   {
     "match_no": "周三003",
@@ -10690,7 +10692,9 @@
       "cons": "主胜",
       "cons_prob": 72,
       "score": 98
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   },
   {
     "match_no": "周三001",
@@ -16003,6 +16007,8 @@
       "cons": "主胜",
       "cons_prob": 44.2,
       "score": 2
-    }
+    },
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:18"
   }
 ]

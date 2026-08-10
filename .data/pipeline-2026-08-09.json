@@ -4938,7 +4938,8 @@
       "cons_prob": 40.5,
       "score": 30
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日002",
@@ -9985,7 +9986,8 @@
       "cons_prob": 42.3,
       "score": 32
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日003",
@@ -14479,7 +14481,8 @@
       "cons_prob": 38.2,
       "score": 17
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日004",
@@ -17930,7 +17933,8 @@
       "cons_prob": 58.7,
       "score": 90
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日005",
@@ -21484,7 +21488,8 @@
       "cons_prob": 56.7,
       "score": 88
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日006",
@@ -26680,7 +26685,8 @@
       "cons_prob": 38,
       "score": -30
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日007",
@@ -31005,7 +31011,8 @@
       "cons_prob": 61.2,
       "score": 62
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日008",
@@ -34246,7 +34253,8 @@
       "cons_prob": 59.7,
       "score": 50
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日009",
@@ -39693,7 +39701,8 @@
       "cons_prob": 64.4,
       "score": 98
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日010",
@@ -42916,7 +42925,8 @@
       "cons_prob": 42.3,
       "score": 32
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日011",
@@ -47547,7 +47557,8 @@
       "cons_prob": 38,
       "score": -7
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日012",
@@ -51252,7 +51263,8 @@
       "cons_prob": 39,
       "score": -38
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日013",
@@ -55898,7 +55910,8 @@
       "cons_prob": 57.3,
       "score": 90
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日014",
@@ -60776,7 +60789,8 @@
       "cons_prob": 38.5,
       "score": 0
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日015",
@@ -65768,7 +65782,8 @@
       "cons_prob": 44.9,
       "score": 24
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日016",
@@ -68913,7 +68928,8 @@
       "cons_prob": 44.8,
       "score": 12
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日017",
@@ -72052,7 +72068,8 @@
       "cons_prob": 43,
       "score": 30
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日018",
@@ -77168,7 +77185,8 @@
       "cons_prob": 77.2,
       "score": 50
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日019",
@@ -80547,7 +80565,8 @@
       "cons_prob": 56.7,
       "score": 72
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日020",
@@ -85701,7 +85720,8 @@
       "cons_prob": 84.5,
       "score": 62
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日021",
@@ -91142,7 +91162,8 @@
       "cons_prob": 43.6,
       "score": -30
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日022",
@@ -94725,7 +94746,8 @@
       "cons_prob": 60.1,
       "score": 90
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日023",
@@ -99520,7 +99542,8 @@
       "cons_prob": 44.7,
       "score": 58
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   },
   {
     "match_no": "周日024",
@@ -102983,6 +103006,7 @@
       "cons_prob": 75.3,
       "score": 75
     },
-    "reused": true
+    "reused": true,
+    "signal_updated_at": "2026-08-10 15:17"
   }
 ]
