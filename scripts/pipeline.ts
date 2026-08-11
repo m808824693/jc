@@ -189,6 +189,8 @@ function playTreeOf(row: any, m: any): any {
     return { mode: '稳单选', rec: sig.cons, base: `稳档共识${sig.cons_prob ?? '?'}%`, level: '中', skip, skipReason: skip ? ((sig.score ?? 0) >= 70 ? '评分≥70' : 'Q4场') : null };
   }
   if (sig.tier === '可疑') {
+    // 胶着档优先让球玩法（历史 84.2% > 组合判定 73.7%）；无让球信号才用组合判定
+    if (a?.ok && a.glBuy) return { mode: '胶着让球', rec: `买【${a.glBuy}】`, base: '让球玩法84%', level: '中', skip: false, skipReason: null };
     return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null };
   }
   if (sig.tier === '爆冷') {

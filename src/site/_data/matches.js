@@ -885,7 +885,11 @@ function playTreeOfView(sig, asian, m) {
     const skip = (sig.score ?? 0) >= 70 || asian?.dom === 'Q4';
     return { mode: '稳单选', rec: sig.cons, base: `稳档共识${sig.cons_prob ?? '?'}%`, level: '中', skip, skipReason: skip ? ((sig.score ?? 0) >= 70 ? '评分≥70' : 'Q4场') : null, hit: actual ? actual === sig.cons : null };
   }
-  if (sig.tier === '可疑') return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null, hit: comboHitOf(sig.combo?.dir) };
+  if (sig.tier === '可疑') {
+    // 胶着档优先让球玩法（历史 84.2% > 组合判定 73.7%）；无让球信号才用组合判定
+    if (asian?.ok && asian.glBuy) return { mode: '胶着让球', rec: `买【${asian.glBuy}】`, base: '让球玩法84%', level: '中', skip: false, skipReason: null, hit: asian.glHit ?? null };
+    return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null, hit: comboHitOf(sig.combo?.dir) };
+  }
   if (sig.tier === '爆冷') {
     if (asian?.ok && asian.glBuy) return { mode: '爆冷让球', rec: `买【${asian.glBuy}】`, base: '让球兜底86%', level: '低', skip: false, skipReason: null, hit: asian.glHit ?? null };
     return { mode: '放弃', rec: '不推', base: '爆冷无让球信号', level: '低', skip: true, skipReason: '无信号', hit: null };
