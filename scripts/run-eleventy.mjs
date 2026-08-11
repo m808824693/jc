@@ -12,35 +12,24 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const cmd = join(ROOT, 'node_modules', '@11ty', 'eleventy', 'cmd.cjs');
 
-/** 计算全历史累计命中（组合方案口径：稳→欧赔方向；胶着/爆冷→让球玩法结算），与 matches.js totalStats 对齐 */
-function hitStats() {
-  let hitN = 0, judged = 0;
-  const dataDir = join(ROOT, '.data');
-  let files = [];
-  try { files = readdirSync(dataDir).filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)); } catch { return { hitN, judged }; }
-  for (const f of files) {
-    let data = [];
-    try { data = JSON.parse(readFileSync(join(dataDir, f), 'utf8')); } catch { continue; }
-    for (const m of data) {
-      const s = m.signals, a = m.asian;
-      if (!s || s.error || !m.score) continue;
-      let hit;
-      if (s.tier === '稳') {
-        const d = m.score.home - m.score.away;
-        hit = s.cons === '主胜' ? d > 0 : s.cons === '客胜' ? d < 0 : d === 0;
-      } else if (a?.glHit != null) {
-        hit = a.glHit;
-      } else continue; // 无判定（无让球结算）
-      judged++;
-      if (hit) hitN++;
-    }
+/**
+ * 全历史累计推荐命中（与 matches.js totalStats 同源）：
+ * 旧组合口径：全部已完赛计入（skip 场次也计入，便于观察优化 skip 规则）
+ */
+async function hitStats() {
+  try {
+    const matches = await import('../src/site/_data/matches.js');
+    const t = matches.default.totalStats;
+    return { hitN: t.hitN, judged: t.judged };
+  } catch (e) {
+    console.warn('[README] 读取 totalStats 失败，跳过统计更新:', e.message);
+    return { hitN: 0, judged: 0 };
   }
-  return { hitN, judged };
 }
 
-/** 更新 README.pages.md 与 docs/README.md 的推荐命中统计行 */
-function updateReadmeStats() {
-  const { hitN, judged } = hitStats();
+/** 更新 README.pages.md 与 docs/README.md 的推荐命中统计行（方案B 口径） */
+async function updateReadmeStats() {
+  const { hitN, judged } = await hitStats();
   if (!judged) return;
   const pct = (hitN / judged * 100).toFixed(1);
   const line = `- 已完赛 **${judged}** 场，累计推荐命中 **${hitN}/${judged} = ${pct}%**`;
@@ -59,4 +48,4 @@ if (process.argv[2] === 'detail') env.PASS = 'detail';
 
 execSync(`${process.execPath} "${cmd}"`, { stdio: 'inherit', env });
 
-if (process.argv[2] !== 'detail') updateReadmeStats();
+if (process.argv[2] !== 'detail') await updateReadmeStats();

@@ -164,6 +164,39 @@ function computeSignals(trend: any) {
   };
 }
 
+/* ================== 玩法决策树（v2 方案B：强规则→中规则→档位；稳单选 评分≥70或Q4 不推） ================== */
+function playTreeOf(row: any, m: any): any {
+  const sig = row.signals;
+  const a = row.asian;
+  const glc = row.odds_hhad?.goal_line ?? null;
+  if (!sig || sig.error || !sig.tier) return null;
+  // ① 强规则：非Q4 + 竞彩让球深于亚盘【初盘线 fMain】+ 方向一致 → 让球玩法买受让方（历史 96%，初盘线版本 95.5%/22场）
+  // 用初盘线而非临盘线：临盘降盘/换边是庄家掩饰（初盘线结算整体 +6.3pp，降盘 +9.1pp，换边 +30.8pp）
+  if (a?.ok && a.glBuy && a.dom !== 'Q4' && (a.dom === 'Q2' || a.dom === 'Q3' || a.dom == null)) {
+    if (glc != null && a.fMain != null && Math.abs(glc) > Math.abs(a.fMain) && (glc < 0) === (a.fMain > 0)) {
+      return { mode: '强规则', rec: `买【${a.glBuy}】`, base: '竞彩深盘96%', level: '强', skip: false, skipReason: null };
+    }
+  }
+  // ② 中规则：看衰(Q2/Q3/换边) + |初盘|≤0.5 → 受让方胜或平（历史 83%）
+  if (a?.ok && (a.dom === 'Q2' || a.dom === 'Q3' || a.dom == null) && a.fMain != null && Math.abs(a.fMain) <= 0.5) {
+    const side = a.settleSide === '主' ? '客' : '主';
+    return { mode: '中规则', rec: `受让方${side}胜或平`, base: '看衰浅盘83%', level: '中', skip: false, skipReason: null };
+  }
+  // ③ 档位基础
+  if (sig.tier === '稳') {
+    // 方案2（2026-08-11）：稳档定位「参考不主推」——市场热门方向负EV（单选0.94/双选0.89），仅作方向参考；取消 skip（skip 对稳档是负优化：剩余场次33%反而更差）
+    return { mode: '稳参考', rec: sig.cons, base: '稳档·低赔参考', level: '低', skip: false, skipReason: null };
+  }
+  if (sig.tier === '可疑') {
+    return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null };
+  }
+  if (sig.tier === '爆冷') {
+    if (a?.ok && a.glBuy) return { mode: '爆冷让球', rec: `买【${a.glBuy}】`, base: '让球兜底86%', level: '低', skip: false, skipReason: null };
+    return { mode: '放弃', rec: '不推', base: '爆冷无让球信号', level: '低', skip: true, skipReason: '无信号' };
+  }
+  return null;
+}
+
 /* ================== main ================== */
 const argv = process.argv.slice(2);
 const SKIP_TREND = argv.includes('--skip-trend');
@@ -501,6 +534,16 @@ for (const m of matches) {
       row.signals = { error: e?.message ?? String(e) };
     }
   }
+  // --- Q4 强撑矛盾：欧赔走势二次判定（真支撑→倾向赢盘 / 假支撑→看衰输盘），覆盖裸输出"看衰输盘" ---
+  if (row.asian?.ok && row.asian.dom === 'Q4' && row.asian.settleSide && row.signals?.trend?.dir) {
+    const favHome = row.asian.settleSide === '主';
+    const favName = favHome ? m.home : m.away;
+    const trSide = row.signals.trend.dir === '主胜' ? '主' : row.signals.trend.dir === '客胜' ? '客' : null;
+    const same = trSide === (favHome ? '主' : '客');
+    row.asian.expText = same ? `Q4真支撑：欧赔同向，倾向${favName}赢盘` : `Q4假支撑：看衰${favName} → 输盘`;
+    row.asian.expWin = same ? '赢' : '输';
+    if (row.asian.settleRes) row.asian.expHit = row.asian.settleRes === '走' ? null : row.asian.settleRes === row.asian.expWin;
+  }
   // --- 剧本预测（组合方案：稳=欧赔方向；胶着爆冷=让球方向；Q4=欧赔方向）---
   // 复用场与新品场统一重算（复用场 signals/asian 已就绪：asianOk 复用 / 否则上方已重拉）
   if (row.signals && !row.signals.error) {
@@ -509,6 +552,13 @@ for (const m of matches) {
     } catch (e: any) {
       row.script_pred = prev?.script_pred ?? null;
     }
+  }
+  // --- 玩法决策树（v2 方案B）落盘 ---
+  row.playtree = null;
+  try {
+    if (row.signals && !row.signals.error) row.playtree = playTreeOf(row, m);
+  } catch {
+    row.playtree = null;
   }
 
   // 信号计算时间：复用场保持历史（回填 trend.fetched_at），新算场用本次 runAt

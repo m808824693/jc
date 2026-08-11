@@ -1,5 +1,5 @@
 # 每日竞彩数据报告：拉数据 → 算信号 → 构建 → 推送 public 展示仓库
-# 触发：北京时间 12:30 / 17:00 / 20:30（三次，越晚临场赔率越准）+ 手动
+# 触发：北京时间 11:30 / 16:00 / 19:30（三次，越晚临场赔率越准）+ 手动
 # ⚠️ 实测（2026-08-11 schedule-probe）：GitHub Actions schedule 实际触发比 cron 晚约 1 小时
 # 幂等：已完赛且已分析过的场次自动跳过重拉/重算（pipeline 内实现）
 # 历史归档：pipeline 快照提交本仓（.data/pipeline-*.json），渲染循环所有日期
@@ -9,9 +9,9 @@ name: daily
 
 on:
   schedule:
-    - cron: '30 4 * * *'   # 北京 12:30：拉当天比赛 + 早盘
-    - cron: '0 9 * * *'    # 北京 17:00：刷新临场走势
-    - cron: '30 12 * * *'  # 北京 20:30：临场最新，构建 + 部署
+    - cron: '30 3 * * *'   # 北京 11:30：拉当天比赛 + 早盘
+    - cron: '0 8 * * *'    # 北京 16:00：刷新临场走势
+    - cron: '30 11 * * *'  # 北京 19:30：临场最新，构建 + 部署
   workflow_dispatch:
 
 # 同一时刻只跑一个（三次定时可能重叠时排队不互踩）
@@ -66,3 +66,8 @@ jobs:
         run: node scripts/deploy-pages.mjs --push
         env:
           DEPLOY_TOKEN: ${{ secrets.JC_DEPLOY_PAT }}
+
+      - name: 自动验收昨日赛果（玩法决策树 + 规则滚动重验）
+        # 默认取北京时间昨日；刷新赛果并重算让球结算；失败（如昨日无数据）不阻断
+        run: |
+          node scripts/verify-results.mjs || echo "::warning::昨日无数据或验收失败（非阻断）"
