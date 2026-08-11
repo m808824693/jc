@@ -111,13 +111,12 @@ eleventyComputed:
                 {% else %}<span class="text-slate-300">—</span>{% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
-                {% if r.playtree %}
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="rounded px-1.5 py-px text-[10px] font-black ring-1 {% if r.playtree.level == '强' %}bg-emerald-100 text-emerald-700 ring-emerald-200{% elif r.playtree.level == '中' %}bg-sky-50 text-sky-700 ring-sky-200{% else %}bg-amber-50 text-amber-700 ring-amber-200{% endif %}">{{ r.playtree.mode }}{% if r.playtree.level == '强' %}★{% endif %}</span>
-                  <b class="text-[11px] {% if r.playtree.level == '强' %}text-emerald-700{% else %}text-slate-700{% endif %}">{{ r.playtree.rec }}</b>
-                  {% if r.playtree.skip %}<span class="rounded bg-slate-100 px-1.5 py-px text-[10px] font-black text-slate-400 ring-1 ring-slate-200" title="方案B：{{ r.playtree.skipReason }}">不推{{ r.playtree.skipReason }}</span>{% endif %}
+                {% if r.scriptIsGl %}
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-sky-100 px-1.5 py-px text-[10px] font-black text-sky-700 ring-1 ring-sky-200">让球</span>
+                  <span class="tnum text-[11px] font-bold text-slate-700">{{ r.asian.glTxt }}</span>
+                  <b class="text-[11px] text-sky-700">买【{{ r.asian.glBuy }}】</b>
                 </div>
-                <div class="mt-0.5 max-w-[9rem] text-[10px] font-semibold leading-tight text-slate-400">{{ r.playtree.base }}</div>
                 {% else %}
                 <b class="text-slate-800">{{ r.scriptName }}</b>
                 {% endif %}
