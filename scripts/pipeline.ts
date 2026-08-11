@@ -184,8 +184,9 @@ function playTreeOf(row: any, m: any): any {
   }
   // ③ 档位基础
   if (sig.tier === '稳') {
-    // 方案2（2026-08-11）：稳档定位「参考不主推」——市场热门方向负EV（单选0.94/双选0.89），仅作方向参考；取消 skip（skip 对稳档是负优化：剩余场次33%反而更差）
-    return { mode: '稳参考', rec: sig.cons, base: '稳档·低赔参考', level: '低', skip: false, skipReason: null };
+    // 稳单选：共识方向推测；方案B：评分≥70 或 Q4 场 → 不推（高评分强队/强撑矛盾区失血重）
+    const skip = (sig.score ?? 0) >= 70 || a?.dom === 'Q4';
+    return { mode: '稳单选', rec: sig.cons, base: `稳档共识${sig.cons_prob ?? '?'}%`, level: '中', skip, skipReason: skip ? ((sig.score ?? 0) >= 70 ? '评分≥70' : 'Q4场') : null };
   }
   if (sig.tier === '可疑') {
     return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null };

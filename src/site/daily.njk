@@ -113,13 +113,8 @@ eleventyComputed:
               <td class="whitespace-nowrap px-4 py-3.5">
                 {% if r.playtree %}
                 <div class="flex flex-wrap items-center gap-1">
-                  {% if r.playtree.mode == '稳参考' %}
-                  <span class="rounded bg-slate-100 px-1.5 py-px text-[10px] font-black text-slate-500 ring-1 ring-slate-200" title="市场热门方向·低赔率负EV·仅供参考">稳·参考</span>
-                  <b class="text-[11px] text-slate-500">{{ r.playtree.rec }}</b>
-                  {% else %}
                   <span class="rounded px-1.5 py-px text-[10px] font-black ring-1 {% if r.playtree.level == '强' %}bg-emerald-100 text-emerald-700 ring-emerald-200{% elif r.playtree.level == '中' %}bg-sky-50 text-sky-700 ring-sky-200{% else %}bg-amber-50 text-amber-700 ring-amber-200{% endif %}">{{ r.playtree.mode }}{% if r.playtree.level == '强' %}★{% endif %}</span>
                   <b class="text-[11px] {% if r.playtree.level == '强' %}text-emerald-700{% else %}text-slate-700{% endif %}">{{ r.playtree.rec }}</b>
-                  {% endif %}
                   {% if r.playtree.skip %}<span class="rounded bg-slate-100 px-1.5 py-px text-[10px] font-black text-slate-400 ring-1 ring-slate-200" title="方案B：{{ r.playtree.skipReason }}">不推{{ r.playtree.skipReason }}</span>{% endif %}
                 </div>
                 <div class="mt-0.5 max-w-[9rem] text-[10px] font-semibold leading-tight text-slate-400">{{ r.playtree.base }}</div>

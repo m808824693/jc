@@ -49,8 +49,9 @@ function playTreeOf(row, m) {
   }
   if (!d.mode) {
     if (sig.tier === '稳') {
-      // 方案2（2026-08-11）：稳档定位「参考不主推」——负EV仅作方向参考；取消 skip（skip 对稳档是负优化）
-      d = { mode: '稳参考', rec: sig.cons, base: '稳档·低赔参考', level: '低', skip: false, skipReason: null, hit: actual ? actual === sig.cons : null };
+      // 稳单选：共识方向推测；方案B：评分≥70 或 Q4 场 → 不推
+      const skip = (sig.score ?? 0) >= 70 || a?.dom === 'Q4';
+      d = { mode: '稳单选', rec: sig.cons, base: `稳档共识${sig.cons_prob ?? '?'}%`, level: '中', skip, skipReason: skip ? ((sig.score ?? 0) >= 70 ? '评分≥70' : 'Q4场') : null, hit: actual ? actual === sig.cons : null };
     } else if (sig.tier === '可疑') {
       d = { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null, hit: comboHit(sig.combo?.dir, actual) };
     } else if (sig.tier === '爆冷') {
@@ -116,17 +117,12 @@ for (const row of pipe) {
 }
 const judged = dayRows.filter((r) => r.hit != null);
 const hitN = judged.filter((r) => r.hit).length;
-const recRows = judged.filter((r) => !r.skip && r.mode !== '稳参考');
+const recRows = judged.filter((r) => !r.skip);
 const recHit = recRows.filter((r) => r.hit).length;
-const refRows = judged.filter((r) => r.mode === '稳参考');
 const skipRows = judged.filter((r) => r.skip);
-console.log(`\n═══ ${date} 验收（玩法决策树：主推分支，稳档=参考不主推）═══`);
+console.log(`\n═══ ${date} 验收（玩法决策树）═══`);
 console.log(`全部已完赛判定 ${judged.length} 场：命中 ${hitN}/${judged.length} = ${pct(hitN, judged.length)}`);
-console.log(`主推场次 ${recRows.length} 场：命中 ${recHit}/${recRows.length} = ${pct(recHit, recRows.length)}`);
-if (refRows.length) {
-  const refHit = refRows.filter((r) => r.hit).length;
-  console.log(`稳·参考场次 ${refRows.length} 场：命中 ${refHit}/${refRows.length} = ${pct(refHit, refRows.length)}（低赔·仅供参考）`);
-}
+console.log(`推荐场次（含稳单选，不含 skip）${recRows.length} 场：命中 ${recHit}/${recRows.length} = ${pct(recHit, recRows.length)}`);
 if (skipRows.length) {
   const skMiss = skipRows.filter((r) => !r.hit).length;
   console.log(`skip 场次 ${skipRows.length} 场：其中 ${skMiss} 场本会未命中（有效止损）`);
@@ -138,19 +134,20 @@ for (const r of judged) {
 /* ---------- 3. 全量滚动重验（96% / 83% / skip 规则） ---------- */
 console.log('\n═══ 全量规则滚动重验（全部历史 pipeline 已完赛）═══');
 const files = readdirSync('.data').filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
-const rules = { '强规则(96%)': { n: 0, hit: 0 }, '中规则(83%)': { n: 0, hit: 0 }, '稳参考(仅参考)': { n: 0, hit: 0 }, '推荐整体(不含参考)': { n: 0, hit: 0 } };
+const rules = { '强规则(96%)': { n: 0, hit: 0 }, '中规则(83%)': { n: 0, hit: 0 }, '稳单选': { n: 0, hit: 0 }, '推荐整体(不含skip)': { n: 0, hit: 0 }, 'skip有效性': { n: 0, hit: 0 } };
 for (const f of files) {
   for (const row of JSON.parse(readFileSync(join('.data', f), 'utf8'))) {
     const d = playTreeOf(row);
     if (!d || d.hit == null) continue;
     if (d.mode === '强规则') { rules['强规则(96%)'].n++; if (d.hit) rules['强规则(96%)'].hit++; }
     if (d.mode === '中规则') { rules['中规则(83%)'].n++; if (d.hit) rules['中规则(83%)'].hit++; }
-    if (d.mode === '稳参考') { rules['稳参考(仅参考)'].n++; if (d.hit) rules['稳参考(仅参考)'].hit++; }
-    if (!d.skip && d.mode !== '稳参考') { rules['推荐整体(不含参考)'].n++; if (d.hit) rules['推荐整体(不含参考)'].hit++; }
+    if (d.mode === '稳单选') { rules['稳单选'].n++; if (d.hit) rules['稳单选'].hit++; }
+    if (d.skip) { rules['skip有效性'].n++; if (!d.hit) rules['skip有效性'].hit++; }
+    if (!d.skip) { rules['推荐整体(不含skip)'].n++; if (d.hit) rules['推荐整体(不含skip)'].hit++; }
   }
 }
 for (const [k, v] of Object.entries(rules)) {
-  console.log(`  ${k.padEnd(16)}: ${String(v.n).padStart(4)} 场 | ${k.includes('参考') ? '命中' : '命中'} ${pct(v.hit, v.n)} (${v.hit}/${v.n})`);
+  console.log(`  ${k.padEnd(18)}: ${String(v.n).padStart(4)} 场 | ${k === 'skip有效性' ? '有效止损率' : '命中'} ${pct(v.hit, v.n)} (${v.hit}/${v.n})`);
 }
 
 /* ---------- 4. 可选 HTML 报告 ---------- */
