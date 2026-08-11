@@ -58,6 +58,7 @@ eleventyComputed:
               <th class="whitespace-nowrap min-w-[13rem] px-4 py-3">胜平负概率（去水）</th>
               <th class="whitespace-nowrap px-4 py-3">欧指信心</th>
               <th class="whitespace-nowrap min-w-[8rem] px-4 py-3">亚盘判定</th>
+              <th class="whitespace-nowrap min-w-[7rem] px-4 py-3">大小球</th>
               <th class="whitespace-nowrap min-w-[10rem] px-4 py-3">推测</th>
               <th class="whitespace-nowrap px-4 py-3">赛果</th>
               <th class="whitespace-nowrap px-4 py-3">验证</th>
@@ -87,7 +88,7 @@ eleventyComputed:
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
                 <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {% if r.tier == '稳' %}bg-emerald-100 text-emerald-700{% elif r.tier == '爆冷' %}bg-amber-100 text-amber-700{% else %}bg-slate-100 text-slate-600{% endif %}">{{ '胶着' if r.tier == '可疑' else r.tier }}</span>
-                {% if r.trendTxt %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">趋势：{{ r.trendTxt }}{% if r.trendSame %}<span class="block text-[10px] text-slate-400">{{ r.trendSame }}</span>{% endif %}</div>{% endif %}
+                {% if r.trendTxt %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">{{ r.trendTxt }}{% if r.trendSame %}<span class="block text-[10px] text-slate-400">{{ r.trendSame }}</span>{% endif %}</div>{% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
                 {% if r.asian %}
@@ -96,7 +97,7 @@ eleventyComputed:
                   {% if r.asian.rel %}<span class="rounded px-1.5 py-px text-[10px] font-bold ring-1 {% if r.asian.rel == '强力信号' %}bg-emerald-100 text-emerald-700 ring-emerald-200{% else %}bg-sky-50 text-sky-600 ring-sky-100{% endif %}">{% if r.asian.rel == '强力信号' %}★ {% endif %}{{ r.asian.rel }}</span>{% endif %}
                 </div>
                 {% if r.asian.fMainTxt and r.asian.fMainTxt != '—' %}<div class="tnum mt-0.5 text-[10.5px] font-bold text-slate-500">(初){{ r.asian.fMainTxt }} --&gt; {{ r.asian.nMainTxt }}</div>{% endif %}
-                {% if r.asian.expText %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">趋势：{{ r.asian.expText }}</div>{% endif %}
+                {% if r.asian.expText %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">{{ r.asian.expText }}</div>{% endif %}
                 {% if r.resoTier %}
                 <div class="mt-1.5">
                   {% if r.resoTier == '最高置信' %}<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-700 ring-1 ring-emerald-300">★ 最高置信（共振+强力）</span>
@@ -108,6 +109,17 @@ eleventyComputed:
                   {% endif %}
                 </div>
                 {% endif %}
+                {% else %}<span class="text-slate-300">—</span>{% endif %}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3.5">
+                {% if r.ou %}
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-violet-100 px-1.5 py-px text-[10px] font-black text-violet-700 ring-1 ring-violet-200">大小</span>
+                  <span class="text-[11px] font-bold {% if r.ou.move == '升盘' %}text-rose-600{% elif r.ou.move == '降盘' %}text-emerald-600{% else %}text-slate-500{% endif %}">{{ r.ou.move }}</span>
+                </div>
+                <div class="tnum mt-0.5 text-[10.5px] font-bold text-slate-500">{{ r.ou.fLine }} --&gt; {{ r.ou.nLine }}</div>
+                {% if r.ou.concl %}<div class="mt-0.5 max-w-[6.5rem] text-[11px] font-bold leading-tight {% if r.ou.conclDir == '大' %}text-rose-600{% else %}text-emerald-600{% endif %}">{{ r.ou.concl }}</div>{% endif %}
+                {% if r.ou.fAway and r.ou.nAway %}<div class="tnum mt-0.5 text-[10px] text-slate-400">大水 {{ r.ou.fAway }} --&gt; {{ r.ou.nAway }}</div>{% endif %}
                 {% else %}<span class="text-slate-300">—</span>{% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">

@@ -827,6 +827,25 @@ function actualOf(m) {
   return m.score.home > m.score.away ? '主胜' : m.score.home < m.score.away ? '客胜' : '平';
 }
 
+/** 大小球主流线：初盘/临盘各线家数众数 + 主流线内水位均值（home=小球、away=大球），与 temp/ou-quadrant 同口径 */
+function ouLinesOf(byLine, key) {
+  const cnt = {}, w = {};
+  for (const [line, list] of Object.entries(byLine)) {
+    const arr = (list || []).filter((c) => c && c[key] && !c.stopped);
+    if (!arr.length) continue;
+    cnt[line] = arr.length;
+    (w[line] ??= { home: [], away: [] });
+    for (const c of arr) {
+      if (c[key].home != null) w[line].home.push(c[key].home);
+      if (c[key].away != null) w[line].away.push(c[key].away);
+    }
+  }
+  if (!Object.keys(cnt).length) return null;
+  const line = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
+  const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+  return { line: +line, home: avg(w[line].home), away: avg(w[line].away), cnt: cnt[line] };
+}
+
 /** 组合方案命中判定：稳=欧赔方向 / 胶着爆冷+Q4=欧赔方向 / 胶着爆冷+非Q4=让球方向 */
 function hitOf(sig, actual, asian) {
   if (!sig || !actual) return null;
@@ -995,6 +1014,26 @@ function dailyRow(m, dateStr) {
     // 共振信号分级：最高置信(共振+强力) / 增信(共振) / 亚盘独立(走势平局) / 减信(背离)；Q4 场归纳为 偏支撑/偏诱导（dir=具体方向）
     resoTier: (() => { const ri = resoInfoOf(sig, asian); return ri ? ri.tier : null; })(),
     resoDir: (() => { const ri = resoInfoOf(sig, asian); return ri ? ri.dir : null; })(),
+    // 大小球走势：主流线 初盘→临盘 + 结论（象限口径：Q1/M1 看好大 ≥ceil(初线)；Q3/M2 看好小 ≤ceil(初线)-1；Q2/Q4 两可）
+    ou: (() => {
+      const byLine = m.ou?.by_line;
+      if (!byLine || !Object.keys(byLine).length) return null;
+      const f = ouLinesOf(byLine, 'first'), n = ouLinesOf(byLine, 'now');
+      if (!f || !n || f.line == null) return null;
+      const move = n.line > f.line + 0.001 ? '升盘' : n.line < f.line - 0.001 ? '降盘' : '稳';
+      const dw = f.away != null && n.away != null ? n.away - f.away : null;
+      const wm = dw == null ? '稳' : dw < -0.01 ? '大球被买' : dw > 0.01 ? '大球被抛' : '稳';
+      const y = Math.ceil(f.line);
+      let concl = null, conclDir = null;
+      if (wm === '大球被买' && (move === '升盘' || move === '稳')) { concl = `看好 ≥${Math.floor(f.line)} 球`; conclDir = '大'; }        // Q1 / M1：≥ 用 floor
+      else if (wm === '大球被抛' && (move === '降盘' || move === '稳')) { concl = `看好 ≤${Math.ceil(f.line)} 球`; conclDir = '小'; }      // Q3 / M2：≤ 用 ceil
+      return {
+        fLine: f.line, nLine: n.line,
+        fHome: f.home != null ? f.home.toFixed(2) : null, fAway: f.away != null ? f.away.toFixed(2) : null,
+        nHome: n.home != null ? n.home.toFixed(2) : null, nAway: n.away != null ? n.away.toFixed(2) : null,
+        move, wm, concl, conclDir,
+      };
+    })(),
     odds: odds ? `${odds.h} / ${odds.d} / ${odds.a}` : '—',
     oddsSrc: odds ? odds.src : '',
     result: m.finished && m.score ? `${m.score.home}:${m.score.away}` : '',
