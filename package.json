@@ -22,7 +22,8 @@
     "train:league": "python modules/profiles/train/build_league_profiles.py",
     "train:team": "python modules/profiles/train/build_team_profiles.py",
     "gen:schema": "tsx modules/profiles/scheme/gen_llm_schema.ts",
-    "gen:schema:source": "tsx modules/source/scheme/gen_llm_schema.ts"
+    "gen:schema:source": "tsx modules/source/scheme/gen_llm_schema.ts",
+    "verify": "tsx scripts/verify-results.mjs"
   },
   "keywords": [
     "football",

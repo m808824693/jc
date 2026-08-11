@@ -6,7 +6,7 @@
 
 - 立即访问：**[https://chinjiaqing.github.io/jc-daily-report/](https://chinjiaqing.github.io/jc-daily-report/)**
 - 每日自动更新，历史日期归档，随时回看
-- 已完赛 **76** 场，累计推荐命中 **60/76 = 78.9%**
+- 已完赛 **79** 场，累计推荐命中 **60/79 = 75.9%**
 
 ## 走了一圈弯路
 

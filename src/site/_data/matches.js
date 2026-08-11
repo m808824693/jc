@@ -84,6 +84,8 @@ function mapAsian(a) {
     error: a.error ?? null,
     fMainTxt: a.fMainTxt ?? '—',
     nMainTxt: a.nMainTxt ?? '—',
+    fMain: a.fMain ?? null,
+    nMain: a.nMain ?? null,
     fWater: a.fWater,
     nWater: a.nWater,
     fCnt: a.fCnt ?? 0,
@@ -509,6 +511,20 @@ function buildMatch(m) {
 /* ---------- 导出 ---------- */
 const list = raw.map(buildMatch);
 
+/* Q4 强撑矛盾：用欧赔走势二次判定修正方向（真支撑→倾向赢盘 / 假支撑→看衰输盘），详情页共用，避免裸输出"看衰输盘" */
+for (const m of list) {
+  const a = m.asian;
+  const sig = m.signals && !m.signals.error ? m.signals : null;
+  if (!a || !a.ok || a.dom !== 'Q4' || !a.settleSide || !sig?.trend?.dir) continue;
+  const favHome = a.settleSide === '主';
+  const favName = favHome ? m.home : m.away;
+  const trSide = sig.trend.dir === '主胜' ? '主' : sig.trend.dir === '客胜' ? '客' : null;
+  const same = trSide === (favHome ? '主' : '客');
+  a.expText = same ? `Q4真支撑：欧赔同向，倾向${favName}赢盘` : `Q4假支撑：看衰${favName} → 输盘`;
+  a.expWin = same ? '赢' : '输';
+  if (a.settleRes) a.expHit = a.settleRes === '走' ? null : a.settleRes === a.expWin;
+}
+
 
 // 首页分组：按日期 → 日期卡片；月份 → tabs
 const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -805,10 +821,10 @@ function liveOddsOf(comps) {
   return { h: +(s.h / withLat.length).toFixed(2), d: +(s.d / withLat.length).toFixed(2), a: +(s.a / withLat.length).toFixed(2), src: '均值' };
 }
 
-/** 赛果 → 方向 */
+/** 赛果 → 方向（平局统一为 '平'，与 signals.cons / combo 方向枚举一致） */
 function actualOf(m) {
   if (!m || !m.score) return null;
-  return m.score.home > m.score.away ? '主胜' : m.score.home < m.score.away ? '客胜' : '平局';
+  return m.score.home > m.score.away ? '主胜' : m.score.home < m.score.away ? '客胜' : '平';
 }
 
 /** 组合方案命中判定：稳=欧赔方向 / 胶着爆冷+Q4=欧赔方向 / 胶着爆冷+非Q4=让球方向 */
@@ -831,7 +847,7 @@ function hitOf(sig, actual, asian) {
   if (sig.tier === '稳') return { hit: actual === sig.cons, txt: actual === sig.cons ? '√ 看好打出' : '× 看好未打出' };
   if (sig.tier === '爆冷') return { hit: actual !== sig.cons, txt: actual !== sig.cons ? '√ 爆冷' : '× 未爆冷' };
   const cdir = sig.combo ? sig.combo.dir : null;
-  const ok = cdir === '主不败' ? actual !== '客胜' : cdir === '客不败' ? actual !== '主胜' : actual !== '平局';
+  const ok = cdir === '主不败' ? actual !== '客胜' : cdir === '客不败' ? actual !== '主胜' : actual !== '平';
   return { hit: ok, txt: ok ? '√ 方向命中' : '× 方向未中' };
 }
 
@@ -845,6 +861,57 @@ function scriptNameOf(sig, asian) {
   if (glBuy === '让平/让负') return '客不败';
   if (sig.tier === '可疑') return sig.combo?.dir ?? '';
   return sig.cons === '主胜' ? '客不败' : sig.cons === '客胜' ? '主不败' : '分胜负';
+}
+
+/** 玩法决策树（v2 方案B）：强规则→中规则→档位；稳单选 评分≥70或Q4 不推（与 pipeline playTreeOf 同逻辑；hit 按玩法口径判定） */
+function playTreeOfView(sig, asian, m) {
+  if (!sig || !sig.tier) return null;
+  const actual = actualOf(m);
+  const glc = m.odds_hhad?.goal_line ?? null;
+  const comboHitOf = (dir) => (!dir || !actual) ? null : dir === '主不败' ? actual !== '客胜' : dir === '客不败' ? actual !== '主胜' : dir === '分胜负' ? actual !== '平' : actual === dir;
+  if (asian?.ok && asian.glBuy && asian.dom !== 'Q4' && (asian.dom === 'Q2' || asian.dom === 'Q3' || asian.dom == null)) {
+    // 用初盘线 fMain（临盘降盘/换边是庄家掩饰，初盘线结算命中更高）
+    if (glc != null && asian.fMain != null && Math.abs(glc) > Math.abs(asian.fMain) && (glc < 0) === (asian.fMain > 0)) {
+      return { mode: '强规则', rec: `买【${asian.glBuy}】`, base: '竞彩深盘96%', level: '强', skip: false, skipReason: null, hit: asian.glHit ?? null };
+    }
+  }
+  if (asian?.ok && (asian.dom === 'Q2' || asian.dom === 'Q3' || asian.dom == null) && asian.fMain != null && Math.abs(asian.fMain) <= 0.5) {
+    const side = asian.settleSide === '主' ? '客' : '主';
+    const picks = side === '客' ? ['客胜', '平'] : ['主胜', '平'];
+    return { mode: '中规则', rec: `受让方${side}胜或平`, base: '看衰浅盘83%', level: '中', skip: false, skipReason: null, hit: actual ? picks.includes(actual) : null };
+  }
+  if (sig.tier === '稳') {
+    // 方案2（2026-08-11）：稳档定位「参考不主推」——市场热门方向负EV，仅作方向参考；取消 skip（skip 对稳档是负优化）
+    return { mode: '稳参考', rec: sig.cons, base: '稳档·低赔参考', level: '低', skip: false, skipReason: null, hit: actual ? actual === sig.cons : null };
+  }
+  if (sig.tier === '可疑') return { mode: '胶着组合', rec: sig.combo?.dir ?? '—', base: '组合判定74%', level: '中', skip: false, skipReason: null, hit: comboHitOf(sig.combo?.dir) };
+  if (sig.tier === '爆冷') {
+    if (asian?.ok && asian.glBuy) return { mode: '爆冷让球', rec: `买【${asian.glBuy}】`, base: '让球兜底86%', level: '低', skip: false, skipReason: null, hit: asian.glHit ?? null };
+    return { mode: '放弃', rec: '不推', base: '爆冷无让球信号', level: '低', skip: true, skipReason: '无信号', hit: null };
+  }
+  return null;
+}
+
+/** 共振信号分级（含具体方向）：Q4 场二次判定——欧赔走势与升盘同向=真支撑（倾向让球方赢盘）、背离/平局=假支撑（看衰输盘） */
+function resoInfoOf(sig, asian) {
+  if (!((sig.tier === '可疑' || sig.tier === '爆冷') && asian?.glBuy)) return null;
+  if (!sig.trend?.dir) return null;
+  const asSide = asian.glBuy === '让平/让负' ? '客不败' : '主不败';
+  const trDir = sig.trend.dir;
+  let trSide = null;
+  if (trDir === '主胜') trSide = '主不败';
+  else if (trDir === '客胜') trSide = '客不败';
+  const r = trSide ? (trSide === asSide ? '共振' : '背离') : '走势平局';
+  if (asian.dom === 'Q4') {
+    // 强撑矛盾二次判定：欧赔走势买让球方（r=背离）=升盘有真实资金支撑 → 倾向赢盘；否则=假支撑 → 看衰输盘
+    const favSide = asian.settleSide === '主' ? '主不败' : '客不败';
+    if (r === '背离') return { tier: 'Q4真支撑', dir: favSide };
+    return { tier: 'Q4假支撑', dir: asSide };
+  }
+  if (r === '共振') return { tier: asian.rel === '强力信号' ? '最高置信' : '增信', dir: asSide };
+  if (r === '走势平局') return { tier: '亚盘独立', dir: asSide };
+  if (r === '背离') return { tier: '减信', dir: asSide };
+  return null;
 }
 
 /** 每日汇总一行（单场）：信号优先读 pipeline 预计算，旧数据回退内联 */
@@ -875,12 +942,54 @@ function dailyRow(m, dateStr) {
     ip: ip ? `${ip.h}% / ${ip.d}% / ${ip.a}%` : '—',
     ipH: ip ? ip.h : null, ipD: ip ? ip.d : null, ipA: ip ? ip.a : null,
     tier: sig.tier,
+    // 欧赔趋势（参考亚盘趋势展示）：走势方向 + 概率变化 + 强度（主行）；同向占比（次行）
+    trendTxt: (() => {
+      const t = sig.trend;
+      if (!t || !t.dir) return null;
+      const dirName = { 主胜: '主胜', 平: '平局', 客胜: '客胜' }[t.dir] ?? t.dir;
+      return `走势${dirName}${t.delta_p_disp ? ' ' + t.delta_p_disp : ''}pp${t.strength ? ' · ' + t.strength : ''}`;
+    })(),
+    trendSame: (() => {
+      const t = sig.trend;
+      if (!t || !t.dir || t.same_rate == null) return null;
+      return `同向 ${t.same_rate}%`;
+    })(),
     score: sig.score,
     combo: sig.combo ? `${sig.combo.dir} ${sig.combo.prob}%` : '—',
     scriptName: scriptNameOf(sig, asian),
     scriptTop: script && script.top && script.top.length ? script.top.map((t) => t.score).join(' / ') : '—',
+    // 胜平负推测（v2 主推测）：T1 单选（平局<22% + 最高隐含≥50%，历史 77.8%）/ 亚盘看衰场 → 受让方胜或平（非Q4）
+    euPred: (() => {
+      const imp = sig.implied;
+      if (imp) {
+        const top = [['主胜', imp.h], ['平', imp.d], ['客胜', imp.a]].sort((a, b) => b[1] - a[1]);
+        if (imp.d < 22 && top[0][1] >= 50) return { type: '单选', dir: top[0][0], prob: Math.round(top[0][1]) };
+      }
+      if (asian && asian.ok && asian.glBuy && asian.dom !== 'Q4' && (asian.dom === 'Q2' || asian.dom === 'Q3' || asian.dom == null)) {
+        const side = asian.glBuy === '让平/让负' ? '客' : '主';
+        return { type: '双选', dir: `受让方${side}胜/平`, side };
+      }
+      return null;
+    })(),
     // 推测列是否走「让球玩法」：胶着/爆冷（含 Q4）+ 有让球买卖（稳仍走欧赔方向）
     scriptIsGl: !!((sig.tier === '可疑' || sig.tier === '爆冷') && asian?.glBuy),
+    // 玩法决策树（v2 方案B）：强规则→中规则→档位；稳单选 评分≥70或Q4 → skip 不推
+    playtree: playTreeOfView(sig, asian, m),
+    // 走势共振：让球玩法方向 × 欧赔走势方向（trend.dir）同向/背离/平局（仅让球玩法场）
+    reso: (() => {
+      if (!((sig.tier === '可疑' || sig.tier === '爆冷') && asian?.glBuy)) return null;
+      if (!sig.trend?.dir) return null;
+      const asSide = asian.glBuy === '让平/让负' ? '客不败' : '主不败';
+      const trDir = sig.trend.dir;
+      let trSide = null;
+      if (trDir === '主胜') trSide = '主不败';
+      else if (trDir === '客胜') trSide = '客不败';
+      if (!trSide) return '走势平局';
+      return trSide === asSide ? '共振' : '背离';
+    })(),
+    // 共振信号分级：最高置信(共振+强力) / 增信(共振) / 亚盘独立(走势平局) / 减信(背离)；Q4 场归纳为 偏支撑/偏诱导（dir=具体方向）
+    resoTier: (() => { const ri = resoInfoOf(sig, asian); return ri ? ri.tier : null; })(),
+    resoDir: (() => { const ri = resoInfoOf(sig, asian); return ri ? ri.dir : null; })(),
     odds: odds ? `${odds.h} / ${odds.d} / ${odds.a}` : '—',
     oddsSrc: odds ? odds.src : '',
     result: m.finished && m.score ? `${m.score.home}:${m.score.away}` : '',
@@ -893,7 +1002,17 @@ function dailyRow(m, dateStr) {
       domDesc: asian.domDesc,
       fMainTxt: asian.fMainTxt,
       nMainTxt: asian.nMainTxt,
-      expText: asian.expText,
+      expText: (() => {
+        // Q4 强撑矛盾：用欧赔走势二次判定覆盖方向（真支撑→倾向赢盘 / 假支撑→看衰输盘），覆盖全部档位，不再裸输出"看衰输盘"
+        if (asian?.dom === 'Q4' && asian.settleSide && sig.trend?.dir) {
+          const favHome = asian.settleSide === '主';
+          const favName = favHome ? m.home : m.away;
+          const trSide = sig.trend.dir === '主胜' ? '主' : sig.trend.dir === '客胜' ? '客' : null;
+          const same = trSide === (favHome ? '主' : '客');
+          return same ? `Q4真支撑：欧赔同向，倾向${favName}赢盘` : `Q4假支撑：看衰${favName} → 输盘`;
+        }
+        return asian.expText;
+      })(),
       settleRes: asian.settleRes,
       expHit: asian.expHit,
       glTxt: asian.glTxt,
@@ -951,7 +1070,7 @@ const months = [...new Set(archive.map((x) => x.date.slice(0, 7)))].sort().rever
 
 /* 每日汇总页数据：读全部 .data/pipeline-*.json */
 const dailyPages = [];
-const totalStats = { hitN: 0, judged: 0, glHitN: 0, glJudged: 0 }; // 全历史累计（已完赛可验证）
+const totalStats = { hitN: 0, judged: 0, glHitN: 0, glJudged: 0 }; // 全历史累计（旧组合口径：全部已完赛计入，稳=欧赔方向/非稳=让球结算；skip 场次也计入，便于观察优化 skip 规则）
 try {
   const files = readdirSync('.data').filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
   for (const f of files) {

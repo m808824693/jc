@@ -87,6 +87,7 @@ eleventyComputed:
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
                 <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {% if r.tier == '稳' %}bg-emerald-100 text-emerald-700{% elif r.tier == '爆冷' %}bg-amber-100 text-amber-700{% else %}bg-slate-100 text-slate-600{% endif %}">{{ '胶着' if r.tier == '可疑' else r.tier }}</span>
+                {% if r.trendTxt %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">趋势：{{ r.trendTxt }}{% if r.trendSame %}<span class="block text-[10px] text-slate-400">{{ r.trendSame }}</span>{% endif %}</div>{% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
                 {% if r.asian %}
@@ -96,15 +97,32 @@ eleventyComputed:
                 </div>
                 {% if r.asian.fMainTxt and r.asian.fMainTxt != '—' %}<div class="tnum mt-0.5 text-[10.5px] font-bold text-slate-500">(初){{ r.asian.fMainTxt }} --&gt; {{ r.asian.nMainTxt }}</div>{% endif %}
                 {% if r.asian.expText %}<div class="mt-0.5 max-w-[9rem] text-[11px] font-semibold leading-tight text-slate-600">趋势：{{ r.asian.expText }}</div>{% endif %}
+                {% if r.resoTier %}
+                <div class="mt-1.5">
+                  {% if r.resoTier == '最高置信' %}<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-700 ring-1 ring-emerald-300">★ 最高置信（共振+强力）</span>
+                  {% elif r.resoTier == '增信' %}<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-600 ring-1 ring-emerald-200">↗ 走势共振</span>
+                  {% elif r.resoTier == '亚盘独立' %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">= 走势平局·亚盘独立</span>
+                  {% elif r.resoTier == '减信' %}<span class="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600 ring-1 ring-rose-200">⚠ 走势背离·谨慎</span>
+                  {% elif r.resoTier == 'Q4真支撑' %}<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-700 ring-1 ring-emerald-300">真支撑·倾向赢盘 · 让球方{{ r.resoDir }}</span>
+                  {% elif r.resoTier == 'Q4假支撑' %}<span class="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600 ring-1 ring-rose-200">假支撑·看衰输盘 · 受让方{{ r.resoDir }}</span>
+                  {% endif %}
+                </div>
+                {% endif %}
                 {% else %}<span class="text-slate-300">—</span>{% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-3.5">
-                {% if r.scriptIsGl %}
-                <div class="flex items-center gap-1.5">
-                  <span class="rounded bg-sky-100 px-1.5 py-px text-[10px] font-black text-sky-700 ring-1 ring-sky-200">让球</span>
-                  <span class="tnum text-[11px] font-bold text-slate-700">{{ r.asian.glTxt }}</span>
-                  <b class="text-[11px] text-sky-700">买【{{ r.asian.glBuy }}】</b>
+                {% if r.playtree %}
+                <div class="flex flex-wrap items-center gap-1">
+                  {% if r.playtree.mode == '稳参考' %}
+                  <span class="rounded bg-slate-100 px-1.5 py-px text-[10px] font-black text-slate-500 ring-1 ring-slate-200" title="市场热门方向·低赔率负EV·仅供参考">稳·参考</span>
+                  <b class="text-[11px] text-slate-500">{{ r.playtree.rec }}</b>
+                  {% else %}
+                  <span class="rounded px-1.5 py-px text-[10px] font-black ring-1 {% if r.playtree.level == '强' %}bg-emerald-100 text-emerald-700 ring-emerald-200{% elif r.playtree.level == '中' %}bg-sky-50 text-sky-700 ring-sky-200{% else %}bg-amber-50 text-amber-700 ring-amber-200{% endif %}">{{ r.playtree.mode }}{% if r.playtree.level == '强' %}★{% endif %}</span>
+                  <b class="text-[11px] {% if r.playtree.level == '强' %}text-emerald-700{% else %}text-slate-700{% endif %}">{{ r.playtree.rec }}</b>
+                  {% endif %}
+                  {% if r.playtree.skip %}<span class="rounded bg-slate-100 px-1.5 py-px text-[10px] font-black text-slate-400 ring-1 ring-slate-200" title="方案B：{{ r.playtree.skipReason }}">不推{{ r.playtree.skipReason }}</span>{% endif %}
                 </div>
+                <div class="mt-0.5 max-w-[9rem] text-[10px] font-semibold leading-tight text-slate-400">{{ r.playtree.base }}</div>
                 {% else %}
                 <b class="text-slate-800">{{ r.scriptName }}</b>
                 {% endif %}
