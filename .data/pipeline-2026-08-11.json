@@ -5,9 +5,15 @@
     "home": "江原FC",
     "away": "大阪钢巴",
     "kickoff_cn": "2026-08-11 18:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 0,
+      "away": 0
+    },
+    "half": {
+      "home": 0,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 2.49,
       "平": 3.08,

@@ -50,7 +50,24 @@ jobs:
           git config user.name "GitHub Actions"
           git add .data/pipeline-*.json
           git commit -m "data: pipeline 快照 $(date -u +%F)" --allow-empty || echo "无变更"
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+          # 远程可能已被其他 action run 推进（并发/时序竞态）→ pull --rebase 后重试 push，最多 5 次
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3 4 5; do
+            if git push "$REMOTE" main; then
+              echo "push 成功（第 ${i} 次）"
+              break
+            fi
+            echo "push 被拒（第 ${i} 次），执行 pull --rebase 后重试..."
+            if git pull --rebase "$REMOTE" main; then
+              echo "rebase 成功"
+            else
+              echo "rebase 冲突（双方都动了快照），保留本地最新版本继续"
+              git checkout --ours .data/ 2>/dev/null || true
+              git add .data/
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; git reset --hard HEAD; }
+            fi
+            sleep 5
+          done
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

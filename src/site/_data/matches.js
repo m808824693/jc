@@ -1026,7 +1026,7 @@ function dailyRow(m, dateStr) {
       const y = Math.ceil(f.line);
       let concl = null, conclDir = null;
       if (wm === '大球被买' && (move === '升盘' || move === '稳')) { concl = `看好 ≥${Math.floor(f.line)} 球`; conclDir = '大'; }        // Q1 / M1：≥ 用 floor
-      else if (wm === '大球被抛' && (move === '降盘' || move === '稳')) { concl = `看好 ≤${Math.ceil(f.line)} 球`; conclDir = '小'; }      // Q3 / M2：≤ 用 ceil
+      else if (wm === '大球被抛' && (move === '降盘' || move === '稳')) { concl = `看好 ≤${Math.ceil(f.line) - 1} 球`; conclDir = '小'; }  // Q3 / M2：≤ 改回 ceil-1
       return {
         fLine: f.line, nLine: n.line,
         fHome: f.home != null ? f.home.toFixed(2) : null, fAway: f.away != null ? f.away.toFixed(2) : null,
