@@ -1,4 +1,4 @@
-<!-- 亚盘分析：初盘/临盘市场主流 + 四象限图（家数分布）+ 判定 + 竞彩让球玩法（脚本化） -->
+<!-- 亚盘分析：初盘/临盘市场主流 + 四象限图（家数分布）+ 判定 + 让球玩法（脚本化） -->
 {% if m.asian and m.asian.ok %}
 {% set a = m.asian %}
 <section id="asian" class="rise-in rise-in-4 mt-8">
@@ -7,7 +7,7 @@
       <h2 class="text-lg font-black text-slate-800">亚盘分析</h2>
       <span class="panel-head">ASIAN HANDICAP</span>
     </div>
-    <p class="mt-1 text-xs text-slate-400">判定口径：初盘市场主流 → 临盘市场主流（不数各象限家数）；四象限图标注各行为家数分布；竞彩让球买卖方向由亚盘判定推导，不读官方让球赔率</p>
+    <p class="mt-1 text-xs text-slate-400">判定口径：初盘市场主流 → 临盘市场主流（不数各象限家数）；四象限图标注各行为家数分布；让球买卖方向由亚盘判定推导，不读官方让球赔率</p>
 
     <!-- 初盘/临盘市场主流 -->
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -100,7 +100,7 @@
           <p class="tnum mt-1 text-[11px] text-slate-500">结算：{{ a.settleRes or '—' }}（让{{ a.settleSide }}{{ a.settleLine }}）</p>
         </div>
         <div class="rounded-2xl border border-sky-100 bg-sky-50/40 p-4">
-          <div class="text-[10px] font-bold tracking-wider text-sky-700">竞彩让球玩法</div>
+          <div class="text-[10px] font-bold tracking-wider text-sky-700">让球玩法</div>
           <div class="mt-1 flex flex-wrap items-center gap-1.5">
             <span class="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-black text-sky-700 ring-1 ring-sky-200">{{ a.glTxt }}</span>
             {% if a.glBuy %}<span class="text-base font-black text-slate-800">买【{{ a.glBuy }}】</span>{% endif %}

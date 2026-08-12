@@ -32,3 +32,6 @@ output
 
 # GitHub Pages 产物（独立仓库 jc-daily-report 管理）
 docs/
+
+# 训练/回测历史数据（本地专用，不提交 GitHub）
+data/

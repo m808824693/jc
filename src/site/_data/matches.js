@@ -509,7 +509,7 @@ function buildMatch(m) {
 }
 
 /* ---------- 导出 ---------- */
-const list = raw.map(buildMatch);
+const list = (Array.isArray(raw) ? raw : (raw.matches ?? [])).map(buildMatch);
 
 /* Q4 强撑矛盾：用欧赔走势二次判定修正方向（真支撑→倾向赢盘 / 假支撑→看衰输盘），详情页共用，避免裸输出"看衰输盘" */
 for (const m of list) {
@@ -816,7 +816,7 @@ function liveOddsOf(comps) {
   const jc = withLat.find((c) => c.name && c.name.includes('竞彩'));
   const hk = withLat.find((c) => c.name && c.name.includes('香港马'));
   const pick = jc || hk;
-  if (pick) return { h: pick.latest.h, d: pick.latest.d, a: pick.latest.a, src: jc ? '竞彩' : '香港马' };
+  if (pick) return { h: pick.latest.h, d: pick.latest.d, a: pick.latest.a, src: jc ? '官方' : '香港马会' };
   const s = withLat.reduce((a, c) => { a.h += c.latest.h; a.d += c.latest.d; a.a += c.latest.a; return a; }, { h: 0, d: 0, a: 0 });
   return { h: +(s.h / withLat.length).toFixed(2), d: +(s.d / withLat.length).toFixed(2), a: +(s.a / withLat.length).toFixed(2), src: '均值' };
 }
@@ -1027,11 +1027,15 @@ function dailyRow(m, dateStr) {
       let concl = null, conclDir = null;
       if (wm === '大球被买' && (move === '升盘' || move === '稳')) { concl = `看好 ≥${Math.floor(f.line)} 球`; conclDir = '大'; }        // Q1 / M1：≥ 用 floor
       else if (wm === '大球被抛' && (move === '降盘' || move === '稳')) { concl = `看好 ≤${Math.ceil(f.line) - 1} 球`; conclDir = '小'; }  // Q3 / M2：≤ 改回 ceil-1
+      // 小球高信心（03-11 验证 85.7%/14场）：初盘线≤2.75 + 大球被抛 + 初盘大球水位 0.60~0.70
+      // 注：不加临盘水位过滤——临水≥0.85 的 9 场中 7 场命中（77.8%），未中 2 场与命中场次临水高度重叠，无干净分界线
+      let conf = null;
+      if (conclDir === '小' && f.line <= 2.75 && f.away != null && f.away >= 0.60 && f.away < 0.70) conf = '高';
       return {
         fLine: f.line, nLine: n.line,
         fHome: f.home != null ? f.home.toFixed(2) : null, fAway: f.away != null ? f.away.toFixed(2) : null,
         nHome: n.home != null ? n.home.toFixed(2) : null, nAway: n.away != null ? n.away.toFixed(2) : null,
-        move, wm, concl, conclDir,
+        move, wm, concl, conclDir, conf,
       };
     })(),
     odds: odds ? `${odds.h} / ${odds.d} / ${odds.a}` : '—',
@@ -1081,6 +1085,7 @@ try {
       nos = readdirSync(join('data', entry)).filter((f) => f.endsWith('_trend.json')).map((f) => f.replace('_trend.json', '')).sort();
     } catch { continue; }
     if (!nos.length) continue;
+    if (!existsSync(join('.data', `pipeline-${entry}.json`))) continue; // 抛弃：无赔率信息（如 08-03/04）
     const dt = new Date(entry + 'T12:00:00');
     archive.push({
       date: entry,
@@ -1112,35 +1117,91 @@ const months = [...new Set(archive.map((x) => x.date.slice(0, 7)))].sort().rever
   active: key === date.slice(0, 7),
 }));
 
-/* 每日汇总页数据：读全部 .data/pipeline-*.json */
+/* ===== 每日汇总页 v2：读 enrich 重建的 pipeline（精英三盘信号）===== */
+/** 实际开赛日 fallback：pipeline actual_date 优先；kickoff 日期次之；番号推断兜底
+ *  竞彩番号「周X」= 开售日，实际开赛 = 番号周的次一自然日（X 当天晚 ~ X+1 凌晨） */
+function actualDateFallback(m, buyDate) {
+  if (m.actual_date) return m.actual_date;
+  const km = String(m.kickoff || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (km) return `${km[1]}-${km[2]}-${km[3]}`;
+  const prefix = String(m.jc_no || '').slice(0, 2);
+  const wi = WD.indexOf(prefix);
+  if (wi < 0) return buyDate;
+  const d = new Date(buyDate + 'T12:00:00');
+  let diff = (wi + 1 - d.getDay() + 7) % 7;
+  if (diff > 3) diff -= 7;
+  d.setDate(d.getDate() + diff);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function dailyRowV2(m, date) {
+  const finished = !!m.finished;
+  const h = Number(m.score_h), g = Number(m.score_a);
+  const goals = h + g, ns = h - g;
+  let ouHit = null;
+  if (finished && m.ou?.prediction === '>=3') ouHit = goals >= 3;
+  else if (finished && m.ou?.prediction?.startsWith('<=')) ouHit = goals <= Number(m.ou.prediction.slice(2));
+  let euHit = null;
+  if (finished && m.eu?.prediction === '客不败') euHit = h <= g;
+  else if (finished && m.eu?.prediction === '客胜') euHit = h < g;
+  else if (finished && m.eu?.prediction === '平局倾向') euHit = h === g;
+  let ahHit = null;
+  if (finished && m.ah?.prediction === '上盘') ahHit = ns >= m.ah?.avgLine;
+  else if (finished && m.ah?.prediction === '下盘') ahHit = ns <= m.ah?.avgLine;
+  let signalHit = null;
+  if (finished && m.ref?.verdict !== 'IDLE') {
+    if (m.eu?.level === 'SSS_VETO' || m.eu?.level === 'SSS_GLOBAL_DRIFT') signalHit = euHit;
+    else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK'].includes(m.ah?.level)) signalHit = ahHit;
+  }
+  const f2 = (v) => (v == null ? null : Number(v).toFixed(2));
+  return {
+    date, actual_date: actualDateFallback(m, date), league: m.league, home: m.home, away: m.away, kickoff: m.kickoff ?? '', jc_no: m.jc_no ?? null, noOdds: !!m.noOdds,
+    finished, score: finished ? `${h}:${g}` : '', score_h: h, score_a: g, goals: finished ? goals : null, ns,
+    ou: { ...(m.ou ?? {}), f: { fl: f2(m.ou?.avgFirstLine), cl: f2(m.ou?.avgCurrLine) } },
+    eu: { ...(m.eu ?? {}), f: { h: f2(m.eu?.avgH), hs: f2(m.eu?.hShift) } },
+    ah: { ...(m.ah ?? {}), f: { line: f2(m.ah?.avgLine), w: f2(m.ah?.homeW), d: f2(m.ah?.diff) } },
+    ref: m.ref, refHuman: m.refHuman, finalAction: m.finalAction ?? [], topRarity: m.topRarity,
+    refVerdict: m.ref?.verdict ?? 'IDLE',
+    ouHit, euHit, ahHit, signalHit,
+  };
+}
+
 const dailyPages = [];
-const totalStats = { hitN: 0, judged: 0, glHitN: 0, glJudged: 0 }; // 全历史累计（旧组合口径：全部已完赛计入，稳=欧赔方向/非稳=让球结算；skip 场次也计入，便于观察优化 skip 规则）
+const totalStats = { hitN: 0, judged: 0 };
 try {
   const files = readdirSync('.data').filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
   for (const f of files) {
     const dStr = f.replace('pipeline-', '').replace('.json', '');
     const data = JSON.parse(readFileSync(join('.data', f), 'utf8'));
-    const rows = data.map((m) => dailyRow(m, dStr)).filter(Boolean);
+    const ms = Array.isArray(data) ? data : (data.matches ?? []);
+    const rows = ms.map((m) => dailyRowV2(m, dStr)).filter(Boolean);
     if (!rows.length) continue;
-    const stat = { 稳: 0, 爆冷: 0, 可疑: 0 };
-    let hitN = 0, judged = 0, glHitN = 0, glJudged = 0;
-    for (const r of rows) {
-      stat[r.tier] = (stat[r.tier] || 0) + 1;
-      if (r.hit) { judged++; if (r.hit.hit) hitN++; }
-      if (r.scriptIsGl && r.asian?.glHit != null) { glJudged++; if (r.asian.glHit) glHitN++; }
-    }
+    let hitN = 0, judged = 0;
+    for (const r of rows) if (r.finished && r.signalHit != null) { judged++; if (r.signalHit) hitN++; }
     totalStats.hitN += hitN; totalStats.judged += judged;
-    totalStats.glHitN += glHitN; totalStats.glJudged += glJudged;
+    // 当日标签语义字典：聚合当日出现过的信号标签（按盘分组，去重）
+    const tagMap = new Map();
+    for (const r of rows) {
+      const push = (lv, grp, obj) => {
+        if (lv && lv !== 'IDLE' && lv !== 'NONE' && obj?.rk && !tagMap.has(lv)) {
+          tagMap.set(lv, { lv, grp, rk: obj.rk, note: obj.human?.note || '' });
+        }
+      };
+      push(r.eu?.level, '欧赔', r.eu);
+      push(r.ah?.level, '欧亚偏差', r.ah);
+      push(r.ou?.level, '大小球', r.ou);
+    }
+    const GRP_ORDER = ['欧赔', '欧亚偏差', '大小球'];
+    const tags = [...tagMap.values()].sort((a, b) => GRP_ORDER.indexOf(a.grp) - GRP_ORDER.indexOf(b.grp) || a.lv.localeCompare(b.lv));
     dailyPages.push({
       date: dStr,
       weekday: WD[new Date(dStr + 'T12:00:00').getDay()],
       rows,
+      tags,
       n: rows.length,
-      stat,
+      sigN: rows.filter((r) => r.refVerdict !== 'IDLE').length,
       hitN, judged,
-      glHitN, glJudged,
-      // 当日最新信号计算时间（各场 updated_at 取最大；已完赛复用场保持历史时间）
-      updated: rows.map((r) => r.updated_at).filter(Boolean).sort().pop() || '',
+      updated: rows.map((r) => r.kickoff).filter(Boolean).sort().pop() || '',
     });
   }
 } catch { /* 忽略 */ }
