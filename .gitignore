@@ -35,3 +35,7 @@ docs/
 
 # 训练/回测历史数据（本地专用，不提交 GitHub）
 data/
+
+# 训练数据（历史亚盘流水，本地专用）
+.train/
+.train/titan-other/

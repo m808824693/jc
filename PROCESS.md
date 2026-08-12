@@ -18,13 +18,13 @@
 pnpm daily [YYYY-MM-DD]    # 参数 = 售卖日（购买日，默认北京时间今日）
 ```
 
-等价于依次执行：
+等价于依次执行（新版 daily.mjs，2026-08-13 起）：
 
 | 步骤 | 命令（daily 内部） | 说明 |
 | --- | --- | --- |
-| 1. 拉取该日比赛 | `tsx scripts/pipeline.ts <date>` | 网易列表 → 竞彩番号筛选（剔除跨日场次） |
-| 2. 拉取该日欧赔走势 | 同上（pipeline 内 `getTrend`） | 逐场 titan 欧赔走势存 `data/<date>/<no>_trend.json` |
-| 3. 脚本化计算档位&方向 | 同上（pipeline 内 `modules/signals`） | 共识/走势/评分/三档/组合 + 剧本预测，写入 `signals`/`script_pred` |
+| 1. 竞彩列表 | `tsx scripts/fetch-jc-store.mjs <date>` | 网易 getMatches → temp/jc-map.json（跨 date-1/date/date+1 三天） |
+| 2. 竞彩场次原始数据 | 同上（内部 `fetch-history --store --only <tids>`） | **只拉竞彩场次**（titan 番号反查 tid）→ data/matches/{tid}/（info/eu_raw/ah_raw 亚盘真走势/ou_raw） |
+| 3. 三盘信号 | `tsx scripts/enrich-signals.mjs <date>` | 双轨猎手/V18/V14 + 分层门控 + 仲裁执行指令 → .data/pipeline-<date>.json |
 | 4. build 构建 html | `node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs` | 两步构建：详情页 → 首页/每日汇总 |
 
 ## 分步命令

@@ -41,6 +41,14 @@ const DIRECTIVES: Record<string, ReadableDirective> = {
   S22_BAIT: { dir: "客队，下盘", ball: "依大小球", star: 4, acc: 71, note: "检测到欧赔看弱主队但亚盘强挂门槛（诱多）→ 陷阱 → 执行：买客队下盘" },
   S23_WEAK: { dir: "主队（上盘）倾向", ball: "依大小球", star: 3, acc: 67, note: "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘" },
 
+  /* ───────────── 双轨猎手（v-final 生产信号，374 场回测定型） ───────────── */
+  SSR_B365_SNIPER: { dir: "买入主队（上盘）", ball: "依大小球", star: 5, acc: 83, note: "检测到 365 盘口 24h 钉死 + 水位极限下压≤0.80（机构牺牲赔率降温）→ 执行：买入主队上盘" },
+  SR_EU_FLOW: { dir: "博冷（客队）", ball: "依大小球", star: 4, acc: 81, note: "检测到欧赔主胜升水≥0.12 而亚盘滞后（概率坍塌先行）→ 执行：博冷客队" },
+
+  /* ───────────── V18 外科手术版（2026-08-13 验证，<70% 已剔除） ───────────── */
+  SSR_S16_PIVOT: { dir: "买入主队（上盘）", ball: "依大小球", star: 5, acc: 89, note: "检测到盘口钉死但平博主水降≥0.12（职业先行者偷跑）→ 执行：买入主队上盘" },
+  SR_S1_PURGE: { dir: "买入主队（上盘）", ball: "依大小球", star: 4, acc: 78, note: "检测到浅盘升盘+主水降至≤0.90（真实升盘资金涌入，S1 原版 0/3 证伪后修正）→ 执行：买入主队上盘" },
+
   /* ───────────── 大小球：水位+降盘方向 → 执行球路 ───────────── */
   S_GOAL_BED: { dir: "大球", ball: "大球", star: 5, acc: 98, note: "检测到对阵天然高进球属性（温床）→ 进球爆发 → 执行：买大球" },
   SSS_ELITE_SNIPER: { dir: "小球", ball: "小球(≤动态目标)", star: 5, acc: 93, note: "检测到精英联赛降盘+小球被买（狙击）→ 庄家压盘买小 → 执行：买小球" },
@@ -98,30 +106,59 @@ export function getFinalAction(
   signalAH: SignalRef | null | undefined,
   signalOU: SignalRef | null | undefined
 ): string[] {
-  const actions: string[] = [];
+  /**
+   * V18 生产封存态修正（2026-08-13）：
+   * 裁判组"取最高置信度"——禁止低置信度信号通过群居效应干扰高置信度操作。
+   * 规则：
+   *   1. 禁区（TRAP/TRAP_BIG_SCORE）无条件优先，直接返回，不叠加
+   *   2. 方向类（欧赔/亚盘）互斥：只取置信度最高者作为主判词，低置信且方向冲突者一律不输出
+   *   3. 大小球与方向正交：核武级（S_GOAL_BED 98% / SSS_ELITE_SNIPER 93%）保留为补充，
+   *      普通大小球（81%/78%/77%）不叠加（避免稀释主判词）
+   */
+  const CONF: Record<string, number> = {
+    S_GOAL_BED: 98, SSS_ELITE_SNIPER: 93, SSR_S16_PIVOT: 89, SSR_B365_SNIPER: 83,
+    SSS_VETO: 82, A_GLOBAL_FLOW: 81, SR_EU_FLOW: 81, SSS_GLOBAL_DRIFT: 80,
+    S23_BLOCKED: 80, SR_S1_PURGE: 78, A_ELITE_BREAK: 78, A_MACAU_FLOOR: 77,
+    S22_BAIT: 71, TRAP: 0, TRAP_BIG_SCORE: 0,
+  };
+  const ACT: Record<string, string> = {
+    S_GOAL_BED: "【强攻】大球（温床 98%）",
+    SSS_ELITE_SNIPER: "【强攻】小球（精英狙击 93%）",
+    SSR_S16_PIVOT: "【入场】买入主队上盘（职业偷跑 89%）",
+    SSR_B365_SNIPER: "【入场】买入主队上盘（365 钉死 83%）",
+    SSS_VETO: "【防守】主队不胜，客队不败（82%）",
+    A_GLOBAL_FLOW: "【跟进】小球（共识流 81%）",
+    SR_EU_FLOW: "【博冷】客队（欧亚联动 81%）",
+    SSS_GLOBAL_DRIFT: "【防守】主队不胜，客队不败（80%）",
+    S23_BLOCKED: "【入场】买入主队上盘（80%）",
+    SR_S1_PURGE: "【入场】买入主队上盘（升盘提纯 78%）",
+    A_ELITE_BREAK: "【跟进】小球（高水破格 78%）",
+    A_MACAU_FLOOR: "【跟进】小球（澳定盘 77%）",
+    S22_BAIT: "【入场】买入客队下盘（71%）",
+    TRAP: "【禁入】大小球深盘跳水，严禁入场",
+    TRAP_BIG_SCORE: "【预警】大爆风险，严禁买小",
+  };
 
-  // 1. 大小球优先级最高（98% 准确率）
-  if (signalOU?.level === "S_GOAL_BED") actions.push("【强攻】大球（高置信 98%）");
-  if (signalOU?.level === "A_GLOBAL_FLOW") actions.push("【跟进】小球（趋势 81%）");
-  if (signalOU?.level === "SSS_ELITE_SNIPER") actions.push("【强攻】小球（精英狙击 93%）");
-  if (signalOU?.level === "A_MACAU_FLOOR") actions.push("【跟进】小球（澳定盘 77%）");
-  if (signalOU?.level === "A_ELITE_BREAK") actions.push("【跟进】小球（高水破格 78%）");
-  if (signalOU?.level === "TRAP") actions.push("【禁入】大小球深盘跳水，两边都别碰");
-  if (signalOU?.level === "TRAP_BIG_SCORE") actions.push("【预警】大爆风险，严禁买小");
+  // 1. 禁区无条件优先
+  if (signalOU?.level === "TRAP") return [ACT.TRAP];
+  if (signalOU?.level === "TRAP_BIG_SCORE") return [ACT.TRAP_BIG_SCORE];
 
-  // 2. 亚盘信号（高胜率入场）
-  if (signalAH?.level === "S23_BLOCKED") actions.push("【入场】买入主队（上盘）80%");
-  if (signalAH?.level === "S22_BAIT") actions.push("【入场】买入客队（下盘）71%");
-  if (signalAH?.level === "S23_WEAK") actions.push("【观察】上盘倾向（弱版 67%，轻仓）");
+  // 2. 方向类（欧赔/亚盘）互斥：只取置信度最高者
+  const dirCands = [signal1x2, signalAH].filter((s) => s?.level && CONF[s.level] != null);
+  const dirBest = dirCands.reduce((best, s) => (!best || CONF[s.level] > CONF[best.level] ? s : best), null as SignalRef | null);
 
-  // 3. 欧赔综合研判（防守向）
-  if (signal1x2?.level === "SSS_VETO" || signal1x2?.level === "SSS_GLOBAL_DRIFT") {
-    actions.push("【防守】主队可能不胜，客队不败");
+  // 3. 大小球：仅核武级保留为补充（正交维度）
+  const ouLevel = signalOU?.level ?? "";
+  const ouIsCore = ouLevel === "S_GOAL_BED" || ouLevel === "SSS_ELITE_SNIPER";
+
+  if (dirBest && ouIsCore) {
+    const dirConf = CONF[dirBest.level], ouConf = CONF[ouLevel];
+    // 主判词取更高者，另一者为补充（大小球与方向正交，可并列）
+    return ouConf >= dirConf ? [ACT[ouLevel], ACT[dirBest.level]] : [ACT[dirBest.level], ACT[ouLevel]];
   }
-  if (signal1x2?.level === "S5_AWAY_CATALYST") actions.push("【博胆】客胜（激进，轻仓）");
-  if (signal1x2?.level === "A_DRAW_MAGNET") actions.push("【博胆】平局（防守单）");
-
-  return actions.length > 0 ? actions : ["【建议】保持观望，信号未共振"];
+  if (dirBest) return [ACT[dirBest.level]];
+  if (ouIsCore) return [ACT[ouLevel]];
+  return ["【建议】保持观望，信号未共振"];
 }
 
 /* ───────────── 亚盘 AH → 竞彩 JC 指令转换器 ───────────── */

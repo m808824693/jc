@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T14:51:32.361Z"
+  "enrichedAt": "2026-08-12T19:02:09.520Z"
  },
  "matches": [
   {
@@ -28,7 +28,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -43,7 +46,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -54,6 +60,10 @@
     "homeW": 1.17,
     "diff": 0.5,
     "residual": 0.09,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -66,14 +76,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队受疑：平赔骤降 -0.75（资金涌向平局）（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -110,7 +125,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "SSS_GLOBAL_DRIFT",
@@ -130,7 +148,10 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -141,6 +162,10 @@
     "homeW": 1.01,
     "diff": -0.41,
     "residual": 0.17,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -153,14 +178,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
-    "judgment": "🔍 欧赔核心·弱势弃守",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🔍 核武·弱势弃守",
     "action": "FLOW_BET",
     "confidence": 80,
-    "detail": "欧赔看客不败"
+    "detail": "欧赔看客不败（弱势主队弃守 H=5.01）"
    },
    "refHuman": {
     "dir": "防范，客队不败",
@@ -170,7 +200,7 @@
     "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
    },
    "finalAction": [
-    "【防守】主队可能不胜，客队不败"
+    "【防守】主队不胜，客队不败（80%）"
    ],
    "topRarity": {
     "r": "SSR",
@@ -207,7 +237,10 @@
      "star": 4,
      "starStr": "★★★★☆",
      "note": "检测到全市场一致降盘（共识）→ 人人买小 → 执行：跟买小球"
-    }
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -222,49 +255,71 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
-    "rk": null,
-    "info": "有效公司2<3",
+    "level": "SR_S1_PURGE",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SR",
+     "name": "升盘提纯",
+     "acc": 78,
+     "level": "SR_S1_PURGE"
+    },
+    "info": "升盘提纯：初盘平手/半球→临盘半球(+0.25)，主水 0.83→0.90",
     "avgLine": null,
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
-     "dir": "观望",
-     "ball": "无明确方向",
-     "star": 0,
-     "starStr": "☆☆☆☆☆",
-     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+     "dir": "买入主队（上盘）",
+     "ball": "依大小球",
+     "star": 4,
+     "starStr": "★★★★☆",
+     "note": "升盘提纯：初盘平手/半球→临盘半球(+0.25)，主水 0.83→0.90"
     },
-    "jc": "观望（无亚盘方向）",
+    "jc": "观望（无盘口数据）",
     "jcFull": {
-     "cmd": "观望（无亚盘方向）",
+     "cmd": "观望（无盘口数据）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
-    "confidence": 0,
-    "detail": ""
+    "verdict": "ISLAND",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🛡️ 核武·升盘提纯",
+    "action": "FLOW_BET",
+    "confidence": 78,
+    "detail": "浅盘升盘+主水降至 0.90，真实升盘资金涌入"
    },
    "refHuman": {
-    "dir": "观望",
-    "ball": "无明确方向",
-    "star": 0,
-    "starStr": "☆☆☆☆☆",
-    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    "dir": "买入主队（上盘）",
+    "ball": "依大小球",
+    "star": 4,
+    "starStr": "★★★★☆",
+    "note": "检测到浅盘升盘+主水降至≤0.90（真实升盘资金涌入，S1 原版 0/3 证伪后修正）→ 执行：买入主队上盘"
    },
    "finalAction": [
-    "【跟进】小球（趋势 81%）"
+    "【入场】买入主队上盘（升盘提纯 78%）"
    ],
-   "topRarity": null
+   "topRarity": {
+    "r": "SR",
+    "name": "升盘提纯",
+    "acc": 78,
+    "level": "SR_S1_PURGE"
+   }
   }
  ]
 }

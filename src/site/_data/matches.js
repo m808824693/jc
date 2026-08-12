@@ -1146,11 +1146,18 @@ function dailyRowV2(m, date) {
   else if (finished && m.eu?.prediction === '客胜') euHit = h < g;
   else if (finished && m.eu?.prediction === '平局倾向') euHit = h === g;
   let ahHit = null;
-  if (finished && m.ah?.prediction === '上盘') ahHit = ns >= m.ah?.avgLine;
-  else if (finished && m.ah?.prediction === '下盘') ahHit = ns <= m.ah?.avgLine;
+  // avgLine 存在（V14 S23 系列：市场均盘线）→ 按线判定；avgLine 缺失（双轨猎手/V18：仅方向）→ 按方向判定
+  if (finished && m.ah?.prediction === '上盘') ahHit = m.ah?.avgLine != null ? ns >= m.ah.avgLine : ns > 0;
+  else if (finished && m.ah?.prediction === '下盘') ahHit = m.ah?.avgLine != null ? ns <= m.ah.avgLine : ns <= 0;
   let signalHit = null;
   if (finished && m.ref?.verdict !== 'IDLE') {
-    if (m.eu?.level === 'SSS_VETO' || m.eu?.level === 'SSS_GLOBAL_DRIFT') signalHit = euHit;
+    // 分层裁判组命中：CORE 核武 / FALLBACK 兜底（按裁判组选定的主信号判定）
+    const top = m.topRarity?.level ?? m.ref?.rejectLevel;
+    if (top === 'SSS_VETO' || top === 'SSS_GLOBAL_DRIFT' || top === 'A_UNDERDOG_QUAKE' || top === 'S5_AWAY_CATALYST') signalHit = euHit;
+    else if (top === 'A_DRAW_MAGNET') signalHit = euHit; // 平局倾向
+    else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK', 'SSR_B365_SNIPER', 'SR_EU_FLOW', 'SSR_S16_PIVOT', 'SR_S1_PURGE'].includes(top)) signalHit = ahHit;
+    else if (['S_GOAL_BED', 'SSS_ELITE_SNIPER'].includes(top)) signalHit = ouHit;
+    else if (m.eu?.level === 'SSS_VETO' || m.eu?.level === 'SSS_GLOBAL_DRIFT') signalHit = euHit;
     else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK'].includes(m.ah?.level)) signalHit = ahHit;
   }
   const f2 = (v) => (v == null ? null : Number(v).toFixed(2));
@@ -1179,25 +1186,31 @@ try {
     let hitN = 0, judged = 0;
     for (const r of rows) if (r.finished && r.signalHit != null) { judged++; if (r.signalHit) hitN++; }
     totalStats.hitN += hitN; totalStats.judged += judged;
-    // 当日标签语义字典：聚合当日出现过的信号标签（按盘分组，去重）
+    // 当日标签语义字典：聚合当日出现过的信号标签（按分层 + 盘分组，去重）
     const tagMap = new Map();
     for (const r of rows) {
-      const push = (lv, grp, obj) => {
+      const push = (lv, grp, obj, tierSrc) => {
         if (lv && lv !== 'IDLE' && lv !== 'NONE' && obj?.rk && !tagMap.has(lv)) {
-          tagMap.set(lv, { lv, grp, rk: obj.rk, note: obj.human?.note || '' });
+          tagMap.set(lv, { lv, grp, rk: obj.rk, note: obj.human?.note || '', tier: obj.tier ?? 0, source: obj.source ?? '' });
         }
       };
       push(r.eu?.level, '欧赔', r.eu);
       push(r.ah?.level, '欧亚偏差', r.ah);
       push(r.ou?.level, '大小球', r.ou);
     }
+    // 按 核武T1 → 兜底T2 分组（Tier3 驳回 / 0 无分层放最后）
+    const tierRank = (t) => (t === 1 ? 0 : t === 2 ? 1 : 2);
     const GRP_ORDER = ['欧赔', '欧亚偏差', '大小球'];
-    const tags = [...tagMap.values()].sort((a, b) => GRP_ORDER.indexOf(a.grp) - GRP_ORDER.indexOf(b.grp) || a.lv.localeCompare(b.lv));
+    const tags = [...tagMap.values()].sort((a, b) => tierRank(a.tier) - tierRank(b.tier) || GRP_ORDER.indexOf(a.grp) - GRP_ORDER.indexOf(b.grp) || a.lv.localeCompare(b.lv));
+    const tier1Tags = tags.filter((t) => t.tier === 1);
+    const tier2Tags = tags.filter((t) => t.tier === 2);
     dailyPages.push({
       date: dStr,
       weekday: WD[new Date(dStr + 'T12:00:00').getDay()],
       rows,
       tags,
+      tier1Tags,
+      tier2Tags,
       n: rows.length,
       sigN: rows.filter((r) => r.refVerdict !== 'IDLE').length,
       hitN, judged,

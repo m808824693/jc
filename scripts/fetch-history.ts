@@ -20,6 +20,10 @@
  */
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
 import { getHandicap } from "../modules/source/index.ts";
+import { fetchHandicapDetail } from "../modules/source/handicap-detail.ts";
+import {
+  saveMatchInfo, saveMatchEu, saveMatchAh, saveMatchOu, addToIndex, matchDir,
+} from "../modules/source/store.ts";
 
 const LIST_EP = "https://m.titan007.com/ChangeDate.ashx";
 const TREND_EP = "https://txt.titan007.com/1x2/";
@@ -36,6 +40,9 @@ function parseArgs() {
     days: Number(get("--days", "7")),
     skipTrend: a.includes("--skip-trend"),
     withFlow: a.includes("--with-flow"),
+    store: a.includes("--store"), // 新模式：按 matchId 目录化存原始数据（data/matches/{id}/）
+    only: (get("--only", "") || "").split(",").filter(Boolean), // 仅拉指定 matchId（daily 只拉竞彩场次）
+    companies: (get("--companies", "8,47") || "8,47").split(",").map(Number),
     concurrency: Number(get("--concurrency", "4")),
   };
 }
@@ -176,17 +183,83 @@ if (args.skipTrend) console.log("[模式] 仅列表快照（skip-trend）");
 if (args.withFlow) console.log("[模式] 附带亚盘/大小球流水（with-flow）");
 
 mkdirSync("data/history", { recursive: true });
+if (args.store) console.log("[模式] 目录化原始存储（data/matches/{matchId}/，含亚盘真走势流水）");
 for (const date of dates) {
-  const file = `data/history/${date}.json`;
-  if (existsSync(file)) {
-    const prev = JSON.parse(readFileSync(file, "utf8"));
-    if (prev.complete) { console.log(`✓ ${date} 已有完整数据，跳过`); continue; }
+  if (!args.store) {
+    const file = `data/history/${date}.json`;
+    if (existsSync(file)) {
+      const prev = JSON.parse(readFileSync(file, "utf8"));
+      if (prev.complete) { console.log(`✓ ${date} 已有完整数据，跳过`); continue; }
+    }
   }
   console.log(`\n=== ${date} ===`);
   const text = await postList(date);
-  const matches = parseList(text);
-  console.log(`  列表 ${matches.length} 场`);
+  let matches = parseList(text);
+  // --only：只处理指定 matchId（daily 只拉竞彩场次，避免全量 1000+ 场）
+  if (args.only.length) {
+    const want = new Set(args.only);
+    matches = matches.filter((m) => want.has(m.id));
+    console.log(`  列表 ${text.split("!").length - 1} 场 → --only 过滤后 ${matches.length} 场（竞彩）`);
+  } else {
+    console.log(`  列表 ${matches.length} 场`);
+  }
 
+  // ── 目录化存储模式（--store）：每场按 matchId 写 data/matches/{id}/，含亚盘真走势流水 ──
+  if (args.store) {
+    let ok = 0;
+    let idx = 0;
+    const worker = async () => {
+      while (idx < matches.length) {
+        const i = idx++;
+        const m = matches[i];
+        try {
+          // 1) info.json：列表原始字段
+          saveMatchInfo(m.id, {
+            ...m, date, fetched_at: new Date().toISOString(),
+            // 去掉已合并的大字段（避免重复，消费方按需加载）
+            trend: undefined, asian: undefined, ou: undefined,
+          });
+          // 2) eu_raw.json：欧赔走势（companies 原始）
+          if (!args.skipTrend) {
+            const js = await getText(`${TREND_EP}${m.id}.js`);
+            saveMatchEu(m.id, parseTrendJs(js));
+          }
+          // 3) ah_raw.json：亚盘逐次变化流水（Bet365/平博 = 用得上 V18 的公司）
+          const AH_COMPANY_NAMES: Record<number, string> = { 8: "Bet365", 47: "平博", 1: "澳彩", 31: "利记", 48: "香港马会", 9: "威廉希尔" };
+          const ahRaw: Record<string, any> = { matchId: m.id, companies: {}, fetched_at: new Date().toISOString() };
+          for (const cid of args.companies) {
+            try {
+              const d = await fetchHandicapDetail(m.id, cid, { timeoutMs: 20000 });
+              ahRaw.companies[String(cid)] = {
+                companyId: d.companyId, company: AH_COMPANY_NAMES[cid] ?? `c${cid}`,
+                home: d.home, away: d.away,
+                pre: d.pre, liveCount: d.liveCount, closed: d.closed, totalRows: d.totalRows,
+              };
+            } catch {
+              ahRaw.companies[String(cid)] = { companyId: cid, company: AH_COMPANY_NAMES[cid] ?? `c${cid}`, error: "fetch failed" };
+            }
+          }
+          saveMatchAh(m.id, ahRaw);
+          // 4) ou_raw.json：大小球流水（oddskind=1 快照，备用）
+          try {
+            saveMatchOu(m.id, { matchId: m.id, companies: (await getHandicap(m.id, { timeoutMs: 20000, oddskind: 1 })).companies });
+          } catch {
+            saveMatchOu(m.id, { matchId: m.id, companies: [], error: "fetch failed" });
+          }
+          addToIndex(date, m.id);
+          ok++;
+          if (ok % 20 === 0) console.log(`  ${ok}/${matches.length} (${m.home}v${m.away})`);
+        } catch (e: any) {
+          console.log(`  × ${m.home}v${m.away}: ${(e?.message || e).toString().slice(0, 50)}`);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: args.concurrency }, () => worker()));
+    console.log(`  ${date} 目录化完成 ${ok}/${matches.length} → data/matches/{id}/`);
+    continue;
+  }
+
+  // ── 旧模式（揉一文件，兼容） ──
   let done = matches.length;
   if (!args.skipTrend) {
     done = 0;

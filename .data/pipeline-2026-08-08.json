@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T14:51:31.689Z"
+  "enrichedAt": "2026-08-12T19:02:08.786Z"
  },
  "matches": [
   {
@@ -28,27 +28,28 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
-    "level": "A_UNDERDOG_QUAKE",
-    "prediction": "客不败",
-    "rk": {
-     "r": "R",
-     "name": "准冷门震荡",
-     "acc": 62,
-     "level": "A_UNDERDOG_QUAKE"
-    },
-    "info": "准冷门获支持 A=3.24",
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
     "avgH": 2.1069565217391304,
     "hShift": 0.23608695652173894,
     "human": {
-     "dir": "博冷·客队赢",
-     "ball": "大球",
-     "star": 3,
-     "starStr": "★★★☆☆",
-     "note": "检测到弱队赔率异动（资金涌入）→ 冷门有爆点 → 执行：博冷客队方向"
-    }
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -59,6 +60,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -71,10 +76,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -115,7 +125,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -130,7 +143,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -141,6 +157,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -153,10 +173,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -197,7 +222,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "SSS_GLOBAL_DRIFT",
@@ -217,7 +245,10 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -228,6 +259,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -240,14 +275,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
-    "judgment": "🔍 欧赔核心·弱势弃守",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🔍 核武·弱势弃守",
     "action": "FLOW_BET",
     "confidence": 80,
-    "detail": "欧赔看客不败"
+    "detail": "欧赔看客不败（弱势主队弃守 H=3.78）"
    },
    "refHuman": {
     "dir": "防范，客队不败",
@@ -257,7 +297,7 @@
     "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
    },
    "finalAction": [
-    "【防守】主队可能不胜，客队不败"
+    "【防守】主队不胜，客队不败（80%）"
    ],
    "topRarity": {
     "r": "SSR",
@@ -289,27 +329,28 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
-    "level": "A_UNDERDOG_QUAKE",
-    "prediction": "客不败",
-    "rk": {
-     "r": "R",
-     "name": "准冷门震荡",
-     "acc": 62,
-     "level": "A_UNDERDOG_QUAKE"
-    },
-    "info": "准冷门获支持 A=3.99",
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
     "avgH": 1.8547826086956527,
     "hShift": 0.11695652173913063,
     "human": {
-     "dir": "博冷·客队赢",
-     "ball": "大球",
-     "star": 3,
-     "starStr": "★★★☆☆",
-     "note": "检测到弱队赔率异动（资金涌入）→ 冷门有爆点 → 执行：博冷客队方向"
-    }
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -320,6 +361,10 @@
     "homeW": 1.13,
     "diff": 0.27,
     "residual": -0.06,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -332,14 +377,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=0.34 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -381,7 +431,10 @@
      "star": 4,
      "starStr": "★★★★☆",
      "note": "检测到澳门盘口低于市场均盘（压盘）→ 澳门买小 → 执行：买小球"
-    }
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -396,7 +449,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -407,6 +463,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -419,10 +479,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -436,7 +501,7 @@
     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
    },
    "finalAction": [
-    "【跟进】小球（澳定盘 77%）"
+    "【建议】保持观望，信号未共振"
    ],
    "topRarity": null
   },
@@ -463,7 +528,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -478,59 +546,61 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
-    "level": "S23_WEAK",
-    "prediction": "上盘",
-    "rk": {
-     "r": "R",
-     "name": "位移弱版",
-     "acc": 67,
-     "level": "S23_WEAK"
-    },
-    "info": "欧压背离·位移版(H降0.31 线-1.1 主水1.02)",
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
     "avgLine": -1.1,
     "homeW": 1.02,
     "diff": -0.46,
     "residual": 0,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
-     "dir": "买上盘（主队--1.1胜）",
-     "ball": "依大小球",
-     "star": 3,
-     "starStr": "★★★☆☆",
-     "note": "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘"
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
     },
-    "jc": "胜（无需让球，防平）",
+    "jc": "观望（无亚盘方向）",
     "jcFull": {
-     "cmd": "胜",
-     "note": "让球玩法需净胜2球偏深，放弃；胜平负「胜」把握大"
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "WEAK",
-    "judgment": "⚡ 欧亚偏差·弱版",
-    "action": "WATCH",
-    "confidence": 67,
-    "detail": "hShift 位移版"
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
    },
    "refHuman": {
-    "dir": "买上盘（主队--1.1胜）",
-    "ball": "依大小球",
-    "star": 3,
-    "starStr": "★★★☆☆",
-    "note": "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘"
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
    },
    "finalAction": [
-    "【观察】上盘倾向（弱版 67%，轻仓）"
+    "【建议】保持观望，信号未共振"
    ],
-   "topRarity": {
-    "r": "R",
-    "name": "位移弱版",
-    "acc": 67,
-    "level": "S23_WEAK"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周六007",
@@ -555,7 +625,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -570,7 +643,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -581,6 +657,10 @@
     "homeW": 0.76,
     "diff": 0.05,
     "residual": -0.35,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -593,10 +673,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -637,7 +722,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -652,7 +740,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -663,6 +754,10 @@
     "homeW": 0.8,
     "diff": -0.01,
     "residual": -0.19,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -675,10 +770,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -719,7 +819,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -734,7 +837,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -745,6 +851,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -757,14 +867,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=1.83 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -801,7 +916,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -816,7 +934,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -827,6 +948,10 @@
     "homeW": 0.68,
     "diff": -0.07,
     "residual": -0.29,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -839,10 +964,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -883,7 +1013,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -898,7 +1031,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -909,6 +1045,10 @@
     "homeW": 1.1,
     "diff": 0.53,
     "residual": 0.2,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -921,14 +1061,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=0.36 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -965,7 +1110,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -980,7 +1128,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -991,6 +1142,10 @@
     "homeW": 1.28,
     "diff": 0.49,
     "residual": 0.3,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1003,10 +1158,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -1052,7 +1212,10 @@
      "star": 4,
      "starStr": "★★★★☆",
      "note": "检测到澳门盘口低于市场均盘（压盘）→ 澳门买小 → 执行：买小球"
-    }
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1067,7 +1230,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1078,6 +1244,10 @@
     "homeW": 1.5,
     "diff": 0.24,
     "residual": 0.1,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1090,14 +1260,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队受疑：平赔骤降 -0.16（资金涌向平局）（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -1107,7 +1282,7 @@
     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
    },
    "finalAction": [
-    "【跟进】小球（澳定盘 77%）"
+    "【建议】保持观望，信号未共振"
    ],
    "topRarity": null
   },
@@ -1139,7 +1314,10 @@
      "star": 4,
      "starStr": "★★★★☆",
      "note": "检测到全市场一致降盘（共识）→ 人人买小 → 执行：跟买小球"
-    }
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
    },
    "eu": {
     "level": "SSS_GLOBAL_DRIFT",
@@ -1159,54 +1337,70 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
-    "rk": null,
-    "info": "有效公司2<3",
+    "level": "SR_EU_FLOW",
+    "prediction": "下盘",
+    "rk": {
+     "r": "SR",
+     "name": "欧亚联动",
+     "acc": 81,
+     "level": "SR_EU_FLOW"
+    },
+    "info": "欧亚联动：亚盘滞后(线差 0.00)，欧赔主胜升 0.63 已先行崩塌",
     "avgLine": null,
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": -0.18000000000000005,
+    "currentWater": 1.03,
+    "euHShift": 0.6343478260869566,
+    "pinDrop": null,
     "human": {
-     "dir": "观望",
-     "ball": "无明确方向",
-     "star": 0,
-     "starStr": "☆☆☆☆☆",
-     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+     "dir": "博冷（客队）",
+     "ball": "依大小球",
+     "star": 4,
+     "starStr": "★★★★☆",
+     "note": "欧亚联动：亚盘滞后(线差 0.00)，欧赔主胜升 0.63 已先行崩塌"
     },
-    "jc": "观望（无亚盘方向）",
+    "jc": "观望（无盘口数据）",
     "jcFull": {
-     "cmd": "观望（无亚盘方向）",
+     "cmd": "观望（无盘口数据）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
-    "judgment": "🔍 欧赔核心·弱势弃守",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🎯 核武·欧亚联动",
     "action": "FLOW_BET",
-    "confidence": 80,
-    "detail": "欧赔看客不败"
+    "confidence": 81,
+    "detail": "欧赔主胜升 0.63 + 亚盘滞后，概率坍塌博冷"
    },
    "refHuman": {
-    "dir": "防范，客队不败",
-    "ball": "小球(≤2)",
-    "star": 5,
-    "starStr": "★★★★★",
-    "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
+    "dir": "博冷（客队）",
+    "ball": "依大小球",
+    "star": 4,
+    "starStr": "★★★★☆",
+    "note": "检测到欧赔主胜升水≥0.12 而亚盘滞后（概率坍塌先行）→ 执行：博冷客队"
    },
    "finalAction": [
-    "【跟进】小球（趋势 81%）",
-    "【防守】主队可能不胜，客队不败"
+    "【博冷】客队（欧亚联动 81%）"
    ],
    "topRarity": {
-    "r": "SSR",
-    "name": "弱势崩塌",
-    "acc": 80,
-    "level": "SSS_GLOBAL_DRIFT"
+    "r": "SR",
+    "name": "欧亚联动",
+    "acc": 81,
+    "level": "SR_EU_FLOW"
    }
   },
   {
@@ -1237,7 +1431,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "检测到盘不动但集体降水（大爆前兆）→ 有爆冷大比分 → 执行：严禁买小"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "SSS_GLOBAL_DRIFT",
@@ -1257,7 +1454,10 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1268,6 +1468,10 @@
     "homeW": 0.74,
     "diff": -0.3,
     "residual": -0.05,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1280,14 +1484,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
-    "judgment": "🔍 欧赔核心·弱势弃守",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🔍 核武·弱势弃守",
     "action": "FLOW_BET",
     "confidence": 80,
-    "detail": "欧赔看客不败"
+    "detail": "欧赔看客不败（弱势主队弃守 H=4.15）"
    },
    "refHuman": {
     "dir": "防范，客队不败",
@@ -1297,8 +1506,7 @@
     "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
    },
    "finalAction": [
-    "【预警】大爆风险，严禁买小",
-    "【防守】主队可能不胜，客队不败"
+    "【预警】大爆风险，严禁买小"
    ],
    "topRarity": {
     "r": "SSR",
@@ -1330,7 +1538,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1345,7 +1556,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1356,6 +1570,10 @@
     "homeW": 0.81,
     "diff": 0.46,
     "residual": -0.26,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1368,14 +1586,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=1.40 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -1412,7 +1635,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1427,7 +1653,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1438,6 +1667,10 @@
     "homeW": 1.43,
     "diff": 0.24,
     "residual": 0.23,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1450,10 +1683,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -1494,7 +1732,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1509,7 +1750,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1520,6 +1764,10 @@
     "homeW": 0.92,
     "diff": 0.73,
     "residual": 0.37,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1532,14 +1780,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -2
+    "jcGoal": -2,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=1.59 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -1581,7 +1834,10 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到精英联赛降盘+小球被买（狙击）→ 庄家压盘买小 → 执行：买小球"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "eu": {
     "level": "SSS_GLOBAL_DRIFT",
@@ -1601,7 +1857,10 @@
      "star": 5,
      "starStr": "★★★★★",
      "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
-    }
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -1612,6 +1871,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1624,31 +1887,36 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": 1
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
-    "judgment": "🔍 欧赔核心·弱势弃守",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🟡 核武·精英狙击",
     "action": "FLOW_BET",
-    "confidence": 80,
-    "detail": "欧赔看客不败"
+    "confidence": 93,
+    "detail": "精英降盘狙击，买小（精英实质强降·核爆区）"
    },
    "refHuman": {
-    "dir": "防范，客队不败",
-    "ball": "小球(≤2)",
+    "dir": "小球",
+    "ball": "小球(≤动态目标)",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
+    "note": "检测到精英联赛降盘+小球被买（狙击）→ 庄家压盘买小 → 执行：买小球"
    },
    "finalAction": [
     "【强攻】小球（精英狙击 93%）",
-    "【防守】主队可能不胜，客队不败"
+    "【防守】主队不胜，客队不败（80%）"
    ],
    "topRarity": {
-    "r": "SSR",
-    "name": "弱势崩塌",
-    "acc": 80,
-    "level": "SSS_GLOBAL_DRIFT"
+    "r": "UR",
+    "name": "精英提纯",
+    "acc": 93,
+    "level": "SSS_ELITE_SNIPER"
    }
   },
   {
@@ -1674,7 +1942,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1689,7 +1960,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1700,6 +1974,10 @@
     "homeW": 1.14,
     "diff": 0.26,
     "residual": 0.05,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1712,10 +1990,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -1756,7 +2039,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1771,7 +2057,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1782,6 +2071,10 @@
     "homeW": 1.21,
     "diff": 0.33,
     "residual": 0.04,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1794,10 +2087,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -1838,7 +2136,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1853,7 +2154,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "IDLE",
@@ -1864,6 +2168,10 @@
     "homeW": 0.74,
     "diff": 0.56,
     "residual": -0.21,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1876,14 +2184,19 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "judgment": "观望",
-    "action": "NONE",
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
     "confidence": 0,
-    "detail": ""
+    "detail": "强队波动剧烈：max|shift|=2.26 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
    },
    "refHuman": {
     "dir": "观望",
@@ -1920,7 +2233,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -1935,7 +2251,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -1946,6 +2265,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -1958,10 +2281,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,
@@ -2002,7 +2330,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -2017,59 +2348,61 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
-    "level": "S23_WEAK",
-    "prediction": "上盘",
-    "rk": {
-     "r": "R",
-     "name": "位移弱版",
-     "acc": 67,
-     "level": "S23_WEAK"
-    },
-    "info": "欧压背离·位移版(H降2.63 线-1.06 主水1.38)",
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
     "avgLine": -1.06,
     "homeW": 1.38,
     "diff": -0.59,
     "residual": 0.37,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
-     "dir": "买上盘（主队--1.06胜）",
-     "ball": "依大小球",
-     "star": 3,
-     "starStr": "★★★☆☆",
-     "note": "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘"
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
     },
-    "jc": "胜（无需让球，防平）",
+    "jc": "观望（无亚盘方向）",
     "jcFull": {
-     "cmd": "胜",
-     "note": "模型预期净胜约1.06球，竞彩让2球需净胜3球 → 让球玩法放弃；胜平负「胜」主队赢 1 球即中"
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
     },
-    "jcGoal": 2
+    "jcGoal": 2,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
-    "verdict": "WEAK",
-    "judgment": "⚡ 欧亚偏差·弱版",
-    "action": "WATCH",
-    "confidence": 67,
-    "detail": "hShift 位移版"
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
    },
    "refHuman": {
-    "dir": "买上盘（主队--1.06胜）",
-    "ball": "依大小球",
-    "star": 3,
-    "starStr": "★★★☆☆",
-    "note": "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘"
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
    },
    "finalAction": [
-    "【观察】上盘倾向（弱版 67%，轻仓）"
+    "【建议】保持观望，信号未共振"
    ],
-   "topRarity": {
-    "r": "R",
-    "name": "位移弱版",
-    "acc": 67,
-    "level": "S23_WEAK"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周六025",
@@ -2094,7 +2427,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "eu": {
     "level": "IDLE",
@@ -2109,7 +2445,10 @@
      "star": 0,
      "starStr": "☆☆☆☆☆",
      "note": "观望，无有效方向：不要在这个比赛上浪费资金"
-    }
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ah": {
     "level": "NONE",
@@ -2120,6 +2459,10 @@
     "homeW": null,
     "diff": null,
     "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
     "human": {
      "dir": "观望",
      "ball": "无明确方向",
@@ -2132,10 +2475,15 @@
      "cmd": "观望（无亚盘方向）",
      "note": ""
     },
-    "jcGoal": -1
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
    },
    "ref": {
     "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
     "judgment": "观望",
     "action": "NONE",
     "confidence": 0,

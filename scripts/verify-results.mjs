@@ -97,17 +97,18 @@ function verifyNew(row) {
     if (mm) hit.ou = goals <= Number(mm[1]);
     else if (olv === 'S_GOAL_BED' || op === '大') hit.ou = goals >= 3;
   }
-  // 亚盘（欧亚偏差）
+  // 亚盘（欧亚偏差 / 双轨猎手 / V18——avgLine 缺失时按方向判定）
   const alv = row.ah?.level, ap = row.ah?.prediction, aline = row.ah?.avgLine;
-  if (alv && !['IDLE', 'NONE'].includes(alv) && aline != null) {
-    if (ap === '上盘') hit.ah = ns >= Number(aline);
-    else if (ap === '下盘') hit.ah = ns <= Number(aline);
+  if (alv && !['IDLE', 'NONE'].includes(alv)) {
+    if (ap === '上盘') hit.ah = aline != null ? ns >= Number(aline) : ns > 0;
+    else if (ap === '下盘') hit.ah = aline != null ? ns <= Number(aline) : ns <= 0;
   }
-  // 主判词（裁判组）
+  // 主判词（裁判组分层：欧赔 SSS / 亚盘 S23+双轨+V18 / 大小球核武）
   const rv = row.ref?.verdict;
   if (rv && rv !== 'IDLE') {
     if (['SSS_VETO', 'SSS_GLOBAL_DRIFT'].includes(elv)) hit.sig = hit.eu;
-    else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK'].includes(alv)) hit.sig = hit.ah;
+    else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK', 'SSR_B365_SNIPER', 'SR_EU_FLOW', 'SSR_S16_PIVOT', 'SR_S1_PURGE'].includes(alv)) hit.sig = hit.ah;
+    else if (['S_GOAL_BED', 'SSS_ELITE_SNIPER'].includes(olv)) hit.sig = hit.ou;
   }
   const recs = [];
   if (hit.eu != null) recs.push(`欧赔看${ep ?? elv}（${hit.eu ? '√' : '×'}）`);

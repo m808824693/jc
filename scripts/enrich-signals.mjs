@@ -14,7 +14,11 @@ import { getMatches } from "../modules/source/index.ts";
 import { quantFinalV12, isEliteLeague } from "../modules/signals/ou-v6.ts";
 import { quantEuropeanSniperV4, cleanEu } from "../modules/signals/eu/eu-v4.ts";
 import { quantAsianDeviationV14 } from "../modules/signals/asian/ah-v14.ts";
+import { quantAsianFinal } from "../modules/signals/asian/ah-final.ts";
+import { quantAsianSniperV18 } from "../modules/signals/asian/ah-v18.ts";
+import { fetchHandicapDetail } from "../modules/source/handicap-detail.ts";
 import { getReadableDirective, getFinalAction, convertToJingcai, convertToJingcaiFull } from "../modules/signals/readable.ts";
+import { detectStrongTeamTrap, gateSignal, tierOf } from "../modules/signals/referee.ts";
 
 const TITAN_LIST_EP = "https://m.titan007.com/ChangeDate.ashx";
 
@@ -35,16 +39,44 @@ const RARITY = {
   A_GLOBAL_FLOW: { r: "SSR", name: "共识流", acc: 81 },
   TRAP: { r: "N", name: "禁区拦截", acc: 0 },
   TRAP_BIG_SCORE: { r: "N", name: "大爆预警", acc: 0 },
+  // 双轨猎手（v-final 生产信号，374 场回测定型）
+  SSR_B365_SNIPER: { r: "SSR", name: "猎手核武", acc: 83 },
+  SR_EU_FLOW: { r: "SR", name: "欧亚联动", acc: 81 },
+  // V18 外科手术版（2026-08-13 验证）
+  SSR_S16_PIVOT: { r: "SSR", name: "职业偷跑", acc: 89 },
+  SR_S1_PURGE: { r: "SR", name: "升盘提纯", acc: 78 },
 };
 const rk = (lv) => (RARITY[lv] ? { ...RARITY[lv], level: lv } : null);
 
-function refereeV7(eu, ah) {
-  const euStrong = eu.level === "SSS_VETO" || eu.level === "SSS_GLOBAL_DRIFT";
-  if (euStrong) return { verdict: "ISLAND", judgment: "🔍 欧赔核心·" + (eu.level === "SSS_VETO" ? "定盘背离" : "弱势弃守"), action: "FLOW_BET", confidence: eu.level === "SSS_VETO" ? 82 : 80, detail: `欧赔看${eu.prediction}` };
-  if (ah.level === "S23_BLOCKED") return { verdict: "ISLAND", judgment: "🎯 欧亚偏差·上盘价值", action: "FLOW_BET", confidence: 80, detail: `欧赔沉默时捕捉上盘（Δp=${ah.diff} 残差=${ah.residual}）` };
-  if (ah.level === "S22_BAIT") return { verdict: "ISLAND", judgment: "🎯 欧亚偏差·溢价诱多", action: "FLOW_BET", confidence: 71, detail: `欧赔看弱却强挂门槛（avgH=${ah.avgH} 主水=${ah.homeW}）` };
-  if (ah.level === "S23_WEAK") return { verdict: "WEAK", judgment: "⚡ 欧亚偏差·弱版", action: "WATCH", confidence: 67, detail: "hShift 位移版" };
-  return { verdict: "IDLE", judgment: "观望", action: "NONE", confidence: 0, detail: "" };
+// 【V18 外科手术剔除】374 场验证命中率 <70% 的信号一律归档 IDLE（页面不显示、不参与任何裁定）
+const SURGICAL_DROP = new Set([
+  "S5_AWAY_CATALYST",   // 客胜催化 0/3 = 0%
+  "A_UNDERDOG_QUAKE",   // 准冷门震荡 37.5%
+  "A_DRAW_MAGNET",      // 平局引力 42.9%
+  "S23_WEAK",           // 位移弱版 0/3 = 0%
+]);
+const dropLow = (sig) => (SURGICAL_DROP.has(sig.level) ? { ...sig, level: "IDLE", prediction: "观望", info: "", rk: null } : sig);
+
+function refereeV8(eu, ah, ou, euTrap) {
+  // ═══ Tier 1 · 核武（CORE）直接触发，忽略后续所有信号 ═══
+  if (ah.level === "SSR_B365_SNIPER") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🛡️ 核武·365钉死", action: "FLOW_BET", confidence: 83, detail: `365 钉死+24h 降水 ${ah.waterDrop?.toFixed(2) ?? "?"} 压至 ${ah.currentWater?.toFixed(2) ?? "?"} 超压区` };
+  if (ah.level === "SR_EU_FLOW") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🎯 核武·欧亚联动", action: "FLOW_BET", confidence: 81, detail: `欧赔主胜升 ${ah.euHShift?.toFixed(2) ?? "?"} + 亚盘滞后，概率坍塌博冷` };
+  if (ah.level === "SSR_S16_PIVOT") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🎯 核武·职业偷跑", action: "FLOW_BET", confidence: 89, detail: `盘口钉死，平博主水降 ${ah.pinDrop?.toFixed(2) ?? "?"}（先行者背离）` };
+  if (ah.level === "SR_S1_PURGE") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🛡️ 核武·升盘提纯", action: "FLOW_BET", confidence: 78, detail: `浅盘升盘+主水降至 ${ah.hW?.toFixed(2) ?? "?"}，真实升盘资金涌入` };
+  if (ou.level === "S_GOAL_BED") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🟡 核武·温床大球", action: "FLOW_BET", confidence: 98, detail: `温床联赛+顺势升盘，大球必杀（${ou.info ?? ""}）` };
+  if (ou.level === "SSS_ELITE_SNIPER") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🟡 核武·精英狙击", action: "FLOW_BET", confidence: 93, detail: `精英降盘狙击，买小（${ou.info ?? ""}）` };
+  if (eu.level === "SSS_VETO") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🔍 核武·定盘背离", action: "FLOW_BET", confidence: 82, detail: `欧赔看${eu.prediction}（${eu.info ?? ""}）` };
+  if (eu.level === "SSS_GLOBAL_DRIFT") return { verdict: "ISLAND", source: "CORE", tier: 1, judgment: "🔍 核武·弱势弃守", action: "FLOW_BET", confidence: 80, detail: `欧赔看${eu.prediction}（${eu.info ?? ""}）` };
+
+  // ═══ 异常标记 · 强队受疑（V18：不再驳回，提示盘口脱离统计学常态，改 1X2 欧赔单独处理）═══
+  if (euTrap?.trap) {
+    return { verdict: "WEAK", source: "NONE", tier: 0, judgment: "⚠️ 场次异常·强队受疑", action: "WATCH", confidence: 0, detail: euTrap.reason + "（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）" };
+  }
+
+  // ═══ Tier 2 · 低保（FALLBACK）兜底：仅保留 >70% 验证信号 ═══
+  if (ah.level === "S23_BLOCKED") return { verdict: "ISLAND", source: "FALLBACK", tier: 2, judgment: "🎯 兜底·上盘价值", action: "FLOW_BET", confidence: 80, detail: `欧赔沉默时捕捉上盘（Δp=${ah.diff} 残差=${ah.residual}）` };
+  if (ah.level === "S22_BAIT") return { verdict: "ISLAND", source: "FALLBACK", tier: 2, judgment: "🎯 兜底·溢价诱多", action: "FLOW_BET", confidence: 71, detail: `欧赔看弱却强挂门槛（avgH=${ah.avgH} 主水=${ah.homeW}）` };
+  return { verdict: "IDLE", source: "NONE", tier: 0, judgment: "观望", action: "NONE", confidence: 0, detail: "" };
 }
 
 // ===== 实际开赛日 =====
@@ -202,14 +234,77 @@ for (const date of allDates) {
       continue;
     }
     const league = r.eu?.league ?? x.league;
-    const eu = quantEuropeanSniperV4(cleanEu(r));
+    const eu = dropLow(quantEuropeanSniperV4(cleanEu(r)));
     const ou = quantFinalV12({ companies: r.ou?.companies ?? [] }, league, { forceElite: true });
-    const ah = quantAsianDeviationV14({ companies: r.asian?.companies ?? [] }, cleanEu(r), league, r.asian?.matchTime, { forceElite: true });
-    const ref = refereeV7(eu, ah);
-    const topLevel = ref.verdict !== "IDLE"
-      ? (eu.level === "SSS_VETO" ? "SSS_VETO" : eu.level === "SSS_GLOBAL_DRIFT" ? "SSS_GLOBAL_DRIFT" : ah.level === "S23_BLOCKED" ? "S23_BLOCKED" : ah.level === "S22_BAIT" ? "S22_BAIT" : ah.level === "S23_WEAK" ? "S23_WEAK" : null)
-      : null;
-    const finalAction = getFinalAction(eu, ah, ou);
+    const ahV14 = dropLow(quantAsianDeviationV14({ companies: r.asian?.companies ?? [] }, cleanEu(r), league, r.asian?.matchTime, { forceElite: true }));
+    // 【双轨猎手 v-final】Bet365 赛前流水（data/matches store → .train/titan 缓存 → 在线拉）→ 生产亚盘信号
+    let ahFinal = { level: "IDLE", prediction: "观望", info: "", line: null, waterDrop: 0, currentWater: 0, euHShift: null };
+    let ahV18 = { level: "IDLE", prediction: "观望", info: "", line: null };
+    try {
+      const tid = String(r.id);
+      let b365Pre = null, pinPre = null;
+      // ① data/matches/{tid}/ah_raw.json（store 原始目录，含 Bet365/平博逐次流水）
+      const storeAhFile = join("data", "matches", tid, "ah_raw.json");
+      if (existsSync(storeAhFile)) {
+        const raw = JSON.parse(readFileSync(storeAhFile, "utf8"));
+        b365Pre = raw.companies?.["8"]?.pre ?? null;
+        pinPre = raw.companies?.["47"]?.pre ?? null;
+      }
+      // ② .train/titan 缓存（旧批量拉取产物）
+      if (!b365Pre) {
+        const cachedFile = join(".train", "titan", tid, `${tid}_ah_8.json`);
+        if (existsSync(cachedFile)) {
+          b365Pre = JSON.parse(readFileSync(cachedFile, "utf8")).pre ?? null;
+        } else {
+          const d = await fetchHandicapDetail(tid, 8, { ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0" });
+          b365Pre = d.pre;
+        }
+      }
+      if (!pinPre) {
+        const pinFile = join(".train", "titan", tid, `${tid}_ah_47.json`);
+        if (existsSync(pinFile)) pinPre = JSON.parse(readFileSync(pinFile, "utf8")).pre ?? null;
+      }
+      if (b365Pre?.length >= 5) {
+        const euComps = cleanEu(r);
+        const res = quantAsianFinal({ 8: { pre: b365Pre } }, euComps, league, { kickoff: r.kickoff });
+        ahFinal = {
+          level: res.level,
+          prediction: res.level === "SSR_B365_SNIPER" ? "上盘" : res.level === "SR_EU_FLOW" ? "下盘" : "观望",
+          info: res.info ?? "", line: b365Pre[b365Pre.length - 1]?.line ?? null,
+          waterDrop: res.waterDrop, currentWater: res.currentWater, euHShift: res.euHShift,
+        };
+      }
+      // 【V18 外科手术版】S16 职业偷跑 / S1 升盘提纯（pinPre 已在 store/.train 路径获取）
+      if (b365Pre?.length >= 5) {
+        const v18 = quantAsianSniperV18({ 8: { pre: b365Pre }, 47: { pre: pinPre } });
+        if (v18.level !== "IDLE") {
+          ahV18 = {
+            level: v18.level,
+            prediction: v18.prediction,
+            info: v18.info ?? "", line: v18.line ?? null,
+            pinDrop: v18.pinDrop, hW: v18.hW,
+          };
+        }
+      }
+    } catch { /* 双轨猎手失败不影响主流程 */ }
+    // 亚盘优先级：双轨猎手(v-final) → V18 外科手术(S16/S1) → V14 兜底
+    const ah = ahFinal.level !== "IDLE" ? ahFinal : ahV18.level !== "IDLE" ? ahV18 : ahV14;
+    // 【分层门控 V18】强队受疑 → 异常标记（不再驳回）；三盘分层标注（Tier1 核武 / Tier2 兜底）
+    const euTrap = detectStrongTeamTrap(eu);
+    const ahGate = gateSignal(ah.level, euTrap, "ah");
+    const euGate = gateSignal(eu.level, euTrap, "eu");
+    const ouGate = gateSignal(ou.level, euTrap, "ou");
+    const ref = refereeV8(eu, ah, ou, euTrap);
+    // 亚盘 AH → 竞彩 JC 指令（覆盖检查用竞彩官方让球盘 + 市场平局隐含概率防平）
+    const jcGoal = jcOddsMap[x.no]?.goal_line ?? null;
+    const drawProb = jcOddsMap[x.no]?.drawProb ?? null;
+    const jcCmd = convertToJingcai(ah.prediction, ah.avgLine ?? null);
+    const jcFull = convertToJingcaiFull(ah.prediction, ah.avgLine ?? null, jcGoal, drawProb);
+    // 禁区驳回：被驳回的维度不参与最终执行指令（finalAction），页面保留标签但标注驳回
+    const gatedEu = euGate.source === "REJECTED" ? { ...eu, level: "IDLE" } : eu;
+    const gatedAh = ahGate.source === "REJECTED" ? { ...ah, level: "IDLE" } : ah;
+    const gatedOu = ouGate.source === "REJECTED" ? { ...ou, level: "IDLE" } : ou;
+    const finalAction = getFinalAction(gatedEu, gatedAh, gatedOu);
     if (ref.verdict !== "IDLE") sigCnt++;
     const humanOf = (lv) => {
       const d = getReadableDirective("", lv);
@@ -223,19 +318,22 @@ for (const date of allDates) {
       const action = `买${ah.prediction}（${side}）`;
       ahHuman.dir = action;
       ahHuman.note = ahHuman.note.replace(/买主队上盘/g, action).replace(/买客队下盘/g, action);
+    } else if (["SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(ah.level)) {
+      ahHuman.dir = ah.prediction === "上盘" ? "买入主队（上盘）" : "博冷（客队）";
+      ahHuman.note = ah.info;
     }
-    // 亚盘 AH → 竞彩 JC 指令（覆盖检查用竞彩官方让球盘 + 市场平局隐含概率防平）
-    const jcGoal = jcOddsMap[x.no]?.goal_line ?? null;
-    const drawProb = jcOddsMap[x.no]?.drawProb ?? null;
-    const jcCmd = convertToJingcai(ah.prediction, ah.avgLine ?? null);
-    const jcFull = convertToJingcaiFull(ah.prediction, ah.avgLine ?? null, jcGoal, drawProb);
+    const topLevel = ref.source === "CORE"
+      ? (["SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(ah.level) ? ah.level : ou.level === "S_GOAL_BED" || ou.level === "SSS_ELITE_SNIPER" ? ou.level : eu.level === "SSS_VETO" || eu.level === "SSS_GLOBAL_DRIFT" ? eu.level : null)
+      : ref.source === "FALLBACK"
+        ? (ah.level === "S23_BLOCKED" || ah.level === "S22_BAIT" ? ah.level : null)
+        : null;
     rows.push({
       jc_no: x.no, league, home: r.home, away: r.away, kickoff: r.kickoff ?? "",
       actual_date: actualDateOf(x.no, r.kickoff, date),
       finished: isFinished(r, now), score_h: r.score_h ?? null, score_a: r.score_a ?? null,
-      ou: { level: ou.level, prediction: ou.prediction, rk: rk(ou.level), info: ou.info ?? "", avgFirstLine: ou.avgFirstLine ?? null, avgCurrLine: ou.avgCurrLine ?? null, human: humanOf(ou.level) },
-      eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, hShift: eu.hShift ?? null, human: humanOf(eu.level) },
-      ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal },
+      ou: { level: ou.level, prediction: ou.prediction, rk: rk(ou.level), info: ou.info ?? "", avgFirstLine: ou.avgFirstLine ?? null, avgCurrLine: ou.avgCurrLine ?? null, human: humanOf(ou.level), tier: ouGate.tier, source: ouGate.source, rejectReason: ouGate.reason ?? null },
+      eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, hShift: eu.hShift ?? null, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
+      ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },
       ref,
       refHuman: topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK"].includes(topLevel) ? ahHuman : humanOf(topLevel),
       finalAction,

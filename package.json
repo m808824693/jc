@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "pipeline": "tsx scripts/pipeline.ts",
-    "daily": "tsx scripts/pipeline.ts && node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
+    "daily": "node scripts/daily.mjs",
     "results": "tsx scripts/refresh-results.mjs",
     "refresh:trend": "tsx scripts/refresh-trend.mjs",
     "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
