@@ -528,6 +528,16 @@ for (const m of list) {
 
 // 首页分组：按日期 → 日期卡片；月份 → tabs
 const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+/** enrichedAt(ISO UTC) → 北京时间 YYYY-MM-DD HH:mm:ss；无效返回 '' */
+function bjTime(iso) {
+  if (!iso) return '';
+  const t = new Date(iso);
+  if (Number.isNaN(t.getTime())) return '';
+  try {
+    const s = t.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    return s.replace(/\//g, '-');
+  } catch { return ''; }
+}
 
 /* ============================================================
  * 欧赔信号计算（内联版，算法与 modules/signals 完全一致）
@@ -1164,7 +1174,7 @@ function dailyRowV2(m, date) {
     date, actual_date: actualDateFallback(m, date), league: m.league, home: m.home, away: m.away, kickoff: m.kickoff ?? '', jc_no: m.jc_no ?? null, noOdds: !!m.noOdds,
     finished, score: finished ? `${h}:${g}` : '', score_h: h, score_a: g, goals: finished ? goals : null, ns,
     ou: { ...(m.ou ?? {}), f: { fl: f2(m.ou?.avgFirstLine), cl: f2(m.ou?.avgCurrLine) } },
-    eu: { ...(m.eu ?? {}), f: { h: f2(m.eu?.avgH), hs: f2(m.eu?.hShift) } },
+    eu: { ...(m.eu ?? {}), f: { h: f2(m.eu?.avgH), d: f2(m.eu?.avgD), a: f2(m.eu?.avgA), hs: f2(m.eu?.hShift) } },
     ah: { ...(m.ah ?? {}), f: { line: f2(m.ah?.avgLine), w: f2(m.ah?.homeW), d: f2(m.ah?.diff) } },
     ref: m.ref, refHuman: m.refHuman, finalAction: m.finalAction ?? [], topRarity: m.topRarity,
     alpha: m.alpha ? { ...m.alpha, factorNames: m.alpha.factorNamesCn || (m.alpha.factors ?? []).filter((f) => f.hit).map((f) => f.name).join("+") } : null,
@@ -1215,6 +1225,7 @@ try {
       sigN: rows.filter((r) => r.refVerdict !== 'IDLE').length,
       hitN, judged,
       updated: rows.map((r) => r.kickoff).filter(Boolean).sort().pop() || '',
+      updatedAt: bjTime(data?.meta?.enrichedAt),
     });
   }
 } catch { /* 忽略 */ }

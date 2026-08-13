@@ -379,13 +379,18 @@ for (const date of allDates) {
       hShift: ahV14.hShift ?? null,
     });
     alpha.factorNamesCn = (alpha.factors ?? []).filter((f) => f.hit).map((f) => factorCn(f.name)).join("+");
+    // 胜平负欧赔 + 隐含胜率（titan 源，多公司均值；与竞彩源无关）
+    const invSum = eu.avgH > 0 && eu.avgD > 0 && eu.avgA > 0 ? 1 / eu.avgH + 1 / eu.avgD + 1 / eu.avgA : 0;
+    const pH = invSum ? (1 / eu.avgH) / invSum : null;
+    const pD = invSum ? (1 / eu.avgD) / invSum : null;
+    const pA = invSum ? (1 / eu.avgA) / invSum : null;
     rows.push({
       jc_no: x.no, league, home: r.home, away: r.away, kickoff: r.kickoff ?? "",
       actual_date: actualDateOf(x.no, r.kickoff, date),
       finished: isFinished(r, now), score_h: r.score_h ?? null, score_a: r.score_a ?? null,
       alpha,
       ou: { level: ou.level, prediction: ou.prediction, rk: rk(ou.level), info: ou.info ?? "", avgFirstLine: ou.avgFirstLine ?? null, avgCurrLine: ou.avgCurrLine ?? null, human: humanOf(ou.level), tier: ouGate.tier, source: ouGate.source, rejectReason: ouGate.reason ?? null },
-      eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, hShift: eu.hShift ?? null, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
+      eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, avgD: eu.avgD ?? null, avgA: eu.avgA ?? null, hShift: eu.hShift ?? null, pH, pD, pA, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
       ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },
       ref,
       refHuman: topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK"].includes(topLevel) ? ahHuman : humanOf(topLevel),
