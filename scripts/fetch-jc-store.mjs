@@ -64,7 +64,9 @@ console.log(`  竞彩 titan id 共 ${jcTids.size} 个`);
 if (jcTids.size) {
   const node = process.execPath;
   const tsxCli = join("node_modules", "tsx", "dist", "cli.mjs");
-  const r = spawnSync(node, [tsxCli, "scripts/fetch-history.ts", "--from", dPrev, "--days", "3", "--store", "--only", [...jcTids].join(","), "--concurrency", "5"], { stdio: "inherit" });
+  // 起点用 dNext（最大日期）往前 3 天：覆盖 [dPrev, date, dNext] 全部——
+  // 若用 dPrev 起点则漏掉 date 当天（竞彩新番号 tid 只在当天列表存在 → --only 过滤后为 0）
+  const r = spawnSync(node, [tsxCli, "scripts/fetch-history.ts", "--from", dNext, "--days", "3", "--store", "--only", [...jcTids].join(","), "--concurrency", "5"], { stdio: "inherit" });
   if (r.status !== 0) { console.error(`✗ store 拉取失败 (exit ${r.status})`); process.exit(r.status ?? 1); }
 } else {
   console.log("  ⚠️ 无竞彩 tid，跳过 store 拉取");

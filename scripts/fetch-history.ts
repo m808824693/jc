@@ -42,7 +42,7 @@ function parseArgs() {
     withFlow: a.includes("--with-flow"),
     store: a.includes("--store"), // 新模式：按 matchId 目录化存原始数据（data/matches/{id}/）
     only: (get("--only", "") || "").split(",").filter(Boolean), // 仅拉指定 matchId（daily 只拉竞彩场次）
-    companies: (get("--companies", "8,47") || "8,47").split(",").map(Number),
+    companies: (get("--companies", "8,47,1,31,48") || "8,47,1,31,48").split(",").map(Number), // Bet365/平博/澳彩/利记/香港马会（V14 欧亚偏差需 ≥3 家）
     concurrency: Number(get("--concurrency", "4")),
   };
 }

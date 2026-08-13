@@ -338,7 +338,7 @@ for (const date of allDates) {
         : null;
     // 【V20 因子库打分】全量 825 场验证：≥60 主不败 87%（介入）· 30-60 观察 · <30 观望（55%≈基线）
     const alpha = calculateFactorAlpha({
-      line: ahV14.avgLine ?? ah.avgLine ?? null,
+      line: ah.avgLine ?? ah.line ?? ahV14.avgLine ?? null,
       homeW: ahV14.homeW ?? ah.homeW ?? null,
       diff: ahV14.diff ?? ah.diff ?? null,
       residual: ahV14.residual ?? ah.residual ?? null,
