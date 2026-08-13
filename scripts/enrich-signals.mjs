@@ -363,6 +363,15 @@ for (const date of allDates) {
       }
     } else if (["SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(ah.level)) {
       ahHuman.dir = ah.prediction === "上盘" ? "买入主队（上盘）" : "博冷（客队）";
+      // 【盘口指标】双轨/V18 带实际让球数：主让为正 → 上盘=主队-g胜 / 下盘=客队+g；客让为负 → 对称
+      const g = ah.line ?? null;
+      if (g != null && Number.isFinite(Number(g))) {
+        const n = Number(g), abs = Math.abs(n);
+        const txt = String(Math.round(abs * 100) / 100).replace(/\.?0+$/, "");
+        const upSide = n > 0 ? `主队-${txt}胜` : n < 0 ? `主队+${txt}胜` : "主队胜";
+        const dnSide = n > 0 ? `客队+${txt}` : n < 0 ? `客队-${txt}` : "客队胜";
+        ahHuman.dir = ah.prediction === "上盘" ? `买入主队（上盘 · ${upSide}）` : `博冷（客队 · ${dnSide}）`;
+      }
       ahHuman.note = ah.info;
     }
     const topLevel = ref.source === "CORE"
@@ -391,9 +400,9 @@ for (const date of allDates) {
       alpha,
       ou: { level: ou.level, prediction: ou.prediction, rk: rk(ou.level), info: ou.info ?? "", avgFirstLine: ou.avgFirstLine ?? null, avgCurrLine: ou.avgCurrLine ?? null, human: humanOf(ou.level), tier: ouGate.tier, source: ouGate.source, rejectReason: ouGate.reason ?? null },
       eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, avgD: eu.avgD ?? null, avgA: eu.avgA ?? null, hShift: eu.hShift ?? null, pH, pD, pA, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
-      ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },
+      ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", line: ah.line ?? null, avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },
       ref,
-      refHuman: topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK"].includes(topLevel) ? ahHuman : humanOf(topLevel),
+      refHuman: topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK", "SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(topLevel) ? ahHuman : humanOf(topLevel),
       finalAction,
       topRarity: rk(topLevel),
     });

@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T08:13:25.490Z"
+  "enrichedAt": "2026-08-13T08:33:45.642Z"
  },
  "matches": [
   {
@@ -77,6 +77,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.35 主水=0.93 avgH=2.08",
+    "line": null,
     "avgLine": 0.35,
     "homeW": 0.93,
     "diff": 0.19,
@@ -201,6 +202,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.7 主水=0.94 avgH=1.76",
+    "line": null,
     "avgLine": 0.7,
     "homeW": 0.94,
     "diff": 0.3,
@@ -325,6 +327,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=1.6 主水=0.91 avgH=1.29",
+    "line": null,
     "avgLine": 1.6,
     "homeW": 0.91,
     "diff": 0.61,

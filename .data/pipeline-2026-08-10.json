@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T08:13:45.047Z"
+  "enrichedAt": "2026-08-13T08:34:04.706Z"
  },
  "matches": [
   {
@@ -83,6 +83,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=1.25 主水=0.98 avgH=1.43",
+    "line": null,
     "avgLine": 1.25,
     "homeW": 0.98,
     "diff": 0.5,
@@ -206,6 +207,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=-1 主水=0.88 avgH=5.01",
+    "line": null,
     "avgLine": -1,
     "homeW": 0.88,
     "diff": -0.41,
@@ -339,6 +341,7 @@
      "level": "SR_S1_PURGE"
     },
     "info": "升盘提纯：初盘平手/半球→临盘半球(+0.25)，主水 0.83→0.90",
+    "line": 0.5,
     "avgLine": null,
     "homeW": null,
     "diff": null,
@@ -348,7 +351,7 @@
     "euHShift": null,
     "pinDrop": null,
     "human": {
-     "dir": "买入主队（上盘）",
+     "dir": "买入主队（上盘 · 主队-0.5胜）",
      "ball": "依大小球",
      "star": 4,
      "starStr": "★★★★☆",
@@ -374,11 +377,11 @@
     "detail": "浅盘升盘+主水降至 0.90，真实升盘资金涌入"
    },
    "refHuman": {
-    "dir": "买入主队（上盘）",
+    "dir": "买入主队（上盘 · 主队-0.5胜）",
     "ball": "依大小球",
     "star": 4,
     "starStr": "★★★★☆",
-    "note": "检测到浅盘升盘+主水降至≤0.90（真实升盘资金涌入，S1 原版 0/3 证伪后修正）→ 执行：买入主队上盘"
+    "note": "升盘提纯：初盘平手/半球→临盘半球(+0.25)，主水 0.83→0.90"
    },
    "finalAction": [
     "【入场】买入主队上盘（升盘提纯 78%）"

@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T08:13:45.590Z"
+  "enrichedAt": "2026-08-13T08:34:05.217Z"
  },
  "matches": [
   {
@@ -82,6 +82,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.05 主水=0.84 avgH=2.48",
+    "line": null,
     "avgLine": 0.05,
     "homeW": 0.84,
     "diff": 0.03,
@@ -215,6 +216,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=-0.25 主水=0.89 avgH=3.28",
+    "line": null,
     "avgLine": -0.25,
     "homeW": 0.89,
     "diff": -0.12,
@@ -344,6 +346,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.8 主水=0.89 avgH=1.67",
+    "line": null,
     "avgLine": 0.8,
     "homeW": 0.89,
     "diff": 0.35,
@@ -460,6 +463,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.55 主水=0.97 avgH=1.93",
+    "line": null,
     "avgLine": 0.55,
     "homeW": 0.97,
     "diff": 0.22,
@@ -571,6 +575,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "",
+    "line": null,
     "avgLine": 0.2,
     "homeW": 0.96,
     "diff": 0.08,
@@ -695,6 +700,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=1.25 主水=0.96 avgH=1.45",
+    "line": null,
     "avgLine": 1.25,
     "homeW": 0.96,
     "diff": 0.49,
@@ -811,6 +817,7 @@
      "level": "S23_BLOCKED"
     },
     "info": "欧压背离·低调阻挡(Δp=0.26 res=-0.1 主水0.96)",
+    "line": null,
     "avgLine": 0.6,
     "homeW": 0.96,
     "diff": 0.26,
@@ -932,6 +939,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=-0.75 主水=0.9 avgH=3.97",
+    "line": null,
     "avgLine": -0.75,
     "homeW": 0.9,
     "diff": -0.3,
@@ -1061,6 +1069,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=1.4 主水=0.91 avgH=1.36",
+    "line": null,
     "avgLine": 1.4,
     "homeW": 0.91,
     "diff": 0.55,
@@ -1190,6 +1199,7 @@
     "prediction": "观望",
     "rk": null,
     "info": "line=0.75 主水=0.93 avgH=1.67",
+    "line": null,
     "avgLine": 0.75,
     "homeW": 0.93,
     "diff": 0.39,
