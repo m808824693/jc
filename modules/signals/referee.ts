@@ -8,7 +8,7 @@
  *   - 大小球：S_GOAL_BED（98%）/ SSS_ELITE_SNIPER（93%）
  *   - 欧赔 SSS：SSS_VETO（82%）/ SSS_GLOBAL_DRIFT（81%）
  * Tier 2（低保 · FALLBACK）：仅保留 7 天验证命中率 >70% 的非核武信号
- *   - 亚盘：S23_BLOCKED（80% 历史）/ S22_BAIT（71% 历史）
+ *   - 亚盘：S23_BLOCKED（实测 78% 主不败/56% 赢盘，原 80% 为 10 场小样本虚标）/ S22_BAIT（71% 历史）
  *   - 大小球：A_GLOBAL_FLOW（81%）/ A_MACAU_FLOOR（77%）/ A_ELITE_BREAK（78%）
  *   - ⛔ 已剔除（<70% 全归档 IDLE）：S23_WEAK(0%) / S5_AWAY_CATALYST(0/3) / A_UNDERDOG_QUAKE(37.5%)
  *     / A_DRAW_MAGNET(42.9%) / A_SENTRY / A_SURGEON / B_TREND / S11(50%) / S2(62.5%)
@@ -46,7 +46,7 @@ const CORE_LEVELS = new Set([
 /** Tier2 兜底信号集合（仅 >70% 验证信号；<70% 已全部剔除归档 IDLE） */
 const FALLBACK_LEVELS = new Set([
   // 亚盘 V14（历史验证值）
-  "S23_BLOCKED",     // 80%（欧赔沉默时上盘价值）
+  "S23_BLOCKED",     // 78% 主不败（2026-08-13 实测；原 80% 为 10 场小样本虚标）
   "S22_BAIT",        // 71%（溢价诱多）
   // 大小球 V12（清洗后验证值）
   "A_GLOBAL_FLOW",   // 81%（共识流小球）

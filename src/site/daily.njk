@@ -47,6 +47,9 @@ eleventyComputed:
       <span class="rk rk-n">N·普通 &lt;60%/拦截</span>
       <span class="ml-2 rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] font-black text-white">核武 T1</span>
       <span class="rounded-full bg-indigo-400 px-1.5 py-0.5 text-[9px] font-black text-white">低保 T2</span>
+      <span class="ml-2 rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-black text-white">ALPHA ≥60 介入</span>
+      <span class="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">Alpha 30-60 观察</span>
+      <span class="ml-2 text-[10px] text-slate-400">ALPHA=因子打分（挤压/欧赔强度/深盘/压盘加分，赔付溢出/升盘接盘减分），≥60 介入·按分定仓（60-70→1单位 / 70-85→2 / &gt;85→4）</span>
     </div>
     {% if d.tags and d.tags.length %}
     <div class="mt-2 space-y-1">
@@ -77,6 +80,13 @@ eleventyComputed:
       <div class="flex flex-wrap items-center gap-2">
         {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<span class="text-[15px] font-bold text-slate-800">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</span>
         <span class="text-xs font-black text-amber-700">{{ r.score }}</span>
+        {% if r.alpha and r.alpha.decision == '介入' %}
+        <span class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white shadow-sm" title="{{ r.alpha.info }}">ALPHA {{ r.alpha.score }}</span>
+        <span class="text-[10px] font-semibold text-rose-600">{{ r.alpha.factorNames }} · 仓位{{ r.alpha.kelly }}单位</span>
+        {% elif r.alpha and r.alpha.decision == '观察' %}
+        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700" title="{{ r.alpha.info }}">Alpha {{ r.alpha.score }}</span>
+        <span class="text-[10px] text-amber-600">{{ r.alpha.factorNames }}</span>
+        {% endif %}
         {% if r.refVerdict != 'IDLE' and r.topRarity %}
         <span class="rk rk-{{ r.topRarity.r | lower }}">{{ r.topRarity.r }}·{{ r.topRarity.name }} {{ r.topRarity.acc }}%</span>
         {% endif %}

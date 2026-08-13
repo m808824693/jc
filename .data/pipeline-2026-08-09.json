@@ -110,6 +110,13 @@
     "name": "精英提纯",
     "acc": 93,
     "level": "SSS_ELITE_SNIPER"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -222,6 +229,13 @@
     "name": "欧亚联动",
     "acc": 81,
     "level": "SR_EU_FLOW"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -319,7 +333,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.52 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.46 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察"
+   }
   },
   {
    "jc_no": "周日004",
@@ -426,6 +460,20 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.11 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -523,7 +571,33 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 20,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.37 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.00 ≥ 1.00 深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.15 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=20（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望"
+   }
   },
   {
    "jc_no": "周日006",
@@ -625,7 +699,14 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
+   }
   },
   {
    "jc_no": "周日007",
@@ -722,7 +803,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.43 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.06 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   }
   },
   {
    "jc_no": "周日008",
@@ -819,7 +920,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 40,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.42 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.95 ≥ 0.80 中深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=40（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   }
   },
   {
    "jc_no": "周日009",
@@ -926,6 +1047,20 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.05 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -1038,6 +1173,13 @@
     "name": "职业偷跑",
     "acc": 89,
     "level": "SSR_S16_PIVOT"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -1135,7 +1277,21 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.05 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
+   }
   },
   {
    "jc_no": "周日012",
@@ -1242,6 +1398,20 @@
     "name": "精英提纯",
     "acc": 93,
     "level": "SSS_ELITE_SNIPER"
+   },
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.07 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -1349,6 +1519,26 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.57 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.35 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察"
    }
   },
   {
@@ -1456,6 +1646,13 @@
     "name": "职业偷跑",
     "acc": 89,
     "level": "SSR_S16_PIVOT"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -1563,6 +1760,20 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.80 ≤ 0.80 极致挤压"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=30（ULTRA_COMPRESSION）→ 观察"
    }
   },
   {
@@ -1660,7 +1871,14 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
+   }
   },
   {
    "jc_no": "周日017",
@@ -1762,7 +1980,14 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
+   }
   },
   {
    "jc_no": "周日018",
@@ -1864,7 +2089,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.70 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.88 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   }
   },
   {
    "jc_no": "周日019",
@@ -1971,6 +2216,13 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -2068,7 +2320,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.80 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 2.46 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   }
   },
   {
    "jc_no": "周日021",
@@ -2170,7 +2442,21 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.44 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
+   }
   },
   {
    "jc_no": "周日022",
@@ -2277,6 +2563,20 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.13 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -2374,7 +2674,14 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
+   }
   },
   {
    "jc_no": "周日024",
@@ -2471,7 +2778,39 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 90,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.60 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.67 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.33 ≥ 1.00 深盘"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.40 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "info": "Alpha=90（ULTRA_COMPRESSION+EU_INTENSITY+LINE_DEPTH+RES_COMPRESSION）→ 介入"
+   }
   }
  ]
 }

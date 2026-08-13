@@ -115,6 +115,13 @@
     "name": "升盘提纯",
     "acc": 78,
     "level": "SR_S1_PURGE"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -222,6 +229,13 @@
     "name": "定盘星背离",
     "acc": 82,
     "level": "SSS_VETO"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -339,6 +353,20 @@
     "name": "定盘星背离",
     "acc": 82,
     "level": "SSS_VETO"
+   },
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.61 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -436,7 +464,33 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 70,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.75 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.40 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.38 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "info": "Alpha=70（ULTRA_COMPRESSION+EU_INTENSITY+RES_COMPRESSION）→ 介入"
+   }
   },
   {
    "jc_no": "周四005",
@@ -533,7 +587,33 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.80 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 2.94 ≥ 1.00 深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.15 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=30（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观察"
+   }
   }
  ]
 }

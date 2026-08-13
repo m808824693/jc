@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T19:02:09.753Z"
+  "enrichedAt": "2026-08-13T05:07:42.268Z"
  },
  "matches": [
   {
@@ -15,6 +15,27 @@
    "finished": true,
    "score_h": "0",
    "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.67 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.30 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -122,6 +143,14 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=2",
@@ -234,6 +263,33 @@
    "finished": true,
    "score_h": "2",
    "score_a": "2",
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.35 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.92 ≥ 0.80 中深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.08 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -331,6 +387,14 @@
    "finished": true,
    "score_h": "4",
    "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望"
+   },
    "ou": {
     "level": "A_MACAU_FLOOR",
     "prediction": "<=3",
@@ -433,6 +497,21 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.11 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -530,6 +609,27 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.49 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.15 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -627,6 +727,14 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -734,6 +842,21 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.80 ≤ 0.80 极致挤压"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（ULTRA_COMPRESSION）→ 观察"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -841,6 +964,33 @@
    "finished": true,
    "score_h": "3",
    "score_a": "0",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.55 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.50 ≥ 1.00 深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.06 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观察"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -938,6 +1088,14 @@
    "finished": true,
    "score_h": "0",
    "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=2",

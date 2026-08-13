@@ -100,7 +100,33 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.50 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.40 ≥ 1.00 深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.17 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=30（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观察"
+   }
   },
   {
    "jc_no": "周一002",
@@ -207,6 +233,13 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -319,6 +352,13 @@
     "name": "升盘提纯",
     "acc": 78,
     "level": "SR_S1_PURGE"
+   },
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=0（无因子）→ 观望"
    }
   }
  ]

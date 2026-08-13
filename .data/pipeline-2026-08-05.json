@@ -100,7 +100,21 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": -15,
+    "factors": [
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.40 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
+   }
   },
   {
    "jc_no": "周三002",
@@ -197,7 +211,33 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.30 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.81 ≥ 0.80 中深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.14 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "info": "Alpha=15（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望"
+   }
   },
   {
    "jc_no": "周三003",
@@ -294,7 +334,27 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null
+   "topRarity": null,
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.61 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.63 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
+   }
   }
  ]
 }

@@ -11,6 +11,7 @@
     "pipeline": "tsx scripts/pipeline.ts",
     "daily": "node scripts/daily.mjs",
     "results": "tsx scripts/refresh-results.mjs",
+    "factor": "node scripts/factor-monitor.mjs",
     "refresh:trend": "tsx scripts/refresh-trend.mjs",
     "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
     "deploy:pages": "node scripts/deploy-pages.mjs",

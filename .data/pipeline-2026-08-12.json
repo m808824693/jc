@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T19:02:09.876Z"
+  "enrichedAt": "2026-08-13T05:20:19.756Z"
  },
  "matches": [
   {
@@ -12,9 +12,37 @@
    "away": "阿斯顿维拉",
    "kickoff": "2026-08-13 03:00",
    "actual_date": "2026-08-13",
-   "finished": false,
-   "score_h": "0",
-   "score_a": "0",
+   "finished": true,
+   "score_h": 2,
+   "score_a": 1,
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.35 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.84 ≥ 0.80 中深盘"
+     },
+     {
+      "name": "PAYOUT_OVERFLOW",
+      "weight": -15,
+      "hit": true,
+      "detail": "主水 1.07 ≥ 1.05 赔付溢出（客胜风险）"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望",
+    "factorNamesCn": "欧赔强看好主队+盘口深让+主队高水有诈"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -109,9 +137,25 @@
    "away": "科金博",
    "kickoff": "2026-08-13 06:00",
    "actual_date": "2026-08-13",
-   "finished": false,
-   "score_h": "0",
-   "score_a": "0",
+   "finished": true,
+   "score_h": 1,
+   "score_a": 1,
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.19 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（RES_COMPRESSION）→ 观望",
+    "factorNamesCn": "亚盘压盘掩护"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=2",
@@ -157,9 +201,9 @@
     "level": "S23_BLOCKED",
     "prediction": "上盘",
     "rk": {
-     "r": "SSR",
+     "r": "SR",
      "name": "上盘阻挡",
-     "acc": 80,
+     "acc": 78,
      "level": "S23_BLOCKED"
     },
     "info": "欧压背离·低调阻挡(Δp=0.24 res=-0.19 主水0.97)",
@@ -172,11 +216,11 @@
     "euHShift": null,
     "pinDrop": null,
     "human": {
-     "dir": "买上盘（主队-0.46胜）",
+     "dir": "主队上盘·轻仓，防平",
      "ball": "依大小球",
-     "star": 4,
-     "starStr": "★★★★☆",
-     "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：买上盘（主队-0.46胜）"
+     "star": 3,
+     "starStr": "★★★☆☆",
+     "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）（盘口：主队-0.46胜）"
     },
     "jc": "让球胜",
     "jcFull": {
@@ -194,23 +238,23 @@
     "tier": 2,
     "judgment": "🎯 兜底·上盘价值",
     "action": "FLOW_BET",
-    "confidence": 80,
-    "detail": "欧赔沉默时捕捉上盘（Δp=0.24 残差=-0.19）"
+    "confidence": 78,
+    "detail": "欧赔沉默时捕捉上盘（Δp=0.24 残差=-0.19；实测主不败78%赢盘56%，T2低保轻仓）"
    },
    "refHuman": {
-    "dir": "买上盘（主队-0.46胜）",
+    "dir": "主队上盘·轻仓，防平",
     "ball": "依大小球",
-    "star": 4,
-    "starStr": "★★★★☆",
-    "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：买上盘（主队-0.46胜）"
+    "star": 3,
+    "starStr": "★★★☆☆",
+    "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）（盘口：主队-0.46胜）"
    },
    "finalAction": [
-    "【入场】买入主队上盘（80%）"
+    "【低保】主队上盘·轻仓，防平（实测78%主不败/56%赢盘）"
    ],
    "topRarity": {
-    "r": "SSR",
+    "r": "SR",
     "name": "上盘阻挡",
-    "acc": 80,
+    "acc": 78,
     "level": "S23_BLOCKED"
    }
   },
@@ -221,9 +265,37 @@
    "away": "波特诺山丘",
    "kickoff": "2026-08-13 06:00",
    "actual_date": "2026-08-13",
-   "finished": false,
-   "score_h": "0",
-   "score_a": "0",
+   "finished": true,
+   "score_h": 1,
+   "score_a": 1,
+   "alpha": {
+    "score": 60,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.60 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.38 ≥ 1.00 深盘"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.18 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "kelly": 1,
+    "info": "Alpha=60（EU_INTENSITY+LINE_DEPTH+RES_COMPRESSION）→ 介入 仓位1单位",
+    "factorNamesCn": "欧赔强看好主队+盘口深让+亚盘压盘掩护"
+   },
    "ou": {
     "level": "SSS_ELITE_SNIPER",
     "prediction": "<=3",
@@ -269,9 +341,9 @@
     "level": "S23_BLOCKED",
     "prediction": "上盘",
     "rk": {
-     "r": "SSR",
+     "r": "SR",
      "name": "上盘阻挡",
-     "acc": 80,
+     "acc": 78,
      "level": "S23_BLOCKED"
     },
     "info": "欧压背离·低调阻挡(Δp=0.6 res=-0.18 主水0.99)",
@@ -284,11 +356,11 @@
     "euHShift": null,
     "pinDrop": null,
     "human": {
-     "dir": "买上盘（主队-1.38胜）",
+     "dir": "主队上盘·轻仓，防平",
      "ball": "依大小球",
-     "star": 4,
-     "starStr": "★★★★☆",
-     "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：买上盘（主队-1.38胜）"
+     "star": 3,
+     "starStr": "★★★☆☆",
+     "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）（盘口：主队-1.38胜）"
     },
     "jc": "胜（无需让球，防平）",
     "jcFull": {
@@ -318,7 +390,7 @@
    },
    "finalAction": [
     "【强攻】小球（精英狙击 93%）",
-    "【入场】买入主队上盘（80%）"
+    "【低保】主队上盘·轻仓，防平（实测78%主不败/56%赢盘）"
    ],
    "topRarity": {
     "r": "UR",

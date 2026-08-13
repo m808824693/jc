@@ -19,6 +19,7 @@ import { quantAsianSniperV18 } from "../modules/signals/asian/ah-v18.ts";
 import { fetchHandicapDetail } from "../modules/source/handicap-detail.ts";
 import { getReadableDirective, getFinalAction, convertToJingcai, convertToJingcaiFull } from "../modules/signals/readable.ts";
 import { detectStrongTeamTrap, gateSignal, tierOf } from "../modules/signals/referee.ts";
+import { calculateFactorAlpha, factorCn } from "../modules/signals/factor.ts";
 
 const TITAN_LIST_EP = "https://m.titan007.com/ChangeDate.ashx";
 
@@ -29,7 +30,8 @@ const RARITY = {
   A_UNDERDOG_QUAKE: { r: "R", name: "准冷门震荡", acc: 62 },
   A_DRAW_MAGNET: { r: "N", name: "低平赔·平局引力", acc: 36 },
   S5_AWAY_CATALYST: { r: "N", name: "客胜催化·博胆", acc: 66 },
-  S23_BLOCKED: { r: "SSR", name: "上盘阻挡", acc: 80 },
+  // S23 实测（2026-08-13 全量 27 场）：主不败 78% ≈ 基线、赢盘仅 55.6%——80% 为 10 场小样本虚标，降级 SR
+  S23_BLOCKED: { r: "SR", name: "上盘阻挡", acc: 78 },
   S22_BAIT: { r: "SR", name: "溢价诱多", acc: 71 },
   S23_WEAK: { r: "R", name: "位移弱版", acc: 67 },
   S_GOAL_BED: { r: "UR", name: "温床大球", acc: 98 },
@@ -74,7 +76,8 @@ function refereeV8(eu, ah, ou, euTrap) {
   }
 
   // ═══ Tier 2 · 低保（FALLBACK）兜底：仅保留 >70% 验证信号 ═══
-  if (ah.level === "S23_BLOCKED") return { verdict: "ISLAND", source: "FALLBACK", tier: 2, judgment: "🎯 兜底·上盘价值", action: "FLOW_BET", confidence: 80, detail: `欧赔沉默时捕捉上盘（Δp=${ah.diff} 残差=${ah.residual}）` };
+  // S23 实测（2026-08-13 全量 27 场）：主不败 78% ≈ 基线、赢盘仅 55.6%——原 80% 为 10 场小样本虚标，按主不败口径定 78%
+  if (ah.level === "S23_BLOCKED") return { verdict: "ISLAND", source: "FALLBACK", tier: 2, judgment: "🎯 兜底·上盘价值", action: "FLOW_BET", confidence: 78, detail: `欧赔沉默时捕捉上盘（Δp=${ah.diff} 残差=${ah.residual}；实测主不败78%赢盘56%，T2低保轻仓）` };
   if (ah.level === "S22_BAIT") return { verdict: "ISLAND", source: "FALLBACK", tier: 2, judgment: "🎯 兜底·溢价诱多", action: "FLOW_BET", confidence: 71, detail: `欧赔看弱却强挂门槛（avgH=${ah.avgH} 主水=${ah.homeW}）` };
   return { verdict: "IDLE", source: "NONE", tier: 0, judgment: "观望", action: "NONE", confidence: 0, detail: "" };
 }
@@ -315,9 +318,15 @@ for (const date of allDates) {
     if (ah.prediction && ah.avgLine != null && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK"].includes(ah.level)) {
       const fmtLine = String(Number(ah.avgLine).toFixed(2)).replace(/\.?0+$/, "");
       const side = ah.prediction === "上盘" ? `主队-${fmtLine}胜` : `客队+${fmtLine}`;
-      const action = `买${ah.prediction}（${side}）`;
-      ahHuman.dir = action;
-      ahHuman.note = ahHuman.note.replace(/买主队上盘/g, action).replace(/买客队下盘/g, action);
+      // S23 实测主不败 78%（赢盘仅 56%）——执行改为「主队上盘·轻仓，防平」，盘口附在注解
+      if (ah.level === "S23_BLOCKED") {
+        ahHuman.dir = "主队上盘·轻仓，防平";
+        ahHuman.note = ahHuman.note + `（盘口：${side}）`;
+      } else {
+        const action = `买${ah.prediction}（${side}）`;
+        ahHuman.dir = action;
+        ahHuman.note = ahHuman.note.replace(/买主队上盘/g, action).replace(/买客队下盘/g, action);
+      }
     } else if (["SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(ah.level)) {
       ahHuman.dir = ah.prediction === "上盘" ? "买入主队（上盘）" : "博冷（客队）";
       ahHuman.note = ah.info;
@@ -327,10 +336,20 @@ for (const date of allDates) {
       : ref.source === "FALLBACK"
         ? (ah.level === "S23_BLOCKED" || ah.level === "S22_BAIT" ? ah.level : null)
         : null;
+    // 【V20 因子库打分】全量 825 场验证：≥60 主不败 87%（介入）· 30-60 观察 · <30 观望（55%≈基线）
+    const alpha = calculateFactorAlpha({
+      line: ahV14.avgLine ?? ah.avgLine ?? null,
+      homeW: ahV14.homeW ?? ah.homeW ?? null,
+      diff: ahV14.diff ?? ah.diff ?? null,
+      residual: ahV14.residual ?? ah.residual ?? null,
+      hShift: ahV14.hShift ?? null,
+    });
+    alpha.factorNamesCn = (alpha.factors ?? []).filter((f) => f.hit).map((f) => factorCn(f.name)).join("+");
     rows.push({
       jc_no: x.no, league, home: r.home, away: r.away, kickoff: r.kickoff ?? "",
       actual_date: actualDateOf(x.no, r.kickoff, date),
       finished: isFinished(r, now), score_h: r.score_h ?? null, score_a: r.score_a ?? null,
+      alpha,
       ou: { level: ou.level, prediction: ou.prediction, rk: rk(ou.level), info: ou.info ?? "", avgFirstLine: ou.avgFirstLine ?? null, avgCurrLine: ou.avgCurrLine ?? null, human: humanOf(ou.level), tier: ouGate.tier, source: ouGate.source, rejectReason: ouGate.reason ?? null },
       eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, hShift: eu.hShift ?? null, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
       ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },

@@ -1078,14 +1078,16 @@ function dailyRow(m, dateStr) {
 /* 历史归档：扫描 data/ 日期目录（存在 *_trend.json 视为有数据） */
 const archive = [];
 try {
-  for (const entry of readdirSync('data')) {
+  // 历史归档数据源：.data/pipeline-{date}.json（enrich 新结构权威快照）
+  // 旧实现扫 data/{date}/ 的 _trend.json（存储层重构后该目录已不存在 → 归档丢失）
+  const pipeFiles = readdirSync('.data').filter((f) => /^pipeline-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+  for (const pf of pipeFiles) {
+    const entry = pf.replace(/^pipeline-/, '').replace(/\.json$/, '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry)) continue;
-    let nos = [];
-    try {
-      nos = readdirSync(join('data', entry)).filter((f) => f.endsWith('_trend.json')).map((f) => f.replace('_trend.json', '')).sort();
-    } catch { continue; }
+    const pipe = JSON.parse(readFileSync(join('.data', pf), 'utf8'));
+    const ms = pipe.matches ?? pipe;
+    const nos = ms.filter((m) => m.jc_no).map((m) => m.jc_no).sort();
     if (!nos.length) continue;
-    if (!existsSync(join('.data', `pipeline-${entry}.json`))) continue; // 抛弃：无赔率信息（如 08-03/04）
     const dt = new Date(entry + 'T12:00:00');
     archive.push({
       date: entry,
@@ -1096,16 +1098,13 @@ try {
       isToday: entry === date,
       isLastMonth: entry.slice(0, 7) !== date.slice(0, 7),
       n: nos.length,
-      hasDaily: existsSync(join('.data', `pipeline-${entry}.json`)),
-      items: nos.map((no) => {
-        const meta = matchMeta(entry, no);
-        return {
-          no,
-          home: meta ? meta.home : '',
-          away: meta ? meta.away : '',
-          path: meta ? `${entry}/${no}_${meta.home}_${meta.away}.html` : `${entry}/${no}`,
-        };
-      }),
+      hasDaily: true,
+      items: ms.filter((m) => m.jc_no).map((m) => ({
+        no: m.jc_no,
+        home: m.home,
+        away: m.away,
+        path: m.league ? `${entry}/${m.jc_no}_${m.home}_${m.away}.html` : `${entry}/${m.jc_no}`,
+      })),
     });
   }
   archive.sort((a, b) => b.date.localeCompare(a.date));
@@ -1168,6 +1167,7 @@ function dailyRowV2(m, date) {
     eu: { ...(m.eu ?? {}), f: { h: f2(m.eu?.avgH), hs: f2(m.eu?.hShift) } },
     ah: { ...(m.ah ?? {}), f: { line: f2(m.ah?.avgLine), w: f2(m.ah?.homeW), d: f2(m.ah?.diff) } },
     ref: m.ref, refHuman: m.refHuman, finalAction: m.finalAction ?? [], topRarity: m.topRarity,
+    alpha: m.alpha ? { ...m.alpha, factorNames: m.alpha.factorNamesCn || (m.alpha.factors ?? []).filter((f) => f.hit).map((f) => f.name).join("+") } : null,
     refVerdict: m.ref?.verdict ?? 'IDLE',
     ouHit, euHit, ahHit, signalHit,
   };

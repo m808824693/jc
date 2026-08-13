@@ -37,7 +37,8 @@ const DIRECTIVES: Record<string, ReadableDirective> = {
   S5_AWAY_CATALYST: { dir: "客胜，博胆", ball: "大球", star: 3, acc: 66, note: "检测到客胜赔率被压低（庄家引导）→ 客胜方向 → 执行：客胜博胆" },
 
   /* ───────────── 欧亚偏差（欧赔 vs 亚盘盘口背离） ───────────── */
-  S23_BLOCKED: { dir: "主队，上盘", ball: "依大小球", star: 4, acc: 80, note: "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：买主队上盘" },
+  // S23 实测（2026-08-13 全量 27 场）：主不败 78% ≈ 基线、赢盘仅 55.6%——80% 为 10 场小样本虚标；T2 低保，轻仓
+  S23_BLOCKED: { dir: "主队上盘·轻仓，防平", ball: "依大小球", star: 3, acc: 78, note: "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）" },
   S22_BAIT: { dir: "客队，下盘", ball: "依大小球", star: 4, acc: 71, note: "检测到欧赔看弱主队但亚盘强挂门槛（诱多）→ 陷阱 → 执行：买客队下盘" },
   S23_WEAK: { dir: "主队（上盘）倾向", ball: "依大小球", star: 3, acc: 67, note: "S23 弱化版（盘口位移）→ 上盘倾向 → 执行：轻仓上盘" },
 
@@ -118,7 +119,7 @@ export function getFinalAction(
   const CONF: Record<string, number> = {
     S_GOAL_BED: 98, SSS_ELITE_SNIPER: 93, SSR_S16_PIVOT: 89, SSR_B365_SNIPER: 83,
     SSS_VETO: 82, A_GLOBAL_FLOW: 81, SR_EU_FLOW: 81, SSS_GLOBAL_DRIFT: 80,
-    S23_BLOCKED: 80, SR_S1_PURGE: 78, A_ELITE_BREAK: 78, A_MACAU_FLOOR: 77,
+    S23_BLOCKED: 78, SR_S1_PURGE: 78, A_ELITE_BREAK: 78, A_MACAU_FLOOR: 77,
     S22_BAIT: 71, TRAP: 0, TRAP_BIG_SCORE: 0,
   };
   const ACT: Record<string, string> = {
@@ -130,7 +131,7 @@ export function getFinalAction(
     A_GLOBAL_FLOW: "【跟进】小球（共识流 81%）",
     SR_EU_FLOW: "【博冷】客队（欧亚联动 81%）",
     SSS_GLOBAL_DRIFT: "【防守】主队不胜，客队不败（80%）",
-    S23_BLOCKED: "【入场】买入主队上盘（80%）",
+    S23_BLOCKED: "【低保】主队上盘·轻仓，防平（实测78%主不败/56%赢盘）",
     SR_S1_PURGE: "【入场】买入主队上盘（升盘提纯 78%）",
     A_ELITE_BREAK: "【跟进】小球（高水破格 78%）",
     A_MACAU_FLOOR: "【跟进】小球（澳定盘 77%）",
