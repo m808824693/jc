@@ -18,8 +18,8 @@
 export interface ReadableDirective {
   /** 方向指令（人话，UI 直接展示） */
   dir: string;
-  /** 大小球参考 */
-  ball: string;
+  /** 大小球参考（可选：方向信号可不带球数，球数交给大小球维度） */
+  ball?: string;
   /** 信心星级 0~5 */
   star: number;
   /** 置信度 % */
@@ -30,8 +30,8 @@ export interface ReadableDirective {
 
 const DIRECTIVES: Record<string, ReadableDirective> = {
   /* ───────────── 欧赔 1X2：机构态度 → 执行方向 ───────────── */
-  SSS_VETO: { dir: "博冷，客队不败", ball: "小球(≤2)", star: 5, acc: 82, note: "检测到主胜赔率被机构死守（护盘）→ 主队赢不了 → 执行：客队不败" },
-  SSS_GLOBAL_DRIFT: { dir: "防范，客队不败", ball: "小球(≤2)", star: 5, acc: 80, note: "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败" },
+  SSS_VETO: { dir: "博冷，客队不败", star: 5, acc: 82, note: "检测到主胜赔率被机构死守（护盘）→ 主队赢不了 → 执行：客队不败" },
+  SSS_GLOBAL_DRIFT: { dir: "防范，客队不败", star: 5, acc: 80, note: "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败" },
   A_UNDERDOG_QUAKE: { dir: "博冷·客队赢", ball: "大球", star: 3, acc: 62, note: "检测到弱队赔率异动（资金涌入）→ 冷门有爆点 → 执行：博冷客队方向" },
   A_DRAW_MAGNET: { dir: "平局，博胆", ball: "小球(≤2)", star: 2, acc: 36, note: "检测到平赔显著偏低（市场暗示）→ 平局概率高 → 执行：博平" },
   S5_AWAY_CATALYST: { dir: "客胜，博胆", ball: "大球", star: 3, acc: 66, note: "检测到客胜赔率被压低（庄家引导）→ 客胜方向 → 执行：客胜博胆" },

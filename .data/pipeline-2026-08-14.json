@@ -1,0 +1,2094 @@
+{
+ "meta": {
+  "model": "jc-triple-play",
+  "jcOnly": true,
+  "enrichedAt": "2026-08-13T12:09:00.911Z"
+ },
+ "matches": [
+  {
+   "jc_no": "周五001",
+   "league": "日职联",
+   "home": "东京绿茵",
+   "away": "柏太阳神",
+   "kickoff": "2026-08-14 18:00",
+   "actual_date": "2026-08-14",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.28125,
+    "avgCurrLine": 2.265625,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "SSS_VETO",
+    "prediction": "客不败",
+    "rk": {
+     "r": "SSR",
+     "name": "定盘星背离",
+     "acc": 82,
+     "level": "SSS_VETO"
+    },
+    "info": "定盘星背离：365降-0.30/平博升0.43",
+    "avgH": 4.075789473684211,
+    "avgD": 3.2605263157894733,
+    "avgA": 1.9121052631578948,
+    "hShift": -0.26789473684210563,
+    "pH": 0.22822650352102997,
+    "pD": 0.28529233951038846,
+    "pA": 0.48648115696858146,
+    "human": {
+     "dir": "博冷，客队不败",
+     "star": 5,
+     "starStr": "★★★★★",
+     "note": "检测到主胜赔率被机构死守（护盘）→ 主队赢不了 → 执行：客队不败"
+    },
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "line": null,
+    "avgLine": -0.45,
+    "homeW": 0.96,
+    "diff": -0.26,
+    "residual": 0.15,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "ISLAND",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🔍 核武·定盘背离",
+    "action": "FLOW_BET",
+    "confidence": 82,
+    "detail": "欧赔看客不败（定盘星背离：365降-0.30/平博升0.43）"
+   },
+   "refHuman": {
+    "dir": "博冷，客队不败",
+    "star": 5,
+    "starStr": "★★★★★",
+    "note": "检测到主胜赔率被机构死守（护盘）→ 主队赢不了 → 执行：客队不败"
+   },
+   "finalAction": [
+    "【防守】主队不胜，客队不败（82%）"
+   ],
+   "topRarity": {
+    "r": "SSR",
+    "name": "定盘星背离",
+    "acc": 82,
+    "level": "SSS_VETO"
+   }
+  },
+  {
+   "jc_no": "周五002",
+   "league": "芬超",
+   "home": "VPS瓦萨",
+   "away": "TPS土尔库",
+   "kickoff": "2026-08-14 23:00",
+   "actual_date": "2026-08-14",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.35 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.18 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（EU_INTENSITY+RES_COMPRESSION）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+亚盘压盘掩护"
+   },
+   "ou": {
+    "level": "A_ELITE_BREAK",
+    "prediction": "<=3",
+    "rk": {
+     "r": "SR",
+     "name": "高水破格",
+     "acc": 78,
+     "level": "A_ELITE_BREAK"
+    },
+    "info": "降盘+高水吸筹·红利水位",
+    "avgFirstLine": 2.5833333333333335,
+    "avgCurrLine": 2.513888888888889,
+    "human": {
+     "dir": "小球",
+     "ball": "小球(≤动态目标)",
+     "star": 4,
+     "starStr": "★★★★☆",
+     "note": "检测到降盘却不降水（高位吸筹）→ 暗中买小 → 执行：买小球"
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.6682608695652172,
+    "avgD": 3.7139130434782617,
+    "avgA": 4.550434782608695,
+    "hShift": 0.006521739130434634,
+    "pH": 0.5507190385704638,
+    "pD": 0.24737871119115765,
+    "pA": 0.20190225023837852,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.75 主水=0.87 avgH=1.67",
+    "line": null,
+    "avgLine": 0.75,
+    "homeW": 0.87,
+    "diff": 0.35,
+    "residual": -0.18,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五003",
+   "league": "德乙",
+   "home": "荷尔斯泰因",
+   "away": "圣保利",
+   "kickoff": "2026-08-15 00:30",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.75,
+    "avgCurrLine": 2.6666666666666665,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.3317391304347823,
+    "avgD": 3.4247826086956534,
+    "avgA": 2.755217391304348,
+    "hShift": 0.07608695652173836,
+    "pH": 0.3957038478620897,
+    "pD": 0.2694121792667749,
+    "pA": 0.33488397287113564,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.15 主水=0.95 avgH=2.33",
+    "line": null,
+    "avgLine": 0.15,
+    "homeW": 0.95,
+    "diff": 0.06,
+    "residual": -0.05,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五004",
+   "league": "德乙",
+   "home": "布伦瑞克",
+   "away": "波鸿",
+   "kickoff": "2026-08-15 00:30",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.5,
+    "avgCurrLine": 2.5,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.408260869565217,
+    "avgD": 3.2873913043478256,
+    "avgA": 2.744782608695652,
+    "hShift": -0.11130434782608667,
+    "pH": 0.3831460334230479,
+    "pD": 0.2806832269713348,
+    "pA": 0.33617073960561733,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "SSR_S16_PIVOT",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SSR",
+     "name": "职业偷跑",
+     "acc": 89,
+     "level": "SSR_S16_PIVOT"
+    },
+    "info": "职业偷跑：盘口钉死(平手)，平博主水 1.03→0.76 降 0.27",
+    "line": 0,
+    "avgLine": null,
+    "homeW": null,
+    "diff": null,
+    "residual": null,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": 0.27,
+    "human": {
+     "dir": "买入主队（上盘 · 主队胜）",
+     "ball": "依大小球",
+     "star": 5,
+     "starStr": "★★★★★",
+     "note": "职业偷跑：盘口钉死(平手)，平博主水 1.03→0.76 降 0.27"
+    },
+    "jc": "观望（无盘口数据）",
+    "jcFull": {
+     "cmd": "观望（无盘口数据）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 1,
+    "source": "CORE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "ISLAND",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🎯 核武·职业偷跑",
+    "action": "FLOW_BET",
+    "confidence": 89,
+    "detail": "盘口钉死，平博主水降 0.27（先行者背离）"
+   },
+   "refHuman": {
+    "dir": "买入主队（上盘 · 主队胜）",
+    "ball": "依大小球",
+    "star": 5,
+    "starStr": "★★★★★",
+    "note": "职业偷跑：盘口钉死(平手)，平博主水 1.03→0.76 降 0.27"
+   },
+   "finalAction": [
+    "【入场】买入主队上盘（职业偷跑 89%）"
+   ],
+   "topRarity": {
+    "r": "SSR",
+    "name": "职业偷跑",
+    "acc": 89,
+    "level": "SSR_S16_PIVOT"
+   }
+  },
+  {
+   "jc_no": "周五005",
+   "league": "沙特联",
+   "home": "新未来城体育",
+   "away": "费哈",
+   "kickoff": "2026-08-15 00:50",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.38 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.92 ≥ 0.80 中深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.5,
+    "avgCurrLine": 2.5,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.6125,
+    "avgD": 3.7855,
+    "avgA": 4.807499999999999,
+    "hShift": -0.09399999999999942,
+    "pH": 0.5677363631567193,
+    "pD": 0.24183724358478664,
+    "pA": 0.19042639325849403,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.92 主水=1 avgH=1.61",
+    "line": null,
+    "avgLine": 0.92,
+    "homeW": 1,
+    "diff": 0.38,
+    "residual": -0.08,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
+    "confidence": 0,
+    "detail": "强队波动剧烈：max|shift|=0.51 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五006",
+   "league": "瑞典超",
+   "home": "埃尔夫斯堡",
+   "away": "瓦斯特拉斯",
+   "kickoff": "2026-08-15 01:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.18 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（RES_COMPRESSION）→ 观望",
+    "factorNamesCn": "亚盘压盘掩护"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.638888888888889,
+    "avgCurrLine": 2.6944444444444446,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.8178260869565215,
+    "avgD": 3.66,
+    "avgA": 3.851739130434783,
+    "hShift": -0.1047826086956527,
+    "pH": 0.5079692181331354,
+    "pD": 0.2522949989326014,
+    "pA": 0.23973578293426326,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.55 主水=0.87 avgH=1.82",
+    "line": null,
+    "avgLine": 0.55,
+    "homeW": 0.87,
+    "diff": 0.27,
+    "residual": -0.18,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
+    "confidence": 0,
+    "detail": "强队波动剧烈：max|shift|=0.33 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五007",
+   "league": "挪超",
+   "home": "罗森博格",
+   "away": "维京",
+   "kickoff": "2026-08-15 01:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 3.1527777777777777,
+    "avgCurrLine": 3.25,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.4930434782608697,
+    "avgD": 3.7486956521739137,
+    "avgA": 2.3878260869565215,
+    "hShift": -0.29173913043478317,
+    "pH": 0.3691253234093405,
+    "pD": 0.2454841805183436,
+    "pA": 0.38539049607231585,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0 主水=0.93 avgH=2.49",
+    "line": null,
+    "avgLine": 0,
+    "homeW": 0.93,
+    "diff": -0.02,
+    "residual": 0,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": 1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五008",
+   "league": "沙特联",
+   "home": "达曼协作",
+   "away": "利雅得体育",
+   "kickoff": "2026-08-15 02:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.80 ≤ 0.80 极致挤压"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.23 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察",
+    "factorNamesCn": "水位极限下压+亚盘压盘掩护"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.823529411764706,
+    "avgCurrLine": 2.8823529411764706,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.0081818181818183,
+    "avgD": 3.5863636363636378,
+    "avgA": 3.161363636363637,
+    "hShift": -0.010909090909090757,
+    "pH": 0.4555443891158704,
+    "pD": 0.25508176313230857,
+    "pA": 0.289373847751821,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.25 主水=0.8 avgH=2.01",
+    "line": null,
+    "avgLine": 0.25,
+    "homeW": 0.8,
+    "diff": 0.17,
+    "residual": -0.23,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五009",
+   "league": "沙特联",
+   "home": "利雅得新月",
+   "away": "费萨里哈曼",
+   "kickoff": "2026-08-15 02:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 65,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.85 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.78 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 2.42 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "kelly": 1,
+    "info": "Alpha=65（ULTRA_COMPRESSION+EU_INTENSITY+LINE_DEPTH）→ 介入 仓位1单位",
+    "factorNamesCn": "水位极限下压+欧赔强看好主队+盘口深让"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 3.515625,
+    "avgCurrLine": 3.609375,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.1064705882352943,
+    "avgD": 8.957647058823527,
+    "avgA": 15.390588235294118,
+    "hShift": -0.03352941176470581,
+    "pH": 0.8365294785286644,
+    "pD": 0.10333017790336345,
+    "pA": 0.06014034356797196,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=2.42 主水=0.85 avgH=1.11",
+    "line": null,
+    "avgLine": 2.42,
+    "homeW": 0.85,
+    "diff": 0.78,
+    "residual": 0.41,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -3,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
+    "confidence": 0,
+    "detail": "强队波动剧烈：max|shift|=1.36 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五010",
+   "league": "荷甲",
+   "home": "特尔斯达",
+   "away": "鹿特丹斯巴达",
+   "kickoff": "2026-08-15 02:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.8472222222222223,
+    "avgCurrLine": 2.861111111111111,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.236086956521739,
+    "avgD": 3.6060869565217395,
+    "avgA": 2.8369565217391304,
+    "hShift": -0.07086956521739118,
+    "pH": 0.41523306698399254,
+    "pD": 0.2574805478054827,
+    "pA": 0.3272863852105247,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.25 主水=0.97 avgH=2.24",
+    "line": null,
+    "avgLine": 0.25,
+    "homeW": 0.97,
+    "diff": 0.09,
+    "residual": -0.03,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五011",
+   "league": "荷乙",
+   "home": "瓦尔韦克",
+   "away": "多德勒支",
+   "kickoff": "2026-08-15 02:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 35,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.83 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.18 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=35（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察",
+    "factorNamesCn": "水位极限下压+亚盘压盘掩护"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.8055555555555554,
+    "avgCurrLine": 2.861111111111111,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.8147826086956522,
+    "avgD": 3.6826086956521733,
+    "avgA": 3.646956521739131,
+    "hShift": -0.013913043478261278,
+    "pH": 0.502408104248722,
+    "pD": 0.24758576471477758,
+    "pA": 0.25000613103650043,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.5 主水=0.83 avgH=1.81",
+    "line": null,
+    "avgLine": 0.5,
+    "homeW": 0.83,
+    "diff": 0.25,
+    "residual": -0.18,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五012",
+   "league": "荷乙",
+   "home": "赫拉克勒斯",
+   "away": "邓伯什",
+   "kickoff": "2026-08-15 02:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 40,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.41 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 15,
+      "hit": true,
+      "detail": "线 0.94 ≥ 0.80 中深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=40（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 3.21875,
+    "avgCurrLine": 3.203125,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.5350000000000001,
+    "avgD": 4.242222222222222,
+    "avgA": 4.819999999999999,
+    "hShift": -0.029444444444444162,
+    "pH": 0.5951306212813957,
+    "pD": 0.21534126592463287,
+    "pA": 0.1895281127939715,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.94 主水=0.87 avgH=1.54",
+    "line": null,
+    "avgLine": 0.94,
+    "homeW": 0.87,
+    "diff": 0.41,
+    "residual": -0.14,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五013",
+   "league": "法乙",
+   "home": "阿纳西",
+   "away": "罗德兹",
+   "kickoff": "2026-08-15 02:45",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.5277777777777777,
+    "avgCurrLine": 2.5,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 2.115217391304348,
+    "avgD": 3.3226086956521748,
+    "avgA": 3.1343478260869566,
+    "hShift": 0.02608695652173898,
+    "pH": 0.43262618669970626,
+    "pD": 0.27541565013007985,
+    "pA": 0.2919581631702138,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=0.25 主水=0.86 avgH=2.12",
+    "line": null,
+    "avgLine": 0.25,
+    "homeW": 0.86,
+    "diff": 0.14,
+    "residual": -0.15,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五014",
+   "league": "法乙",
+   "home": "兰斯",
+   "away": "USL敦刻尔克",
+   "kickoff": "2026-08-15 02:45",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.33 ≥ 0.30 欧赔中背离"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（EU_INTENSITY）→ 观望",
+    "factorNamesCn": "欧赔强看好主队"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.513888888888889,
+    "avgCurrLine": 2.5,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.708260869565217,
+    "avgD": 3.62304347826087,
+    "avgA": 4.361739130434784,
+    "hShift": 0.009130434782608665,
+    "pH": 0.536726708392246,
+    "pD": 0.2530660311140206,
+    "pA": 0.2102072604937334,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "S23_BLOCKED",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SR",
+     "name": "上盘阻挡",
+     "acc": 78,
+     "level": "S23_BLOCKED"
+    },
+    "info": "欧压背离·低调阻挡(Δp=0.33 res=-0.13 主水0.96)",
+    "line": null,
+    "avgLine": 0.75,
+    "homeW": 0.96,
+    "diff": 0.33,
+    "residual": -0.13,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "主队上盘·轻仓，防平",
+     "ball": "依大小球",
+     "star": 3,
+     "starStr": "★★★☆☆",
+     "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）（盘口：主队-0.75胜）"
+    },
+    "jc": "让球胜",
+    "jcFull": {
+     "cmd": "胜",
+     "note": "模型预期净胜约0.75球，竞彩让1球需净胜2球 → 让球玩法放弃；胜平负「胜」主队赢 1 球即中"
+    },
+    "jcGoal": -1,
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "ISLAND",
+    "source": "FALLBACK",
+    "tier": 2,
+    "judgment": "🎯 兜底·上盘价值",
+    "action": "FLOW_BET",
+    "confidence": 78,
+    "detail": "欧赔沉默时捕捉上盘（Δp=0.33 残差=-0.13；实测主不败78%赢盘56%，T2低保轻仓）"
+   },
+   "refHuman": {
+    "dir": "主队上盘·轻仓，防平",
+    "ball": "依大小球",
+    "star": 3,
+    "starStr": "★★★☆☆",
+    "note": "检测到欧赔看好主队但亚盘只敢让浅盘（压盘）→ 庄家掩护主队 → 执行：主队上盘·轻仓，防平（实测主不败 78%，赢盘仅 56%，平局 19%——T2 低保）（盘口：主队-0.75胜）"
+   },
+   "finalAction": [
+    "【低保】主队上盘·轻仓，防平（实测78%主不败/56%赢盘）"
+   ],
+   "topRarity": {
+    "r": "SR",
+    "name": "上盘阻挡",
+    "acc": 78,
+    "level": "S23_BLOCKED"
+   }
+  },
+  {
+   "jc_no": "周五015",
+   "league": "法乙",
+   "home": "圣埃蒂安",
+   "away": "克莱蒙",
+   "kickoff": "2026-08-15 02:45",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.42 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.00 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 2.6805555555555554,
+    "avgCurrLine": 2.6944444444444446,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.527391304347826,
+    "avgD": 4.044347826086956,
+    "avgA": 5.246086956521739,
+    "hShift": -0.009130434782608221,
+    "pH": 0.5992296063149115,
+    "pD": 0.22630548344273102,
+    "pA": 0.17446491024235736,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=1 主水=0.94 avgH=1.53",
+    "line": null,
+    "avgLine": 1,
+    "homeW": 0.94,
+    "diff": 0.42,
+    "residual": -0.1,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "IDLE",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "观望",
+    "action": "NONE",
+    "confidence": 0,
+    "detail": ""
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五016",
+   "league": "英冠",
+   "home": "狼队",
+   "away": "布莱克本",
+   "kickoff": "2026-08-15 03:00",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 60,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.46 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.00 ≥ 1.00 深盘"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.20 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "kelly": 1,
+    "info": "Alpha=60（EU_INTENSITY+LINE_DEPTH+RES_COMPRESSION）→ 介入 仓位1单位",
+    "factorNamesCn": "欧赔强看好主队+盘口深让+亚盘压盘掩护"
+   },
+   "ou": {
+    "level": "A_MACAU_FLOOR",
+    "prediction": "<=3",
+    "rk": {
+     "r": "SR",
+     "name": "澳定盘",
+     "acc": 77,
+     "level": "A_MACAU_FLOOR"
+    },
+    "info": "澳先行定盘低线(2.50<2.63)",
+    "avgFirstLine": 2.638888888888889,
+    "avgCurrLine": 2.625,
+    "human": {
+     "dir": "小球",
+     "ball": "小球(≤动态目标)",
+     "star": 4,
+     "starStr": "★★★★☆",
+     "note": "检测到澳门盘口低于市场均盘（压盘）→ 澳门买小 → 执行：买小球"
+    },
+    "tier": 2,
+    "source": "FALLBACK",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.4986363636363635,
+    "avgD": 4.1854545454545455,
+    "avgA": 5.840909090909093,
+    "hShift": -0.025000000000000133,
+    "pH": 0.6193353706779468,
+    "pD": 0.2217581143706766,
+    "pA": 0.15890651495137662,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=1 主水=0.88 avgH=1.5",
+    "line": null,
+    "avgLine": 1,
+    "homeW": 0.88,
+    "diff": 0.46,
+    "residual": -0.2,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -1,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
+    "confidence": 0,
+    "detail": "强队波动剧烈：max|shift|=0.33 无共识（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  },
+  {
+   "jc_no": "周五017",
+   "league": "葡超",
+   "home": "葡萄牙体育",
+   "away": "吉马良斯",
+   "kickoff": "2026-08-15 03:15",
+   "actual_date": "2026-08-15",
+   "finished": false,
+   "score_h": "0",
+   "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.66 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.75 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
+   "ou": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgFirstLine": 3.2777777777777777,
+    "avgCurrLine": 3.236111111111111,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "eu": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "",
+    "avgH": 1.2265217391304346,
+    "avgD": 6.005217391304349,
+    "avgA": 10.086956521739127,
+    "hShift": 0.035652173913043095,
+    "pH": 0.754240235781326,
+    "pD": 0.15404805279026354,
+    "pA": 0.09171171142841039,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ah": {
+    "level": "IDLE",
+    "prediction": "观望",
+    "rk": null,
+    "info": "line=1.75 主水=0.88 avgH=1.23",
+    "line": null,
+    "avgLine": 1.75,
+    "homeW": 0.88,
+    "diff": 0.66,
+    "residual": 0.04,
+    "waterDrop": null,
+    "currentWater": null,
+    "euHShift": null,
+    "pinDrop": null,
+    "human": {
+     "dir": "观望",
+     "ball": "无明确方向",
+     "star": 0,
+     "starStr": "☆☆☆☆☆",
+     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    },
+    "jc": "观望（无亚盘方向）",
+    "jcFull": {
+     "cmd": "观望（无亚盘方向）",
+     "note": ""
+    },
+    "jcGoal": -2,
+    "tier": 0,
+    "source": "NONE",
+    "rejectReason": null
+   },
+   "ref": {
+    "verdict": "WEAK",
+    "source": "NONE",
+    "tier": 0,
+    "judgment": "⚠️ 场次异常·强队受疑",
+    "action": "WATCH",
+    "confidence": 0,
+    "detail": "强队受疑：平赔骤降 -0.38（资金涌向平局）（盘口脱离常态，停止亚盘/大小球联动，仅欧赔参考）"
+   },
+   "refHuman": {
+    "dir": "观望",
+    "ball": "无明确方向",
+    "star": 0,
+    "starStr": "☆☆☆☆☆",
+    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+   },
+   "finalAction": [
+    "【建议】保持观望，信号未共振"
+   ],
+   "topRarity": null
+  }
+ ]
+}

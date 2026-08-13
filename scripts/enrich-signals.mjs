@@ -393,6 +393,13 @@ for (const date of allDates) {
     const pH = invSum ? (1 / eu.avgH) / invSum : null;
     const pD = invSum ? (1 / eu.avgD) / invSum : null;
     const pA = invSum ? (1 / eu.avgA) / invSum : null;
+    // 裁判组行文案：亚盘类复用 ahHuman（带盘口），其余用 readable 字典
+    const refHuman = topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK", "SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(topLevel) ? ahHuman : humanOf(topLevel);
+    // 【禁区优先】TRAP/TRAP_BIG_SCORE：覆盖球数，禁止输出任何"小球/≤N"（与"勿买小/严禁入场"矛盾）
+    if (ou.level === "TRAP_BIG_SCORE" || ou.level === "TRAP") {
+      refHuman.ball = ou.level === "TRAP_BIG_SCORE" ? "大爆预警·勿买小" : "禁区·勿入场";
+      if (ou.info) refHuman.note = (refHuman.note ? refHuman.note + "；" : "") + ou.info;
+    }
     rows.push({
       jc_no: x.no, league, home: r.home, away: r.away, kickoff: r.kickoff ?? "",
       actual_date: actualDateOf(x.no, r.kickoff, date),
@@ -402,7 +409,7 @@ for (const date of allDates) {
       eu: { level: eu.level, prediction: eu.prediction, rk: rk(eu.level), info: eu.info ?? "", avgH: eu.avgH ?? null, avgD: eu.avgD ?? null, avgA: eu.avgA ?? null, hShift: eu.hShift ?? null, pH, pD, pA, human: humanOf(eu.level), tier: euGate.tier, source: euGate.source, rejectReason: euGate.reason ?? null },
       ah: { level: ah.level, prediction: ah.prediction, rk: rk(ah.level), info: ah.info ?? "", line: ah.line ?? null, avgLine: ah.avgLine ?? null, homeW: ah.homeW ?? null, diff: ah.diff ?? null, residual: ah.residual ?? null, waterDrop: ah.waterDrop ?? null, currentWater: ah.currentWater ?? null, euHShift: ah.euHShift ?? null, pinDrop: ah.pinDrop ?? null, human: ahHuman, jc: jcCmd, jcFull, jcGoal, tier: ahGate.tier, source: ahGate.source, rejectReason: ahGate.reason ?? null },
       ref,
-      refHuman: topLevel && ["S23_BLOCKED", "S22_BAIT", "S23_WEAK", "SSR_B365_SNIPER", "SR_EU_FLOW", "SSR_S16_PIVOT", "SR_S1_PURGE"].includes(topLevel) ? ahHuman : humanOf(topLevel),
+      refHuman,
       finalAction,
       topRarity: rk(topLevel),
     });
