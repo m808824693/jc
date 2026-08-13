@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T19:02:06.959Z"
+  "enrichedAt": "2026-08-13T07:08:39.306Z"
  },
  "matches": [
   {
@@ -15,6 +15,15 @@
    "finished": true,
    "score_h": "3",
    "score_a": "4",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "SSS_ELITE_SNIPER",
     "prediction": "<=2",
@@ -57,14 +66,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司1<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=-0.25 主水=0.92 avgH=3.21",
+    "avgLine": -0.25,
+    "homeW": 0.92,
+    "diff": -0.13,
+    "residual": 0.03,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -110,13 +119,6 @@
     "name": "精英提纯",
     "acc": 93,
     "level": "SSS_ELITE_SNIPER"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -129,6 +131,15 @@
    "finished": true,
    "score_h": "4",
    "score_a": "3",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -166,14 +177,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0.25 主水=1.04 avgH=2.34",
+    "avgLine": 0.25,
+    "homeW": 1.04,
+    "diff": 0.08,
+    "residual": 0,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -214,14 +225,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周五003",
@@ -233,6 +237,15 @@
    "finished": true,
    "score_h": "2",
    "score_a": "2",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -270,14 +283,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0.45 主水=0.97 avgH=1.99",
+    "avgLine": 0.45,
+    "homeW": 0.97,
+    "diff": 0.18,
+    "residual": -0.05,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -318,14 +331,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周五004",
@@ -337,6 +343,15 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -374,14 +389,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0.25 主水=0.93 avgH=2.16",
+    "avgLine": 0.25,
+    "homeW": 0.93,
+    "diff": 0.12,
+    "residual": -0.1,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -422,14 +437,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周五005",
@@ -441,6 +449,22 @@
    "finished": true,
    "score_h": "0",
    "score_a": "4",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.27 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=3",
@@ -488,14 +512,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0 主水=1 avgH=2.63",
+    "avgLine": 0,
+    "homeW": 1,
+    "diff": -0.02,
+    "residual": 0,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -541,13 +565,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -560,6 +577,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "2",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.63 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -605,11 +638,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.92 主水=1.02 avgH=4.78",
-    "avgLine": -0.92,
-    "homeW": 1.02,
+    "info": "line=-0.94 主水=0.99 avgH=4.78",
+    "avgLine": -0.94,
+    "homeW": 0.99,
     "diff": -0.4,
-    "residual": 0.03,
+    "residual": 0.01,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -655,13 +688,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -674,6 +700,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "0",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.32 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -716,10 +758,15 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
-    "rk": null,
-    "info": "有效公司2<3",
+    "level": "SSR_S16_PIVOT",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SSR",
+     "name": "职业偷跑",
+     "acc": 89,
+     "level": "SSR_S16_PIVOT"
+    },
+    "info": "职业偷跑：盘口钉死(平手)，平博主水 1.04→0.83 降 0.21",
     "avgLine": null,
     "homeW": null,
     "diff": null,
@@ -727,55 +774,48 @@
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": null,
+    "pinDrop": 0.21000000000000008,
     "human": {
-     "dir": "观望",
-     "ball": "无明确方向",
-     "star": 0,
-     "starStr": "☆☆☆☆☆",
-     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+     "dir": "买入主队（上盘）",
+     "ball": "依大小球",
+     "star": 5,
+     "starStr": "★★★★★",
+     "note": "职业偷跑：盘口钉死(平手)，平博主水 1.04→0.83 降 0.21"
     },
-    "jc": "观望（无亚盘方向）",
+    "jc": "观望（无盘口数据）",
     "jcFull": {
-     "cmd": "观望（无亚盘方向）",
+     "cmd": "观望（无盘口数据）",
      "note": ""
     },
     "jcGoal": -1,
-    "tier": 0,
-    "source": "NONE",
+    "tier": 1,
+    "source": "CORE",
     "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
     "source": "CORE",
     "tier": 1,
-    "judgment": "🔍 核武·弱势弃守",
+    "judgment": "🎯 核武·职业偷跑",
     "action": "FLOW_BET",
-    "confidence": 80,
-    "detail": "欧赔看客不败（弱势主队弃守 H=2.59）"
+    "confidence": 89,
+    "detail": "盘口钉死，平博主水降 0.21（先行者背离）"
    },
    "refHuman": {
-    "dir": "防范，客队不败",
-    "ball": "小球(≤2)",
+    "dir": "买入主队（上盘）",
+    "ball": "依大小球",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "检测到主胜赔率持续升水（弃守）→ 主队失血 → 执行：客队不败"
+    "note": "检测到盘口钉死但平博主水降≥0.12（职业先行者偷跑）→ 执行：买入主队上盘"
    },
    "finalAction": [
-    "【防守】主队不胜，客队不败（80%）"
+    "【入场】买入主队上盘（职业偷跑 89%）"
    ],
    "topRarity": {
     "r": "SSR",
-    "name": "弱势崩塌",
-    "acc": 80,
-    "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
+    "name": "职业偷跑",
+    "acc": 89,
+    "level": "SSR_S16_PIVOT"
    }
   },
   {
@@ -788,6 +828,15 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=3",
@@ -830,14 +879,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0.25 主水=0.95 avgH=2.24",
+    "avgLine": 0.25,
+    "homeW": 0.95,
+    "diff": 0.1,
+    "residual": -0.05,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -878,14 +927,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周五009",
@@ -897,6 +939,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "0",
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.34 ≥ 0.30 欧赔中背离"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（EU_INTENSITY）→ 观望",
+    "factorNamesCn": "欧赔强看好主队"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -937,11 +995,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.83 主水=1.03 avgH=1.69",
-    "avgLine": 0.83,
-    "homeW": 1.03,
+    "info": "line=0.75 主水=0.91 avgH=1.69",
+    "avgLine": 0.75,
+    "homeW": 0.91,
     "diff": 0.34,
-    "residual": -0.07,
+    "residual": -0.15,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -982,27 +1040,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 30,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 15,
-      "hit": true,
-      "detail": "Δp 0.34 ≥ 0.30 欧赔中背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 15,
-      "hit": true,
-      "detail": "线 0.83 ≥ 0.80 中深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=30（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周五010",
@@ -1014,6 +1052,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.80 ≤ 0.80 极致挤压"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（ULTRA_COMPRESSION）→ 观察",
+    "factorNamesCn": "水位极限下压"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=3",
@@ -1056,14 +1110,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司1<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=-0.25 主水=0.8 avgH=2.88",
+    "avgLine": -0.25,
+    "homeW": 0.8,
+    "diff": -0.07,
+    "residual": -0.12,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1104,14 +1158,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   }
  ]
 }

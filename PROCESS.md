@@ -41,12 +41,17 @@ pnpm deploy:pages [--push]           # 部署 GitHub Pages
 ## 数据流
 
 ```
-网易 getMatches ─┐
-titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘+亚盘信号）→ modules/signals（档位&方向 + 亚盘）
-                 └→ .data/pipeline-<date>.json（每场含 signals + script_pred + asian）
-                       → src/site/_data/matches.js（视图层，只做映射不做算法）
-                       → eleventy → output/
+titan 列表(kind=0 全量/kind=2 竞彩番号) ─┐
+titan 欧赔走势 1x2.js ─────────────────┤→ data/matches/{matchId}/（原始 JSON：info/eu_raw/ah_raw/ou_raw）
+titan 亚盘流水 按公司ID(vip) × 5家 ─────┤
+titan 大小球走势 (oddskind=1) ──────────┘
+        ↓ scripts/enrich-signals.mjs（三盘信号：欧赔V4 + 大小球V12 + 亚盘 双轨→V18→V14，统一 pre 数据源）
+        ↓ 分层门控 V18 + V20 因子 + 仲裁执行指令
+.data/pipeline-<date>.json → src/site/_data/matches.js（视图层，只做映射不做算法）→ eleventy → output/
 ```
+
+> **2026-08-13 数据源统一**：第三方依赖仅 4 类 titan 接口（比赛列表 / 欧赔走势 / 亚盘按公司 ID 流水 / 大小球走势）。
+> 网易竞彩已移除；亚盘（双轨猎手 / V18 / V14）统一消费 5 家公司（Bet365/平博/澳彩/利记/香港马会）pre 流水，无兜底。
 
 ## 产出
 
@@ -66,7 +71,8 @@ titan getTrend ──┤→ pipeline.ts（画像/市场赔率/走势/亚盘+亚�
 
 ## 亚盘信号口径（modules/signals/asian）
 
-- **流水建模**：titan `details[]` = 每家公司盘口变化流水（num=流水槽位）；初盘=modify_time 最早、临盘=最新；单条流水（无变化）源头过滤
+- **流水建模**：按公司 ID 拉取 titan 赛前逐次流水 `pre[]`（time/home/line/away/state，只存早/即，滚球丢弃）；初盘=pre 首条、临盘=pre 末条（同一盘口线首末对比）
+- **数据源统一**：双轨猎手（Bet365）/ V18（Bet365+平博）/ V14（5 家）共用同一份 pre 流水；V14 输入由 pre 首末条构造（等价 HandicapData 主盘口临盘 drawOdds/homeOdds），无 pre 时直接 NONE，不回退即时接口
 - **主流判定**：初盘市场主流档 → 临盘市场主流档（众数档位 + 平均水位），不数各象限家数
 - **命中口径**：Q1 强看好=预期让球方赢盘；Q2 以退为进/Q3 明确看淡/Q4 强撑矛盾/换边=预期让球方输盘（换边=初盘让球方被抛弃）
 - **竞彩让球买卖**：亚盘判定推导主队态度 → 看好主队买【让主胜/让平】、看衰主队买【让平/让负】（不读官方让球赔率，那等于复读盘口）

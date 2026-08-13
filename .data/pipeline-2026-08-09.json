@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T19:15:46.733Z"
+  "enrichedAt": "2026-08-13T07:08:51.770Z"
  },
  "matches": [
   {
@@ -15,6 +15,15 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "SSS_ELITE_SNIPER",
     "prediction": "<=2",
@@ -57,14 +66,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=-0.25 主水=0.86 avgH=3.12",
+    "avgLine": -0.25,
+    "homeW": 0.86,
+    "diff": -0.11,
+    "residual": -0.02,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -110,13 +119,6 @@
     "name": "精英提纯",
     "acc": 93,
     "level": "SSS_ELITE_SNIPER"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -129,6 +131,22 @@
    "finished": true,
    "score_h": "2",
    "score_a": "1",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.43 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -229,13 +247,6 @@
     "name": "欧亚联动",
     "acc": 81,
     "level": "SR_EU_FLOW"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -248,6 +259,22 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 30,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 30,
+      "hit": true,
+      "detail": "主水 0.80 ≤ 0.80 极致挤压"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=30（ULTRA_COMPRESSION）→ 观察",
+    "factorNamesCn": "水位极限下压"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -288,11 +315,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.31 主水=0.52 avgH=2.4",
-    "avgLine": -0.31,
-    "homeW": 0.52,
+    "info": "line=0 主水=0.8 avgH=2.4",
+    "avgLine": 0,
+    "homeW": 0.8,
     "diff": 0.04,
-    "residual": -0.46,
+    "residual": -0.15,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -333,27 +360,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 30,
-      "hit": true,
-      "detail": "主水 0.52 ≤ 0.80 极致挤压"
-     },
-     {
-      "name": "RES_COMPRESSION",
-      "weight": 15,
-      "hit": true,
-      "detail": "残差 -0.46 ≤ -0.18 压盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日004",
@@ -365,6 +372,28 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 10,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.84 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.85 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=10（ULTRA_COMPRESSION+SHIFT_RISK）→ 观望",
+    "factorNamesCn": "水位极限下压+主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -410,11 +439,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.75 主水=1.11 avgH=4.9",
-    "avgLine": -0.75,
-    "homeW": 1.11,
+    "info": "line=-1 主水=0.84 avgH=4.9",
+    "avgLine": -1,
+    "homeW": 0.84,
     "diff": -0.4,
-    "residual": 0.2,
+    "residual": -0.05,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -460,20 +489,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.11 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -486,6 +501,34 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": 50,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.81 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.37 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.23 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=50（ULTRA_COMPRESSION+EU_INTENSITY+RES_COMPRESSION）→ 观察",
+    "factorNamesCn": "水位极限下压+欧赔强看好主队+亚盘压盘掩护"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -526,11 +569,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1 主水=1.15 avgH=1.64",
-    "avgLine": 1,
-    "homeW": 1.15,
+    "info": "line=0.75 主水=0.81 avgH=1.64",
+    "avgLine": 0.75,
+    "homeW": 0.81,
     "diff": 0.37,
-    "residual": 0.02,
+    "residual": -0.23,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -571,33 +614,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 20,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 15,
-      "hit": true,
-      "detail": "Δp 0.37 ≥ 0.30 欧赔中背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 1.00 ≥ 1.00 深盘"
-     },
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.15 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=20（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日006",
@@ -609,6 +626,28 @@
    "finished": true,
    "score_h": "3",
    "score_a": "0",
+   "alpha": {
+    "score": 10,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.85 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.51 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=10（ULTRA_COMPRESSION+SHIFT_RISK）→ 观望",
+    "factorNamesCn": "水位极限下压+主胜升水弃守"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=3",
@@ -651,14 +690,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0 主水=0.85 avgH=2.45",
+    "avgLine": 0,
+    "homeW": 0.85,
+    "diff": 0.04,
+    "residual": -0.15,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -699,14 +738,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日007",
@@ -718,6 +750,28 @@
    "finished": true,
    "score_h": "3",
    "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.43 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.10 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -758,11 +812,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1.06 主水=0.87 avgH=1.51",
-    "avgLine": 1.06,
-    "homeW": 0.87,
+    "info": "line=1.1 主水=0.9 avgH=1.51",
+    "avgLine": 1.1,
+    "homeW": 0.9,
     "diff": 0.43,
-    "residual": -0.07,
+    "residual": -0.03,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -803,27 +857,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.43 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 1.06 ≥ 1.00 深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日008",
@@ -835,6 +869,28 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.42 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.05 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -875,11 +931,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.95 主水=0.92 avgH=1.54",
-    "avgLine": 0.95,
-    "homeW": 0.92,
+    "info": "line=1.05 主水=1.01 avgH=1.54",
+    "avgLine": 1.05,
+    "homeW": 1.01,
     "diff": 0.42,
-    "residual": -0.15,
+    "residual": -0.05,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -920,27 +976,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 40,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.42 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 15,
-      "hit": true,
-      "detail": "线 0.95 ≥ 0.80 中深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=40（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日009",
@@ -952,6 +988,28 @@
    "finished": true,
    "score_h": "0",
    "score_a": "2",
+   "alpha": {
+    "score": 10,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.85 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 1.28 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=10（ULTRA_COMPRESSION+SHIFT_RISK）→ 观望",
+    "factorNamesCn": "水位极限下压+主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -997,11 +1055,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-1.08 主水=1.05 avgH=5.98",
-    "avgLine": -1.08,
-    "homeW": 1.05,
+    "info": "line=-1.25 主水=0.85 avgH=5.98",
+    "avgLine": -1.25,
+    "homeW": 0.85,
     "diff": -0.49,
-    "residual": 0.1,
+    "residual": -0.07,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1047,20 +1105,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.05 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -1073,6 +1117,15 @@
    "finished": true,
    "score_h": "2",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "A_ELITE_BREAK",
     "prediction": "<=3",
@@ -1173,13 +1226,6 @@
     "name": "职业偷跑",
     "acc": 89,
     "level": "SSR_S16_PIVOT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -1192,6 +1238,22 @@
    "finished": true,
    "score_h": "0",
    "score_a": "2",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.28 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -1232,11 +1294,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.17 主水=1.05 avgH=2.42",
-    "avgLine": 0.17,
-    "homeW": 1.05,
+    "info": "line=0 主水=0.89 avgH=2.42",
+    "avgLine": 0,
+    "homeW": 0.89,
     "diff": 0.02,
-    "residual": 0.07,
+    "residual": -0.1,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1277,21 +1339,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.05 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日012",
@@ -1303,6 +1351,22 @@
    "finished": true,
    "score_h": "0",
    "score_a": "0",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.61 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "SSS_ELITE_SNIPER",
     "prediction": "<=3",
@@ -1348,11 +1412,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.25 主水=1.07 avgH=2.36",
-    "avgLine": 0.25,
-    "homeW": 1.07,
+    "info": "line=0.13 主水=0.92 avgH=2.36",
+    "avgLine": 0.13,
+    "homeW": 0.92,
     "diff": 0.07,
-    "residual": 0.02,
+    "residual": -0.1,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1398,20 +1462,6 @@
     "name": "精英提纯",
     "acc": 93,
     "level": "SSS_ELITE_SNIPER"
-   },
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.07 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -1424,6 +1474,15 @@
    "finished": true,
    "score_h": "0",
    "score_a": "2",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -1469,11 +1528,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-1.25 主水=0.57 avgH=4.79",
-    "avgLine": -1.25,
-    "homeW": 0.57,
+    "info": "line=-0.81 主水=0.98 avgH=4.79",
+    "avgLine": -0.81,
+    "homeW": 0.98,
     "diff": -0.38,
-    "residual": -0.35,
+    "residual": 0.09,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1519,26 +1578,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 30,
-      "hit": true,
-      "detail": "主水 0.57 ≤ 0.80 极致挤压"
-     },
-     {
-      "name": "RES_COMPRESSION",
-      "weight": 15,
-      "hit": true,
-      "detail": "残差 -0.35 ≤ -0.18 压盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（ULTRA_COMPRESSION+RES_COMPRESSION）→ 观察"
    }
   },
   {
@@ -1551,6 +1590,15 @@
    "finished": true,
    "score_h": "3",
    "score_a": "2",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -1646,13 +1694,6 @@
     "name": "职业偷跑",
     "acc": 89,
     "level": "SSR_S16_PIVOT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -1665,6 +1706,15 @@
    "finished": true,
    "score_h": "1",
    "score_a": "0",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -1710,11 +1760,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.5 主水=0.8 avgH=3.07",
-    "avgLine": -0.5,
-    "homeW": 0.8,
+    "info": "line=-0.3 主水=0.97 avgH=3.07",
+    "avgLine": -0.3,
+    "homeW": 0.97,
     "diff": -0.15,
-    "residual": -0.17,
+    "residual": 0.03,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1760,20 +1810,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 30,
-    "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 30,
-      "hit": true,
-      "detail": "主水 0.80 ≤ 0.80 极致挤压"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=30（ULTRA_COMPRESSION）→ 观察"
    }
   },
   {
@@ -1786,6 +1822,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "1",
+   "alpha": {
+    "score": 20,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.84 ≤ 0.85 强挤压"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=20（ULTRA_COMPRESSION）→ 观望",
+    "factorNamesCn": "水位极限下压"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -1823,14 +1875,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=0.25 主水=0.84 avgH=2.08",
+    "avgLine": 0.25,
+    "homeW": 0.84,
+    "diff": 0.14,
+    "residual": -0.15,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1871,14 +1923,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日017",
@@ -1890,6 +1935,15 @@
    "finished": true,
    "score_h": "0",
    "score_a": "1",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "A_ELITE_BREAK",
     "prediction": "<=3",
@@ -1932,14 +1986,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=-0.25 主水=0.93 avgH=3.02",
+    "avgLine": -0.25,
+    "homeW": 0.93,
+    "diff": -0.12,
+    "residual": 0,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1980,14 +2034,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日018",
@@ -1999,6 +2046,34 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 65,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.84 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.70 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.75 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "介入",
+    "bias": "主不败",
+    "kelly": 1,
+    "info": "Alpha=65（ULTRA_COMPRESSION+EU_INTENSITY+LINE_DEPTH）→ 介入 仓位1单位",
+    "factorNamesCn": "水位极限下压+欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=3",
@@ -2044,11 +2119,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1.88 主水=1.03 avgH=1.2",
-    "avgLine": 1.88,
-    "homeW": 1.03,
+    "info": "line=1.75 主水=0.84 avgH=1.2",
+    "avgLine": 1.75,
+    "homeW": 0.84,
     "diff": 0.7,
-    "residual": 0.07,
+    "residual": -0.06,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2089,27 +2164,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.70 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 1.88 ≥ 1.00 深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日019",
@@ -2121,6 +2176,22 @@
    "finished": true,
    "score_h": "2",
    "score_a": "1",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.46 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -2163,14 +2234,14 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "NONE",
-    "prediction": "公司数不足",
+    "level": "IDLE",
+    "prediction": "观望",
     "rk": null,
-    "info": "有效公司2<3",
-    "avgLine": null,
-    "homeW": null,
-    "diff": null,
-    "residual": null,
+    "info": "line=-0.81 主水=0.97 avgH=4.5",
+    "avgLine": -0.81,
+    "homeW": 0.97,
+    "diff": -0.36,
+    "residual": 0.04,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2216,13 +2287,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
    }
   },
   {
@@ -2235,6 +2299,28 @@
    "finished": true,
    "score_h": "2",
    "score_a": "2",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.80 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 2.50 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -2275,11 +2361,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=2.46 主水=0.98 avgH=1.11",
-    "avgLine": 2.46,
-    "homeW": 0.98,
+    "info": "line=2.5 主水=1 avgH=1.11",
+    "avgLine": 2.5,
+    "homeW": 1,
     "diff": 0.8,
-    "residual": 0.4,
+    "residual": 0.44,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2320,27 +2406,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.80 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 2.46 ≥ 1.00 深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日021",
@@ -2352,6 +2418,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "0",
+   "alpha": {
+    "score": -10,
+    "factors": [
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.37 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=-10（SHIFT_RISK）→ 观望",
+    "factorNamesCn": "主胜升水弃守"
+   },
    "ou": {
     "level": "A_GLOBAL_FLOW",
     "prediction": "<=2",
@@ -2397,11 +2479,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.75 主水=1.44 avgH=2.13",
-    "avgLine": 0.75,
-    "homeW": 1.44,
+    "info": "line=0.31 主水=0.93 avgH=2.13",
+    "avgLine": 0.31,
+    "homeW": 0.93,
     "diff": 0.16,
-    "residual": 0.3,
+    "residual": -0.14,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2442,21 +2524,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.44 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日022",
@@ -2468,6 +2536,28 @@
    "finished": true,
    "score_h": "2",
    "score_a": "2",
+   "alpha": {
+    "score": 10,
+    "factors": [
+     {
+      "name": "ULTRA_COMPRESSION",
+      "weight": 20,
+      "hit": true,
+      "detail": "主水 0.85 ≤ 0.85 强挤压"
+     },
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 1.09 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=10（ULTRA_COMPRESSION+SHIFT_RISK）→ 观望",
+    "factorNamesCn": "水位极限下压+主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -2513,11 +2603,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.75 主水=1.13 avgH=5.92",
-    "avgLine": -0.75,
-    "homeW": 1.13,
+    "info": "line=-1 主水=0.85 avgH=5.92",
+    "avgLine": -1,
+    "homeW": 0.85,
     "diff": -0.44,
-    "residual": 0.3,
+    "residual": 0.05,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2563,20 +2653,6 @@
     "name": "弱势崩塌",
     "acc": 80,
     "level": "SSS_GLOBAL_DRIFT"
-   },
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.13 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
    }
   },
   {
@@ -2589,6 +2665,15 @@
    "finished": true,
    "score_h": "0",
    "score_a": "2",
+   "alpha": {
+    "score": 0,
+    "factors": [],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -2629,11 +2714,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.42 主水=0.99 avgH=2.08",
-    "avgLine": 0.42,
-    "homeW": 0.99,
+    "info": "line=0.35 主水=0.92 avgH=2.08",
+    "avgLine": 0.35,
+    "homeW": 0.92,
     "diff": 0.18,
-    "residual": -0.08,
+    "residual": -0.15,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2674,14 +2759,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 0,
-    "factors": [],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=0（无因子）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周日024",
@@ -2693,6 +2771,28 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.67 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.75 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -2733,11 +2833,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1.33 主水=0.6 avgH=1.24",
-    "avgLine": 1.33,
-    "homeW": 0.6,
+    "info": "line=1.75 主水=0.97 avgH=1.24",
+    "avgLine": 1.75,
+    "homeW": 0.97,
     "diff": 0.67,
-    "residual": -0.4,
+    "residual": 0.02,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -2778,39 +2878,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 90,
-    "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 30,
-      "hit": true,
-      "detail": "主水 0.60 ≤ 0.80 极致挤压"
-     },
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.67 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 1.33 ≥ 1.00 深盘"
-     },
-     {
-      "name": "RES_COMPRESSION",
-      "weight": 15,
-      "hit": true,
-      "detail": "残差 -0.40 ≤ -0.18 压盘"
-     }
-    ],
-    "decision": "介入",
-    "bias": "主不败",
-    "info": "Alpha=90（ULTRA_COMPRESSION+EU_INTENSITY+LINE_DEPTH+RES_COMPRESSION）→ 介入"
-   }
+   "topRarity": null
   }
  ]
 }

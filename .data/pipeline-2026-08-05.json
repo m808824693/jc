@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-12T19:02:04.593Z"
+  "enrichedAt": "2026-08-13T07:08:33.207Z"
  },
  "matches": [
   {
@@ -15,6 +15,22 @@
    "finished": true,
    "score_h": "1",
    "score_a": "3",
+   "alpha": {
+    "score": 15,
+    "factors": [
+     {
+      "name": "RES_COMPRESSION",
+      "weight": 15,
+      "hit": true,
+      "detail": "残差 -0.18 ≤ -0.18 压盘"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=15（RES_COMPRESSION）→ 观望",
+    "factorNamesCn": "亚盘压盘掩护"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -55,11 +71,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.63 主水=1.4 avgH=2.08",
-    "avgLine": 0.63,
-    "homeW": 1.4,
+    "info": "line=0.35 主水=0.93 avgH=2.08",
+    "avgLine": 0.35,
+    "homeW": 0.93,
     "diff": 0.19,
-    "residual": 0.1,
+    "residual": -0.18,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -100,21 +116,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": -15,
-    "factors": [
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.40 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=-15（PAYOUT_OVERFLOW）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周三002",
@@ -126,6 +128,28 @@
    "finished": true,
    "score_h": "2",
    "score_a": "1",
+   "alpha": {
+    "score": 5,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 15,
+      "hit": true,
+      "detail": "Δp 0.30 ≥ 0.30 欧赔中背离"
+     },
+     {
+      "name": "SHIFT_RISK",
+      "weight": -10,
+      "hit": true,
+      "detail": "hShift 0.28 ≥ 0.25 主胜升水弃守"
+     }
+    ],
+    "decision": "观望",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=5（EU_INTENSITY+SHIFT_RISK）→ 观望",
+    "factorNamesCn": "欧赔强看好主队+主胜升水弃守"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -166,11 +190,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.81 主水=1.14 avgH=1.76",
-    "avgLine": 0.81,
-    "homeW": 1.14,
+    "info": "line=0.7 主水=0.94 avgH=1.76",
+    "avgLine": 0.7,
+    "homeW": 0.94,
     "diff": 0.3,
-    "residual": 0.01,
+    "residual": -0.1,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -211,33 +235,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 15,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 15,
-      "hit": true,
-      "detail": "Δp 0.30 ≥ 0.30 欧赔中背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 15,
-      "hit": true,
-      "detail": "线 0.81 ≥ 0.80 中深盘"
-     },
-     {
-      "name": "PAYOUT_OVERFLOW",
-      "weight": -15,
-      "hit": true,
-      "detail": "主水 1.14 ≥ 1.05 赔付溢出（客胜风险）"
-     }
-    ],
-    "decision": "观望",
-    "bias": null,
-    "info": "Alpha=15（EU_INTENSITY+LINE_DEPTH+PAYOUT_OVERFLOW）→ 观望"
-   }
+   "topRarity": null
   },
   {
    "jc_no": "周三003",
@@ -249,6 +247,28 @@
    "finished": true,
    "score_h": "2",
    "score_a": "0",
+   "alpha": {
+    "score": 45,
+    "factors": [
+     {
+      "name": "EU_INTENSITY",
+      "weight": 25,
+      "hit": true,
+      "detail": "Δp 0.61 ≥ 0.40 欧赔强背离"
+     },
+     {
+      "name": "LINE_DEPTH",
+      "weight": 20,
+      "hit": true,
+      "detail": "线 1.60 ≥ 1.00 深盘"
+     }
+    ],
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
+   },
    "ou": {
     "level": "IDLE",
     "prediction": "观望",
@@ -289,11 +309,11 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1.63 主水=0.99 avgH=1.29",
-    "avgLine": 1.63,
-    "homeW": 0.99,
+    "info": "line=1.6 主水=0.91 avgH=1.29",
+    "avgLine": 1.6,
+    "homeW": 0.91,
     "diff": 0.61,
-    "residual": 0.05,
+    "residual": 0.02,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -334,27 +354,7 @@
    "finalAction": [
     "【建议】保持观望，信号未共振"
    ],
-   "topRarity": null,
-   "alpha": {
-    "score": 45,
-    "factors": [
-     {
-      "name": "EU_INTENSITY",
-      "weight": 25,
-      "hit": true,
-      "detail": "Δp 0.61 ≥ 0.40 欧赔强背离"
-     },
-     {
-      "name": "LINE_DEPTH",
-      "weight": 20,
-      "hit": true,
-      "detail": "线 1.63 ≥ 1.00 深盘"
-     }
-    ],
-    "decision": "观察",
-    "bias": null,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察"
-   }
+   "topRarity": null
   }
  ]
 }

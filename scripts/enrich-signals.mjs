@@ -175,6 +175,58 @@ function matchTitanByNo(jcNo, noToTid, raws) {
   return null;
 }
 
+// ===== 亚盘 pre 数据源统一（2026-08-13 解封）=====
+// 5 家公司（8/47/1/31/48）逐次流水 → 双轨猎手(365) / V18(365+平博) / V14(5 家同源)
+// 数据源优先级：data/matches store → .train/titan → .train/titan-other → 在线（仅 allowOnline）
+const AH_PRE_CIDS = ["8", "47", "1", "31", "48"];
+async function loadPre(tid, cid, allowOnline) {
+  const storeAh = join("data", "matches", tid, "ah_raw.json");
+  if (existsSync(storeAh)) {
+    const raw = JSON.parse(readFileSync(storeAh, "utf8"));
+    const p = raw.companies?.[cid]?.pre;
+    if (p?.length) return p;
+  }
+  for (const root of [join(".train", "titan", tid), join(".train", "titan-other", tid)]) {
+    const f = join(root, `${tid}_ah_${cid}.json`);
+    if (existsSync(f)) {
+      const p = JSON.parse(readFileSync(f, "utf8")).pre;
+      if (p?.length) return p;
+    }
+  }
+  if (allowOnline) {
+    try {
+      const d = await fetchHandicapDetail(tid, Number(cid), { ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0" });
+      if (d.pre?.length) return d.pre;
+    } catch { /* 在线失败忽略 */ }
+  }
+  return null;
+}
+/** pre 流水 → V14 companies（details 包装：first=pre 首条、临盘=pre 末条；modifyTime=0 跳过 180s 清洗，pre 天然赛前） */
+function buildAhCompanies(preByCid) {
+  const companies = [];
+  for (const cid of AH_PRE_CIDS) {
+    const pre = preByCid[cid];
+    if (!pre?.length) continue;
+    const first = pre[0], last = pre[pre.length - 1];
+    if (last.line == null || last.home == null) continue;
+    companies.push({
+      companyId: Number(cid),
+      details: [{
+        num: 1,
+        firstDrawOdds: first.line ?? last.line,
+        drawOdds: last.line,
+        firstHomeOdds: first.home ?? last.home,
+        homeOdds: last.home,
+        firstAwayOdds: first.away ?? last.away,
+        awayOdds: last.away,
+        modifyTime: 0,
+        isStopLive: false,
+      }],
+    });
+  }
+  return companies;
+}
+
 // ===== 主流程：按竞彩销售日 =====
 const jcMapPath = "temp/jc-map.json";
 const JC_MAP = existsSync(jcMapPath) ? JSON.parse(readFileSync(jcMapPath, "utf8")) : {};
@@ -239,34 +291,18 @@ for (const date of allDates) {
     const league = r.eu?.league ?? x.league;
     const eu = dropLow(quantEuropeanSniperV4(cleanEu(r)));
     const ou = quantFinalV12({ companies: r.ou?.companies ?? [] }, league, { forceElite: true });
-    const ahV14 = dropLow(quantAsianDeviationV14({ companies: r.asian?.companies ?? [] }, cleanEu(r), league, r.asian?.matchTime, { forceElite: true }));
-    // 【双轨猎手 v-final】Bet365 赛前流水（data/matches store → .train/titan 缓存 → 在线拉）→ 生产亚盘信号
+    // ═══ 亚盘：统一 pre 数据源（2026-08-13 解封·无兜底）═══
+    // 5 家公司（8/47/1/31/48）逐次流水 → 双轨猎手(365) / V18(365+平博) / V14(5 家，与双轨同源)
+    // V14 无 pre（或有效公司<3）→ 直接 NONE「公司数不足」，不做任何即时接口回退
     let ahFinal = { level: "IDLE", prediction: "观望", info: "", line: null, waterDrop: 0, currentWater: 0, euHShift: null };
     let ahV18 = { level: "IDLE", prediction: "观望", info: "", line: null };
+    let ahV14 = { level: "IDLE", prediction: "观望", info: "" };
     try {
       const tid = String(r.id);
-      let b365Pre = null, pinPre = null;
-      // ① data/matches/{tid}/ah_raw.json（store 原始目录，含 Bet365/平博逐次流水）
-      const storeAhFile = join("data", "matches", tid, "ah_raw.json");
-      if (existsSync(storeAhFile)) {
-        const raw = JSON.parse(readFileSync(storeAhFile, "utf8"));
-        b365Pre = raw.companies?.["8"]?.pre ?? null;
-        pinPre = raw.companies?.["47"]?.pre ?? null;
-      }
-      // ② .train/titan 缓存（旧批量拉取产物）
-      if (!b365Pre) {
-        const cachedFile = join(".train", "titan", tid, `${tid}_ah_8.json`);
-        if (existsSync(cachedFile)) {
-          b365Pre = JSON.parse(readFileSync(cachedFile, "utf8")).pre ?? null;
-        } else {
-          const d = await fetchHandicapDetail(tid, 8, { ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0" });
-          b365Pre = d.pre;
-        }
-      }
-      if (!pinPre) {
-        const pinFile = join(".train", "titan", tid, `${tid}_ah_47.json`);
-        if (existsSync(pinFile)) pinPre = JSON.parse(readFileSync(pinFile, "utf8")).pre ?? null;
-      }
+      const preByCid = {};
+      for (const cid of AH_PRE_CIDS) preByCid[cid] = await loadPre(tid, cid, true);
+      const b365Pre = preByCid["8"], pinPre = preByCid["47"];
+      ahV14 = dropLow(quantAsianDeviationV14({ companies: buildAhCompanies(preByCid) }, cleanEu(r), league, null, { forceElite: true }));
       if (b365Pre?.length >= 5) {
         const euComps = cleanEu(r);
         const res = quantAsianFinal({ 8: { pre: b365Pre } }, euComps, league, { kickoff: r.kickoff });
@@ -276,9 +312,7 @@ for (const date of allDates) {
           info: res.info ?? "", line: b365Pre[b365Pre.length - 1]?.line ?? null,
           waterDrop: res.waterDrop, currentWater: res.currentWater, euHShift: res.euHShift,
         };
-      }
-      // 【V18 外科手术版】S16 职业偷跑 / S1 升盘提纯（pinPre 已在 store/.train 路径获取）
-      if (b365Pre?.length >= 5) {
+        // 【V18 外科手术版】S16 职业偷跑 / S1 升盘提纯（365+平博）
         const v18 = quantAsianSniperV18({ 8: { pre: b365Pre }, 47: { pre: pinPre } });
         if (v18.level !== "IDLE") {
           ahV18 = {
@@ -289,7 +323,7 @@ for (const date of allDates) {
           };
         }
       }
-    } catch { /* 双轨猎手失败不影响主流程 */ }
+    } catch { /* 亚盘数据源失败：保持 IDLE（无兜底） */ }
     // 亚盘优先级：双轨猎手(v-final) → V18 外科手术(S16/S1) → V14 兜底
     const ah = ahFinal.level !== "IDLE" ? ahFinal : ahV18.level !== "IDLE" ? ahV18 : ahV14;
     // 【分层门控 V18】强队受疑 → 异常标记（不再驳回）；三盘分层标注（Tier1 核武 / Tier2 兜底）
