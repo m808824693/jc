@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T12:09:00.911Z"
+  "enrichedAt": "2026-08-13T13:45:30.109Z"
  },
  "matches": [
   {
@@ -73,10 +73,10 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "",
+    "info": "line=-0.45 主水=0.94 avgH=4.08",
     "line": null,
     "avgLine": -0.45,
-    "homeW": 0.96,
+    "homeW": 0.94,
     "diff": -0.26,
     "residual": 0.15,
     "waterDrop": null,
@@ -566,10 +566,10 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.92 主水=1 avgH=1.61",
+    "info": "line=0.92 主水=0.93 avgH=1.61",
     "line": null,
     "avgLine": 0.92,
-    "homeW": 1,
+    "homeW": 0.93,
     "diff": 0.38,
     "residual": -0.08,
     "waterDrop": null,
@@ -981,14 +981,8 @@
    "score_h": "0",
    "score_a": "0",
    "alpha": {
-    "score": 65,
+    "score": 45,
     "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 20,
-      "hit": true,
-      "detail": "主水 0.85 ≤ 0.85 强挤压"
-     },
      {
       "name": "EU_INTENSITY",
       "weight": 25,
@@ -1002,11 +996,11 @@
       "detail": "线 2.42 ≥ 1.00 深盘"
      }
     ],
-    "decision": "介入",
-    "bias": "主不败",
-    "kelly": 1,
-    "info": "Alpha=65（ULTRA_COMPRESSION+EU_INTENSITY+LINE_DEPTH）→ 介入 仓位1单位",
-    "factorNamesCn": "水位极限下压+欧赔强看好主队+盘口深让"
+    "decision": "观察",
+    "bias": null,
+    "kelly": 0,
+    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
+    "factorNamesCn": "欧赔强看好主队+盘口深让"
    },
    "ou": {
     "level": "IDLE",
@@ -1053,10 +1047,10 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=2.42 主水=0.85 avgH=1.11",
+    "info": "line=2.42 主水=0.86 avgH=1.11",
     "line": null,
     "avgLine": 2.42,
-    "homeW": 0.85,
+    "homeW": 0.86,
     "diff": 0.78,
     "residual": 0.41,
     "waterDrop": null,

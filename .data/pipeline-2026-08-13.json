@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T12:08:39.509Z"
+  "enrichedAt": "2026-08-13T13:45:24.613Z"
  },
  "matches": [
   {
@@ -22,7 +22,7 @@
       "name": "ULTRA_COMPRESSION",
       "weight": 20,
       "hit": true,
-      "detail": "主水 0.81 ≤ 0.85 强挤压"
+      "detail": "主水 0.83 ≤ 0.85 强挤压"
      }
     ],
     "decision": "观望",
@@ -81,7 +81,7 @@
      "acc": 89,
      "level": "SSR_S16_PIVOT"
     },
-    "info": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.84 降 0.21",
+    "info": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.85 降 0.20",
     "line": 0,
     "avgLine": null,
     "homeW": null,
@@ -90,13 +90,13 @@
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": 0.21000000000000008,
+    "pinDrop": 0.20000000000000007,
     "human": {
      "dir": "买入主队（上盘 · 主队胜）",
      "ball": "依大小球",
      "star": 5,
      "starStr": "★★★★★",
-     "note": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.84 降 0.21"
+     "note": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.85 降 0.20"
     },
     "jc": "观望（无盘口数据）",
     "jcFull": {
@@ -115,14 +115,14 @@
     "judgment": "🎯 核武·职业偷跑",
     "action": "FLOW_BET",
     "confidence": 89,
-    "detail": "盘口钉死，平博主水降 0.21（先行者背离）"
+    "detail": "盘口钉死，平博主水降 0.20（先行者背离）"
    },
    "refHuman": {
     "dir": "买入主队（上盘 · 主队胜）",
     "ball": "依大小球",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.84 降 0.21"
+    "note": "职业偷跑：盘口钉死(平手)，平博主水 1.05→0.85 降 0.20"
    },
    "finalAction": [
     "【入场】买入主队上盘（职业偷跑 89%）"
@@ -216,7 +216,7 @@
      "acc": 89,
      "level": "SSR_S16_PIVOT"
     },
-    "info": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.82 降 0.21",
+    "info": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.86 降 0.17",
     "line": 1.25,
     "avgLine": null,
     "homeW": null,
@@ -225,13 +225,13 @@
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": 0.21000000000000008,
+    "pinDrop": 0.17000000000000004,
     "human": {
      "dir": "买入主队（上盘 · 主队-1.25胜）",
      "ball": "依大小球",
      "star": 5,
      "starStr": "★★★★★",
-     "note": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.82 降 0.21"
+     "note": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.86 降 0.17"
     },
     "jc": "观望（无盘口数据）",
     "jcFull": {
@@ -250,14 +250,14 @@
     "judgment": "🎯 核武·职业偷跑",
     "action": "FLOW_BET",
     "confidence": 89,
-    "detail": "盘口钉死，平博主水降 0.21（先行者背离）"
+    "detail": "盘口钉死，平博主水降 0.17（先行者背离）"
    },
    "refHuman": {
     "dir": "买入主队（上盘 · 主队-1.25胜）",
     "ball": "依大小球",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.82 降 0.21"
+    "note": "职业偷跑：盘口钉死(一球/球半)，平博主水 1.03→0.86 降 0.17"
    },
    "finalAction": [
     "【入场】买入主队上盘（职业偷跑 89%）"
@@ -338,10 +338,10 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=-0.25 主水=0.87 avgH=2.91",
+    "info": "line=-0.25 主水=0.89 avgH=2.91",
     "line": null,
     "avgLine": -0.25,
-    "homeW": 0.87,
+    "homeW": 0.89,
     "diff": -0.1,
     "residual": -0.05,
     "waterDrop": null,
@@ -397,20 +397,13 @@
    "score_h": "0",
    "score_a": "0",
    "alpha": {
-    "score": 20,
-    "factors": [
-     {
-      "name": "ULTRA_COMPRESSION",
-      "weight": 20,
-      "hit": true,
-      "detail": "主水 0.85 ≤ 0.85 强挤压"
-     }
-    ],
+    "score": 0,
+    "factors": [],
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=20（ULTRA_COMPRESSION）→ 观望",
-    "factorNamesCn": "水位极限下压"
+    "info": "Alpha=0（无因子）→ 观望",
+    "factorNamesCn": ""
    },
    "ou": {
     "level": "IDLE",
@@ -457,12 +450,12 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.1 主水=0.85 avgH=2.32",
+    "info": "line=0.15 主水=0.88 avgH=2.32",
     "line": null,
-    "avgLine": 0.1,
-    "homeW": 0.85,
+    "avgLine": 0.15,
+    "homeW": 0.88,
     "diff": 0.04,
-    "residual": -0.05,
+    "residual": 0,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -566,56 +559,66 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "IDLE",
-    "prediction": "观望",
-    "rk": null,
-    "info": "line=-1 主水=0.93 avgH=4.92",
-    "line": null,
-    "avgLine": -1,
-    "homeW": 0.93,
-    "diff": -0.41,
-    "residual": -0.02,
+    "level": "SSR_S16_PIVOT",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SSR",
+     "name": "职业偷跑",
+     "acc": 89,
+     "level": "SSR_S16_PIVOT"
+    },
+    "info": "职业偷跑：盘口钉死(受让一球)，平博主水 1.02→0.90 降 0.12",
+    "line": -1,
+    "avgLine": null,
+    "homeW": null,
+    "diff": null,
+    "residual": null,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": null,
+    "pinDrop": 0.12,
     "human": {
-     "dir": "观望",
-     "ball": "无明确方向",
-     "star": 0,
-     "starStr": "☆☆☆☆☆",
-     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+     "dir": "买入主队（上盘 · 主队+1胜）",
+     "ball": "依大小球",
+     "star": 5,
+     "starStr": "★★★★★",
+     "note": "职业偷跑：盘口钉死(受让一球)，平博主水 1.02→0.90 降 0.12"
     },
-    "jc": "观望（无亚盘方向）",
+    "jc": "观望（无盘口数据）",
     "jcFull": {
-     "cmd": "观望（无亚盘方向）",
+     "cmd": "观望（无盘口数据）",
      "note": ""
     },
     "jcGoal": 1,
-    "tier": 0,
-    "source": "NONE",
+    "tier": 1,
+    "source": "CORE",
     "rejectReason": null
    },
    "ref": {
-    "verdict": "IDLE",
-    "source": "NONE",
-    "tier": 0,
-    "judgment": "观望",
-    "action": "NONE",
-    "confidence": 0,
-    "detail": ""
+    "verdict": "ISLAND",
+    "source": "CORE",
+    "tier": 1,
+    "judgment": "🎯 核武·职业偷跑",
+    "action": "FLOW_BET",
+    "confidence": 89,
+    "detail": "盘口钉死，平博主水降 0.12（先行者背离）"
    },
    "refHuman": {
-    "dir": "观望",
-    "ball": "无明确方向",
-    "star": 0,
-    "starStr": "☆☆☆☆☆",
-    "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+    "dir": "买入主队（上盘 · 主队+1胜）",
+    "ball": "依大小球",
+    "star": 5,
+    "starStr": "★★★★★",
+    "note": "职业偷跑：盘口钉死(受让一球)，平博主水 1.02→0.90 降 0.12"
    },
    "finalAction": [
-    "【建议】保持观望，信号未共振"
+    "【入场】买入主队上盘（职业偷跑 89%）"
    ],
-   "topRarity": null
+   "topRarity": {
+    "r": "SSR",
+    "name": "职业偷跑",
+    "acc": 89,
+    "level": "SSR_S16_PIVOT"
+   }
   },
   {
    "jc_no": "周四006",
@@ -640,7 +643,7 @@
       "name": "LINE_DEPTH",
       "weight": 20,
       "hit": true,
-      "detail": "线 1.00 ≥ 1.00 深盘"
+      "detail": "线 1.10 ≥ 1.00 深盘"
      }
     ],
     "decision": "观察",
@@ -694,12 +697,12 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=1 主水=0.88 avgH=1.55",
+    "info": "line=1.1 主水=0.91 avgH=1.55",
     "line": null,
-    "avgLine": 1,
-    "homeW": 0.88,
+    "avgLine": 1.1,
+    "homeW": 0.91,
     "diff": 0.41,
-    "residual": -0.08,
+    "residual": 0.02,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
@@ -1058,10 +1061,10 @@
     "level": "IDLE",
     "prediction": "观望",
     "rk": null,
-    "info": "line=0.75 主水=0.88 avgH=1.7",
+    "info": "line=0.75 主水=0.87 avgH=1.7",
     "line": null,
     "avgLine": 0.75,
-    "homeW": 0.88,
+    "homeW": 0.87,
     "diff": 0.36,
     "residual": -0.2,
     "waterDrop": null,
@@ -1187,7 +1190,7 @@
      "acc": 89,
      "level": "SSR_S16_PIVOT"
     },
-    "info": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.92 降 0.13",
+    "info": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.93 降 0.12",
     "line": 0.25,
     "avgLine": null,
     "homeW": null,
@@ -1196,13 +1199,13 @@
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": 0.13,
+    "pinDrop": 0.12,
     "human": {
      "dir": "买入主队（上盘 · 主队-0.25胜）",
      "ball": "依大小球",
      "star": 5,
      "starStr": "★★★★★",
-     "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.92 降 0.13"
+     "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.93 降 0.12"
     },
     "jc": "观望（无盘口数据）",
     "jcFull": {
@@ -1221,14 +1224,14 @@
     "judgment": "🎯 核武·职业偷跑",
     "action": "FLOW_BET",
     "confidence": 89,
-    "detail": "盘口钉死，平博主水降 0.13（先行者背离）"
+    "detail": "盘口钉死，平博主水降 0.12（先行者背离）"
    },
    "refHuman": {
     "dir": "买入主队（上盘 · 主队-0.25胜）",
     "ball": "依大小球",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.92 降 0.13"
+    "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.93 降 0.12"
    },
    "finalAction": [
     "【入场】买入主队上盘（职业偷跑 89%）"
