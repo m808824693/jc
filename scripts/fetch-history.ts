@@ -293,7 +293,7 @@ for (const date of dates) {
     complete: true,
     matches,
   };
-  writeFileSync(file, JSON.stringify(payload));
-  console.log(`  完成 ${done}/${matches.length}，已存 ${file}`);
+  writeFileSync(`data/history/${date}.json`, JSON.stringify(payload));
+  console.log(`  完成 ${done}/${matches.length}，已存 data/history/${date}.json`);
 }
 console.log("\n全部完成");
