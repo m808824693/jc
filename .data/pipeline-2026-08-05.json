@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T12:08:18.482Z"
+  "enrichedAt": "2026-08-14T10:20:26.733Z"
  },
  "matches": [
   {
@@ -135,7 +135,7 @@
    "score_h": "2",
    "score_a": "1",
    "alpha": {
-    "score": 5,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -153,8 +153,8 @@
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=5（EU_INTENSITY+SHIFT_RISK）→ 观望",
-    "factorNamesCn": "欧赔强看好主队+主胜升水弃守"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -260,7 +260,7 @@
    "score_h": "2",
    "score_a": "0",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -275,11 +275,11 @@
       "detail": "线 1.60 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",

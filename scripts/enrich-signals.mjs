@@ -388,6 +388,15 @@ for (const date of allDates) {
       hShift: ahV14.hShift ?? null,
     });
     alpha.factorNamesCn = (alpha.factors ?? []).filter((f) => f.hit).map((f) => factorCn(f.name)).join("+");
+    // 【异常门控·强队受疑】referee WEAK（盘口脱离统计学常态）→ alpha 因子分作废，禁止介入/观察
+    if (euTrap?.trap) {
+      alpha.score = 0;
+      alpha.decision = "观望";
+      alpha.bias = null;
+      alpha.kelly = 0;
+      alpha.info = "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入";
+      alpha.factorNamesCn = "异常拦截";
+    }
     // 胜平负欧赔 + 隐含胜率（titan 源，多公司均值；与竞彩源无关）
     const invSum = eu.avgH > 0 && eu.avgD > 0 && eu.avgA > 0 ? 1 / eu.avgH + 1 / eu.avgD + 1 / eu.avgA : 0;
     const pH = invSum ? (1 / eu.avgH) / invSum : null;

@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T12:08:25.100Z"
+  "enrichedAt": "2026-08-14T10:20:33.258Z"
  },
  "matches": [
   {
@@ -255,8 +255,8 @@
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=0（无因子）→ 观望",
-    "factorNamesCn": ""
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -983,7 +983,7 @@
    "score_h": "1",
    "score_a": "0",
    "alpha": {
-    "score": 15,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -995,8 +995,8 @@
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=15（EU_INTENSITY）→ 观望",
-    "factorNamesCn": "欧赔强看好主队"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",

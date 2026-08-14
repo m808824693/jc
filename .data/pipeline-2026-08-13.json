@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T18:50:26.354Z"
+  "enrichedAt": "2026-08-14T10:20:14.010Z"
  },
  "matches": [
   {
@@ -124,11 +124,11 @@
    "away": "古比斯",
    "kickoff": "2026-08-14 01:00",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "2",
    "score_a": "1",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -143,11 +143,11 @@
       "detail": "线 1.45 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -249,7 +249,7 @@
    "away": "萨尔茨堡",
    "kickoff": "2026-08-14 01:00",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "3",
    "score_a": "3",
    "alpha": {
@@ -361,7 +361,7 @@
    "away": "图恩",
    "kickoff": "2026-08-14 01:30",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "3",
    "score_a": "2",
    "alpha": {
@@ -483,7 +483,7 @@
    "away": "卡达西亚",
    "kickoff": "2026-08-14 02:00",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "1",
    "score_a": "1",
    "alpha": {
@@ -603,11 +603,11 @@
    "away": "比亚韦斯托克雅盖隆",
    "kickoff": "2026-08-14 02:30",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "0",
    "score_a": "0",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -622,11 +622,11 @@
       "detail": "线 1.30 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -728,7 +728,7 @@
    "away": "塞萨洛尼基",
    "kickoff": "2026-08-14 02:30",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "0",
    "score_a": "0",
    "alpha": {
@@ -848,7 +848,7 @@
    "away": "本菲卡",
    "kickoff": "2026-08-14 02:45",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "0",
    "score_a": "0",
    "alpha": {
@@ -972,11 +972,11 @@
    "away": "基多体育大学",
    "kickoff": "2026-08-14 06:00",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "0",
    "score_a": "0",
    "alpha": {
-    "score": 50,
+    "score": 0,
     "factors": [
      {
       "name": "ULTRA_COMPRESSION",
@@ -997,11 +997,11 @@
       "detail": "残差 -0.28 ≤ -0.18 压盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=50（ULTRA_COMPRESSION+EU_INTENSITY+RES_COMPRESSION）→ 观察",
-    "factorNamesCn": "水位极限下压+欧赔强看好主队+亚盘压盘掩护"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "SSS_ELITE_SNIPER",
@@ -1113,7 +1113,7 @@
    "away": "科林蒂安",
    "kickoff": "2026-08-14 08:30",
    "actual_date": "2026-08-14",
-   "finished": false,
+   "finished": true,
    "score_h": "0",
    "score_a": "0",
    "alpha": {
@@ -1179,60 +1179,66 @@
     "rejectReason": null
    },
    "ah": {
-    "level": "IDLE",
-    "prediction": "观望",
-    "rk": null,
-    "info": "line=0.25 主水=0.92 avgH=2.29",
-    "line": null,
-    "avgLine": 0.25,
-    "homeW": 0.92,
-    "diff": 0.15,
-    "residual": -0.18,
+    "level": "SSR_S16_PIVOT",
+    "prediction": "上盘",
+    "rk": {
+     "r": "SSR",
+     "name": "职业偷跑",
+     "acc": 89,
+     "level": "SSR_S16_PIVOT"
+    },
+    "info": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.83 降 0.22",
+    "line": 0.25,
+    "avgLine": null,
+    "homeW": null,
+    "diff": null,
+    "residual": null,
     "waterDrop": null,
     "currentWater": null,
     "euHShift": null,
-    "pinDrop": null,
+    "pinDrop": 0.22000000000000008,
     "human": {
-     "dir": "观望",
-     "ball": "无明确方向",
-     "star": 0,
-     "starStr": "☆☆☆☆☆",
-     "note": "观望，无有效方向：不要在这个比赛上浪费资金"
+     "dir": "买入主队（上盘 · 主队-0.25胜）",
+     "ball": "依大小球",
+     "star": 5,
+     "starStr": "★★★★★",
+     "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.83 降 0.22"
     },
-    "jc": "观望（无亚盘方向）",
+    "jc": "观望（无盘口数据）",
     "jcFull": {
-     "cmd": "观望（无亚盘方向）",
+     "cmd": "观望（无盘口数据）",
      "note": ""
     },
     "jcGoal": -1,
-    "tier": 0,
-    "source": "NONE",
+    "tier": 1,
+    "source": "CORE",
     "rejectReason": null
    },
    "ref": {
     "verdict": "ISLAND",
     "source": "CORE",
     "tier": 1,
-    "judgment": "🟡 核武·精英狙击",
+    "judgment": "🎯 核武·职业偷跑",
     "action": "FLOW_BET",
-    "confidence": 93,
-    "detail": "精英降盘狙击，买小（精英实质强降·核爆区）"
+    "confidence": 89,
+    "detail": "盘口钉死，平博主水降 0.22（先行者背离）"
    },
    "refHuman": {
-    "dir": "小球",
-    "ball": "小球(≤动态目标)",
+    "dir": "买入主队（上盘 · 主队-0.25胜）",
+    "ball": "依大小球",
     "star": 5,
     "starStr": "★★★★★",
-    "note": "检测到精英联赛降盘+小球被买（狙击）→ 庄家压盘买小 → 执行：买小球"
+    "note": "职业偷跑：盘口钉死(平手/半球)，平博主水 1.05→0.83 降 0.22"
    },
    "finalAction": [
-    "【强攻】小球（精英狙击 93%）"
+    "【强攻】小球（精英狙击 93%）",
+    "【入场】买入主队上盘（职业偷跑 89%）"
    ],
    "topRarity": {
-    "r": "UR",
-    "name": "精英提纯",
-    "acc": 93,
-    "level": "SSS_ELITE_SNIPER"
+    "r": "SSR",
+    "name": "职业偷跑",
+    "acc": 89,
+    "level": "SSR_S16_PIVOT"
    }
   }
  ]

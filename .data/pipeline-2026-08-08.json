@@ -2,7 +2,7 @@
  "meta": {
   "model": "jc-triple-play",
   "jcOnly": true,
-  "enrichedAt": "2026-08-13T12:08:33.284Z"
+  "enrichedAt": "2026-08-14T10:20:41.314Z"
  },
  "matches": [
   {
@@ -380,7 +380,7 @@
    "score_h": "1",
    "score_a": "3",
    "alpha": {
-    "score": 15,
+    "score": 0,
     "factors": [
      {
       "name": "RES_COMPRESSION",
@@ -392,8 +392,8 @@
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=15（RES_COMPRESSION）→ 观望",
-    "factorNamesCn": "亚盘压盘掩护"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -952,7 +952,7 @@
    "score_h": "3",
    "score_a": "1",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -967,11 +967,11 @@
       "detail": "线 1.25 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -1189,7 +1189,7 @@
    "score_h": "2",
    "score_a": "1",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -1204,11 +1204,11 @@
       "detail": "线 1.40 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -1439,7 +1439,7 @@
    "score_h": "1",
    "score_a": "0",
    "alpha": {
-    "score": 15,
+    "score": 0,
     "factors": [
      {
       "name": "RES_COMPRESSION",
@@ -1451,8 +1451,8 @@
     "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=15（RES_COMPRESSION）→ 观望",
-    "factorNamesCn": "亚盘压盘掩护"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "A_MACAU_FLOOR",
@@ -1834,7 +1834,7 @@
    "score_h": "4",
    "score_a": "1",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -1849,11 +1849,11 @@
       "detail": "线 1.15 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -2081,7 +2081,7 @@
    "score_h": "2",
    "score_a": "2",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -2096,11 +2096,11 @@
       "detail": "线 2.25 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
@@ -2577,7 +2577,7 @@
    "score_h": "2",
    "score_a": "0",
    "alpha": {
-    "score": 45,
+    "score": 0,
     "factors": [
      {
       "name": "EU_INTENSITY",
@@ -2592,11 +2592,11 @@
       "detail": "线 1.45 ≥ 1.00 深盘"
      }
     ],
-    "decision": "观察",
+    "decision": "观望",
     "bias": null,
     "kelly": 0,
-    "info": "Alpha=45（EU_INTENSITY+LINE_DEPTH）→ 观察",
-    "factorNamesCn": "欧赔强看好主队+盘口深让"
+    "info": "场次异常·强队受疑（盘口脱离常态），因子分作废，禁止介入",
+    "factorNamesCn": "异常拦截"
    },
    "ou": {
     "level": "IDLE",
