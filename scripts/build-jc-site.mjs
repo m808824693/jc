@@ -27,6 +27,15 @@ const money = (o, key) => (o && o[key] != null ? Number(o[key]).toFixed(2) : '�
 const topN = (obj, n) => Object.entries(obj || {}).filter(([, v]) => v != null && Number(v) > 0).sort((a, b) => Number(a[1]) - Number(b[1])).slice(0, n);
 const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
 const fmtNum = (v) => (v == null ? '—' : Number(v).toFixed(2));
+/* 赔率对象 → 归一化隐含概率（%，玩法内完备互斥） */
+const implied = (obj) => {
+  const ent = Object.entries(obj || {}).filter(([, v]) => v != null && Number(v) > 0);
+  if (!ent.length) return {};
+  const inv = ent.map(([k, v]) => [k, 1 / Number(v)]);
+  const sum = inv.reduce((s, [, p]) => s + p, 0) || 1;
+  return Object.fromEntries(inv.map(([k, p]) => [k, (p / sum) * 100]));
+};
+const sumP = (pMap, keys) => { let s = 0; for (const k of keys) s += pMap[k] || 0; return s; };
 
 /* 拉取（网易）+ 番号去重 */
 const matches = [];
@@ -178,14 +187,44 @@ for (const [date, list] of bySale) {
     const hda = m.odds?.hda ?? {};
     const hhad = m.odds?.hhad ?? {};
     const gl = hhad.goal_line != null ? (Number(hhad.goal_line) > 0 ? '-' : '+') + Math.abs(Number(hhad.goal_line)) : '';
-    const crs3 = topN(m.odds?.crs, 3);
+    const crs5 = topN(m.odds?.crs, 5);
     const fjq5 = topN(m.odds?.fjq, 5);
     const pf = attachProfiles({}, m.home, m.away, m.league);
     const tp = pf.team_profile || {};
-    const oddsCell = (label, a, b, c) => `<tr class="border-b border-slate-100"><td class="py-2 text-left font-bold text-slate-600">${label}</td><td class="py-2 text-center font-mono font-bold text-emerald-700">${a}</td><td class="py-2 text-center font-mono">${b}</td><td class="py-2 text-center font-mono">${c}</td></tr>`;
+    /* 隐含概率（玩法内归一化） */
+    const hdaP = implied(m.odds?.hda);
+    const hhadP = implied(m.odds?.hhad);
+    const crsP = implied(m.odds?.crs);
+    const fjqP = implied(m.odds?.fjq);
+    let homeCS = null, awayCS = null;
+    if (Object.keys(crsP).length) {
+      homeCS = 0; awayCS = 0;
+      for (const [k, p] of Object.entries(crsP)) {
+        const mm = k.split(':').map(Number);
+        if (mm.length === 2 && Number.isFinite(mm[0]) && Number.isFinite(mm[1])) {
+          if (mm[1] === 0) homeCS += p; // 客队 0 → 主队零封
+          if (mm[0] === 0) awayCS += p; // 主队 0 → 客队零封
+        }
+      }
+    }
+    const le2 = Object.keys(fjqP).length ? sumP(fjqP, ['0', '1', '2']) : null;
+    const le3 = Object.keys(fjqP).length ? sumP(fjqP, ['0', '1', '2', '3']) : null;
+    const ge4 = Object.keys(fjqP).length ? sumP(fjqP, ['4', '5', '6', '7+']) : null;
+    const cell = (o, p) => `<div class="font-mono font-bold text-emerald-700">${o ?? '—'}</div>${p != null ? `<div class="mt-0.5 text-[10px] font-semibold text-slate-400">${Math.round(p)}%</div>` : ''}`;
+    const oddsCell = (label, a, b, c) => `<tr class="border-b border-slate-100"><td class="py-2 text-left font-bold text-slate-600">${label}</td><td class="py-2 text-center">${a}</td><td class="py-2 text-center">${b}</td><td class="py-2 text-center">${c}</td></tr>`;
     const topList = (items) => items.length
       ? `<ol class="mt-3 space-y-1.5">${items.map(([k, v]) => `<li class="flex items-center justify-between text-[13px]"><span class="text-slate-500">${k}</span><span class="font-mono font-bold text-emerald-700">${Number(v).toFixed(2)}</span></li>`).join('')}</ol>`
       : '<div class="mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center text-xs text-slate-400">该场暂无此玩法赔率</div>';
+    const gauge = (label, p, textCls, barCls) => `<div class="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5"><div class="flex items-baseline justify-between"><span class="text-[11px] text-slate-500">${label}</span><span class="tnum text-sm font-black ${textCls}">${p != null ? Math.round(p) + '%' : '—'}</span></div><div class="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200/70"><div class="h-full rounded-full ${barCls}" style="width:${p != null ? Math.min(Math.round(p), 100) : 0}%"></div></div></div>`;
+    const scriptCard = `
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">剧本比分 · 市场倾向</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">赔率隐含 · 非预测</span></div>
+    <div class="mt-4 space-y-3">
+      <div class="grid grid-cols-3 gap-2">${gauge('主胜', hdaP['主胜'], 'text-emerald-600', 'bg-emerald-500')}${gauge('平局', hdaP['平'], 'text-amber-600', 'bg-amber-400')}${gauge('客胜', hdaP['客胜'], 'text-sky-600', 'bg-sky-400')}</div>
+      <div class="grid grid-cols-2 gap-2">${gauge('主队零封', homeCS, 'text-indigo-600', 'bg-indigo-400')}${gauge('客队零封', awayCS, 'text-indigo-600', 'bg-indigo-400')}</div>
+      <div class="grid grid-cols-3 gap-2">${gauge('≤2 球', le2, 'text-violet-600', 'bg-violet-400')}${gauge('≤3 球', le3, 'text-violet-600', 'bg-violet-400')}${gauge('≥4 球', ge4, 'text-violet-600', 'bg-violet-400')}</div>
+    </div>
+  </div>`;
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
   <a href="../index.html" class="mb-4 inline-block text-xs font-medium text-slate-400 transition hover:text-emerald-600">← 返回列表</a>
@@ -202,16 +241,17 @@ for (const [date, list] of bySale) {
     <table class="mt-2 w-full text-[13px]">
       <thead><tr class="text-[11px] text-slate-400"><th class="py-1.5 text-left font-semibold">玩法</th><th class="font-semibold">主</th><th class="font-semibold">平</th><th class="font-semibold">客</th></tr></thead>
       <tbody>
-        ${oddsCell('胜平负', money(hda, '主胜'), money(hda, '平'), money(hda, '客胜'))}
-        ${oddsCell('让球（' + (gl || '—') + '）', money(hhad, '让胜'), money(hhad, '让平'), money(hhad, '让负'))}
+        ${oddsCell('胜平负', cell(money(hda, '主胜'), hdaP['主胜']), cell(money(hda, '平'), hdaP['平']), cell(money(hda, '客胜'), hdaP['客胜']))}
+        ${oddsCell('让球（' + (gl || '—') + '）', cell(money(hhad, '主胜'), hhadP['主胜']), cell(money(hhad, '平'), hhadP['平']), cell(money(hhad, '客胜'), hhadP['客胜']))}
       </tbody>
     </table>
   </div>
 
   <div class="mt-4 grid gap-4 md:grid-cols-2">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top3</h2>${topList(crs3)}</div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top5</h2>${topList(crs5)}</div>
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">进球数赔率 Top5</h2>${topList(fjq5)}</div>
   </div>
+  ${scriptCard}
 
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">球队画像 · 对比</h2><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">画像</span></div>
