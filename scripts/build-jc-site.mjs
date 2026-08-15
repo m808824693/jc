@@ -22,6 +22,7 @@ const saleDates = args.length ? args : [today, shift(today, 1)];
 const WD_ORDER = { 周日: 0, 周一: 1, 周二: 2, 周三: 3, 周四: 4, 周五: 5, 周六: 6 };
 const jcRank = (no) => { const m = String(no || '').match(/^(周[一二三四五六日])(\d+)$/); return m ? [WD_ORDER[m[1]] ?? 7, Number(m[2])] : [7, 0]; };
 const fmt = (v) => (v == null || v === '' ? '—' : String(v));
+const scoreStr = (v) => (v == null || v === '' ? '—' : typeof v === 'object' ? `${v.home ?? 0}:${v.away ?? 0}` : String(v));
 const money = (o, key) => (o && o[key] != null ? Number(o[key]).toFixed(2) : '—');
 const topN = (obj, n) => Object.entries(obj || {}).filter(([, v]) => v != null && Number(v) > 0).sort((a, b) => Number(a[1]) - Number(b[1])).slice(0, n);
 const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
@@ -132,7 +133,7 @@ for (const [date, list] of bySale) {
     <div class="text-[11px] font-bold tracking-[0.25em] text-emerald-600">${fmt(m.match_no)} · ${fmt(m.league)} · 开赛 ${fmt(m.kickoff_cn)} · 让球 ${gl || '—'}</div>
     <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
       <h1 class="text-2xl font-black tracking-tight text-slate-800 md:text-3xl">${fmt(m.home)} <span class="mx-1 text-slate-300">vs</span> ${fmt(m.away)}</h1>
-      ${m.finished ? `<div class="text-lg font-black text-amber-700">${fmt(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${fmt(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
+      ${m.finished ? `<div class="text-lg font-black text-amber-700">${scoreStr(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${scoreStr(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
     </div>
   </div>
 
@@ -186,7 +187,7 @@ const dayCards = [...bySale.entries()].map(([date, list]) => {
       <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-slate-700">${fmt(m.home)} <span class="font-normal text-slate-300">vs</span> ${fmt(m.away)}</span><span class="block text-[11px] text-slate-400">${fmt(m.league)} · ${fmt(m.kickoff_cn)}</span></span>
       <span class="hidden w-28 shrink-0 gap-1 sm:flex">${['主胜', '平', '客胜'].map((k, i) => `<span class="flex-1 rounded-md bg-slate-50 py-1 text-center"><span class="block text-[9px] text-slate-400">${k}</span><span class="font-mono text-[11px] font-bold text-slate-600">${money(hda, k)}</span></span>`).join('')}</span>
       <span class="w-12 shrink-0 text-center text-xs font-medium text-slate-400">让${gl || '—'}</span>
-      ${m.finished ? `<span class="w-12 shrink-0 text-right font-black text-amber-700">${fmt(m.score)}</span>` : '<span class="w-12 shrink-0 text-right text-[11px] text-slate-300">赛前</span>'}
+      ${m.finished ? `<span class="w-12 shrink-0 text-right font-black text-amber-700">${scoreStr(m.score)}</span>` : '<span class="w-12 shrink-0 text-right text-[11px] text-slate-300">赛前</span>'}
     </a>`;
   }).join('\n');
   return `<section class="mt-8">
