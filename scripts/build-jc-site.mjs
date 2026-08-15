@@ -215,21 +215,33 @@ for (const [date, list] of bySale) {
     const topList = (items) => items.length
       ? `<ol class="mt-3 space-y-1.5">${items.map(([k, v]) => `<li class="flex items-center justify-between text-[13px]"><span class="text-slate-500">${k}</span><span class="font-mono font-bold text-emerald-700">${Number(v).toFixed(2)}</span></li>`).join('')}</ol>`
       : '<div class="mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center text-xs text-slate-400">该场暂无此玩法赔率</div>';
-    const scriptCells = [
-      ['主胜', hdaP['主胜'], 'text-emerald-600'],
-      ['平局', hdaP['平'], 'text-amber-600'],
-      ['客胜', hdaP['客胜'], 'text-sky-600'],
-      ['主队零封', homeCS, 'text-indigo-600'],
-      ['客队零封', awayCS, 'text-indigo-600'],
-      ['≤2 球', le2, 'text-violet-600'],
-      ['≤3 球', le3, 'text-violet-600'],
-      ['≥4 球', ge4, 'text-violet-600'],
+    /* 剧本比分：每个剧本带对应比分 Top5（crs 隐含概率分组） */
+    const scoreRows = Object.entries(crsP).map(([k, p]) => {
+      const mm = k.split(':').map(Number);
+      if (mm.length !== 2 || !Number.isFinite(mm[0]) || !Number.isFinite(mm[1])) return null; // 排除胜/平/负其他
+      const [h, a] = mm;
+      return { k, p, h, a, t: h + a };
+    }).filter(Boolean);
+    const pickTop = (pred, n = 5) => scoreRows.filter(pred).sort((x, y) => y.p - x.p).slice(0, n);
+    const scriptGroups = [
+      ['主胜', hdaP['主胜'], 'text-emerald-600', pickTop((r) => r.h > r.a)],
+      ['平局', hdaP['平'], 'text-amber-600', pickTop((r) => r.h === r.a)],
+      ['客胜', hdaP['客胜'], 'text-sky-600', pickTop((r) => r.h < r.a)],
+      ['主队零封', homeCS, 'text-indigo-600', pickTop((r) => r.a === 0)],
+      ['客队零封', awayCS, 'text-indigo-600', pickTop((r) => r.h === 0)],
+      ['≤2 球', le2, 'text-violet-600', pickTop((r) => r.t <= 2)],
+      ['≤3 球', le3, 'text-violet-600', pickTop((r) => r.t <= 3)],
+      ['≥4 球', ge4, 'text-violet-600', pickTop((r) => r.t >= 4)],
     ];
+    const scriptRow = ([label, p, textCls, scores]) => `
+  <div class="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2">
+    <div class="w-16 shrink-0"><span class="block text-[11px] text-slate-500">${label}</span><span class="tnum text-base font-black leading-tight ${textCls}">${p != null ? Math.round(p) + '%' : '—'}</span></div>
+    <div class="flex flex-1 flex-wrap items-center gap-1">${scores.length ? scores.map((s) => `<span class="rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-600 ring-1 ring-slate-200">${s.k} <span class="text-emerald-600">${Math.round(s.p)}%</span></span>`).join('') : '<span class="text-[11px] text-slate-400">该剧本无对应比分赔率</span>'}</div>
+  </div>`;
     const scriptCard = `
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">剧本比分</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">赔率隐含 · 非预测</span></div>
-    <div class="mt-4 grid grid-cols-4 gap-2 md:grid-cols-8">${scriptCells.map(([l]) => `<div class="rounded-lg bg-slate-50 py-2 text-center text-[11px] font-medium text-slate-500">${l}</div>`).join('')}</div>
-    <div class="mt-2 grid grid-cols-4 gap-2 md:grid-cols-8">${scriptCells.map(([, p, c]) => `<div class="tnum rounded-lg bg-white py-2 text-center text-base font-black ring-1 ring-slate-100 ${c}">${p != null ? Math.round(p) + '%' : '—'}</div>`).join('')}</div>
+    <div class="mt-4 space-y-2">${scriptGroups.map(scriptRow).join('')}</div>
   </div>`;
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
