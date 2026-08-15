@@ -42,6 +42,7 @@ export type DcMatchup = {
   draw: number;
   awayWin: number;
   scores: { score: string; p: number }[];
+  goals: { goals: number; p: number }[]; // 总进球概率 Top5
 };
 
 export function dcMatchup(homeKey: string | null, awayKey: string | null): DcMatchup | null {
@@ -82,5 +83,12 @@ export function dcMatchup(homeKey: string | null, awayKey: string | null): DcMat
   draw /= sum;
   awayWin /= sum;
   const scores = cells.sort((x, y) => y.p - x.p).slice(0, 5).map((c) => ({ score: `${c.i}:${c.j}`, p: c.p / sum }));
-  return { league: h.league, leagueName: lg.name, n: lg.n, lh, la, homeWin, draw, awayWin, scores };
+  // 总进球概率（0..10 聚合 → Top5）
+  const goalAgg = new Map<number, number>();
+  for (const c of cells) goalAgg.set(c.i + c.j, (goalAgg.get(c.i + c.j) ?? 0) + c.p);
+  const goals = [...goalAgg.entries()]
+    .map(([g, p]) => ({ goals: g, p: p / sum }))
+    .sort((x, y) => y.p - x.p)
+    .slice(0, 5);
+  return { league: h.league, leagueName: lg.name, n: lg.n, lh, la, homeWin, draw, awayWin, scores, goals };
 }

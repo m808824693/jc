@@ -192,7 +192,8 @@ for (const [date, list] of bySale) {
   for (const m of list) {
     const hda = m.odds?.hda ?? {};
     const hhad = m.odds?.hhad ?? {};
-    const gl = hhad.goal_line != null ? (Number(hhad.goal_line) > 0 ? '-' : '+') + Math.abs(Number(hhad.goal_line)) : '';
+    const glNum = hhad.goal_line != null ? Number(hhad.goal_line) : null;
+    const gl = glNum == null ? '' : glNum > 0 ? `主队-${glNum}` : glNum < 0 ? `主队+${Math.abs(glNum)}` : '平手';
     const crs5 = topN(m.odds?.crs, 5);
     const fjq5 = topN(m.odds?.fjq, 5);
     const pf = attachProfiles({}, m.home, m.away, m.league);
@@ -257,15 +258,19 @@ for (const [date, list] of bySale) {
       }).join('')}
     </div>
   </div>`;
-    /* DC 模型卡（Dixon-Coles 模型输出，与市场剧本并列对照） */
+    /* DC 模型卡（Dixon-Coles 模型输出，置于剧本比分上方） */
     const dc = pf.dc_model;
     const dcGauge = (label, p, textCls, barCls) => `<div class="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2"><div class="flex items-baseline justify-between"><span class="text-[11px] text-slate-500">${label}</span><span class="tnum text-base font-black ${textCls}">${Math.round(p * 100)}%</span></div><div class="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200/70"><div class="h-full rounded-full ${barCls}" style="width:${Math.min(Math.round(p * 100), 100)}%"></div></div></div>`;
+    const dcTop5 = (title, items, fmtItem) => `<div class="rounded-xl border border-slate-100 bg-slate-50/60 p-3"><div class="text-[10px] font-bold tracking-wider text-slate-500">${title}</div><div class="mt-1.5 space-y-1">${items.map(fmtItem).join('')}</div></div>`;
     const dcCard = dc ? `
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">DC 模型 · Dixon-Coles</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">模型输出 · 非市场赔率</span></div>
     <div class="mt-3 flex items-baseline gap-2 text-[12px] text-slate-500">期望进球 <b class="tnum text-lg font-black text-emerald-700">${dc.lh.toFixed(2)}</b><span class="text-slate-300">vs</span><b class="tnum text-lg font-black text-sky-700">${dc.la.toFixed(2)}</b><span class="ml-auto text-[10px] text-slate-400">${fmt(dc.leagueName)} · 样本 ${dc.n} 场</span></div>
     <div class="mt-3 grid grid-cols-3 gap-2">${dcGauge('主胜', dc.homeWin, 'text-emerald-600', 'bg-emerald-500')}${dcGauge('平局', dc.draw, 'text-amber-600', 'bg-amber-400')}${dcGauge('客胜', dc.awayWin, 'text-sky-600', 'bg-sky-400')}</div>
-    <div class="mt-3"><div class="text-[10px] font-bold tracking-wider text-slate-500">模型比分 Top5</div><div class="mt-1.5 flex flex-wrap items-center gap-1.5">${dc.scores.map((s) => `<span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] font-bold text-slate-600 ring-1 ring-slate-200">${s.score} <span class="text-emerald-600">${Math.round(s.p * 100)}%</span></span>`).join('')}</div></div>
+    <div class="mt-3 grid grid-cols-2 gap-2.5">
+      ${dcTop5('模型比分 Top5', dc.scores, (s) => `<div class="flex items-center justify-between rounded-md bg-white px-2 py-1 ring-1 ring-slate-200"><span class="font-mono text-[11px] font-bold text-slate-600">${s.score}</span><span class="tnum text-[11px] font-bold text-emerald-600">${Math.round(s.p * 100)}%</span></div>`)}
+      ${dcTop5('模型进球数 Top5', dc.goals, (g) => `<div class="flex items-center justify-between rounded-md bg-white px-2 py-1 ring-1 ring-slate-200"><span class="font-mono text-[11px] font-bold text-slate-600">${g.goals} 球</span><span class="tnum text-[11px] font-bold text-emerald-600">${Math.round(g.p * 100)}%</span></div>`)}
+    </div>
   </div>` : '';
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
@@ -289,8 +294,8 @@ for (const [date, list] of bySale) {
     </table>
   </div>
 
-  ${scriptCard}
   ${dcCard}
+  ${scriptCard}
 
   <div class="mt-4 grid gap-4 md:grid-cols-2">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top5</h2>${topList(crs5)}</div>
@@ -325,12 +330,13 @@ const dayCards = [...bySale.entries()].map(([date, list]) => {
   const rowsHtml = list.map((m) => {
     const hda = m.odds?.hda ?? {};
     const hhad = m.odds?.hhad ?? {};
-    const gl = hhad.goal_line != null ? (Number(hhad.goal_line) > 0 ? '-' : '+') + Math.abs(Number(hhad.goal_line)) : '';
+    const glNum = hhad.goal_line != null ? Number(hhad.goal_line) : null;
+    const gl = glNum == null ? '' : glNum > 0 ? `主队-${glNum}` : glNum < 0 ? `主队+${Math.abs(glNum)}` : '平手';
     return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
       <span class="w-14 shrink-0 font-mono text-xs font-black text-emerald-600">${fmt(m.match_no)}</span>
       <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-slate-700">${fmt(m.home)} <span class="font-normal text-slate-300">vs</span> ${fmt(m.away)}</span><span class="block text-[11px] text-slate-400">${fmt(m.league)} · ${fmt(m.kickoff_cn)}</span></span>
       <span class="hidden w-28 shrink-0 gap-1 sm:flex">${['主胜', '平', '客胜'].map((k, i) => `<span class="flex-1 rounded-md bg-slate-50 py-1 text-center"><span class="block text-[9px] text-slate-400">${k}</span><span class="font-mono text-[11px] font-bold text-slate-600">${money(hda, k)}</span></span>`).join('')}</span>
-      <span class="w-12 shrink-0 text-center text-xs font-medium text-slate-400">让${gl || '—'}</span>
+      <span class="w-16 shrink-0 text-center text-[11px] font-medium text-slate-400">${gl || '—'}</span>
       ${m.finished ? `<span class="w-12 shrink-0 text-right font-black text-amber-700">${scoreStr(m.score)}</span>` : '<span class="w-12 shrink-0 text-right text-[11px] text-slate-300">赛前</span>'}
     </a>`;
   }).join('\n');
