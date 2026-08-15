@@ -8,9 +8,8 @@ dist/
 
 # 运行时生成的数据
 today-*.json
-# .data/ 仅 pipeline-*.json 快照需提交 git（CI 构建历史归档）；duckdb.exe/训练库体积大勿提交
+# .data/：duckdb 训练库 + 引擎（体积大勿提交）
 .data/*
-!.data/pipeline-*.json
 temp/
 # Python
 __pycache__/
