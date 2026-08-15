@@ -1,0 +1,278 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Serbia and Montenegro",
+    "league": "World Cup"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:48+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 3,
+      "date_from": "2006-06-11",
+      "date_to": "2006-06-21"
+    },
+    "n_games": 3,
+    "n_home": 1,
+    "n_away": 2,
+    "n_domestic_league": 0,
+    "status": "thin",
+    "coverage": {
+      "formation": 0.0,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 3,
+    "wins": 0,
+    "draws": 0,
+    "losses": 3,
+    "win_rate": 0.0,
+    "draw_rate": 0.0,
+    "loss_rate": 1.0,
+    "points": 0,
+    "ppg": 0.0,
+    "goals_for": 2,
+    "goals_against": 10,
+    "avg_gf": 0.6667,
+    "avg_ga": 3.3333,
+    "avg_gd": -2.6667,
+    "clean_sheets": 0,
+    "clean_sheet_rate": 0.0,
+    "failed_to_score": 2,
+    "failed_to_score_rate": 0.6667,
+    "btts": 1,
+    "btts_rate": 0.3333,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 2,
+    "goals_per_game": 0.6667,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.5
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.5
+      },
+      "31-45": {
+        "n": 0,
+        "share": 0.0
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 0,
+        "share": 0.0
+      },
+      "76-90": {
+        "n": 0,
+        "share": 0.0
+      }
+    },
+    "first_half_n": 2,
+    "first_half_share": 1.0,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 10298,
+        "name": null,
+        "goals": 1,
+        "share": 0.5
+      },
+      {
+        "player_id": 19729,
+        "name": null,
+        "goals": 1,
+        "share": 0.5
+      }
+    ],
+    "goals_top1_share": 0.5
+  },
+  "defense": {
+    "n_conceded_events": 10,
+    "conceded_per_game": 3.3333,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.1
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.1
+      },
+      "31-45": {
+        "n": 3,
+        "share": 0.3
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 1,
+        "share": 0.1
+      },
+      "76-90": {
+        "n": 4,
+        "share": 0.4
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 4.0,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1,
+      "6": 1,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.3333,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.3333,
+      "6": 0.3333,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 0.6667,
+      "over25": 0.6667,
+      "over35": 0.6667,
+      "over45": 0.6667
+    },
+    "top_scores": [
+      {
+        "score": "2-3",
+        "n": 1,
+        "rate": 0.3333
+      },
+      {
+        "score": "0-6",
+        "n": 1,
+        "rate": 0.3333
+      },
+      {
+        "score": "0-1",
+        "n": 1,
+        "rate": 0.3333
+      }
+    ],
+    "one_goal_games_n": 2,
+    "one_goal_games_rate": 0.6667,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.3333
+  },
+  "tactics": {
+    "formation_n": 0,
+    "formation_coverage": 0.0,
+    "formation_counts": {},
+    "formation_rate": {},
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": null,
+    "formation_home_counts": {},
+    "formation_home_rate": {},
+    "formation_away_counts": {},
+    "formation_away_rate": {}
+  },
+  "splits": {
+    "home": {
+      "n": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 0.0,
+      "goals_for": 0,
+      "goals_against": 1,
+      "avg_gf": 0.0,
+      "avg_ga": 1.0,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 0,
+      "btts_rate": 0.0,
+      "avg_total_goals": 1.0,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 0.0,
+        "over25": 0.0,
+        "over35": 0.0,
+        "over45": 0.0
+      }
+    },
+    "away": {
+      "n": 2,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "ppg": 0.0,
+      "goals_for": 2,
+      "goals_against": 9,
+      "avg_gf": 1.0,
+      "avg_ga": 4.5,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 1,
+      "btts_rate": 0.5,
+      "avg_total_goals": 5.5,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 1.0,
+        "over45": 1.0
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

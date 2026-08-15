@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Argentina Torneo Apertura",
+    "country_name": "Argentina",
+    "type": "domestic_league",
+    "confederation": "amerika"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:35:03+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 418,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4234,
+    "draw": 0.3206,
+    "away_win": 0.256,
+    "avg_home_goals": 1.1746,
+    "avg_away_goals": 0.8565,
+    "avg_total_goals": 2.0311,
+    "avg_goal_diff_abs": 1.0742,
+    "clean_sheet_home": 0.4211,
+    "clean_sheet_away": 0.2967,
+    "btts": 0.4211,
+    "home_points_per_game": 1.5909
+  },
+  "totals": {
+    "over05": 0.8612,
+    "over15": 0.6388,
+    "over25": 0.323,
+    "over35": 0.1316,
+    "over45": 0.055,
+    "exact_total_share": {
+      "0": 0.1388,
+      "1": 0.2225,
+      "2": 0.3158,
+      "3": 0.1914,
+      "4": 0.0766,
+      "5": 0.0431,
+      "6": 0.0048,
+      "7+": 0.0072
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.1627
+      },
+      {
+        "score": "0-0",
+        "share": 0.1388
+      },
+      {
+        "score": "1-0",
+        "share": 0.1364
+      },
+      {
+        "score": "2-0",
+        "share": 0.1029
+      },
+      {
+        "score": "0-1",
+        "share": 0.0861
+      },
+      {
+        "score": "2-1",
+        "share": 0.0861
+      },
+      {
+        "score": "1-2",
+        "share": 0.0694
+      },
+      {
+        "score": "0-2",
+        "share": 0.0502
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.5596,
+    "mode_score": "1-1",
+    "one_goal_games": 0.4043,
+    "blowout_ge3": 0.0789
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1213,
+      "16-30": 0.1343,
+      "31-45": 0.192,
+      "46-60": 0.1637,
+      "61-75": 0.1472,
+      "76-90+": 0.2415
+    },
+    "late_goal_share": 0.2415,
+    "late_goal_match_rate": 0.4234,
+    "first_half_goal_share": 0.4476,
+    "n_goal_events": 849
+  },
+  "discipline": {
+    "yellow_per_game": 5.0287,
+    "red_per_game": 0.2081,
+    "foul_yellow_share": 0.7526
+  },
+  "venue": {
+    "avg_attendance": 38771.6,
+    "attendance_fill_rate": 0.0526
+  },
+  "tactics": {
+    "formation_coverage": 0.8804,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.3234
+      },
+      {
+        "formation": "4-4-2",
+        "share": 0.163
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.1359
+      },
+      {
+        "formation": "5-3-2",
+        "share": 0.0734
+      },
+      {
+        "formation": "3-4-2-1",
+        "share": 0.0448
+      },
+      {
+        "formation": "3-4-3",
+        "share": 0.038
+      }
+    ],
+    "back3_or_5_share": 0.231
+  },
+  "competitiveness": {
+    "position_available_rate": 0.9641,
+    "upset_rate": 0.0695,
+    "avg_position_gap": 5.7246,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

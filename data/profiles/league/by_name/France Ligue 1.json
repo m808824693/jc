@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "France Ligue 1",
+    "country_name": "France",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:35:03+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 612,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4641,
+    "draw": 0.2239,
+    "away_win": 0.3121,
+    "avg_home_goals": 1.5948,
+    "avg_away_goals": 1.3039,
+    "avg_total_goals": 2.8987,
+    "avg_goal_diff_abs": 1.4641,
+    "clean_sheet_home": 0.3039,
+    "clean_sheet_away": 0.2206,
+    "btts": 0.5376,
+    "home_points_per_game": 1.616
+  },
+  "totals": {
+    "over05": 0.9379,
+    "over15": 0.7745,
+    "over25": 0.5408,
+    "over35": 0.3399,
+    "over45": 0.1716,
+    "exact_total_share": {
+      "0": 0.0621,
+      "1": 0.1634,
+      "2": 0.2337,
+      "3": 0.201,
+      "4": 0.1683,
+      "5": 0.0866,
+      "6": 0.0523,
+      "7+": 0.0327
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-0",
+        "share": 0.1029
+      },
+      {
+        "score": "1-1",
+        "share": 0.1013
+      },
+      {
+        "score": "2-1",
+        "share": 0.0801
+      },
+      {
+        "score": "2-0",
+        "share": 0.0768
+      },
+      {
+        "score": "0-0",
+        "share": 0.0621
+      },
+      {
+        "score": "3-1",
+        "share": 0.0621
+      },
+      {
+        "score": "0-1",
+        "share": 0.0605
+      },
+      {
+        "score": "1-2",
+        "share": 0.0605
+      }
+    ],
+    "top_k": 8,
+    "entropy": 3.0815,
+    "mode_score": "1-0",
+    "one_goal_games": 0.3562,
+    "blowout_ge3": 0.1699
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1212,
+      "16-30": 0.1488,
+      "31-45": 0.1663,
+      "46-60": 0.1714,
+      "61-75": 0.1561,
+      "76-90+": 0.2362
+    },
+    "late_goal_share": 0.2362,
+    "late_goal_match_rate": 0.5196,
+    "first_half_goal_share": 0.4363,
+    "n_goal_events": 1774
+  },
+  "discipline": {
+    "yellow_per_game": 3.7092,
+    "red_per_game": 0.2337,
+    "foul_yellow_share": 0.752
+  },
+  "venue": {
+    "avg_attendance": 27761.9,
+    "attendance_fill_rate": 0.9967
+  },
+  "tactics": {
+    "formation_coverage": 0.9984,
+    "top_formations": [
+      {
+        "formation": "4-2-3-1",
+        "share": 0.2971
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.2021
+      },
+      {
+        "formation": "3-4-3",
+        "share": 0.1383
+      },
+      {
+        "formation": "3-4-2-1",
+        "share": 0.1105
+      },
+      {
+        "formation": "5-4-1",
+        "share": 0.0655
+      },
+      {
+        "formation": "3-5-2 flat",
+        "share": 0.0385
+      }
+    ],
+    "back3_or_5_share": 0.4165
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1258,
+    "avg_position_gap": 6.5784,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

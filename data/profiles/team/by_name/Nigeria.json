@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Nigeria",
+    "league": "Africa Cup Of Nations"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:34+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 10,
+      "date_from": "2018-06-16",
+      "date_to": "2026-01-17"
+    },
+    "n_games": 10,
+    "n_home": 6,
+    "n_away": 4,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.7,
+      "events_goals": 0.8,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 10,
+    "wins": 7,
+    "draws": 0,
+    "losses": 3,
+    "win_rate": 0.7,
+    "draw_rate": 0.0,
+    "loss_rate": 0.3,
+    "points": 21,
+    "ppg": 2.1,
+    "goals_for": 23,
+    "goals_against": 14,
+    "avg_gf": 2.3,
+    "avg_ga": 1.4,
+    "avg_gd": 0.9,
+    "clean_sheets": 3,
+    "clean_sheet_rate": 0.3,
+    "failed_to_score": 1,
+    "failed_to_score_rate": 0.1,
+    "btts": 6,
+    "btts_rate": 0.6,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 17,
+    "goals_per_game": 1.7,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 3,
+        "share": 0.1765
+      },
+      "31-45": {
+        "n": 2,
+        "share": 0.1176
+      },
+      "46-60": {
+        "n": 7,
+        "share": 0.4118
+      },
+      "61-75": {
+        "n": 5,
+        "share": 0.2941
+      },
+      "76-90": {
+        "n": 0,
+        "share": 0.0
+      }
+    },
+    "first_half_n": 5,
+    "first_half_share": 0.2941,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 401923,
+        "name": "Victor Osimhen",
+        "goals": 4,
+        "share": 0.2353
+      },
+      {
+        "player_id": 406040,
+        "name": "Ademola Lookman",
+        "goals": 3,
+        "share": 0.1765
+      },
+      {
+        "player_id": 607034,
+        "name": "Akor Adams",
+        "goals": 2,
+        "share": 0.1176
+      },
+      {
+        "player_id": 699783,
+        "name": "Raphael Onyedika",
+        "goals": 2,
+        "share": 0.1176
+      },
+      {
+        "player_id": 168337,
+        "name": "Ahmed Musa",
+        "goals": 2,
+        "share": 0.1176
+      }
+    ],
+    "goals_top1_share": 0.2353
+  },
+  "defense": {
+    "n_conceded_events": 8,
+    "conceded_per_game": 0.8,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.125
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.125
+      },
+      "46-60": {
+        "n": 1,
+        "share": 0.125
+      },
+      "61-75": {
+        "n": 3,
+        "share": 0.375
+      },
+      "76-90": {
+        "n": 2,
+        "share": 0.25
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 3.7,
+    "exact_total": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 2,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.3,
+      "3": 0.2,
+      "4": 0.2,
+      "5": 0.1,
+      "6": 0.2,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 1.0,
+      "over25": 0.7,
+      "over35": 0.5,
+      "over45": 0.3
+    },
+    "top_scores": [
+      {
+        "score": "2-0",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "4-2",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "2-4",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "4-0",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "3-1",
+        "n": 1,
+        "rate": 0.1
+      }
+    ],
+    "one_goal_games_n": 3,
+    "one_goal_games_rate": 0.3,
+    "blowout_win_n": 1,
+    "blowout_win_rate": 0.1,
+    "blowout_loss_n": 0,
+    "blowout_loss_rate": 0.0
+  },
+  "tactics": {
+    "formation_n": 7,
+    "formation_coverage": 0.7,
+    "formation_counts": {
+      "4-4-2 double 6": 1,
+      "4-3-1-2": 4,
+      "4-4-2": 1,
+      "4-3-3 Attacking": 1
+    },
+    "formation_rate": {
+      "4-4-2 double 6": 0.1429,
+      "4-3-1-2": 0.5714,
+      "4-4-2": 0.1429,
+      "4-3-3 Attacking": 0.1429
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-3-1-2": 3,
+      "4-3-3 Attacking": 1
+    },
+    "formation_home_rate": {
+      "4-3-1-2": 0.75,
+      "4-3-3 Attacking": 0.25
+    },
+    "formation_away_counts": {
+      "4-4-2 double 6": 1,
+      "4-3-1-2": 1,
+      "4-4-2": 1
+    },
+    "formation_away_rate": {
+      "4-4-2 double 6": 0.3333,
+      "4-3-1-2": 0.3333,
+      "4-4-2": 0.3333
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 6,
+      "wins": 4,
+      "draws": 0,
+      "losses": 2,
+      "ppg": 2.0,
+      "goals_for": 14,
+      "goals_against": 9,
+      "avg_gf": 2.3333,
+      "avg_ga": 1.5,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.3333,
+      "btts": 4,
+      "btts_rate": 0.6667,
+      "avg_total_goals": 3.8333,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 0.8333,
+        "over35": 0.5,
+        "over45": 0.3333
+      }
+    },
+    "away": {
+      "n": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 2.25,
+      "goals_for": 9,
+      "goals_against": 5,
+      "avg_gf": 2.25,
+      "avg_ga": 1.25,
+      "clean_sheets": 1,
+      "clean_sheet_rate": 0.25,
+      "btts": 2,
+      "btts_rate": 0.5,
+      "avg_total_goals": 3.5,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 0.5,
+        "over35": 0.5,
+        "over45": 0.25
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

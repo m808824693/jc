@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0.0",
+  "profile_kind": "league_empirical",
+  "generated_at": "2026-08-15T22:35:03+08:00",
+  "duckdb_path": ".data/transfermarkt-datasets.duckdb",
+  "duckdb_version_commit": "154367dfa6d6eb0b86332e332f9df0a080c7ddce",
+  "window_default": {
+    "mode": "rolling_days",
+    "days": 730,
+    "min_games": 80,
+    "date_from": "2024-07-06",
+    "date_to": "2026-07-06"
+  },
+  "includes": [
+    "domestic_league"
+  ],
+  "excludes": [
+    "dc_calibration",
+    "model_contrast",
+    "betting_signals",
+    "display_names_in_core"
+  ],
+  "extensions": [
+    "extensions/names.json"
+  ],
+  "bucket_goals": [
+    "0-15",
+    "16-30",
+    "31-45",
+    "46-60",
+    "61-75",
+    "76-90+"
+  ],
+  "n_leagues_ok": 31,
+  "n_leagues_thin": 0,
+  "n_leagues_empty": 0,
+  "n_games_window": 15091
+}

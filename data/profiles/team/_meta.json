@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.0.0",
+  "profile_kind": "team_empirical",
+  "generated_at": "2026-08-15T22:34:52+08:00",
+  "duckdb_path": ".data/transfermarkt-datasets.duckdb",
+  "duckdb_version_commit": "154367dfa6d6eb0b86332e332f9df0a080c7ddce",
+  "config_path": "F:\\workspace\\football-service\\football-report\\data\\profiles\\team\\config\\team_profile.json",
+  "config_sha256_16": "c9ef4cdaa40ee2c8",
+  "window": {
+    "n_games": 10
+  },
+  "totals_over_lines": [
+    0.5,
+    1.5,
+    2.5,
+    3.5,
+    4.5
+  ],
+  "key_scheme": "team_name",
+  "excludes": [
+    "load_rotation",
+    "under_rates",
+    "market_odds",
+    "dc_probs",
+    "transfers_snapshot"
+  ],
+  "extensions": [
+    "extensions/names.json"
+  ],
+  "n_teams_ok": 1564,
+  "n_teams_thin": 1710,
+  "n_teams_empty": 0,
+  "n_teams_total": 3274
+}

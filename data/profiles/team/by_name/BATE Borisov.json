@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "BATE Borisov",
+    "league": "Uefa Conference League Qualifying"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:41+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 10,
+      "date_from": "2022-07-21",
+      "date_to": "2023-08-31"
+    },
+    "n_games": 10,
+    "n_home": 5,
+    "n_away": 5,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 10,
+    "wins": 2,
+    "draws": 2,
+    "losses": 6,
+    "win_rate": 0.2,
+    "draw_rate": 0.2,
+    "loss_rate": 0.6,
+    "points": 8,
+    "ppg": 0.8,
+    "goals_for": 13,
+    "goals_against": 28,
+    "avg_gf": 1.3,
+    "avg_ga": 2.8,
+    "avg_gd": -1.5,
+    "clean_sheets": 2,
+    "clean_sheet_rate": 0.2,
+    "failed_to_score": 2,
+    "failed_to_score_rate": 0.2,
+    "btts": 6,
+    "btts_rate": 0.6,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 13,
+    "goals_per_game": 1.3,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.0769
+      },
+      "16-30": {
+        "n": 3,
+        "share": 0.2308
+      },
+      "31-45": {
+        "n": 0,
+        "share": 0.0
+      },
+      "46-60": {
+        "n": 4,
+        "share": 0.3077
+      },
+      "61-75": {
+        "n": 2,
+        "share": 0.1538
+      },
+      "76-90": {
+        "n": 3,
+        "share": 0.2308
+      }
+    },
+    "first_half_n": 4,
+    "first_half_share": 0.3077,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 547528,
+        "name": "Artem Kontsevoy",
+        "goals": 3,
+        "share": 0.2308
+      },
+      {
+        "player_id": 225557,
+        "name": "Denis Laptev",
+        "goals": 3,
+        "share": 0.2308
+      },
+      {
+        "player_id": 1000828,
+        "name": "Sidi Bane",
+        "goals": 1,
+        "share": 0.0769
+      },
+      {
+        "player_id": 351729,
+        "name": "Valeriy Gromyko",
+        "goals": 1,
+        "share": 0.0769
+      },
+      {
+        "player_id": 993558,
+        "name": null,
+        "goals": 1,
+        "share": 0.0769
+      }
+    ],
+    "goals_top1_share": 0.2308
+  },
+  "defense": {
+    "n_conceded_events": 28,
+    "conceded_per_game": 2.8,
+    "by_bucket": {
+      "0-15": {
+        "n": 2,
+        "share": 0.0714
+      },
+      "16-30": {
+        "n": 2,
+        "share": 0.0714
+      },
+      "31-45": {
+        "n": 10,
+        "share": 0.3571
+      },
+      "46-60": {
+        "n": 5,
+        "share": 0.1786
+      },
+      "61-75": {
+        "n": 3,
+        "share": 0.1071
+      },
+      "76-90": {
+        "n": 6,
+        "share": 0.2143
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 4.1,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 3,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7+": 2
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0.3,
+      "3": 0.1,
+      "4": 0.1,
+      "5": 0.1,
+      "6": 0.1,
+      "7+": 0.2
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 0.9,
+      "over25": 0.6,
+      "over35": 0.5,
+      "over45": 0.4
+    },
+    "top_scores": [
+      {
+        "score": "1-0",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "1-4",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "2-2",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "1-5",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "3-5",
+        "n": 1,
+        "rate": 0.1
+      }
+    ],
+    "one_goal_games_n": 1,
+    "one_goal_games_rate": 0.1,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 4,
+    "blowout_loss_rate": 0.4
+  },
+  "tactics": {
+    "formation_n": 10,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "5-3-2": 1,
+      "4-3-3 Attacking": 7,
+      "4-3-3 Defending": 1,
+      "3-4-3": 1
+    },
+    "formation_rate": {
+      "5-3-2": 0.1,
+      "4-3-3 Attacking": 0.7,
+      "4-3-3 Defending": 0.1,
+      "3-4-3": 0.1
+    },
+    "back3_or_5_n": 2,
+    "back3_or_5_rate": 0.2,
+    "formation_home_counts": {
+      "5-3-2": 1,
+      "4-3-3 Attacking": 3,
+      "3-4-3": 1
+    },
+    "formation_home_rate": {
+      "5-3-2": 0.2,
+      "4-3-3 Attacking": 0.6,
+      "3-4-3": 0.2
+    },
+    "formation_away_counts": {
+      "4-3-3 Attacking": 4,
+      "4-3-3 Defending": 1
+    },
+    "formation_away_rate": {
+      "4-3-3 Attacking": 0.8,
+      "4-3-3 Defending": 0.2
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 5,
+      "wins": 2,
+      "draws": 1,
+      "losses": 2,
+      "ppg": 1.4,
+      "goals_for": 8,
+      "goals_against": 10,
+      "avg_gf": 1.6,
+      "avg_ga": 2.0,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.4,
+      "btts": 2,
+      "btts_rate": 0.4,
+      "avg_total_goals": 3.6,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 0.8,
+        "over25": 0.6,
+        "over35": 0.4,
+        "over45": 0.2
+      }
+    },
+    "away": {
+      "n": 5,
+      "wins": 0,
+      "draws": 1,
+      "losses": 4,
+      "ppg": 0.2,
+      "goals_for": 5,
+      "goals_against": 18,
+      "avg_gf": 1.0,
+      "avg_ga": 3.6,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 4,
+      "btts_rate": 0.8,
+      "avg_total_goals": 4.6,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 0.6,
+        "over35": 0.6,
+        "over45": 0.6
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

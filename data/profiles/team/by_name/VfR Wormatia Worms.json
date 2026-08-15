@@ -1,0 +1,292 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "VfR Wormatia Worms",
+    "league": "Germany Dfb Pokal"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:47+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 3,
+      "date_from": "2012-08-19",
+      "date_to": "2018-08-18"
+    },
+    "n_games": 3,
+    "n_home": 3,
+    "n_away": 0,
+    "n_domestic_league": 0,
+    "status": "thin",
+    "coverage": {
+      "formation": 0.3333,
+      "events_goals": 0.6667,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 3,
+    "wins": 1,
+    "draws": 0,
+    "losses": 2,
+    "win_rate": 0.3333,
+    "draw_rate": 0.0,
+    "loss_rate": 0.6667,
+    "points": 3,
+    "ppg": 1.0,
+    "goals_for": 6,
+    "goals_against": 11,
+    "avg_gf": 2.0,
+    "avg_ga": 3.6667,
+    "avg_gd": -1.6667,
+    "clean_sheets": 0,
+    "clean_sheet_rate": 0.0,
+    "failed_to_score": 0,
+    "failed_to_score_rate": 0.0,
+    "btts": 3,
+    "btts_rate": 1.0,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 3,
+    "goals_per_game": 1.0,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.3333
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.3333
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 0,
+        "share": 0.0
+      },
+      "76-90": {
+        "n": 1,
+        "share": 0.3333
+      }
+    },
+    "first_half_n": 2,
+    "first_half_share": 0.6667,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 38966,
+        "name": null,
+        "goals": 1,
+        "share": 0.3333
+      },
+      {
+        "player_id": 17294,
+        "name": null,
+        "goals": 1,
+        "share": 0.3333
+      },
+      {
+        "player_id": 39308,
+        "name": null,
+        "goals": 1,
+        "share": 0.3333
+      }
+    ],
+    "goals_top1_share": 0.3333
+  },
+  "defense": {
+    "n_conceded_events": 7,
+    "conceded_per_game": 2.3333,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.1429
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.1429
+      },
+      "31-45": {
+        "n": 3,
+        "share": 0.4286
+      },
+      "46-60": {
+        "n": 0,
+        "share": 0.0
+      },
+      "61-75": {
+        "n": 1,
+        "share": 0.1429
+      },
+      "76-90": {
+        "n": 1,
+        "share": 0.1429
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 5.6667,
+    "exact_total": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7+": 2
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.3333,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7+": 0.6667
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 1.0,
+      "over25": 1.0,
+      "over35": 0.6667,
+      "over45": 0.6667
+    },
+    "top_scores": [
+      {
+        "score": "1-6",
+        "n": 1,
+        "rate": 0.3333
+      },
+      {
+        "score": "3-4",
+        "n": 1,
+        "rate": 0.3333
+      },
+      {
+        "score": "2-1",
+        "n": 1,
+        "rate": 0.3333
+      }
+    ],
+    "one_goal_games_n": 2,
+    "one_goal_games_rate": 0.6667,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.3333
+  },
+  "tactics": {
+    "formation_n": 1,
+    "formation_coverage": 0.3333,
+    "formation_counts": {
+      "4-2-3-1": 1
+    },
+    "formation_rate": {
+      "4-2-3-1": 1.0
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-2-3-1": 1
+    },
+    "formation_home_rate": {
+      "4-2-3-1": 1.0
+    },
+    "formation_away_counts": {},
+    "formation_away_rate": {}
+  },
+  "splits": {
+    "home": {
+      "n": 3,
+      "wins": 1,
+      "draws": 0,
+      "losses": 2,
+      "ppg": 1.0,
+      "goals_for": 6,
+      "goals_against": 11,
+      "avg_gf": 2.0,
+      "avg_ga": 3.6667,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 3,
+      "btts_rate": 1.0,
+      "avg_total_goals": 5.6667,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 0.6667,
+        "over45": 0.6667
+      }
+    },
+    "away": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: Daily Build
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # 每天 06:00 UTC = 14:00 北京时间（当日竞彩场次已就绪）
+  workflow_dispatch: # 手动触发
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: corepack enable && pnpm install --frozen-lockfile
+
+      - name: Build site (netease fetch → profiles/DC attach → static html)
+        run: pnpm site:build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

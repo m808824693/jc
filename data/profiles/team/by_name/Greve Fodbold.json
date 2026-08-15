@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Greve Fodbold",
+    "league": "Denmark Oddset Pokalen"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:44+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 8,
+      "date_from": "2014-12-04",
+      "date_to": "2023-08-08"
+    },
+    "n_games": 8,
+    "n_home": 5,
+    "n_away": 3,
+    "n_domestic_league": 0,
+    "status": "thin",
+    "coverage": {
+      "formation": 0.875,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 8,
+    "wins": 2,
+    "draws": 0,
+    "losses": 6,
+    "win_rate": 0.25,
+    "draw_rate": 0.0,
+    "loss_rate": 0.75,
+    "points": 6,
+    "ppg": 0.75,
+    "goals_for": 18,
+    "goals_against": 23,
+    "avg_gf": 2.25,
+    "avg_ga": 2.875,
+    "avg_gd": -0.625,
+    "clean_sheets": 2,
+    "clean_sheet_rate": 0.25,
+    "failed_to_score": 4,
+    "failed_to_score_rate": 0.5,
+    "btts": 2,
+    "btts_rate": 0.25,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 18,
+    "goals_per_game": 2.25,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 3,
+        "share": 0.1667
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.0556
+      },
+      "46-60": {
+        "n": 2,
+        "share": 0.1111
+      },
+      "61-75": {
+        "n": 6,
+        "share": 0.3333
+      },
+      "76-90": {
+        "n": 6,
+        "share": 0.3333
+      }
+    },
+    "first_half_n": 4,
+    "first_half_share": 0.2222,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 107718,
+        "name": null,
+        "goals": 5,
+        "share": 0.2778
+      },
+      {
+        "player_id": 444658,
+        "name": null,
+        "goals": 3,
+        "share": 0.1667
+      },
+      {
+        "player_id": 62288,
+        "name": null,
+        "goals": 2,
+        "share": 0.1111
+      },
+      {
+        "player_id": 508282,
+        "name": null,
+        "goals": 2,
+        "share": 0.1111
+      },
+      {
+        "player_id": 140337,
+        "name": null,
+        "goals": 2,
+        "share": 0.1111
+      }
+    ],
+    "goals_top1_share": 0.2778
+  },
+  "defense": {
+    "n_conceded_events": 23,
+    "conceded_per_game": 2.875,
+    "by_bucket": {
+      "0-15": {
+        "n": 2,
+        "share": 0.087
+      },
+      "16-30": {
+        "n": 3,
+        "share": 0.1304
+      },
+      "31-45": {
+        "n": 2,
+        "share": 0.087
+      },
+      "46-60": {
+        "n": 3,
+        "share": 0.1304
+      },
+      "61-75": {
+        "n": 9,
+        "share": 0.3913
+      },
+      "76-90": {
+        "n": 4,
+        "share": 0.1739
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 5.125,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 2,
+      "4": 1,
+      "5": 0,
+      "6": 1,
+      "7+": 3
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.125,
+      "2": 0.0,
+      "3": 0.25,
+      "4": 0.125,
+      "5": 0.0,
+      "6": 0.125,
+      "7+": 0.375
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 0.875,
+      "over25": 0.875,
+      "over35": 0.625,
+      "over45": 0.5
+    },
+    "top_scores": [
+      {
+        "score": "1-2",
+        "n": 1,
+        "rate": 0.125
+      },
+      {
+        "score": "0-1",
+        "n": 1,
+        "rate": 0.125
+      },
+      {
+        "score": "0-4",
+        "n": 1,
+        "rate": 0.125
+      },
+      {
+        "score": "0-7",
+        "n": 1,
+        "rate": 0.125
+      },
+      {
+        "score": "9-0",
+        "n": 1,
+        "rate": 0.125
+      }
+    ],
+    "one_goal_games_n": 2,
+    "one_goal_games_rate": 0.25,
+    "blowout_win_n": 2,
+    "blowout_win_rate": 0.25,
+    "blowout_loss_n": 4,
+    "blowout_loss_rate": 0.5
+  },
+  "tactics": {
+    "formation_n": 7,
+    "formation_coverage": 0.875,
+    "formation_counts": {
+      "4-2-3-1": 2,
+      "5-4-1": 1,
+      "4-4-2": 1,
+      "4-4-1-1": 1,
+      "Starting Line-up: 4-4-1-1": 1,
+      "4-3-3": 1
+    },
+    "formation_rate": {
+      "4-2-3-1": 0.2857,
+      "5-4-1": 0.1429,
+      "4-4-2": 0.1429,
+      "4-4-1-1": 0.1429,
+      "Starting Line-up: 4-4-1-1": 0.1429,
+      "4-3-3": 0.1429
+    },
+    "back3_or_5_n": 1,
+    "back3_or_5_rate": 0.1429,
+    "formation_home_counts": {
+      "4-2-3-1": 1,
+      "4-4-2": 1,
+      "4-4-1-1": 1,
+      "4-3-3": 1
+    },
+    "formation_home_rate": {
+      "4-2-3-1": 0.25,
+      "4-4-2": 0.25,
+      "4-4-1-1": 0.25,
+      "4-3-3": 0.25
+    },
+    "formation_away_counts": {
+      "5-4-1": 1,
+      "Starting Line-up: 4-4-1-1": 1,
+      "4-2-3-1": 1
+    },
+    "formation_away_rate": {
+      "5-4-1": 0.3333,
+      "Starting Line-up: 4-4-1-1": 0.3333,
+      "4-2-3-1": 0.3333
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "ppg": 0.0,
+      "goals_for": 3,
+      "goals_against": 22,
+      "avg_gf": 0.6,
+      "avg_ga": 4.4,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 2,
+      "btts_rate": 0.4,
+      "avg_total_goals": 5.0,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 0.6,
+        "over45": 0.4
+      }
+    },
+    "away": {
+      "n": 3,
+      "wins": 2,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 2.0,
+      "goals_for": 15,
+      "goals_against": 1,
+      "avg_gf": 5.0,
+      "avg_ga": 0.3333,
+      "clean_sheets": 2,
+      "clean_sheet_rate": 0.6667,
+      "btts": 0,
+      "btts_rate": 0.0,
+      "avg_total_goals": 5.3333,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 0.6667,
+        "over25": 0.6667,
+        "over35": 0.6667,
+        "over45": 0.6667
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

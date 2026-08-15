@@ -60,7 +60,7 @@ function loadNameMap(kind: 'team' | 'league'): Record<string, string> {
 function norm(s: string): string {
   return s
     .toLowerCase()
-    .replace(/\b(fc|cf|afc|sc|fk|if|bk|sk|ac|as|ss|ud|cd|rc|sv|sg|club|football|calcio|sporting|deportivo|fotballklubb|idrettslag|idrottsförening|idrottsföreningen|sportklub|sportklubb)\b/g, ' ')
+    .replace(/\b(fc|cf|afc|sc|sfc|fk|ifk|ffc|bk|djk|ka|ks|sk|if|ac|as|ss|ud|cd|rc|sv|sg|club|football|calcio|sporting|deportivo|fotballklubb|idrettslag|idrottsförening|idrottsföreningen|sportklub|sportklubb)\b/g, ' ')
     .replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

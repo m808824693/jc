@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Austria Bundesliga",
+    "country_name": "Austria",
+    "type": "domestic_league",
+    "confederation": "europa"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:35:03+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 356,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4242,
+    "draw": 0.2584,
+    "away_win": 0.3174,
+    "avg_home_goals": 1.4831,
+    "avg_away_goals": 1.2247,
+    "avg_total_goals": 2.7079,
+    "avg_goal_diff_abs": 1.309,
+    "clean_sheet_home": 0.3006,
+    "clean_sheet_away": 0.2219,
+    "btts": 0.5562,
+    "home_points_per_game": 1.5309
+  },
+  "totals": {
+    "over05": 0.9213,
+    "over15": 0.7725,
+    "over25": 0.5281,
+    "over35": 0.2781,
+    "over45": 0.1264,
+    "exact_total_share": {
+      "0": 0.0787,
+      "1": 0.1489,
+      "2": 0.2444,
+      "3": 0.25,
+      "4": 0.1517,
+      "5": 0.0646,
+      "6": 0.0449,
+      "7+": 0.0169
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-1",
+        "share": 0.118
+      },
+      {
+        "score": "2-1",
+        "share": 0.1067
+      },
+      {
+        "score": "1-0",
+        "share": 0.0871
+      },
+      {
+        "score": "1-2",
+        "share": 0.0787
+      },
+      {
+        "score": "0-0",
+        "share": 0.0787
+      },
+      {
+        "score": "2-0",
+        "share": 0.073
+      },
+      {
+        "score": "0-1",
+        "share": 0.0618
+      },
+      {
+        "score": "2-2",
+        "share": 0.0562
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.9009,
+    "mode_score": "1-1",
+    "one_goal_games": 0.3708,
+    "blowout_ge3": 0.132
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1338,
+      "16-30": 0.138,
+      "31-45": 0.1649,
+      "46-60": 0.1494,
+      "61-75": 0.168,
+      "76-90+": 0.2459
+    },
+    "late_goal_share": 0.2459,
+    "late_goal_match_rate": 0.5112,
+    "first_half_goal_share": 0.4367,
+    "n_goal_events": 964
+  },
+  "discipline": {
+    "yellow_per_game": 4.2865,
+    "red_per_game": 0.2725,
+    "foul_yellow_share": 0.5754
+  },
+  "venue": {
+    "avg_attendance": 8482.0,
+    "attendance_fill_rate": 1.0
+  },
+  "tactics": {
+    "formation_coverage": 0.8876,
+    "top_formations": [
+      {
+        "formation": "3-4-3",
+        "share": 0.2611
+      },
+      {
+        "formation": "3-4-1-2",
+        "share": 0.1661
+      },
+      {
+        "formation": "4-2-3-1",
+        "share": 0.106
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.0759
+      },
+      {
+        "formation": "3-1-4-2",
+        "share": 0.0712
+      },
+      {
+        "formation": "4-4-2 Diamond",
+        "share": 0.0665
+      }
+    ],
+    "back3_or_5_share": 0.6614
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.0702,
+    "avg_position_gap": 2.1629,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Gandzasar Kapan",
+    "league": "Uefa Europa League Qualifying"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:30+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 10,
+      "date_from": "2012-07-05",
+      "date_to": "2018-07-19"
+    },
+    "n_games": 10,
+    "n_home": 5,
+    "n_away": 5,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 0.6,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 10,
+    "wins": 2,
+    "draws": 0,
+    "losses": 8,
+    "win_rate": 0.2,
+    "draw_rate": 0.0,
+    "loss_rate": 0.8,
+    "points": 6,
+    "ppg": 0.6,
+    "goals_for": 8,
+    "goals_against": 19,
+    "avg_gf": 0.8,
+    "avg_ga": 1.9,
+    "avg_gd": -1.1,
+    "clean_sheets": 1,
+    "clean_sheet_rate": 0.1,
+    "failed_to_score": 4,
+    "failed_to_score_rate": 0.4,
+    "btts": 5,
+    "btts_rate": 0.5,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 8,
+    "goals_per_game": 0.8,
+    "by_bucket": {
+      "0-15": {
+        "n": 0,
+        "share": 0.0
+      },
+      "16-30": {
+        "n": 0,
+        "share": 0.0
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.125
+      },
+      "46-60": {
+        "n": 1,
+        "share": 0.125
+      },
+      "61-75": {
+        "n": 4,
+        "share": 0.5
+      },
+      "76-90": {
+        "n": 2,
+        "share": 0.25
+      }
+    },
+    "first_half_n": 1,
+    "first_half_share": 0.125,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 121044,
+        "name": null,
+        "goals": 2,
+        "share": 0.25
+      },
+      {
+        "player_id": 231731,
+        "name": null,
+        "goals": 1,
+        "share": 0.125
+      },
+      {
+        "player_id": 333859,
+        "name": "Lubambo Musonda",
+        "goals": 1,
+        "share": 0.125
+      },
+      {
+        "player_id": 59203,
+        "name": null,
+        "goals": 1,
+        "share": 0.125
+      },
+      {
+        "player_id": 106984,
+        "name": "Artak Dashyan",
+        "goals": 1,
+        "share": 0.125
+      }
+    ],
+    "goals_top1_share": 0.25
+  },
+  "defense": {
+    "n_conceded_events": 19,
+    "conceded_per_game": 1.9,
+    "by_bucket": {
+      "0-15": {
+        "n": 4,
+        "share": 0.2105
+      },
+      "16-30": {
+        "n": 1,
+        "share": 0.0526
+      },
+      "31-45": {
+        "n": 1,
+        "share": 0.0526
+      },
+      "46-60": {
+        "n": 4,
+        "share": 0.2105
+      },
+      "61-75": {
+        "n": 4,
+        "share": 0.2105
+      },
+      "76-90": {
+        "n": 5,
+        "share": 0.2632
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 2.7,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 3,
+      "3": 4,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0.3,
+      "3": 0.4,
+      "4": 0.2,
+      "5": 0.0,
+      "6": 0.0,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 0.9,
+      "over25": 0.6,
+      "over35": 0.2,
+      "over45": 0.0
+    },
+    "top_scores": [
+      {
+        "score": "0-2",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "1-2",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "1-3",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "2-1",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "0-3",
+        "n": 1,
+        "rate": 0.1
+      }
+    ],
+    "one_goal_games_n": 4,
+    "one_goal_games_rate": 0.4,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 1,
+    "blowout_loss_rate": 0.1
+  },
+  "tactics": {
+    "formation_n": 6,
+    "formation_coverage": 0.6,
+    "formation_counts": {
+      "4-4-2 double 6": 2,
+      "4-2-3-1": 3,
+      "4-5-1": 1
+    },
+    "formation_rate": {
+      "4-4-2 double 6": 0.3333,
+      "4-2-3-1": 0.5,
+      "4-5-1": 0.1667
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-4-2 double 6": 2,
+      "4-2-3-1": 1
+    },
+    "formation_home_rate": {
+      "4-4-2 double 6": 0.6667,
+      "4-2-3-1": 0.3333
+    },
+    "formation_away_counts": {
+      "4-2-3-1": 2,
+      "4-5-1": 1
+    },
+    "formation_away_rate": {
+      "4-2-3-1": 0.6667,
+      "4-5-1": 0.3333
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 5,
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "ppg": 1.2,
+      "goals_for": 6,
+      "goals_against": 9,
+      "avg_gf": 1.2,
+      "avg_ga": 1.8,
+      "clean_sheets": 1,
+      "clean_sheet_rate": 0.2,
+      "btts": 3,
+      "btts_rate": 0.6,
+      "avg_total_goals": 3.0,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 0.8,
+        "over35": 0.2,
+        "over45": 0.0
+      }
+    },
+    "away": {
+      "n": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "ppg": 0.0,
+      "goals_for": 2,
+      "goals_against": 10,
+      "avg_gf": 0.4,
+      "avg_ga": 2.0,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 2,
+      "btts_rate": 0.4,
+      "avg_total_goals": 2.4,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 0.8,
+        "over25": 0.4,
+        "over35": 0.2,
+        "over45": 0.0
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}

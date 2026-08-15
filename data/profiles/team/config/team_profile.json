@@ -1,0 +1,13 @@
+{
+  "window": { "n_games": 10 },
+  "totals": { "over_lines": [0.5, 1.5, 2.5, 3.5, 4.5] },
+  "goal_buckets": [
+    { "key": "0-15", "min": 0, "max": 15 },
+    { "key": "16-30", "min": 16, "max": 30 },
+    { "key": "31-45", "min": 31, "max": 45 },
+    { "key": "46-60", "min": 46, "max": 60 },
+    { "key": "61-75", "min": 61, "max": 75 },
+    { "key": "76-90", "min": 76, "max": 90 }
+  ],
+  "status": { "min_games_ok": 10, "min_games_thin": 5 }
+}

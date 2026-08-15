@@ -6,7 +6,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "site:build": "node scripts/build-jc-site.mjs",
+    "site:build": "tsx scripts/build-jc-site.mjs",
     "test:profiles": "tsx tests/smoke-profiles.ts",
     "train:league": "python modules/profiles/train/build_league_profiles.py",
     "train:team": "python modules/profiles/train/build_team_profiles.py"

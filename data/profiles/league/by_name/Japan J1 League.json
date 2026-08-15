@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "league": {
+    "name": "Japan J1 League",
+    "country_name": "Japan",
+    "type": "domestic_league",
+    "confederation": "asien"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:35:03+08:00",
+    "window": {
+      "mode": "rolling_days",
+      "days": 730,
+      "date_from": "2024-07-06",
+      "date_to": "2026-07-06",
+      "min_games": 80
+    },
+    "n_games": 296,
+    "status": "ok",
+    "notes": []
+  },
+  "results": {
+    "home_win": 0.4257,
+    "draw": 0.2534,
+    "away_win": 0.3209,
+    "avg_home_goals": 1.2635,
+    "avg_away_goals": 1.0709,
+    "avg_total_goals": 2.3345,
+    "avg_goal_diff_abs": 1.1791,
+    "clean_sheet_home": 0.3615,
+    "clean_sheet_away": 0.2838,
+    "btts": 0.4459,
+    "home_points_per_game": 1.5304
+  },
+  "totals": {
+    "over05": 0.9088,
+    "over15": 0.6351,
+    "over25": 0.4324,
+    "over35": 0.2027,
+    "over45": 0.0777,
+    "exact_total_share": {
+      "0": 0.0912,
+      "1": 0.2736,
+      "2": 0.2027,
+      "3": 0.2297,
+      "4": 0.125,
+      "5": 0.0372,
+      "6": 0.0169,
+      "7+": 0.0236
+    }
+  },
+  "scorelines": {
+    "top": [
+      {
+        "score": "1-0",
+        "share": 0.152
+      },
+      {
+        "score": "0-1",
+        "share": 0.1216
+      },
+      {
+        "score": "1-1",
+        "share": 0.1115
+      },
+      {
+        "score": "2-1",
+        "share": 0.0946
+      },
+      {
+        "score": "0-0",
+        "share": 0.0912
+      },
+      {
+        "score": "1-2",
+        "share": 0.0811
+      },
+      {
+        "score": "2-0",
+        "share": 0.0642
+      },
+      {
+        "score": "2-2",
+        "share": 0.0372
+      }
+    ],
+    "top_k": 8,
+    "entropy": 2.7457,
+    "mode_score": "1-0",
+    "one_goal_games": 0.4797,
+    "blowout_ge3": 0.1149
+  },
+  "timing": {
+    "goal_share_by_bucket": {
+      "0-15": 0.1216,
+      "16-30": 0.1085,
+      "31-45": 0.1896,
+      "46-60": 0.1563,
+      "61-75": 0.1664,
+      "76-90+": 0.2576
+    },
+    "late_goal_share": 0.2576,
+    "late_goal_match_rate": 0.4797,
+    "first_half_goal_share": 0.4197,
+    "n_goal_events": 691
+  },
+  "discipline": {
+    "yellow_per_game": 2.402,
+    "red_per_game": 0.0709,
+    "foul_yellow_share": 0.7989
+  },
+  "venue": {
+    "avg_attendance": 21180.6,
+    "attendance_fill_rate": 1.0
+  },
+  "tactics": {
+    "formation_coverage": 0.6824,
+    "top_formations": [
+      {
+        "formation": "3-4-2-1",
+        "share": 0.4381
+      },
+      {
+        "formation": "4-2-3-1",
+        "share": 0.2203
+      },
+      {
+        "formation": "4-4-2 double 6",
+        "share": 0.151
+      },
+      {
+        "formation": "4-3-3 Attacking",
+        "share": 0.0941
+      },
+      {
+        "formation": "3-1-4-2",
+        "share": 0.0644
+      },
+      {
+        "formation": "3-4-1-2",
+        "share": 0.0198
+      }
+    ],
+    "back3_or_5_share": 0.5223
+  },
+  "competitiveness": {
+    "position_available_rate": 1.0,
+    "upset_rate": 0.1453,
+    "avg_position_gap": 7.4358,
+    "upset_definition": "worse_rank_wins_and_gap_ge_3"
+  }
+}

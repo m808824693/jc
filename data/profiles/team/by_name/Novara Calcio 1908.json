@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0.0",
+  "team": {
+    "name": "Novara Calcio 1908",
+    "league": "Italy Italy Cup"
+  },
+  "meta": {
+    "generated_at": "2026-08-15T22:34:40+08:00",
+    "window": {
+      "mode": "last_n_games",
+      "n_games_requested": 10,
+      "n_games_used": 10,
+      "date_from": "2016-08-13",
+      "date_to": "2020-09-30"
+    },
+    "n_games": 10,
+    "n_home": 4,
+    "n_away": 6,
+    "n_domestic_league": 0,
+    "status": "ok",
+    "coverage": {
+      "formation": 1.0,
+      "events_goals": 1.0,
+      "table_position": 0.0
+    }
+  },
+  "results": {
+    "n": 10,
+    "wins": 5,
+    "draws": 0,
+    "losses": 5,
+    "win_rate": 0.5,
+    "draw_rate": 0.0,
+    "loss_rate": 0.5,
+    "points": 15,
+    "ppg": 1.5,
+    "goals_for": 17,
+    "goals_against": 20,
+    "avg_gf": 1.7,
+    "avg_ga": 2.0,
+    "avg_gd": -0.3,
+    "clean_sheets": 1,
+    "clean_sheet_rate": 0.1,
+    "failed_to_score": 1,
+    "failed_to_score_rate": 0.1,
+    "btts": 8,
+    "btts_rate": 0.8,
+    "vs_stronger": null,
+    "vs_weaker": null
+  },
+  "attack": {
+    "n_goal_events": 16,
+    "goals_per_game": 1.6,
+    "by_bucket": {
+      "0-15": {
+        "n": 1,
+        "share": 0.0625
+      },
+      "16-30": {
+        "n": 3,
+        "share": 0.1875
+      },
+      "31-45": {
+        "n": 2,
+        "share": 0.125
+      },
+      "46-60": {
+        "n": 3,
+        "share": 0.1875
+      },
+      "61-75": {
+        "n": 1,
+        "share": 0.0625
+      },
+      "76-90": {
+        "n": 5,
+        "share": 0.3125
+      }
+    },
+    "first_half_n": 6,
+    "first_half_share": 0.375,
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0,
+    "set_piece_n": 0,
+    "set_piece_share": 0.0,
+    "top_scorers": [
+      {
+        "player_id": 293367,
+        "name": null,
+        "goals": 4,
+        "share": 0.25
+      },
+      {
+        "player_id": 287648,
+        "name": "Giuseppe Panico",
+        "goals": 1,
+        "share": 0.0625
+      },
+      {
+        "player_id": 35717,
+        "name": null,
+        "goals": 1,
+        "share": 0.0625
+      },
+      {
+        "player_id": 391710,
+        "name": null,
+        "goals": 1,
+        "share": 0.0625
+      },
+      {
+        "player_id": 62238,
+        "name": null,
+        "goals": 1,
+        "share": 0.0625
+      }
+    ],
+    "goals_top1_share": 0.25
+  },
+  "defense": {
+    "n_conceded_events": 20,
+    "conceded_per_game": 2.0,
+    "by_bucket": {
+      "0-15": {
+        "n": 4,
+        "share": 0.2
+      },
+      "16-30": {
+        "n": 5,
+        "share": 0.25
+      },
+      "31-45": {
+        "n": 3,
+        "share": 0.15
+      },
+      "46-60": {
+        "n": 2,
+        "share": 0.1
+      },
+      "61-75": {
+        "n": 4,
+        "share": 0.2
+      },
+      "76-90": {
+        "n": 2,
+        "share": 0.1
+      }
+    },
+    "late_n": 0,
+    "late_share": 0.0,
+    "header_n": 0,
+    "header_share": 0.0,
+    "penalty_n": 0,
+    "penalty_share": 0.0
+  },
+  "match_shape": {
+    "avg_total_goals": 3.7,
+    "exact_total": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 0,
+      "7+": 0
+    },
+    "exact_total_rate": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0.0,
+      "3": 0.3,
+      "4": 0.3,
+      "5": 0.3,
+      "6": 0.0,
+      "7+": 0.0
+    },
+    "over_rate": {
+      "over05": 1.0,
+      "over15": 0.9,
+      "over25": 0.9,
+      "over35": 0.6,
+      "over45": 0.3
+    },
+    "top_scores": [
+      {
+        "score": "3-1",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "1-2",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "3-2",
+        "n": 2,
+        "rate": 0.2
+      },
+      {
+        "score": "1-3",
+        "n": 1,
+        "rate": 0.1
+      },
+      {
+        "score": "1-4",
+        "n": 1,
+        "rate": 0.1
+      }
+    ],
+    "one_goal_games_n": 5,
+    "one_goal_games_rate": 0.5,
+    "blowout_win_n": 0,
+    "blowout_win_rate": 0.0,
+    "blowout_loss_n": 2,
+    "blowout_loss_rate": 0.2
+  },
+  "tactics": {
+    "formation_n": 10,
+    "formation_coverage": 1.0,
+    "formation_counts": {
+      "4-3-3 Attacking": 7,
+      "4-3-1-2": 1,
+      "4-2-3-1": 1,
+      "4-3-2-1": 1
+    },
+    "formation_rate": {
+      "4-3-3 Attacking": 0.7,
+      "4-3-1-2": 0.1,
+      "4-2-3-1": 0.1,
+      "4-3-2-1": 0.1
+    },
+    "back3_or_5_n": 0,
+    "back3_or_5_rate": 0.0,
+    "formation_home_counts": {
+      "4-3-3 Attacking": 3,
+      "4-3-2-1": 1
+    },
+    "formation_home_rate": {
+      "4-3-3 Attacking": 0.75,
+      "4-3-2-1": 0.25
+    },
+    "formation_away_counts": {
+      "4-3-3 Attacking": 4,
+      "4-3-1-2": 1,
+      "4-2-3-1": 1
+    },
+    "formation_away_rate": {
+      "4-3-3 Attacking": 0.6667,
+      "4-3-1-2": 0.1667,
+      "4-2-3-1": 0.1667
+    }
+  },
+  "splits": {
+    "home": {
+      "n": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "ppg": 2.25,
+      "goals_for": 8,
+      "goals_against": 5,
+      "avg_gf": 2.0,
+      "avg_ga": 1.25,
+      "clean_sheets": 1,
+      "clean_sheet_rate": 0.25,
+      "btts": 3,
+      "btts_rate": 0.75,
+      "avg_total_goals": 3.25,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 0.75,
+        "over25": 0.75,
+        "over35": 0.5,
+        "over45": 0.25
+      }
+    },
+    "away": {
+      "n": 6,
+      "wins": 2,
+      "draws": 0,
+      "losses": 4,
+      "ppg": 1.0,
+      "goals_for": 9,
+      "goals_against": 15,
+      "avg_gf": 1.5,
+      "avg_ga": 2.5,
+      "clean_sheets": 0,
+      "clean_sheet_rate": 0.0,
+      "btts": 5,
+      "btts_rate": 0.8333,
+      "avg_total_goals": 4.0,
+      "over_rate": {
+        "over05": 1.0,
+        "over15": 1.0,
+        "over25": 1.0,
+        "over35": 0.6667,
+        "over45": 0.3333
+      }
+    },
+    "domestic_league": {
+      "n": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "ppg": null,
+      "goals_for": 0,
+      "goals_against": 0,
+      "avg_gf": null,
+      "avg_ga": null,
+      "clean_sheets": 0,
+      "clean_sheet_rate": null,
+      "btts": 0,
+      "btts_rate": null,
+      "avg_total_goals": null,
+      "over_rate": {
+        "over05": null,
+        "over15": null,
+        "over25": null,
+        "over35": null,
+        "over45": null
+      }
+    }
+  }
+}
