@@ -60,18 +60,24 @@ const PROFILE_IND = [
   ['胜率', 'win_rate', true], ['场均进球', 'gpg', false], ['场均失球', 'gcg', false],
   ['零封率', 'cs_pct', true], ['双方进球', 'btts_rate', true], ['大2.5', 'over25', true], ['场均积分', 'ppg', false],
 ];
-const pkSide = (name, t) => {
+const pkSide = (name, t, side) => {
   if (!t) {
     return `<div class="p-5 flex flex-col justify-center"><div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center text-xs text-slate-400">${fmt(name)} 暂无画像（数据源未覆盖）</div></div>`;
   }
+  const isHome = side !== 'away';
+  /* 中间镜像：主队条贴中间（右）向左延伸 / 客队条贴中间（左）向右延伸，圆角在外端，中间端平直对切 */
+  const barAlign = isHome ? 'justify-end' : 'justify-start';
+  const barGrad = isHome ? 'rounded-l-full bg-gradient-to-l from-emerald-500 to-emerald-300' : 'rounded-r-full bg-gradient-to-r from-sky-500 to-sky-300';
   const rowsHtml = PROFILE_IND.map(([label, f, isPct]) => {
     const hv = t[f];
     const v = hv == null ? '—' : isPct ? `${Math.round(hv)}%` : Number(hv).toFixed(2);
-    return `<div class="mt-3">
-      <div class="flex items-baseline justify-between"><span class="text-[11px] text-slate-400">${label}</span>
-        <span class="font-mono text-lg font-black text-slate-800">${v}</span></div>
-      <div class="mt-1 flex h-1.5 justify-end"><div class="rounded-l-full bg-gradient-to-l from-emerald-500 to-emerald-300" style="width:100%"></div></div>
-    </div>`;
+    const w = hv == null ? 0 : Math.min(isPct ? hv : hv * 25, 100);
+    const labelSpan = `<span class="text-[11px] text-slate-400">${label}</span>`;
+    const valSpan = `<span class="font-mono text-lg font-black text-slate-800">${v}</span>`;
+    const head = isHome
+      ? `<div class="flex items-baseline justify-between">${labelSpan}${valSpan}</div>` // 值靠中间（右）
+      : `<div class="flex items-baseline justify-between">${valSpan}${labelSpan}</div>`; // 值靠中间（左）
+    return `<div class="mt-3">${head}<div class="mt-1 flex h-1.5 ${barAlign}"><div class="${barGrad}" style="width:${w}%"></div></div></div>`;
   }).join('');
   const att = t.attack || {}, dfn = t.defense || {};
   const detailCell = (k, v, cls) => `<div class="rounded-lg ${cls} py-1.5"><div class="text-[9px] text-slate-400">${k}</div><div class="font-mono text-xs font-black">${v ?? '—'}</div></div>`;
@@ -285,8 +291,8 @@ for (const [date, list] of bySale) {
     <div class="relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
       <div class="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-emerald-300 bg-white text-sm font-black tracking-widest text-emerald-600 shadow-lg md:grid">VS</div>
       <div class="grid md:grid-cols-2">
-        <div class="${tp.home && tp.away ? 'md:pr-14' : ''}">${pkSide(m.home, tp.home)}</div>
-        <div class="${tp.home && tp.away ? 'border-l border-slate-100' : ''}">${pkSide(m.away, tp.away)}</div>
+        <div class="${tp.home && tp.away ? 'md:pr-14' : ''}">${pkSide(m.home, tp.home, 'home')}</div>
+        <div class="${tp.home && tp.away ? 'border-l border-slate-100' : ''}">${pkSide(m.away, tp.away, 'away')}</div>
       </div>
     </div>
   </div>
