@@ -97,14 +97,74 @@ const pkSide = (name, t) => {
     ${tags ? `<div class="mt-4 flex flex-wrap justify-end gap-1.5">${tags}</div>` : ''}
   </div>`;
 };
-const leagueHtml = (cp) => {
+/* 联赛画像 —— 移植原 profile.njk 双卡片网格结构 */
+const leagueHtml = (cp, leagueCn) => {
   if (!cp) return '<div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-xs text-slate-400">联赛暂无画像（数据源未覆盖）</div>';
-  const items = [
-    ['主胜率', pct(cp.home_win)], ['平局率', pct(cp.draw)], ['客胜率', pct(cp.away_win)],
-    ['场均总进球', fmtNum(cp.avg_total_goals)], ['主队进球', fmtNum(cp.avg_home_goals)], ['客队进球', fmtNum(cp.avg_away_goals)],
-    ['大2.5', pct(cp.over25)], ['大3.5', pct(cp.over35)],
-  ];
-  return items.map(([k, v]) => `<span class="mr-1.5 mt-1.5 inline-block rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] text-emerald-700">${k} ${v ?? '—'}</span>`).join('');
+  const p100 = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+  const bar = (label, v, cls, txt) => `<div><div class="flex items-baseline justify-between text-[11px]"><span class="text-slate-400">${label}</span><span class="tnum font-black ${txt}">${p100(v)}</span></div><div class="mt-1 flex h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${cls}" style="width:${p100(v) === '—' ? 0 : p100(v)}"></div></div></div>`;
+  const stat = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-base font-black ${cls}">${v ?? '—'}</div></div>`;
+  const statLg = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-lg font-black ${cls}">${v ?? '—'}</div></div>`;
+  // 进球时段柱状图（最高段归一化到 48px）
+  const buckets = cp.goal_buckets ?? [];
+  const maxV = Math.max(...buckets.map((b) => b.v ?? 0), 1);
+  const bars = buckets.length
+    ? `<div class="mt-3 flex h-16 items-end gap-1.5">${buckets.map((b) => `<div class="flex flex-1 flex-col items-center justify-end gap-1" title="${b.label} ${b.v}%"><span class="tnum text-[9px] leading-none text-slate-400">${b.v ?? 0}</span><div class="w-full rounded-t bg-emerald-400/80" style="height:${Math.round((b.v ?? 0) / maxV * 48)}px"></div></div>`).join('')}</div><div class="mt-1 flex gap-1.5 text-[9px] text-slate-400">${buckets.map((b) => `<span class="flex-1 text-center">${b.label}</span>`).join('')}</div>`
+    : '<div class="mt-2 text-xs text-slate-400">—</div>';
+  const topScores = (cp.top_scores ?? []).length
+    ? `<div class="mt-3"><div class="text-[10px] font-bold tracking-wider text-slate-500">常见比分</div><div class="mt-1.5 flex items-center justify-between gap-1">${cp.top_scores.map((s) => `<span class="flex-1 rounded-md bg-slate-50 px-1 py-1 text-center text-[11px]"><span class="tnum font-bold text-slate-700">${s.score}</span> <span class="text-slate-400">${s.share ?? 0}%</span></span>`).join('')}</div></div>`
+    : '';
+  const timingPills = (cp.first_half_goal_share != null || cp.late_goal_match_rate != null)
+    ? `<div class="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-500">${cp.first_half_goal_share != null ? `<span class="rounded-md bg-slate-50 px-2 py-1">上半场进球占比 <b class="tnum text-slate-700">${cp.first_half_goal_share}%</b></span>` : ''}${cp.late_goal_match_rate != null ? `<span class="rounded-md bg-slate-50 px-2 py-1">76+ 进球场次 <b class="tnum text-slate-700">${cp.late_goal_match_rate}%</b></span>` : ''}</div>`
+    : '';
+  return `
+  <div class="flex items-baseline justify-between">
+    <p class="mt-1 text-xs text-slate-400">样本 ${cp.n ?? '—'} 场</p>
+    <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">联赛</span>
+  </div>
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="text-[11px] font-bold text-slate-500">胜平负结构 · 竞争力</div>
+      <div class="mt-3 space-y-2.5">
+        ${bar('主胜', cp.home_win, 'bg-emerald-400', 'text-emerald-600')}
+        ${bar('平局', cp.draw, 'bg-amber-300', 'text-amber-500')}
+        ${bar('客胜', cp.away_win, 'bg-sky-400', 'text-sky-600')}
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+        ${stat('平均排名差', cp.avg_position_gap != null ? cp.avg_position_gap.toFixed(1) : null)}
+        ${stat('排名冷门率', cp.upset_rate != null ? cp.upset_rate + '%' : null, 'text-amber-600')}
+        ${stat('主队场均积分', cp.home_points_per_game != null ? cp.home_points_per_game.toFixed(2) : null, 'text-emerald-600')}
+        ${stat('净胜 3+ 球', cp.blowout_ge3 != null ? cp.blowout_ge3 + '%' : null)}
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="text-[11px] font-bold text-slate-500">进球 · 攻防</div>
+      <div class="mt-3 grid grid-cols-2 gap-2.5 text-center">
+        ${statLg('主队场均', fmtNum(cp.avg_home_goals), 'text-emerald-700')}
+        ${statLg('客队场均', fmtNum(cp.avg_away_goals), 'text-sky-700')}
+        ${statLg('场均总进球', fmtNum(cp.avg_total_goals), 'text-slate-800')}
+        ${statLg('双方进球率', cp.btts != null ? p100(cp.btts) : null, 'text-amber-600')}
+        ${statLg('主队零封率', cp.clean_sheet_home != null ? p100(cp.clean_sheet_home) : null, 'text-emerald-600')}
+        ${statLg('客队零封率', cp.clean_sheet_away != null ? p100(cp.clean_sheet_away) : null, 'text-sky-600')}
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="text-[11px] font-bold text-slate-500">大小球</div>
+      <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+        ${stat('大2.5', cp.over25 != null ? p100(cp.over25) : null, 'text-sky-600')}
+        ${stat('大3.5', cp.over35 != null ? p100(cp.over35) : null, 'text-sky-600')}
+        ${stat('大4.5', cp.over45 != null ? p100(cp.over45) : null, 'text-sky-600')}
+        ${stat('一球分胜负', cp.one_goal_games != null ? p100(cp.one_goal_games) : null)}
+      </div>
+      ${topScores}
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="text-[11px] font-bold text-slate-500">进球时段分布</div>
+      ${bars}
+      ${timingPills}
+    </div>
+  </div>`;
 };
 
 /* 页面骨架（tailwind CDN） */
@@ -166,7 +226,7 @@ for (const [date, list] of bySale) {
 
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-sm font-black text-slate-700">联赛画像 · ${fmt(m.league)}</h2>
-    <div class="mt-2">${leagueHtml(pf.club_profile)}</div>
+    <div class="mt-2">${leagueHtml(pf.club_profile, m.league)}</div>
   </div>
 
   <p class="mt-6 text-center text-[11px] text-slate-400">竞彩官方玩法赔率 + 实证画像（transfermarkt 训练）· 仅供参考</p>

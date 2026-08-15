@@ -114,6 +114,10 @@ export function attachProfiles(row: any, home: string, away: string, league: str
   row.matchup = [];
 
   const lr = leagueProf?.results;
+  const lt = leagueProf?.totals as any;
+  const ls = leagueProf?.scorelines as any;
+  const ltm = leagueProf?.timing as any;
+  const lc = leagueProf?.competitiveness as any;
   row.club_profile = leagueProf && lr
     ? {
         league_name: leagueKey,
@@ -128,10 +132,23 @@ export function attachProfiles(row: any, home: string, away: string, league: str
         clean_sheet_home: lr.clean_sheet_home ?? null,
         clean_sheet_away: lr.clean_sheet_away ?? null,
         btts: lr.btts ?? null,
-        over05: leagueProf.totals?.over05 ?? null,
-        over15: leagueProf.totals?.over15 ?? null,
-        over25: leagueProf.totals?.over25 ?? null,
-        over35: leagueProf.totals?.over35 ?? null,
+        over05: lt?.over05 ?? null,
+        over15: lt?.over15 ?? null,
+        over25: lt?.over25 ?? null,
+        over35: lt?.over35 ?? null,
+        over45: lt?.over45 ?? null,
+        one_goal_games: ls?.one_goal_games ?? null,
+        blowout_ge3: ls?.blowout_ge3 ?? null,
+        top_scores: (ls?.top ?? []).slice(0, 5).map((s: any) => ({
+          score: s?.score ?? "—", share: s?.share != null ? +(s.share * 100).toFixed(1) : null,
+        })),
+        goal_buckets: Object.entries((ltm?.goal_share_by_bucket as any) ?? {}).map(([label, v]: any) => ({
+          label, v: v != null ? +(v * 100).toFixed(1) : null,
+        })),
+        first_half_goal_share: ltm?.first_half_goal_share != null ? +(ltm.first_half_goal_share * 100).toFixed(1) : null,
+        late_goal_match_rate: ltm?.late_goal_match_rate != null ? +(ltm.late_goal_match_rate * 100).toFixed(1) : null,
+        avg_position_gap: lc?.avg_position_gap ?? null,
+        upset_rate: lc?.upset_rate != null ? +(lc.upset_rate * 100).toFixed(1) : null,
         avg_total_goals_2: lr.avg_total_goals ?? null,
       }
     : null;
