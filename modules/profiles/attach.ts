@@ -7,6 +7,7 @@ import { resolveTeamKey, resolveLeagueKey } from "./identity.js";
 import { getTeamProfile } from "./team.js";
 import { getLeagueProfile } from "./league.js";
 import { getTeamTags } from "./tags.js";
+import { dcMatchup } from "./dc.js";
 
 export function attachProfiles(row: any, home: string, away: string, league: string): any {
   const leagueKey = resolveLeagueKey(league);
@@ -112,6 +113,7 @@ export function attachProfiles(row: any, home: string, away: string, league: str
   row.away_c = resolveTeamKey(away);
   row.team_profile = { home: toTeamSide(home), away: toTeamSide(away) };
   row.matchup = [];
+  row.dc_model = dcMatchup(row.home_c, row.away_c);
 
   const lr = leagueProf?.results;
   const lt = leagueProf?.totals as any;
