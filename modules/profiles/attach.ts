@@ -1,7 +1,6 @@
 /**
  * modules/profiles/attach.ts —— 画像挂载公共模块
- * 从 scripts/pipeline.ts 抽取（enrich-signals.mjs / build-jc-pages.mjs 共用）
- * 输入：home/away 中文队名 + league 中文联赛名 → row.team_profile / row.club_profile / row.matchup
+ * 供 scripts/build-jc-site.mjs 使用：输入 home/away 中文队名 + league 中文联赛名 → row.team_profile / row.club_profile / row.dc_model
  */
 import { resolveTeamKey, resolveLeagueKey } from "./identity.js";
 import { getTeamProfile } from "./team.js";
