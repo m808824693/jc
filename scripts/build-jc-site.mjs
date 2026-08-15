@@ -215,15 +215,21 @@ for (const [date, list] of bySale) {
     const topList = (items) => items.length
       ? `<ol class="mt-3 space-y-1.5">${items.map(([k, v]) => `<li class="flex items-center justify-between text-[13px]"><span class="text-slate-500">${k}</span><span class="font-mono font-bold text-emerald-700">${Number(v).toFixed(2)}</span></li>`).join('')}</ol>`
       : '<div class="mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center text-xs text-slate-400">该场暂无此玩法赔率</div>';
-    const gauge = (label, p, textCls, barCls) => `<div class="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5"><div class="flex items-baseline justify-between"><span class="text-[11px] text-slate-500">${label}</span><span class="tnum text-sm font-black ${textCls}">${p != null ? Math.round(p) + '%' : '—'}</span></div><div class="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200/70"><div class="h-full rounded-full ${barCls}" style="width:${p != null ? Math.min(Math.round(p), 100) : 0}%"></div></div></div>`;
+    const scriptCells = [
+      ['主胜', hdaP['主胜'], 'text-emerald-600'],
+      ['平局', hdaP['平'], 'text-amber-600'],
+      ['客胜', hdaP['客胜'], 'text-sky-600'],
+      ['主队零封', homeCS, 'text-indigo-600'],
+      ['客队零封', awayCS, 'text-indigo-600'],
+      ['≤2 球', le2, 'text-violet-600'],
+      ['≤3 球', le3, 'text-violet-600'],
+      ['≥4 球', ge4, 'text-violet-600'],
+    ];
     const scriptCard = `
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-    <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">剧本比分 · 市场倾向</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">赔率隐含 · 非预测</span></div>
-    <div class="mt-4 space-y-3">
-      <div class="grid grid-cols-3 gap-2">${gauge('主胜', hdaP['主胜'], 'text-emerald-600', 'bg-emerald-500')}${gauge('平局', hdaP['平'], 'text-amber-600', 'bg-amber-400')}${gauge('客胜', hdaP['客胜'], 'text-sky-600', 'bg-sky-400')}</div>
-      <div class="grid grid-cols-2 gap-2">${gauge('主队零封', homeCS, 'text-indigo-600', 'bg-indigo-400')}${gauge('客队零封', awayCS, 'text-indigo-600', 'bg-indigo-400')}</div>
-      <div class="grid grid-cols-3 gap-2">${gauge('≤2 球', le2, 'text-violet-600', 'bg-violet-400')}${gauge('≤3 球', le3, 'text-violet-600', 'bg-violet-400')}${gauge('≥4 球', ge4, 'text-violet-600', 'bg-violet-400')}</div>
-    </div>
+    <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">剧本比分</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">赔率隐含 · 非预测</span></div>
+    <div class="mt-4 grid grid-cols-4 gap-2 md:grid-cols-8">${scriptCells.map(([l]) => `<div class="rounded-lg bg-slate-50 py-2 text-center text-[11px] font-medium text-slate-500">${l}</div>`).join('')}</div>
+    <div class="mt-2 grid grid-cols-4 gap-2 md:grid-cols-8">${scriptCells.map(([, p, c]) => `<div class="tnum rounded-lg bg-white py-2 text-center text-base font-black ring-1 ring-slate-100 ${c}">${p != null ? Math.round(p) + '%' : '—'}</div>`).join('')}</div>
   </div>`;
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
@@ -247,11 +253,12 @@ for (const [date, list] of bySale) {
     </table>
   </div>
 
+  ${scriptCard}
+
   <div class="mt-4 grid gap-4 md:grid-cols-2">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top5</h2>${topList(crs5)}</div>
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">进球数赔率 Top5</h2>${topList(fjq5)}</div>
   </div>
-  ${scriptCard}
 
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">球队画像 · 对比</h2><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">画像</span></div>
