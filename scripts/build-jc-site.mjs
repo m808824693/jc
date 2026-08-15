@@ -292,7 +292,7 @@ for (const [date, list] of bySale) {
       <div class="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-emerald-300 bg-white text-sm font-black tracking-widest text-emerald-600 shadow-lg md:grid">VS</div>
       <div class="grid md:grid-cols-2">
         <div class="${tp.home && tp.away ? 'md:pr-14' : ''}">${pkSide(m.home, tp.home, 'home')}</div>
-        <div class="${tp.home && tp.away ? 'border-l border-slate-100' : ''}">${pkSide(m.away, tp.away, 'away')}</div>
+        <div class="${tp.home && tp.away ? 'border-l border-slate-100 md:pl-14' : ''}">${pkSide(m.away, tp.away, 'away')}</div>
       </div>
     </div>
   </div>
