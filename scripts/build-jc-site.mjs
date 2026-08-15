@@ -80,8 +80,8 @@ const pkSide = (name, t, side) => {
     return `<div class="mt-3">${head}<div class="mt-1 flex h-1.5 ${barAlign}"><div class="${barGrad}" style="width:${w}%"></div></div></div>`;
   }).join('');
   const att = t.attack || {}, dfn = t.defense || {};
-  const detailCell = (k, v, cls) => `<div class="rounded-lg ${cls} py-1.5"><div class="text-[9px] text-slate-400">${k}</div><div class="font-mono text-xs font-black">${v ?? '—'}</div></div>`;
-  const details = `<div class="mt-4 grid grid-cols-3 gap-1.5 border-t border-slate-100 pt-3">
+  const detailCell = (k, v, cls) => `<div class="rounded-lg ${cls} px-2.5 py-2"><div class="text-[9px] text-slate-400">${k}</div><div class="mt-0.5 font-mono text-xs font-black">${v ?? '—'}</div></div>`;
+  const details = `<div class="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3">
     ${detailCell('场均进球', att.goals_per_game, 'bg-emerald-50/60 text-emerald-700')}
     ${detailCell('上半场占比', att.first_half_share != null ? att.first_half_share + '%' : '—', 'bg-emerald-50/60 text-emerald-700')}
     ${detailCell('76+ 进球占比', att.late_share != null ? att.late_share + '%' : '—', 'bg-emerald-50/60 text-emerald-700')}
@@ -117,8 +117,8 @@ const leagueHtml = (cp, leagueCn) => {
   if (!cp) return '<div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-xs text-slate-400">联赛暂无画像（数据源未覆盖）</div>';
   const p100 = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
   const bar = (label, v, cls, txt) => `<div><div class="flex items-baseline justify-between text-[11px]"><span class="text-slate-400">${label}</span><span class="tnum font-black ${txt}">${p100(v)}</span></div><div class="mt-1 flex h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${cls}" style="width:${p100(v) === '—' ? 0 : p100(v)}"></div></div></div>`;
-  const stat = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 py-2"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-base font-black ${cls}">${v ?? '—'}</div></div>`;
-  const statLg = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 py-2.5"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-lg font-black ${cls}">${v ?? '—'}</div></div>`;
+  const stat = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 px-2 py-2"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-base font-black ${cls}">${v ?? '—'}</div></div>`;
+  const statLg = (label, v, cls = 'text-slate-700') => `<div class="rounded-lg bg-slate-50 px-2 py-2.5"><div class="text-[10px] text-slate-400">${label}</div><div class="tnum mt-0.5 text-lg font-black ${cls}">${v ?? '—'}</div></div>`;
   // 进球时段柱状图（最高段归一化到 48px）
   const buckets = cp.goal_buckets ?? [];
   const maxV = Math.max(...buckets.map((b) => b.v ?? 0), 1);
