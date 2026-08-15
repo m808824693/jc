@@ -233,15 +233,23 @@ for (const [date, list] of bySale) {
       ['≤3 球', le3, 'text-violet-600', pickTop((r) => r.t <= 3)],
       ['≥4 球', ge4, 'text-violet-600', pickTop((r) => r.t >= 4)],
     ];
-    const scriptRow = ([label, p, textCls, scores]) => `
-  <div class="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2">
-    <div class="w-16 shrink-0"><span class="block text-[11px] text-slate-500">${label}</span><span class="tnum text-base font-black leading-tight ${textCls}">${p != null ? Math.round(p) + '%' : '—'}</span></div>
-    <div class="flex flex-1 flex-wrap items-center gap-1">${scores.length ? scores.map((s) => `<span class="rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-600 ring-1 ring-slate-200">${s.k} <span class="text-emerald-600">${Math.round(s.p)}%</span></span>`).join('') : '<span class="text-[11px] text-slate-400">该剧本无对应比分赔率</span>'}</div>
-  </div>`;
+    /* 剧本卡片：4×2 网格，每卡固定 5 个比分槽位（不足补空），完全等高 */
     const scriptCard = `
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">剧本比分</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">赔率隐含 · 非预测</span></div>
-    <div class="mt-4 space-y-2">${scriptGroups.map(scriptRow).join('')}</div>
+    <div class="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+      ${scriptGroups.map(([label, p, textCls, scores]) => {
+        const list = [...scores];
+        while (list.length < 5) list.push(null);
+        return `
+      <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
+        <div class="flex items-baseline justify-between gap-2"><span class="text-[11px] font-medium text-slate-500">${label}</span><span class="tnum text-base font-black ${textCls}">${p != null ? Math.round(p) + '%' : '—'}</span></div>
+        <div class="mt-2 space-y-1">${list.map((s) => s
+          ? `<div class="flex items-center justify-between rounded-md bg-white px-2 py-1 ring-1 ring-slate-200"><span class="font-mono text-[11px] font-bold text-slate-600">${s.k}</span><span class="tnum text-[11px] font-bold text-emerald-600">${Math.round(s.p)}%</span></div>`
+          : '<div class="h-[26px] rounded-md bg-white/40"></div>').join('')}</div>
+      </div>`;
+      }).join('')}
+    </div>
   </div>`;
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
