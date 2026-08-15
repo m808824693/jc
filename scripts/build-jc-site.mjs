@@ -193,7 +193,8 @@ for (const [date, list] of bySale) {
     const hda = m.odds?.hda ?? {};
     const hhad = m.odds?.hhad ?? {};
     const glNum = hhad.goal_line != null ? Number(hhad.goal_line) : null;
-    const gl = glNum == null ? '' : glNum > 0 ? `主队-${glNum}` : glNum < 0 ? `主队+${Math.abs(glNum)}` : '平手';
+    // 网易 HHDA concede：负=主队让球 / 正=主队受让 / 0=平手（与 titan fMain 符号语义相反）
+    const gl = glNum == null ? '' : glNum < 0 ? `主队-${Math.abs(glNum)}` : glNum > 0 ? `主队+${glNum}` : '平手';
     const crs5 = topN(m.odds?.crs, 5);
     const fjq5 = topN(m.odds?.fjq, 5);
     const pf = attachProfiles({}, m.home, m.away, m.league);
@@ -331,7 +332,8 @@ const dayCards = [...bySale.entries()].map(([date, list]) => {
     const hda = m.odds?.hda ?? {};
     const hhad = m.odds?.hhad ?? {};
     const glNum = hhad.goal_line != null ? Number(hhad.goal_line) : null;
-    const gl = glNum == null ? '' : glNum > 0 ? `主队-${glNum}` : glNum < 0 ? `主队+${Math.abs(glNum)}` : '平手';
+    // 网易 HHDA concede：负=主队让球 / 正=主队受让 / 0=平手
+    const gl = glNum == null ? '' : glNum < 0 ? `主队-${Math.abs(glNum)}` : glNum > 0 ? `主队+${glNum}` : '平手';
     return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
       <span class="w-14 shrink-0 font-mono text-xs font-black text-emerald-600">${fmt(m.match_no)}</span>
       <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-slate-700">${fmt(m.home)} <span class="font-normal text-slate-300">vs</span> ${fmt(m.away)}</span><span class="block text-[11px] text-slate-400">${fmt(m.league)} · ${fmt(m.kickoff_cn)}</span></span>
