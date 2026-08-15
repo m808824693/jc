@@ -6,25 +6,10 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "pipeline": "tsx scripts/pipeline.ts",
-    "daily": "node scripts/daily.mjs",
-    "results": "tsx scripts/refresh-results.mjs",
-    "factor": "node scripts/factor-monitor.mjs",
-    "refresh:trend": "tsx scripts/refresh-trend.mjs",
-    "render": "node scripts/run-eleventy.mjs detail && node scripts/run-eleventy.mjs",
-    "deploy:pages": "node scripts/deploy-pages.mjs",
-    "start": "node dist/index.js",
+    "site:build": "node scripts/build-jc-site.mjs",
     "test:profiles": "tsx tests/smoke-profiles.ts",
-    "test:source": "tsx tests/smoke-source.ts",
-    "test:signals": "tsx tests/smoke-signals.ts",
-    "test": "pnpm test:profiles && pnpm test:source && pnpm test:signals",
     "train:league": "python modules/profiles/train/build_league_profiles.py",
-    "train:team": "python modules/profiles/train/build_team_profiles.py",
-    "gen:schema": "tsx modules/profiles/scheme/gen_llm_schema.ts",
-    "gen:schema:source": "tsx modules/source/scheme/gen_llm_schema.ts",
-    "verify": "tsx scripts/verify-results.mjs"
+    "train:team": "python modules/profiles/train/build_team_profiles.py"
   },
   "keywords": [
     "football",

@@ -1,0 +1,210 @@
+/**
+ * scripts/build-jc-site.mjs —— 竞彩赛程静态站（重构版，无 titan / 无预测）
+ * 数据源：网易竞彩接口（getMatches）；画像：transfermarkt 训练产物（profiles）
+ * 输出：
+ *   output/index.html                    —— 首页：日期 + 当日比赛列表
+ *   output/{date}/{no}_{home}_{away}.html —— 详情页：基础信息 + 比分赔率 Top3 + 进球数赔率 Top5 + 球队画像(PK) + 联赛画像
+ * 样式：tailwind CDN（https://cdn.tailwindcss.com），画像 PK 参考原 profile.njk
+ * 用法：node scripts/build-jc-site.mjs [date...]（缺省=今天+明天，均生成）
+ */
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { getMatches } from '../modules/source/netease.ts';
+import { attachProfiles } from '../modules/profiles/attach.ts';
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const WD_CN = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const today = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/\//g, '-');
+const shift = (d, n) => { const dt = new Date(d + 'T00:00:00'); dt.setDate(dt.getDate() + n); return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`; };
+const args = process.argv.slice(2).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x));
+const saleDates = args.length ? args : [today, shift(today, 1)];
+
+const WD_ORDER = { 周日: 0, 周一: 1, 周二: 2, 周三: 3, 周四: 4, 周五: 5, 周六: 6 };
+const jcRank = (no) => { const m = String(no || '').match(/^(周[一二三四五六日])(\d+)$/); return m ? [WD_ORDER[m[1]] ?? 7, Number(m[2])] : [7, 0]; };
+const fmt = (v) => (v == null || v === '' ? '—' : String(v));
+const money = (o, key) => (o && o[key] != null ? Number(o[key]).toFixed(2) : '—');
+const topN = (obj, n) => Object.entries(obj || {}).filter(([, v]) => v != null && Number(v) > 0).sort((a, b) => Number(a[1]) - Number(b[1])).slice(0, n);
+const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
+const fmtNum = (v) => (v == null ? '—' : Number(v).toFixed(2));
+
+/* 拉取（网易）+ 番号去重 */
+const matches = [];
+const seenNo = new Set();
+for (const date of saleDates) {
+  try {
+    const ms = await getMatches(date);
+    let add = 0;
+    for (const m of ms) { if (seenNo.has(m.match_no)) continue; seenNo.add(m.match_no); matches.push({ ...m, sale_date: date }); add++; }
+    console.log(`${date}: 网易竞彩 ${ms.length} 场（新增 ${add}）`);
+  } catch (e) { console.log(`${date}: 拉取失败 ${e?.message ?? e}`); }
+}
+const bySale = new Map();
+for (const m of matches) {
+  if (!bySale.has(m.sale_date)) bySale.set(m.sale_date, []);
+  bySale.get(m.sale_date).push(m);
+}
+for (const [d, list] of bySale) list.sort((a, b) => jcRank(a.match_no)[0] - jcRank(b.match_no)[0] || jcRank(a.match_no)[1] - jcRank(b.match_no)[1]);
+
+/* ── 画像渲染（profile.njk 移植，tailwind） ── */
+const PROFILE_IND = [
+  ['胜率', 'win_rate', true], ['场均进球', 'gpg', false], ['场均失球', 'gcg', false],
+  ['零封率', 'cs_pct', true], ['双方进球', 'btts_rate', true], ['大2.5', 'over25', true], ['场均积分', 'ppg', false],
+];
+const pkSide = (name, t) => {
+  if (!t) {
+    return `<div class="p-5 flex flex-col justify-center"><div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center text-xs text-slate-400">${fmt(name)} 暂无画像（数据源未覆盖）</div></div>`;
+  }
+  const rowsHtml = PROFILE_IND.map(([label, f, isPct]) => {
+    const hv = t[f];
+    const v = hv == null ? '—' : isPct ? `${Math.round(hv)}%` : Number(hv).toFixed(2);
+    return `<div class="mt-3">
+      <div class="flex items-baseline justify-between"><span class="text-[11px] text-slate-400">${label}</span>
+        <span class="font-mono text-lg font-black text-slate-800">${v}</span></div>
+      <div class="mt-1 flex h-1.5 justify-end"><div class="rounded-l-full bg-gradient-to-l from-emerald-500 to-emerald-300" style="width:100%"></div></div>
+    </div>`;
+  }).join('');
+  const att = t.attack || {}, dfn = t.defense || {};
+  const detailCell = (k, v, cls) => `<div class="rounded-lg ${cls} py-1.5"><div class="text-[9px] text-slate-400">${k}</div><div class="font-mono text-xs font-black">${v ?? '—'}</div></div>`;
+  const details = `<div class="mt-4 grid grid-cols-3 gap-1.5 border-t border-slate-100 pt-3">
+    ${detailCell('场均进球', att.goals_per_game, 'bg-emerald-50/60 text-emerald-700')}
+    ${detailCell('上半场占比', att.first_half_share != null ? att.first_half_share + '%' : '—', 'bg-emerald-50/60 text-emerald-700')}
+    ${detailCell('76+ 进球占比', att.late_share != null ? att.late_share + '%' : '—', 'bg-emerald-50/60 text-emerald-700')}
+    ${detailCell('场均失球', dfn.conceded_per_game, 'bg-rose-50/60 text-rose-600')}
+    ${detailCell('76+ 失球占比', dfn.late_share != null ? dfn.late_share + '%' : '—', 'bg-rose-50/60 text-rose-600')}
+    ${detailCell('头球失球占比', dfn.header_share != null ? dfn.header_share + '%' : '—', 'bg-rose-50/60 text-rose-600')}
+  </div>`;
+  const barChart = (by, color, label) => {
+    const ks = Object.keys(by || {});
+    if (!ks.length) return '';
+    const max = Math.max(...ks.map((k) => by[k] ?? 0), 1);
+    return `<div class="mt-4 border-t border-slate-100 pt-3">
+      <div class="text-[11px] font-bold text-slate-500">${label}</div>
+      <div class="mt-2 flex h-12 items-end gap-1">
+        ${ks.map((k) => `<div class="flex flex-1 flex-col items-center justify-end gap-0.5"><span class="text-[9px] leading-none text-slate-400">${by[k]}%</span><div class="w-full rounded-t" style="height:${Math.max(4, (by[k] / max) * 44)}px;background:${color}"></div></div>`).join('')}
+      </div>
+      <div class="mt-1 flex gap-1 text-[9px] text-slate-400">${ks.map((k) => `<span class="flex-1 text-center">${k}</span>`).join('')}</div>
+    </div>`;
+  };
+  const tags = (t.tags || []).filter((x) => x && x.label).map((x) =>
+    `<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] text-slate-500" title="${fmt(x.desc)}"><span class="h-1.5 w-1.5 rounded-full" style="background:${x.dot || '#94a3b8'}"></span>${fmt(x.label)}</span>`).join('');
+  return `<div class="p-6">
+    <div class="text-base font-black text-slate-800">${fmt(name)}</div>
+    <div class="mt-1 text-[10px] tracking-widest text-slate-400">${t.n || '—'} 场样本 · 阵型 ${fmt(t.formation)}</div>
+    ${rowsHtml}${details}
+    ${barChart(t.attack_by_time, '#34d399', '进球时段分布')}
+    ${barChart(t.defense_by_time, '#fb7185', '失球时段分布')}
+    ${tags ? `<div class="mt-4 flex flex-wrap justify-end gap-1.5">${tags}</div>` : ''}
+  </div>`;
+};
+const leagueHtml = (cp) => {
+  if (!cp) return '<div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-xs text-slate-400">联赛暂无画像（数据源未覆盖）</div>';
+  const items = [
+    ['主胜率', pct(cp.home_win)], ['平局率', pct(cp.draw)], ['客胜率', pct(cp.away_win)],
+    ['场均总进球', fmtNum(cp.avg_total_goals)], ['主队进球', fmtNum(cp.avg_home_goals)], ['客队进球', fmtNum(cp.avg_away_goals)],
+    ['大2.5', pct(cp.over25)], ['大3.5', pct(cp.over35)],
+  ];
+  return items.map(([k, v]) => `<span class="mr-1.5 mt-1.5 inline-block rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] text-emerald-700">${k} ${v ?? '—'}</span>`).join('');
+};
+
+/* 页面骨架（tailwind CDN） */
+const HEAD = `<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竞彩赛程</title><script src="https://cdn.tailwindcss.com"></script>`;
+const page = (title, body) => `<!DOCTYPE html><html lang="zh-CN"><head>${HEAD}</head><body class="min-h-screen bg-slate-100 text-slate-800 antialiased">${body}</body></html>`;
+
+/* ── 详情页 ── */
+for (const [date, list] of bySale) {
+  mkdirSync(join('output', date), { recursive: true });
+  for (const m of list) {
+    const hda = m.odds?.hda ?? {};
+    const hhad = m.odds?.hhad ?? {};
+    const gl = hhad.goal_line != null ? (Number(hhad.goal_line) > 0 ? '-' : '+') + Math.abs(Number(hhad.goal_line)) : '';
+    const crs3 = topN(m.odds?.crs, 3);
+    const fjq5 = topN(m.odds?.fjq, 5);
+    const pf = attachProfiles({}, m.home, m.away, m.league);
+    const tp = pf.team_profile || {};
+    const oddsCell = (label, a, b, c) => `<tr class="border-b border-slate-100"><td class="py-2 text-left font-bold text-slate-600">${label}</td><td class="py-2 text-center font-mono font-bold text-emerald-700">${a}</td><td class="py-2 text-center font-mono">${b}</td><td class="py-2 text-center font-mono">${c}</td></tr>`;
+    const topList = (items) => items.length
+      ? `<ol class="mt-3 space-y-1.5">${items.map(([k, v]) => `<li class="flex items-center justify-between text-[13px]"><span class="text-slate-500">${k}</span><span class="font-mono font-bold text-emerald-700">${Number(v).toFixed(2)}</span></li>`).join('')}</ol>`
+      : '<div class="mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center text-xs text-slate-400">该场暂无此玩法赔率</div>';
+    const body = `
+<div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
+  <a href="../index.html" class="mb-4 inline-block text-xs font-medium text-slate-400 transition hover:text-emerald-600">← 返回列表</a>
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="text-[11px] font-bold tracking-[0.25em] text-emerald-600">${fmt(m.match_no)} · ${fmt(m.league)} · 开赛 ${fmt(m.kickoff_cn)} · 让球 ${gl || '—'}</div>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <h1 class="text-2xl font-black tracking-tight text-slate-800 md:text-3xl">${fmt(m.home)} <span class="mx-1 text-slate-300">vs</span> ${fmt(m.away)}</h1>
+      ${m.finished ? `<div class="text-lg font-black text-amber-700">${fmt(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${fmt(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
+    </div>
+  </div>
+
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-sm font-black text-slate-700">胜平负 / 让球</h2>
+    <table class="mt-2 w-full text-[13px]">
+      <thead><tr class="text-[11px] text-slate-400"><th class="py-1.5 text-left font-semibold">玩法</th><th class="font-semibold">主</th><th class="font-semibold">平</th><th class="font-semibold">客</th></tr></thead>
+      <tbody>
+        ${oddsCell('胜平负', money(hda, '主胜'), money(hda, '平'), money(hda, '客胜'))}
+        ${oddsCell('让球（' + (gl || '—') + '）', money(hhad, '让胜'), money(hhad, '让平'), money(hhad, '让负'))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top3</h2>${topList(crs3)}</div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">进球数赔率 Top5</h2>${topList(fjq5)}</div>
+  </div>
+
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">球队画像 · 对比</h2><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">画像</span></div>
+    <div class="relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
+      <div class="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-emerald-300 bg-white text-sm font-black tracking-widest text-emerald-600 shadow-lg md:grid">VS</div>
+      <div class="grid md:grid-cols-2">
+        <div class="${tp.home && tp.away ? 'md:pr-14' : ''}">${pkSide(m.home, tp.home)}</div>
+        <div class="${tp.home && tp.away ? 'border-l border-slate-100' : ''}">${pkSide(m.away, tp.away)}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-sm font-black text-slate-700">联赛画像 · ${fmt(m.league)}</h2>
+    <div class="mt-2">${leagueHtml(pf.club_profile)}</div>
+  </div>
+
+  <p class="mt-6 text-center text-[11px] text-slate-400">竞彩官方玩法赔率 + 实证画像（transfermarkt 训练）· 仅供参考</p>
+</div>`;
+    writeFileSync(join('output', date, `${m.match_no}_${m.home}_${m.away}.html`), page(`${m.home} vs ${m.away} · 竞彩详情`, body));
+  }
+}
+
+/* ── 首页（仅日期 + 比赛列表） ── */
+const dayCards = [...bySale.entries()].map(([date, list]) => {
+  const wd = WD_CN[new Date(date + 'T12:00:00').getDay()];
+  const rowsHtml = list.map((m) => {
+    const hda = m.odds?.hda ?? {};
+    const hhad = m.odds?.hhad ?? {};
+    const gl = hhad.goal_line != null ? (Number(hhad.goal_line) > 0 ? '-' : '+') + Math.abs(Number(hhad.goal_line)) : '';
+    return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
+      <span class="w-14 shrink-0 font-mono text-xs font-black text-emerald-600">${fmt(m.match_no)}</span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-slate-700">${fmt(m.home)} <span class="font-normal text-slate-300">vs</span> ${fmt(m.away)}</span><span class="block text-[11px] text-slate-400">${fmt(m.league)} · ${fmt(m.kickoff_cn)}</span></span>
+      <span class="hidden w-28 shrink-0 gap-1 sm:flex">${['主胜', '平', '客胜'].map((k, i) => `<span class="flex-1 rounded-md bg-slate-50 py-1 text-center"><span class="block text-[9px] text-slate-400">${k}</span><span class="font-mono text-[11px] font-bold text-slate-600">${money(hda, k)}</span></span>`).join('')}</span>
+      <span class="w-12 shrink-0 text-center text-xs font-medium text-slate-400">让${gl || '—'}</span>
+      ${m.finished ? `<span class="w-12 shrink-0 text-right font-black text-amber-700">${fmt(m.score)}</span>` : '<span class="w-12 shrink-0 text-right text-[11px] text-slate-300">赛前</span>'}
+    </a>`;
+  }).join('\n');
+  return `<section class="mt-8">
+    <div class="flex items-baseline gap-3"><h2 class="text-lg font-black text-slate-800">${date} · ${wd}</h2><span class="text-xs text-slate-400">${list.length} 场</span></div>
+    <div class="mt-3 space-y-2">${rowsHtml}</div>
+  </section>`;
+}).join('\n');
+
+const indexHtml = page('竞彩赛程', `
+<div class="mx-auto max-w-3xl px-4 pb-16 pt-10">
+  <header class="text-center">
+    <div class="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-xl text-white shadow-lg shadow-emerald-500/25">⚽</div>
+    <h1 class="mt-4 text-2xl font-black tracking-tight text-slate-800">竞彩赛程</h1>
+    <p class="mt-2 text-xs text-slate-400">每日竞彩比赛 · 点击查看详情（赔率 / 球队·联赛画像）</p>
+  </header>
+  ${dayCards}
+  <footer class="mt-12 text-center text-[11px] text-slate-400">竞彩官方玩法数据 + 实证画像 · 生成于 ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}</footer>
+</div>`);
+writeFileSync('output/index.html', indexHtml);
+
+console.log(`生成完成: output/index.html（${bySale.size} 个日期）+ 详情页 × ${matches.length}`);
