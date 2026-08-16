@@ -58,7 +58,9 @@ for (const [d, list] of bySale) list.sort((a, b) => jcRank(a.match_no)[0] - jcRa
 /* ── 画像渲染（profile.njk 移植，tailwind） ── */
 const PROFILE_IND = [
   ['胜率', 'win_rate', true], ['场均进球', 'gpg', false], ['场均失球', 'gcg', false],
-  ['零封率', 'cs_pct', true], ['双方进球', 'btts_rate', true], ['大2.5', 'over25', true], ['场均积分', 'ppg', false],
+  ['零封率', 'cs_pct', true], ['双方进球', 'btts_rate', true],
+  ['大2.5', 'over25', true], ['大3.5', 'over35', true], ['大4.5', 'over45', true],
+  ['场均积分', 'ppg', false],
 ];
 const pkSide = (name, t, side) => {
   if (!t) {
@@ -102,7 +104,7 @@ const pkSide = (name, t, side) => {
     </div>`;
   };
   const tags = (t.tags || []).filter((x) => x && x.label).map((x) =>
-    `<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] text-slate-500" title="${fmt(x.desc)}"><span class="h-1.5 w-1.5 rounded-full" style="background:${x.dot || '#94a3b8'}"></span>${fmt(x.label)}</span>`).join('');
+    `<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] text-slate-500" title="${fmt(x.description || x.desc)}"><span class="h-1.5 w-1.5 rounded-full" style="background:${x.color || x.dot || '#94a3b8'}"></span>${fmt(x.label)}</span>`).join('');
   return `<div class="p-6">
     <div class="text-base font-black text-slate-800">${fmt(name)}</div>
     <div class="mt-1 text-[10px] tracking-widest text-slate-400">${t.n || '—'} 场样本 · 阵型 ${fmt(t.formation)}</div>
