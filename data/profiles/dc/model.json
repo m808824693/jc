@@ -3,7 +3,7 @@
  "kind": "club",
  "created": "2026-08-16",
  "window_days": 730,
- "min_matches": 15,
+ "min_matches": 10,
  "leagues": {
   "GB1": {
    "name": "premier-league",
@@ -56,8 +56,8 @@
   },
   "NL1": {
    "name": "eredivisie",
-   "home_adv": 0.2707,
-   "rho": -0.0725,
+   "home_adv": 0.2706,
+   "rho": -0.0724,
    "n": 612,
    "teams": 21
   },
@@ -99,7 +99,7 @@
   "TS1": {
    "name": "chance-liga",
    "home_adv": 0.1742,
-   "rho": -0.0595,
+   "rho": -0.0594,
    "n": 480,
    "teams": 17
   },
@@ -140,10 +140,10 @@
   },
   "ARG1": {
    "name": "torneo-apertura",
-   "home_adv": 0.3223,
-   "rho": -0.2189,
-   "n": 394,
-   "teams": 30
+   "home_adv": 0.3208,
+   "rho": -0.2194,
+   "n": 418,
+   "teams": 32
   },
   "SC1": {
    "name": "scottish-premiership",
@@ -175,17 +175,17 @@
   },
   "NO1": {
    "name": "eliteserien",
-   "home_adv": 0.3881,
-   "rho": -0.0042,
-   "n": 298,
-   "teams": 16
+   "home_adv": 0.3894,
+   "rho": -0.0445,
+   "n": 329,
+   "teams": 19
   },
   "SE1": {
    "name": "allsvenskan",
-   "home_adv": 0.0883,
-   "rho": -0.0423,
-   "n": 298,
-   "teams": 16
+   "home_adv": 0.1219,
+   "rho": -0.0425,
+   "n": 329,
+   "teams": 19
   },
   "AUS1": {
    "name": "a-league-men",
@@ -225,61 +225,61 @@
  },
  "teams": {
   "AFC Bournemouth": {
-   "att": 0.4385,
-   "def": 0.1575,
+   "att": 0.4386,
+   "def": 0.1576,
    "n": 76,
    "league": "GB1"
   },
   "Arsenal FC": {
-   "att": 0.6051,
-   "def": 0.6539,
+   "att": 0.6052,
+   "def": 0.654,
    "n": 76,
    "league": "GB1"
   },
   "Aston Villa": {
    "att": 0.4189,
-   "def": 0.1671,
+   "def": 0.1672,
    "n": 76,
    "league": "GB1"
   },
   "Brentford FC": {
-   "att": 0.4923,
+   "att": 0.4924,
    "def": 0.065,
    "n": 76,
    "league": "GB1"
   },
   "Brighton & Hove Albion": {
-   "att": 0.456,
+   "att": 0.4561,
    "def": 0.1079,
    "n": 76,
    "league": "GB1"
   },
   "Burnley FC": {
-   "att": 0.0721,
-   "def": -0.2114,
+   "att": 0.0722,
+   "def": -0.2113,
    "n": 38,
    "league": "GB1"
   },
   "Chelsea FC": {
-   "att": 0.4863,
+   "att": 0.4864,
    "def": 0.2125,
    "n": 76,
    "league": "GB1"
   },
   "Crystal Palace": {
-   "att": 0.2138,
-   "def": 0.1479,
+   "att": 0.2139,
+   "def": 0.148,
    "n": 76,
    "league": "GB1"
   },
   "Everton FC": {
-   "att": 0.1654,
-   "def": 0.2377,
+   "att": 0.1655,
+   "def": 0.2378,
    "n": 76,
    "league": "GB1"
   },
   "Fulham FC": {
-   "att": 0.2939,
+   "att": 0.294,
    "def": 0.1234,
    "n": 76,
    "league": "GB1"
@@ -292,7 +292,7 @@
   },
   "Leeds United": {
    "att": 0.316,
-   "def": 0.0694,
+   "def": 0.0695,
    "n": 38,
    "league": "GB1"
   },
@@ -303,32 +303,32 @@
    "league": "GB1"
   },
   "Liverpool FC": {
-   "att": 0.6859,
+   "att": 0.686,
    "def": 0.2121,
    "n": 76,
    "league": "GB1"
   },
   "Manchester City": {
-   "att": 0.6781,
-   "def": 0.3831,
+   "att": 0.6782,
+   "def": 0.3832,
    "n": 76,
    "league": "GB1"
   },
   "Manchester United": {
    "att": 0.41,
-   "def": 0.1249,
+   "def": 0.125,
    "n": 76,
    "league": "GB1"
   },
   "Newcastle United": {
-   "att": 0.4801,
+   "att": 0.4802,
    "def": 0.1371,
    "n": 76,
    "league": "GB1"
   },
   "Nottingham Forest": {
-   "att": 0.341,
-   "def": 0.2025,
+   "att": 0.3411,
+   "def": 0.2026,
    "n": 76,
    "league": "GB1"
   },
@@ -339,14 +339,14 @@
    "league": "GB1"
   },
   "Sunderland AFC": {
-   "att": 0.1499,
-   "def": 0.2374,
+   "att": 0.15,
+   "def": 0.2375,
    "n": 38,
    "league": "GB1"
   },
   "Tottenham Hotspur": {
    "att": 0.4034,
-   "def": -0.0328,
+   "def": -0.0327,
    "n": 76,
    "league": "GB1"
   },
@@ -363,8 +363,8 @@
    "league": "GB1"
   },
   "Athletic Bilbao": {
-   "att": -0.049,
-   "def": 0.0174,
+   "att": -0.0491,
+   "def": 0.0173,
    "n": 76,
    "league": "ES1"
   },
@@ -381,44 +381,44 @@
    "league": "ES1"
   },
   "CD Leganés": {
-   "att": -0.271,
-   "def": -0.2361,
+   "att": -0.2711,
+   "def": -0.2362,
    "n": 38,
    "league": "ES1"
   },
   "Celta de Vigo": {
-   "att": 0.1052,
-   "def": -0.1803,
+   "att": 0.1051,
+   "def": -0.1804,
    "n": 76,
    "league": "ES1"
   },
   "Deportivo Alavés": {
-   "att": -0.2069,
-   "def": -0.1546,
+   "att": -0.207,
+   "def": -0.1547,
    "n": 76,
    "league": "ES1"
   },
   "Elche CF": {
-   "att": -0.0084,
-   "def": -0.244,
+   "att": -0.0085,
+   "def": -0.2441,
    "n": 38,
    "league": "ES1"
   },
   "FC Barcelona": {
-   "att": 0.6559,
-   "def": 0.1111,
+   "att": 0.6558,
+   "def": 0.111,
    "n": 76,
    "league": "ES1"
   },
   "Getafe CF": {
-   "att": -0.4373,
-   "def": 0.1553,
+   "att": -0.4374,
+   "def": 0.1552,
    "n": 76,
    "league": "ES1"
   },
   "Girona FC": {
-   "att": -0.1893,
-   "def": -0.2555,
+   "att": -0.1894,
+   "def": -0.2556,
    "n": 76,
    "league": "ES1"
   },
@@ -429,50 +429,50 @@
    "league": "ES1"
   },
   "RCD Espanyol Barcelona": {
-   "att": -0.1954,
-   "def": -0.1733,
+   "att": -0.1955,
+   "def": -0.1734,
    "n": 76,
    "league": "ES1"
   },
   "RCD Mallorca": {
-   "att": -0.2095,
-   "def": -0.1243,
+   "att": -0.2096,
+   "def": -0.1244,
    "n": 76,
    "league": "ES1"
   },
   "Rayo Vallecano": {
-   "att": -0.2161,
-   "def": 0.0022,
+   "att": -0.2162,
+   "def": 0.0021,
    "n": 76,
    "league": "ES1"
   },
   "Real Betis Balompié": {
-   "att": 0.136,
+   "att": 0.1359,
    "def": -0.1123,
    "n": 76,
    "league": "ES1"
   },
   "Real Madrid": {
-   "att": 0.4137,
-   "def": 0.1618,
+   "att": 0.4136,
+   "def": 0.1617,
    "n": 76,
    "league": "ES1"
   },
   "Real Oviedo": {
-   "att": -0.641,
-   "def": -0.2712,
+   "att": -0.6412,
+   "def": -0.2713,
    "n": 38,
    "league": "ES1"
   },
   "Real Sociedad": {
-   "att": -0.0688,
-   "def": -0.1887,
+   "att": -0.0689,
+   "def": -0.1888,
    "n": 76,
    "league": "ES1"
   },
   "Real Valladolid CF": {
-   "att": -0.64,
-   "def": -0.6977,
+   "att": -0.6402,
+   "def": -0.6978,
    "n": 38,
    "league": "ES1"
   },
@@ -483,8 +483,8 @@
    "league": "ES1"
   },
   "UD Las Palmas": {
-   "att": -0.2378,
-   "def": -0.3228,
+   "att": -0.2379,
+   "def": -0.3229,
    "n": 38,
    "league": "ES1"
   },
@@ -507,14 +507,14 @@
    "league": "IT1"
   },
   "AC Monza": {
-   "att": -0.268,
+   "att": -0.2681,
    "def": -0.2923,
    "n": 38,
    "league": "IT1"
   },
   "ACF Fiorentina": {
-   "att": 0.3043,
-   "def": 0.1036,
+   "att": 0.3044,
+   "def": 0.1037,
    "n": 76,
    "league": "IT1"
   },
@@ -526,7 +526,7 @@
   },
   "Atalanta BC": {
    "att": 0.5373,
-   "def": 0.3072,
+   "def": 0.3073,
    "n": 76,
    "league": "IT1"
   },
@@ -543,19 +543,19 @@
    "league": "IT1"
   },
   "Como 1907": {
-   "att": 0.4185,
+   "att": 0.4186,
    "def": 0.2121,
    "n": 76,
    "league": "IT1"
   },
   "FC Empoli": {
    "att": -0.1088,
-   "def": -0.1422,
+   "def": -0.1421,
    "n": 38,
    "league": "IT1"
   },
   "Genoa CFC": {
-   "att": 0.0518,
+   "att": 0.0519,
    "def": 0.019,
    "n": 76,
    "league": "IT1"
@@ -568,13 +568,13 @@
   },
   "Inter Milan": {
    "att": 0.7979,
-   "def": 0.336,
+   "def": 0.3361,
    "n": 76,
    "league": "IT1"
   },
   "Juventus FC": {
-   "att": 0.4562,
-   "def": 0.372,
+   "att": 0.4563,
+   "def": 0.3721,
    "n": 76,
    "league": "IT1"
   },
@@ -598,13 +598,13 @@
   },
   "Società Sportiva Lazio S.p.A.": {
    "att": 0.3113,
-   "def": 0.1275,
+   "def": 0.1276,
    "n": 76,
    "league": "IT1"
   },
   "Torino FC": {
-   "att": 0.1177,
-   "def": -0.0554,
+   "att": 0.1178,
+   "def": -0.0553,
    "n": 76,
    "league": "IT1"
   },
@@ -616,7 +616,7 @@
   },
   "US Lecce": {
    "att": -0.2972,
-   "def": -0.0402,
+   "def": -0.0401,
    "n": 76,
    "league": "IT1"
   },
@@ -639,170 +639,170 @@
    "league": "IT1"
   },
   "Atlanta United Football Club": {
-   "att": -0.3247,
-   "def": -0.4046,
+   "att": -0.3248,
+   "def": -0.4048,
    "n": 48,
    "league": "MLS1"
   },
   "Austin FC": {
-   "att": -0.3072,
-   "def": -0.3218,
+   "att": -0.3074,
+   "def": -0.322,
    "n": 48,
    "league": "MLS1"
   },
   "Charlotte Football Club": {
-   "att": 0.0646,
-   "def": -0.177,
+   "att": 0.0645,
+   "def": -0.1771,
    "n": 49,
    "league": "MLS1"
   },
   "Chicago Fire Soccer Club": {
-   "att": 0.2686,
-   "def": -0.3351,
+   "att": 0.2685,
+   "def": -0.3352,
    "n": 48,
    "league": "MLS1"
   },
   "Club Internacional de Fútbol Miami": {
-   "att": 0.5025,
-   "def": -0.3922,
+   "att": 0.5024,
+   "def": -0.3923,
    "n": 49,
    "league": "MLS1"
   },
   "Club de Foot Montréal": {
-   "att": -0.2423,
-   "def": -0.4648,
+   "att": -0.2424,
+   "def": -0.4649,
    "n": 48,
    "league": "MLS1"
   },
   "Colorado Rapids": {
-   "att": -0.0686,
-   "def": -0.3722,
+   "att": -0.0687,
+   "def": -0.3723,
    "n": 49,
    "league": "MLS1"
   },
   "Columbus Crew": {
-   "att": 0.0368,
-   "def": -0.2598,
+   "att": 0.0367,
+   "def": -0.2599,
    "n": 49,
    "league": "MLS1"
   },
   "D.C. United": {
-   "att": -0.3814,
-   "def": -0.4443,
+   "att": -0.3815,
+   "def": -0.4444,
    "n": 49,
    "league": "MLS1"
   },
   "FC Dallas": {
-   "att": 0.1097,
-   "def": -0.3283,
+   "att": 0.1096,
+   "def": -0.3285,
    "n": 49,
    "league": "MLS1"
   },
   "Football Club Cincinnati": {
-   "att": 0.1623,
-   "def": -0.2877,
+   "att": 0.1622,
+   "def": -0.2878,
    "n": 49,
    "league": "MLS1"
   },
   "Houston Dynamo": {
-   "att": -0.1468,
-   "def": -0.3499,
+   "att": -0.1469,
+   "def": -0.35,
    "n": 48,
    "league": "MLS1"
   },
   "Los Angeles Football Club": {
-   "att": 0.1622,
-   "def": -0.0341,
+   "att": 0.1621,
+   "def": -0.0342,
    "n": 49,
    "league": "MLS1"
   },
   "Los Angeles Galaxy": {
-   "att": -0.0962,
-   "def": -0.4695,
+   "att": -0.0963,
+   "def": -0.4696,
    "n": 49,
    "league": "MLS1"
   },
   "Minnesota United FC": {
-   "att": 0.0018,
-   "def": -0.0846,
+   "att": 0.0017,
+   "def": -0.0847,
    "n": 49,
    "league": "MLS1"
   },
   "Nashville SC": {
-   "att": 0.2101,
-   "def": -0.0073,
+   "att": 0.21,
+   "def": -0.0074,
    "n": 48,
    "league": "MLS1"
   },
   "New England Revolution": {
-   "att": -0.1014,
-   "def": -0.2009,
+   "att": -0.1016,
+   "def": -0.2011,
    "n": 48,
    "league": "MLS1"
   },
   "New York City Football Club": {
-   "att": -0.0006,
-   "def": -0.1154,
+   "att": -0.0007,
+   "def": -0.1155,
    "n": 49,
    "league": "MLS1"
   },
   "Orlando City Soccer Club": {
-   "att": 0.1532,
-   "def": -0.506,
+   "att": 0.1531,
+   "def": -0.5062,
    "n": 49,
    "league": "MLS1"
   },
   "Philadelphia Union": {
-   "att": 0.0059,
-   "def": -0.1145,
+   "att": 0.0057,
+   "def": -0.1147,
    "n": 49,
    "league": "MLS1"
   },
   "Portland Timbers": {
-   "att": -0.1383,
-   "def": -0.3088,
+   "att": -0.1385,
+   "def": -0.3089,
    "n": 48,
    "league": "MLS1"
   },
   "Real Salt Lake": {
-   "att": -0.1442,
-   "def": -0.221,
+   "att": -0.1444,
+   "def": -0.2211,
    "n": 48,
    "league": "MLS1"
   },
   "Red Bull New York": {
-   "att": -0.0258,
-   "def": -0.3079,
+   "att": -0.026,
+   "def": -0.3081,
    "n": 49,
    "league": "MLS1"
   },
   "San Diego Football Club": {
-   "att": 0.2438,
-   "def": -0.2217,
+   "att": 0.2437,
+   "def": -0.2219,
    "n": 48,
    "league": "MLS1"
   },
   "San Jose Earthquakes": {
-   "att": 0.2404,
-   "def": -0.3582,
+   "att": 0.2403,
+   "def": -0.3584,
    "n": 49,
    "league": "MLS1"
   },
   "Seattle Sounders FC": {
-   "att": 0.0377,
-   "def": -0.087,
+   "att": 0.0376,
+   "def": -0.0871,
    "n": 47,
    "league": "MLS1"
   },
   "Sporting Kansas City": {
-   "att": -0.1792,
-   "def": -0.6616,
+   "att": -0.1794,
+   "def": -0.6618,
    "n": 48,
    "league": "MLS1"
   },
   "St. Louis City Soccer Club": {
-   "att": -0.1726,
-   "def": -0.3444,
+   "att": -0.1728,
+   "def": -0.3446,
    "n": 48,
    "league": "MLS1"
   },
@@ -819,122 +819,122 @@
    "league": "MLS1"
   },
   "Adana Demirspor": {
-   "att": -0.3515,
-   "def": -0.7555,
+   "att": -0.3516,
+   "def": -0.7556,
    "n": 36,
    "league": "TR1"
   },
   "Alanyaspor": {
-   "att": -0.1099,
-   "def": -0.0902,
+   "att": -0.11,
+   "def": -0.0903,
    "n": 70,
    "league": "TR1"
   },
   "Antalyaspor": {
-   "att": -0.2666,
-   "def": -0.3397,
+   "att": -0.2667,
+   "def": -0.3398,
    "n": 70,
    "league": "TR1"
   },
   "Basaksehir FK": {
-   "att": 0.231,
-   "def": -0.1134,
+   "att": 0.2309,
+   "def": -0.1135,
    "n": 70,
    "league": "TR1"
   },
   "Beşiktaş Jimnastik Kulübü": {
-   "att": 0.2161,
-   "def": 0.0801,
+   "att": 0.216,
+   "def": 0.08,
    "n": 70,
    "league": "TR1"
   },
   "Bodrum FK": {
-   "att": -0.6567,
-   "def": 0.026,
+   "att": -0.657,
+   "def": 0.0259,
    "n": 36,
    "league": "TR1"
   },
   "Caykur Rizespor": {
-   "att": 0.0353,
-   "def": -0.2816,
+   "att": 0.0352,
+   "def": -0.2817,
    "n": 70,
    "league": "TR1"
   },
   "Eyüpspor": {
-   "att": -0.1126,
-   "def": -0.1237,
+   "att": -0.1127,
+   "def": -0.1238,
    "n": 70,
    "league": "TR1"
   },
   "Fatih Karagümrük": {
-   "att": -0.3518,
-   "def": -0.2755,
+   "att": -0.352,
+   "def": -0.2756,
    "n": 34,
    "league": "TR1"
   },
   "Fenerbahce": {
-   "att": 0.5683,
-   "def": 0.0356,
+   "att": 0.5682,
+   "def": 0.0355,
    "n": 70,
    "league": "TR1"
   },
   "Galatasaray": {
-   "att": 0.5607,
-   "def": 0.269,
+   "att": 0.5606,
+   "def": 0.2689,
    "n": 70,
    "league": "TR1"
   },
   "Gaziantep FK": {
-   "att": -0.0595,
-   "def": -0.2631,
+   "att": -0.0596,
+   "def": -0.2632,
    "n": 70,
    "league": "TR1"
   },
   "Gençlerbirliği Spor Kulübü": {
-   "att": -0.2228,
-   "def": -0.1501,
+   "att": -0.2229,
+   "def": -0.1502,
    "n": 34,
    "league": "TR1"
   },
   "Göztepe": {
-   "att": 0.0664,
-   "def": -0.0007,
+   "att": 0.0663,
+   "def": -0.0008,
    "n": 70,
    "league": "TR1"
   },
   "Hatayspor": {
-   "att": -0.0451,
-   "def": -0.5466,
+   "att": -0.0452,
+   "def": -0.5467,
    "n": 36,
    "league": "TR1"
   },
   "Kasimpasa": {
-   "att": 0.025,
-   "def": -0.3007,
+   "att": 0.0249,
+   "def": -0.3008,
    "n": 70,
    "league": "TR1"
   },
   "Kayserispor": {
-   "att": -0.2446,
-   "def": -0.3435,
+   "att": -0.2447,
+   "def": -0.3436,
    "n": 70,
    "league": "TR1"
   },
   "Kocaelispor": {
-   "att": -0.5567,
+   "att": -0.5569,
    "def": 0.0874,
    "n": 34,
    "league": "TR1"
   },
   "Konyaspor": {
-   "att": -0.0635,
-   "def": -0.1762,
+   "att": -0.0636,
+   "def": -0.1763,
    "n": 70,
    "league": "TR1"
   },
   "Samsunspor": {
-   "att": 0.0776,
-   "def": -0.0416,
+   "att": 0.0775,
+   "def": -0.0417,
    "n": 70,
    "league": "TR1"
   },
@@ -993,7 +993,7 @@
    "league": "PL1"
   },
   "Legia Warszawa": {
-   "att": 0.2229,
+   "att": 0.223,
    "def": 0.0943,
    "n": 68,
    "league": "PL1"
@@ -1024,7 +1024,7 @@
   },
   "Puszcza Niepolomice": {
    "att": -0.0692,
-   "def": -0.3226,
+   "def": -0.3227,
    "n": 34,
    "league": "PL1"
   },
@@ -1078,19 +1078,19 @@
   },
   "AJ Auxerre": {
    "att": -0.033,
-   "def": -0.0688,
+   "def": -0.0689,
    "n": 68,
    "league": "FR1"
   },
   "AS Monaco": {
-   "att": 0.3728,
+   "att": 0.3727,
    "def": -0.0941,
    "n": 68,
    "league": "FR1"
   },
   "AS Saint-Étienne": {
    "att": -0.0663,
-   "def": -0.561,
+   "def": -0.5611,
    "n": 34,
    "league": "FR1"
   },
@@ -1102,25 +1102,25 @@
   },
   "FC Lorient": {
    "att": 0.1424,
-   "def": -0.1323,
+   "def": -0.1324,
    "n": 34,
    "league": "FR1"
   },
   "FC Metz": {
-   "att": -0.2275,
-   "def": -0.5179,
+   "att": -0.2276,
+   "def": -0.518,
    "n": 34,
    "league": "FR1"
   },
   "FC Nantes": {
-   "att": -0.2168,
+   "att": -0.2169,
    "def": -0.1505,
    "n": 68,
    "league": "FR1"
   },
   "FC Toulouse": {
    "att": 0.0657,
-   "def": -0.0068,
+   "def": -0.0069,
    "n": 68,
    "league": "FR1"
   },
@@ -1137,8 +1137,8 @@
    "league": "FR1"
   },
   "Montpellier HSC": {
-   "att": -0.5955,
-   "def": -0.5697,
+   "att": -0.5957,
+   "def": -0.5698,
    "n": 34,
    "league": "FR1"
   },
@@ -1150,12 +1150,12 @@
   },
   "Olympique Lyon": {
    "att": 0.3288,
-   "def": 0.0115,
+   "def": 0.0114,
    "n": 68,
    "league": "FR1"
   },
   "Olympique Marseille": {
-   "att": 0.4762,
+   "att": 0.4761,
    "def": -0.0631,
    "n": 68,
    "league": "FR1"
@@ -1173,20 +1173,20 @@
    "league": "FR1"
   },
   "RC Lens": {
-   "att": 0.2291,
+   "att": 0.229,
    "def": 0.1707,
    "n": 68,
    "league": "FR1"
   },
   "RC Strasbourg Alsace": {
-   "att": 0.2973,
-   "def": -0.0446,
+   "att": 0.2972,
+   "def": -0.0447,
    "n": 68,
    "league": "FR1"
   },
   "Stade Brestois 29": {
    "att": 0.1267,
-   "def": -0.2582,
+   "def": -0.2583,
    "n": 68,
    "league": "FR1"
   },
@@ -1209,44 +1209,44 @@
    "league": "NL1"
   },
   "Ajax Amsterdam": {
-   "att": 0.5074,
-   "def": 0.3736,
+   "att": 0.5075,
+   "def": 0.3737,
    "n": 68,
    "league": "NL1"
   },
   "Almere City FC": {
-   "att": -0.5146,
+   "att": -0.5147,
    "def": -0.1533,
    "n": 34,
    "league": "NL1"
   },
   "Excelsior Rotterdam": {
-   "att": 0.1332,
-   "def": -0.0161,
+   "att": 0.1333,
+   "def": -0.016,
    "n": 34,
    "league": "NL1"
   },
   "FC Groningen": {
-   "att": 0.1472,
+   "att": 0.1473,
    "def": 0.0998,
    "n": 68,
    "league": "NL1"
   },
   "FC Twente Enschede": {
-   "att": 0.4493,
+   "att": 0.4494,
    "def": 0.1798,
    "n": 68,
    "league": "NL1"
   },
   "FC Utrecht": {
    "att": 0.4108,
-   "def": 0.205,
+   "def": 0.2051,
    "n": 68,
    "league": "NL1"
   },
   "FC Volendam": {
-   "att": -0.0768,
-   "def": 0.0059,
+   "att": -0.0766,
+   "def": 0.006,
    "n": 34,
    "league": "NL1"
   },
@@ -1258,7 +1258,7 @@
   },
   "Fortuna Sittardia Combinatie": {
    "att": 0.1208,
-   "def": -0.0711,
+   "def": -0.071,
    "n": 68,
    "league": "NL1"
   },
@@ -1281,7 +1281,7 @@
    "league": "NL1"
   },
   "NEC Nijmegen": {
-   "att": 0.5084,
+   "att": 0.5085,
    "def": 0.0708,
    "n": 68,
    "league": "NL1"
@@ -1293,13 +1293,13 @@
    "league": "NL1"
   },
   "PSV Eindhoven": {
-   "att": 0.9708,
+   "att": 0.9709,
    "def": 0.1907,
    "n": 68,
    "league": "NL1"
   },
   "RKC Waalwijk": {
-   "att": 0.153,
+   "att": 0.1531,
    "def": -0.3271,
    "n": 34,
    "league": "NL1"
@@ -1311,8 +1311,8 @@
    "league": "NL1"
   },
   "SC Telstar": {
-   "att": 0.2645,
-   "def": -0.0087,
+   "att": 0.2646,
+   "def": -0.0086,
    "n": 34,
    "league": "NL1"
   },
@@ -1329,110 +1329,110 @@
    "league": "NL1"
   },
   "1. Fußballclub Heidenheim 1846": {
-   "att": 0.0786,
+   "att": 0.0787,
    "def": -0.2064,
    "n": 68,
    "league": "L1"
   },
   "1.FC Köln": {
-   "att": 0.3122,
-   "def": -0.1325,
+   "att": 0.3124,
+   "def": -0.1324,
    "n": 34,
    "league": "L1"
   },
   "1.FC Union Berlin": {
-   "att": 0.0847,
-   "def": 0.0133,
+   "att": 0.0848,
+   "def": 0.0134,
    "n": 68,
    "league": "L1"
   },
   "1.FSV Mainz 05": {
-   "att": 0.2952,
+   "att": 0.2953,
    "def": 0.1272,
    "n": 68,
    "league": "L1"
   },
   "Bayer 04 Leverkusen": {
-   "att": 0.6484,
+   "att": 0.6485,
    "def": 0.1705,
    "n": 68,
    "league": "L1"
   },
   "Bayern Munich": {
    "att": 1.0931,
-   "def": 0.4074,
+   "def": 0.4075,
    "n": 68,
    "league": "L1"
   },
   "Borussia Dortmund": {
-   "att": 0.6471,
-   "def": 0.2305,
+   "att": 0.6472,
+   "def": 0.2306,
    "n": 68,
    "league": "L1"
   },
   "Borussia Mönchengladbach": {
-   "att": 0.2926,
+   "att": 0.2927,
    "def": -0.0067,
    "n": 68,
    "league": "L1"
   },
   "Eintracht Frankfurt": {
-   "att": 0.5774,
+   "att": 0.5775,
    "def": -0.0282,
    "n": 68,
    "league": "L1"
   },
   "FC Augsburg": {
-   "att": 0.1033,
+   "att": 0.1034,
    "def": -0.0162,
    "n": 68,
    "league": "L1"
   },
   "FC St. Pauli": {
    "att": -0.2505,
-   "def": 0.1019,
+   "def": 0.102,
    "n": 68,
    "league": "L1"
   },
   "Hamburger SV": {
-   "att": 0.1071,
-   "def": 0.0163,
+   "att": 0.1072,
+   "def": 0.0164,
    "n": 34,
    "league": "L1"
   },
   "Holstein Kiel": {
-   "att": 0.3164,
+   "att": 0.3165,
    "def": -0.3793,
    "n": 34,
    "league": "L1"
   },
   "RB Leipzig": {
    "att": 0.4929,
-   "def": 0.1228,
+   "def": 0.1229,
    "n": 68,
    "league": "L1"
   },
   "SC Freiburg": {
-   "att": 0.325,
-   "def": -0.0075,
+   "att": 0.3251,
+   "def": -0.0074,
    "n": 68,
    "league": "L1"
   },
   "SV Werder Bremen": {
-   "att": 0.2278,
-   "def": -0.0629,
+   "att": 0.2279,
+   "def": -0.0628,
    "n": 68,
    "league": "L1"
   },
   "TSG 1899 Hoffenheim": {
-   "att": 0.4287,
-   "def": -0.1011,
+   "att": 0.4288,
+   "def": -0.101,
    "n": 68,
    "league": "L1"
   },
   "VfB Stuttgart": {
-   "att": 0.6143,
-   "def": 0.0518,
+   "att": 0.6144,
+   "def": 0.0519,
    "n": 68,
    "league": "L1"
   },
@@ -1449,110 +1449,110 @@
    "league": "L1"
   },
   "Avs Futebol": {
-   "att": -0.7828,
-   "def": -0.7587,
+   "att": -0.783,
+   "def": -0.7589,
    "n": 68,
    "league": "PO1"
   },
   "Boavista FC": {
-   "att": -0.8668,
-   "def": -0.6909,
+   "att": -0.8672,
+   "def": -0.6911,
    "n": 34,
    "league": "PO1"
   },
   "CD Nacional": {
-   "att": -0.5198,
-   "def": -0.4791,
+   "att": -0.52,
+   "def": -0.4793,
    "n": 68,
    "league": "PO1"
   },
   "CD Santa Clara": {
-   "att": -0.549,
-   "def": -0.2147,
+   "att": -0.5492,
+   "def": -0.2148,
    "n": 68,
    "league": "PO1"
   },
   "CD Tondela": {
-   "att": -0.7568,
-   "def": -0.6072,
+   "att": -0.7571,
+   "def": -0.6074,
    "n": 34,
    "league": "PO1"
   },
   "CF Estrela Amadora": {
-   "att": -0.62,
-   "def": -0.5841,
+   "att": -0.6202,
+   "def": -0.5843,
    "n": 68,
    "league": "PO1"
   },
   "Casa Pia AC": {
-   "att": -0.502,
-   "def": -0.541,
+   "att": -0.5022,
+   "def": -0.5412,
    "n": 68,
    "league": "PO1"
   },
   "FC Alverca": {
-   "att": -0.5007,
-   "def": -0.5618,
+   "att": -0.501,
+   "def": -0.562,
    "n": 34,
    "league": "PO1"
   },
   "FC Arouca": {
-   "att": -0.3349,
-   "def": -0.6622,
+   "att": -0.3351,
+   "def": -0.6624,
    "n": 68,
    "league": "PO1"
   },
   "FC Famalicão": {
-   "att": -0.3178,
-   "def": -0.1549,
+   "att": -0.318,
+   "def": -0.155,
    "n": 68,
    "league": "PO1"
   },
   "FC Porto": {
-   "att": 0.0911,
-   "def": 0.1636,
+   "att": 0.091,
+   "def": 0.1634,
    "n": 68,
    "league": "PO1"
   },
   "GD Estoril Praia": {
-   "att": -0.1177,
-   "def": -0.6486,
+   "att": -0.1179,
+   "def": -0.6488,
    "n": 68,
    "league": "PO1"
   },
   "Gil Vicente FC": {
-   "att": -0.3662,
-   "def": -0.3753,
+   "att": -0.3663,
+   "def": -0.3754,
    "n": 68,
    "league": "PO1"
   },
   "Moreirense FC": {
-   "att": -0.3818,
-   "def": -0.5272,
+   "att": -0.3819,
+   "def": -0.5274,
    "n": 68,
    "league": "PO1"
   },
   "Rio Ave FC": {
-   "att": -0.4386,
-   "def": -0.6475,
+   "att": -0.4388,
+   "def": -0.6477,
    "n": 68,
    "league": "PO1"
   },
   "SC Braga": {
-   "att": 0.0071,
-   "def": -0.1477,
+   "att": 0.0069,
+   "def": -0.1478,
    "n": 68,
    "league": "PO1"
   },
   "SC Farense": {
-   "att": -0.8427,
-   "def": -0.4428,
+   "att": -0.8431,
+   "def": -0.4431,
    "n": 34,
    "league": "PO1"
   },
   "SL Benfica": {
-   "att": 0.2825,
-   "def": 0.0461,
+   "att": 0.2824,
+   "def": 0.0459,
    "n": 68,
    "league": "PO1"
   },
@@ -1575,14 +1575,14 @@
    "league": "SA1"
   },
   "Al-Ettifaq Football Club": {
-   "att": 0.2561,
-   "def": -0.0063,
+   "att": 0.2562,
+   "def": -0.0062,
    "n": 68,
    "league": "SA1"
   },
   "Al-Fateh Club": {
    "att": 0.1901,
-   "def": -0.152,
+   "def": -0.1519,
    "n": 68,
    "league": "SA1"
   },
@@ -1600,12 +1600,12 @@
   },
   "Al-Hilal Saudi Football Club": {
    "att": 0.879,
-   "def": 0.33,
+   "def": 0.3301,
    "n": 68,
    "league": "SA1"
   },
   "Al-Ittihad Football Club": {
-   "att": 0.592,
+   "att": 0.5921,
    "def": 0.1562,
    "n": 68,
    "league": "SA1"
@@ -1630,7 +1630,7 @@
   },
   "Al-Nassr Football Club": {
    "att": 0.8266,
-   "def": 0.3645,
+   "def": 0.3646,
    "n": 68,
    "league": "SA1"
   },
@@ -1677,7 +1677,7 @@
    "league": "SA1"
   },
   "Al-Wehda FC": {
-   "att": 0.1408,
+   "att": 0.1409,
    "def": -0.2903,
    "n": 34,
    "league": "SA1"
@@ -1696,133 +1696,133 @@
   },
   "Associação Chapecoense de Futebol": {
    "att": -0.052,
-   "def": -0.2373,
+   "def": -0.2372,
    "n": 17,
    "league": "BRA1"
   },
   "Ceará Sporting Club": {
-   "att": -0.1631,
-   "def": 0.3778,
+   "att": -0.163,
+   "def": 0.3779,
    "n": 38,
    "league": "BRA1"
   },
   "Club de Regatas Vasco da Gama": {
-   "att": 0.2835,
-   "def": -0.045,
+   "att": 0.2836,
+   "def": -0.0448,
    "n": 56,
    "league": "BRA1"
   },
   "Clube Atlético Mineiro": {
-   "att": 0.1136,
-   "def": 0.251,
+   "att": 0.1137,
+   "def": 0.2512,
    "n": 56,
    "league": "BRA1"
   },
   "Clube Atlético Paranaense": {
-   "att": 0.2274,
-   "def": 0.4335,
+   "att": 0.2276,
+   "def": 0.4339,
    "n": 18,
    "league": "BRA1"
   },
   "Clube de Regatas do Flamengo": {
-   "att": 0.6309,
-   "def": 0.6453,
+   "att": 0.631,
+   "def": 0.6455,
    "n": 55,
    "league": "BRA1"
   },
   "Clube do Remo": {
-   "att": 0.131,
-   "def": -0.0183,
+   "att": 0.1312,
+   "def": -0.0182,
    "n": 18,
    "league": "BRA1"
   },
   "Coritiba Foot Ball Club": {
-   "att": 0.2446,
-   "def": 0.1671,
+   "att": 0.2449,
+   "def": 0.1673,
    "n": 18,
    "league": "BRA1"
   },
   "Cruzeiro Esporte Clube": {
-   "att": 0.2809,
-   "def": 0.3701,
+   "att": 0.281,
+   "def": 0.3702,
    "n": 56,
    "league": "BRA1"
   },
   "Esporte Clube Bahia": {
-   "att": 0.2739,
-   "def": 0.1941,
+   "att": 0.2741,
+   "def": 0.1942,
    "n": 55,
    "league": "BRA1"
   },
   "Esporte Clube Juventude": {
-   "att": -0.104,
-   "def": -0.1689,
+   "att": -0.1039,
+   "def": -0.1688,
    "n": 38,
    "league": "BRA1"
   },
   "Esporte Clube Vitória": {
-   "att": -0.0135,
-   "def": 0.0968,
+   "att": -0.0134,
+   "def": 0.097,
    "n": 55,
    "league": "BRA1"
   },
   "Fluminense Football Club": {
-   "att": 0.2825,
-   "def": 0.3208,
+   "att": 0.2827,
+   "def": 0.3209,
    "n": 56,
    "league": "BRA1"
   },
   "Fortaleza Esporte Clube": {
-   "att": 0.0888,
-   "def": -0.0033,
+   "att": 0.0889,
+   "def": -0.0032,
    "n": 38,
    "league": "BRA1"
   },
   "Grêmio Foot-Ball Porto Alegrense": {
-   "att": 0.1371,
-   "def": 0.161,
+   "att": 0.1372,
+   "def": 0.1611,
    "n": 56,
    "league": "BRA1"
   },
   "Mirasol Futebol Clube": {
-   "att": 0.3289,
-   "def": 0.2698,
+   "att": 0.329,
+   "def": 0.27,
    "n": 55,
    "league": "BRA1"
   },
   "Red Bull Bragantino": {
-   "att": 0.1859,
-   "def": 0.1152,
+   "att": 0.186,
+   "def": 0.1153,
    "n": 56,
    "league": "BRA1"
   },
   "S. A. F. Botafogo": {
-   "att": 0.4535,
-   "def": 0.1968,
+   "att": 0.4537,
+   "def": 0.197,
    "n": 55,
    "league": "BRA1"
   },
   "Santos Futebol Clube": {
-   "att": 0.1889,
-   "def": 0.0746,
+   "att": 0.189,
+   "def": 0.0748,
    "n": 56,
    "league": "BRA1"
   },
   "Sociedade Esportiva Palmeiras": {
-   "att": 0.4784,
-   "def": 0.6035,
+   "att": 0.4786,
+   "def": 0.6037,
    "n": 56,
    "league": "BRA1"
   },
   "Sport Club Corinthians Paulista": {
-   "att": 0.0257,
-   "def": 0.2684,
+   "att": 0.0258,
+   "def": 0.2686,
    "n": 56,
    "league": "BRA1"
   },
   "Sport Club Internacional": {
-   "att": 0.108,
-   "def": 0.085,
+   "att": 0.1081,
+   "def": 0.0852,
    "n": 56,
    "league": "BRA1"
   },
@@ -1839,98 +1839,98 @@
    "league": "BRA1"
   },
   "FK Cukaricki": {
-   "att": -0.3823,
-   "def": -0.571,
+   "att": -0.3825,
+   "def": -0.5713,
    "n": 60,
    "league": "SER1"
   },
   "FK IMT Belgrad": {
-   "att": -0.4616,
-   "def": -0.696,
+   "att": -0.4619,
+   "def": -0.6962,
    "n": 60,
    "league": "SER1"
   },
   "FK Javor-Matis Ivanjica": {
-   "att": -0.6691,
-   "def": -0.478,
+   "att": -0.6695,
+   "def": -0.4783,
    "n": 30,
    "league": "SER1"
   },
   "FK Jedinstvo Ub": {
-   "att": -0.9906,
-   "def": -0.929,
+   "att": -0.9911,
+   "def": -0.9293,
    "n": 30,
    "league": "SER1"
   },
   "FK Mladost Lucani": {
-   "att": -0.7352,
-   "def": -0.5334,
+   "att": -0.7354,
+   "def": -0.5337,
    "n": 60,
    "league": "SER1"
   },
   "FK Napredak Krusevac": {
-   "att": -0.7225,
-   "def": -0.7967,
+   "att": -0.7227,
+   "def": -0.7969,
    "n": 60,
    "league": "SER1"
   },
   "FK Novi Pazar": {
-   "att": -0.3136,
-   "def": -0.6604,
+   "att": -0.3138,
+   "def": -0.6607,
    "n": 60,
    "league": "SER1"
   },
   "FK Partizan Belgrade": {
-   "att": 0.0352,
-   "def": -0.4131,
+   "att": 0.0349,
+   "def": -0.4133,
    "n": 60,
    "league": "SER1"
   },
   "FK Radnicki 1923 Kragujevac": {
-   "att": -0.3869,
-   "def": -0.5002,
+   "att": -0.3872,
+   "def": -0.5005,
    "n": 60,
    "league": "SER1"
   },
   "FK Radnicki Nis": {
-   "att": -0.4117,
-   "def": -0.762,
+   "att": -0.4119,
+   "def": -0.7622,
    "n": 60,
    "league": "SER1"
   },
   "FK Radnik Surdulica": {
-   "att": -0.4171,
-   "def": -0.3902,
+   "att": -0.4174,
+   "def": -0.3905,
    "n": 30,
    "league": "SER1"
   },
   "FK Spartak Subotica": {
-   "att": -0.6434,
-   "def": -0.6963,
+   "att": -0.6437,
+   "def": -0.6965,
    "n": 60,
    "league": "SER1"
   },
   "FK TSC Backa Topola": {
-   "att": -0.4589,
-   "def": -0.5211,
+   "att": -0.4592,
+   "def": -0.5213,
    "n": 60,
    "league": "SER1"
   },
   "FK Tekstilac Odzaci": {
-   "att": -0.8704,
-   "def": -0.7934,
+   "att": -0.8709,
+   "def": -0.7938,
    "n": 30,
    "league": "SER1"
   },
   "FK Vojvodina Novi Sad": {
-   "att": -0.1302,
-   "def": -0.4147,
+   "att": -0.1305,
+   "def": -0.415,
    "n": 60,
    "league": "SER1"
   },
   "FK Zeleznicar Pancevo": {
-   "att": -0.4044,
-   "def": -0.3562,
+   "att": -0.4047,
+   "def": -0.3564,
    "n": 60,
    "league": "SER1"
   },
@@ -1947,92 +1947,92 @@
    "league": "SER1"
   },
   "1.FC Slovacko": {
-   "att": -0.6246,
-   "def": -0.5822,
+   "att": -0.6247,
+   "def": -0.5824,
    "n": 60,
    "league": "TS1"
   },
   "AC Sparta Prague": {
-   "att": 0.1711,
-   "def": -0.2592,
+   "att": 0.1709,
+   "def": -0.2594,
    "n": 60,
    "league": "TS1"
   },
   "Bohemians Praha 1905, a.s.": {
-   "att": -0.5176,
-   "def": -0.3645,
+   "att": -0.5177,
+   "def": -0.3647,
    "n": 60,
    "league": "TS1"
   },
   "FC Baník Ostrava a.s.": {
-   "att": -0.2405,
-   "def": -0.2966,
+   "att": -0.2407,
+   "def": -0.2968,
    "n": 60,
    "league": "TS1"
   },
   "FC Hradec Kralove": {
-   "att": -0.2571,
-   "def": -0.2079,
+   "att": -0.2573,
+   "def": -0.208,
    "n": 60,
    "league": "TS1"
   },
   "FC Slovan Liberec": {
-   "att": -0.1118,
-   "def": -0.1609,
+   "att": -0.112,
+   "def": -0.1611,
    "n": 60,
    "league": "TS1"
   },
   "FC Viktoria Plzen": {
-   "att": 0.103,
-   "def": -0.1906,
+   "att": 0.1029,
+   "def": -0.1908,
    "n": 60,
    "league": "TS1"
   },
   "FC Zlin": {
-   "att": -0.2274,
-   "def": -0.5785,
+   "att": -0.2276,
+   "def": -0.5787,
    "n": 30,
    "league": "TS1"
   },
   "FK Dukla Prague": {
-   "att": -0.7979,
-   "def": -0.5002,
+   "att": -0.7981,
+   "def": -0.5004,
    "n": 60,
    "league": "TS1"
   },
   "FK Jablonec": {
-   "att": -0.1118,
-   "def": -0.1059,
+   "att": -0.1119,
+   "def": -0.1061,
    "n": 60,
    "league": "TS1"
   },
   "FK Mlada Boleslav": {
-   "att": -0.1276,
-   "def": -0.5694,
+   "att": -0.1277,
+   "def": -0.5696,
    "n": 60,
    "league": "TS1"
   },
   "FK Pardubice": {
-   "att": -0.4535,
-   "def": -0.5786,
+   "att": -0.4537,
+   "def": -0.5788,
    "n": 60,
    "league": "TS1"
   },
   "FK Teplice": {
-   "att": -0.4626,
-   "def": -0.4027,
+   "att": -0.4627,
+   "def": -0.4029,
    "n": 60,
    "league": "TS1"
   },
   "MFK Karvina": {
-   "att": -0.1292,
-   "def": -0.6812,
+   "att": -0.1294,
+   "def": -0.6814,
    "n": 60,
    "league": "TS1"
   },
   "SK Dynamo Ceske Budejovice": {
-   "att": -1.1882,
-   "def": -1.0698,
+   "att": -1.1889,
+   "def": -1.0701,
    "n": 30,
    "league": "TS1"
   },
@@ -2050,7 +2050,7 @@
   },
   "AO FK Zenit Sankt-Peterburg": {
    "att": 0.3739,
-   "def": 0.6712,
+   "def": 0.6713,
    "n": 60,
    "league": "RU1"
   },
@@ -2062,31 +2062,31 @@
   },
   "Dinamo Makhachkala": {
    "att": -0.4901,
-   "def": 0.0499,
+   "def": 0.0498,
    "n": 60,
    "league": "RU1"
   },
   "FC Khimki (-2025)": {
-   "att": -0.0374,
+   "att": -0.0375,
    "def": -0.4387,
    "n": 30,
    "league": "RU1"
   },
   "FC Orenburg": {
-   "att": -0.2531,
+   "att": -0.2532,
    "def": -0.2933,
    "n": 60,
    "league": "RU1"
   },
   "FC Rubin Kazan": {
    "att": -0.039,
-   "def": -0.0068,
+   "def": -0.0069,
    "n": 60,
    "league": "RU1"
   },
   "FK Baltika": {
    "att": -0.0015,
-   "def": 0.571,
+   "def": 0.5711,
    "n": 30,
    "league": "RU1"
   },
@@ -2097,14 +2097,14 @@
    "league": "RU1"
   },
   "FK Krasnodar": {
-   "att": 0.4521,
+   "att": 0.452,
    "def": 0.446,
    "n": 60,
    "league": "RU1"
   },
   "FK Nizhny Novgorod": {
-   "att": -0.3154,
-   "def": -0.3236,
+   "att": -0.3155,
+   "def": -0.3237,
    "n": 60,
    "league": "RU1"
   },
@@ -2115,20 +2115,20 @@
    "league": "RU1"
   },
   "FK Sochi": {
-   "att": -0.1953,
-   "def": -0.4512,
+   "att": -0.1954,
+   "def": -0.4513,
    "n": 30,
    "league": "RU1"
   },
   "FK Spartak Moskva": {
    "att": 0.3269,
-   "def": 0.1123,
+   "def": 0.1122,
    "n": 60,
    "league": "RU1"
   },
   "Fakel Voronezh": {
-   "att": -0.9745,
-   "def": -0.1148,
+   "att": -0.975,
+   "def": -0.1149,
    "n": 30,
    "league": "RU1"
   },
@@ -2140,7 +2140,7 @@
   },
   "PFK Krylya Sovetov Samara": {
    "att": -0.0251,
-   "def": -0.3181,
+   "def": -0.3182,
    "n": 60,
    "league": "RU1"
   },
@@ -2157,98 +2157,98 @@
    "league": "RU1"
   },
   "Beerschot VA": {
-   "att": -0.5587,
-   "def": -0.6962,
+   "att": -0.559,
+   "def": -0.6964,
    "n": 30,
    "league": "BE1"
   },
   "Cercle Brugge": {
-   "att": -0.2728,
-   "def": -0.4114,
+   "att": -0.2729,
+   "def": -0.4116,
    "n": 60,
    "league": "BE1"
   },
   "Club Brugge KV": {
-   "att": 0.2957,
-   "def": -0.2062,
+   "att": 0.2955,
+   "def": -0.2064,
    "n": 60,
    "league": "BE1"
   },
   "FCV Dender EH": {
-   "att": -0.4449,
-   "def": -0.5202,
+   "att": -0.4451,
+   "def": -0.5204,
    "n": 60,
    "league": "BE1"
   },
   "KAA Gent": {
-   "att": -0.0093,
-   "def": -0.2517,
+   "att": -0.0094,
+   "def": -0.2518,
    "n": 60,
    "league": "BE1"
   },
   "KRC Genk": {
-   "att": 0.1029,
-   "def": -0.3024,
+   "att": 0.1028,
+   "def": -0.3026,
    "n": 60,
    "league": "BE1"
   },
   "KV Kortrijk": {
-   "att": -0.5153,
-   "def": -0.6026,
+   "att": -0.5156,
+   "def": -0.6028,
    "n": 30,
    "league": "BE1"
   },
   "KV Mechelen": {
-   "att": -0.0913,
-   "def": -0.2428,
+   "att": -0.0914,
+   "def": -0.243,
    "n": 60,
    "league": "BE1"
   },
   "KVC Westerlo": {
-   "att": -0.0507,
-   "def": -0.4056,
+   "att": -0.0509,
+   "def": -0.4058,
    "n": 60,
    "league": "BE1"
   },
   "Oud-Heverlee Leuven": {
-   "att": -0.4235,
-   "def": -0.2216,
+   "att": -0.4237,
+   "def": -0.2218,
    "n": 60,
    "league": "BE1"
   },
   "RAAL La Louvière": {
-   "att": -0.3616,
-   "def": -0.1922,
+   "att": -0.3619,
+   "def": -0.1924,
    "n": 30,
    "league": "BE1"
   },
   "RSC Anderlecht": {
-   "att": 0.0128,
-   "def": -0.1058,
+   "att": 0.0126,
+   "def": -0.106,
    "n": 60,
    "league": "BE1"
   },
   "Royal Antwerp FC": {
-   "att": -0.178,
-   "def": -0.0623,
+   "att": -0.1782,
+   "def": -0.0624,
    "n": 60,
    "league": "BE1"
   },
   "Royal Charleroi Sporting Club": {
-   "att": -0.2231,
-   "def": -0.2504,
+   "att": -0.2232,
+   "def": -0.2506,
    "n": 60,
    "league": "BE1"
   },
   "Sint-Truidense VV": {
-   "att": -0.0273,
-   "def": -0.422,
+   "att": -0.0275,
+   "def": -0.4222,
    "n": 60,
    "league": "BE1"
   },
   "Standard Liège": {
-   "att": -0.6269,
-   "def": -0.125,
+   "att": -0.6271,
+   "def": -0.1252,
    "n": 60,
    "league": "BE1"
   },
@@ -2265,8 +2265,8 @@
    "league": "BE1"
   },
   "Chornomorets Odesa": {
-   "att": -0.4423,
-   "def": -0.2235,
+   "att": -0.4425,
+   "def": -0.2236,
    "n": 30,
    "league": "UKR1"
   },
@@ -2284,13 +2284,13 @@
   },
   "FC Kudrivka": {
    "att": 0.0194,
-   "def": -0.2478,
+   "def": -0.2479,
    "n": 30,
    "league": "UKR1"
   },
   "FC Oleksandriya": {
    "att": 0.1094,
-   "def": -0.1005,
+   "def": -0.1006,
    "n": 60,
    "league": "UKR1"
   },
@@ -2307,68 +2307,68 @@
    "league": "UKR1"
   },
   "Ingulets Petrove": {
-   "att": -0.3747,
+   "att": -0.3749,
    "def": -0.2761,
    "n": 30,
    "league": "UKR1"
   },
   "Karpaty Lviv": {
    "att": 0.2629,
-   "def": 0.0603,
+   "def": 0.0602,
    "n": 60,
    "league": "UKR1"
   },
   "Kolos Kovalivka": {
-   "att": -0.1245,
+   "att": -0.1246,
    "def": 0.3835,
    "n": 60,
    "league": "UKR1"
   },
   "Kryvbas Kryvyi Rig": {
    "att": 0.3211,
-   "def": -0.0138,
+   "def": -0.0139,
    "n": 60,
    "league": "UKR1"
   },
   "LNZ Cherkasy": {
-   "att": -0.0038,
+   "att": -0.0039,
    "def": 0.2954,
    "n": 60,
    "league": "UKR1"
   },
   "Livyi Bereg Kyiv": {
-   "att": -0.5525,
-   "def": -0.0778,
+   "att": -0.5528,
+   "def": -0.0779,
    "n": 30,
    "league": "UKR1"
   },
   "NK Veres Rivne": {
-   "att": -0.053,
-   "def": -0.1484,
+   "att": -0.0531,
+   "def": -0.1485,
    "n": 60,
    "league": "UKR1"
   },
   "Obolon Kyiv": {
    "att": -0.2739,
-   "def": -0.2239,
+   "def": -0.224,
    "n": 60,
    "league": "UKR1"
   },
   "Rukh Lviv": {
    "att": -0.2314,
-   "def": -0.0597,
+   "def": -0.0598,
    "n": 60,
    "league": "UKR1"
   },
   "SC Poltava": {
-   "att": -0.2582,
-   "def": -0.6678,
+   "att": -0.2583,
+   "def": -0.6679,
    "n": 30,
    "league": "UKR1"
   },
   "TOV FK Metalist 1925 Kharkiv": {
-   "att": 0.0908,
-   "def": 0.6727,
+   "att": 0.0907,
+   "def": 0.6729,
    "n": 30,
    "league": "UKR1"
   },
@@ -2385,104 +2385,104 @@
    "league": "UKR1"
   },
   "ACSC FC Arges": {
-   "att": -0.089,
+   "att": -0.0891,
    "def": 0.1328,
    "n": 30,
    "league": "RO1"
   },
   "ACSM Politehnica Iasi": {
-   "att": -0.2616,
-   "def": -0.3485,
+   "att": -0.2617,
+   "def": -0.3486,
    "n": 30,
    "league": "RO1"
   },
   "AFC Unirea 04 Slobozia": {
-   "att": -0.3452,
-   "def": -0.3604,
+   "att": -0.3453,
+   "def": -0.3605,
    "n": 60,
    "league": "RO1"
   },
   "ASFC Buzau (2016-2025)": {
-   "att": -0.4075,
-   "def": -0.4508,
+   "att": -0.4077,
+   "def": -0.4509,
    "n": 30,
    "league": "RO1"
   },
   "CFR Cluj": {
-   "att": 0.2966,
-   "def": -0.1488,
+   "att": 0.2965,
+   "def": -0.1489,
    "n": 60,
    "league": "RO1"
   },
   "FC Botosani": {
-   "att": -0.2222,
-   "def": -0.0272,
+   "att": -0.2223,
+   "def": -0.0273,
    "n": 60,
    "league": "RO1"
   },
   "FC Dinamo 1948": {
    "att": 0.0437,
-   "def": 0.1609,
+   "def": 0.1608,
    "n": 60,
    "league": "RO1"
   },
   "FC Hermannstadt": {
-   "att": -0.2012,
-   "def": -0.34,
+   "att": -0.2013,
+   "def": -0.3401,
    "n": 60,
    "league": "RO1"
   },
   "FC Metaloglobus Bucharest": {
-   "att": -0.4184,
-   "def": -0.714,
+   "att": -0.4186,
+   "def": -0.7142,
    "n": 30,
    "league": "RO1"
   },
   "FC Rapid 1923": {
-   "att": 0.0352,
-   "def": 0.1171,
+   "att": 0.0351,
+   "def": 0.117,
    "n": 60,
    "league": "RO1"
   },
   "FC Universitatea Cluj": {
-   "att": 0.133,
-   "def": 0.1478,
+   "att": 0.1329,
+   "def": 0.1477,
    "n": 60,
    "league": "RO1"
   },
   "FCSB": {
-   "att": 0.1485,
-   "def": -0.0161,
+   "att": 0.1484,
+   "def": -0.0162,
    "n": 60,
    "league": "RO1"
   },
   "FCV Farul Constanta": {
-   "att": -0.1457,
-   "def": -0.1608,
+   "att": -0.1458,
+   "def": -0.1609,
    "n": 60,
    "league": "RO1"
   },
   "FK Csikszereda Miercurea Ciuc": {
-   "att": -0.2508,
-   "def": -0.5994,
+   "att": -0.2509,
+   "def": -0.5995,
    "n": 30,
    "league": "RO1"
   },
   "Petrolul Ploiesti": {
-   "att": -0.4023,
-   "def": 0.0769,
+   "att": -0.4024,
+   "def": 0.0768,
    "n": 60,
    "league": "RO1"
   },
   "SC Otelul Galati": {
-   "att": -0.2253,
-   "def": 0.0009,
+   "att": -0.2254,
+   "def": 0.0008,
    "n": 60,
    "league": "RO1"
   },
   "Sepsi OSK Sf. Gheorghe": {
-   "att": -0.015,
-   "def": -0.0957,
+   "att": -0.0151,
+   "def": -0.0958,
    "n": 30,
    "league": "RO1"
   },
@@ -2517,13 +2517,13 @@
    "league": "C1"
   },
   "FC Luzern": {
-   "att": 0.4073,
+   "att": 0.4074,
    "def": -0.2743,
    "n": 72,
    "league": "C1"
   },
   "FC Sion": {
-   "att": 0.1284,
+   "att": 0.1285,
    "def": 0.0554,
    "n": 71,
    "league": "C1"
@@ -2535,7 +2535,7 @@
    "league": "C1"
   },
   "FC Thun": {
-   "att": 0.4896,
+   "att": 0.4897,
    "def": -0.0107,
    "n": 38,
    "league": "C1"
@@ -2547,7 +2547,7 @@
    "league": "C1"
   },
   "FC Zürich": {
-   "att": 0.0325,
+   "att": 0.0326,
    "def": -0.2583,
    "n": 71,
    "league": "C1"
@@ -2577,170 +2577,182 @@
    "league": "C1"
   },
   "Asociación Atlética Argentinos Juniors": {
-   "att": 0.0378,
-   "def": 0.2942,
+   "att": 0.0301,
+   "def": 0.2963,
    "n": 27,
    "league": "ARG1"
   },
   "Asociación Atlética Estudiantes": {
-   "att": -1.3516,
-   "def": -0.396,
+   "att": -1.3623,
+   "def": -0.4019,
    "n": 16,
    "league": "ARG1"
   },
   "Asociación de Fomento Deportivo Riestra Barrio Colón": {
-   "att": -0.8189,
-   "def": 0.4277,
+   "att": -0.8563,
+   "def": 0.4403,
    "n": 27,
    "league": "ARG1"
   },
+  "CA San Martín (San Juan)": {
+   "att": -1.2614,
+   "def": -0.0564,
+   "n": 14,
+   "league": "ARG1"
+  },
+  "CD Godoy Cruz Antonio Tomba": {
+   "att": -0.6073,
+   "def": 0.2296,
+   "n": 11,
+   "league": "ARG1"
+  },
   "Club Atlético Aldosivi": {
-   "att": -0.6239,
-   "def": -0.4231,
+   "att": -0.6296,
+   "def": -0.4275,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Banfield": {
-   "att": -0.2424,
-   "def": -0.1123,
+   "att": -0.2484,
+   "def": -0.1161,
    "n": 27,
    "league": "ARG1"
   },
   "Club Atlético Barracas Central": {
-   "att": -0.1753,
-   "def": 0.028,
+   "att": -0.176,
+   "def": -0.0253,
    "n": 30,
    "league": "ARG1"
   },
   "Club Atlético Belgrano": {
-   "att": -0.2631,
-   "def": 0.0306,
+   "att": -0.2525,
+   "def": -0.0619,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Boca Juniors": {
-   "att": 0.2054,
-   "def": 0.4586,
+   "att": 0.2061,
+   "def": 0.46,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Central Córdoba": {
-   "att": -0.4876,
-   "def": -0.1627,
+   "att": -0.4826,
+   "def": -0.163,
    "n": 27,
    "league": "ARG1"
   },
   "Club Atlético Gimnasia y Esgrima de Mendoza": {
-   "att": -0.3618,
-   "def": -0.2574,
+   "att": -0.353,
+   "def": -0.2536,
    "n": 16,
    "league": "ARG1"
   },
   "Club Atlético Huracán": {
-   "att": 0.0044,
-   "def": 0.2744,
+   "att": -0.0011,
+   "def": 0.2688,
    "n": 29,
    "league": "ARG1"
   },
   "Club Atlético Independiente de Avellaneda": {
-   "att": 0.1927,
-   "def": -0.0878,
+   "att": 0.2698,
+   "def": -0.0598,
    "n": 27,
    "league": "ARG1"
   },
   "Club Atlético Lanús": {
-   "att": -0.0454,
-   "def": 0.0767,
+   "att": -0.0756,
+   "def": 0.1203,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Newell’s Old Boys": {
-   "att": -0.3025,
-   "def": -0.2849,
+   "att": -0.3024,
+   "def": -0.2866,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Platense": {
-   "att": -0.5963,
-   "def": 0.1994,
+   "att": -0.4853,
+   "def": 0.1875,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético River Plate": {
-   "att": -0.0223,
-   "def": 0.3322,
+   "att": 0.0056,
+   "def": 0.3442,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Rosario Central": {
-   "att": 0.0378,
-   "def": 0.1817,
+   "att": 0.0141,
+   "def": 0.1951,
    "n": 29,
    "league": "ARG1"
   },
   "Club Atlético San Lorenzo de Almagro": {
-   "att": -0.3111,
-   "def": 0.1854,
+   "att": -0.3147,
+   "def": 0.2291,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Sarmiento": {
-   "att": -0.5191,
-   "def": -0.2318,
+   "att": -0.5403,
+   "def": -0.2329,
    "n": 29,
    "league": "ARG1"
   },
   "Club Atlético Talleres": {
-   "att": -0.1696,
-   "def": 0.0325,
+   "att": -0.1873,
+   "def": 0.0836,
    "n": 28,
    "league": "ARG1"
   },
   "Club Atlético Tigre": {
-   "att": -0.2023,
-   "def": 0.0293,
+   "att": -0.2081,
+   "def": 0.0244,
    "n": 26,
    "league": "ARG1"
   },
   "Club Atlético Tucumán": {
-   "att": -0.1573,
-   "def": -0.3831,
+   "att": -0.1853,
+   "def": -0.3636,
    "n": 29,
    "league": "ARG1"
   },
   "Club Atlético Unión": {
-   "att": -0.107,
-   "def": -0.1801,
+   "att": -0.1038,
+   "def": -0.18,
    "n": 30,
    "league": "ARG1"
   },
   "Club Atlético Vélez Sársfield": {
-   "att": -0.3349,
-   "def": 0.1138,
+   "att": -0.3575,
+   "def": 0.0651,
    "n": 27,
    "league": "ARG1"
   },
   "Club Estudiantes de La Plata": {
-   "att": -0.1565,
-   "def": 0.2875,
+   "att": -0.1579,
+   "def": 0.2922,
    "n": 29,
    "league": "ARG1"
   },
   "Club Social y Deportivo Defensa y Justicia": {
-   "att": -0.0401,
-   "def": -0.3588,
+   "att": -0.0444,
+   "def": -0.356,
    "n": 28,
    "league": "ARG1"
   },
   "Club Sportivo Independiente Rivadavia": {
-   "att": 0.2283,
-   "def": 0.1477,
+   "att": 0.2204,
+   "def": 0.1305,
    "n": 25,
    "league": "ARG1"
   },
   "Club de Gimnasia y Esgrima La Plata": {
-   "att": -0.3323,
-   "def": -0.2745,
+   "att": -0.3334,
+   "def": -0.2587,
    "n": 28,
    "league": "ARG1"
   },
@@ -2757,32 +2769,32 @@
    "league": "ARG1"
   },
   "Aberdeen FC": {
-   "att": 0.1056,
-   "def": 0.084,
+   "att": 0.1057,
+   "def": 0.0841,
    "n": 66,
    "league": "SC1"
   },
   "Celtic FC": {
-   "att": 0.7654,
+   "att": 0.7655,
    "def": 0.5414,
    "n": 66,
    "league": "SC1"
   },
   "Dundee FC": {
-   "att": 0.2054,
-   "def": -0.1693,
+   "att": 0.2055,
+   "def": -0.1692,
    "n": 66,
    "league": "SC1"
   },
   "Dundee United FC": {
-   "att": 0.1995,
-   "def": 0.1094,
+   "att": 0.1996,
+   "def": 0.1095,
    "n": 66,
    "league": "SC1"
   },
   "Falkirk FC": {
-   "att": 0.2368,
-   "def": 0.0928,
+   "att": 0.2369,
+   "def": 0.0929,
    "n": 33,
    "league": "SC1"
   },
@@ -2793,13 +2805,13 @@
    "league": "SC1"
   },
   "Hibernian FC": {
-   "att": 0.3873,
-   "def": 0.274,
+   "att": 0.3874,
+   "def": 0.2741,
    "n": 66,
    "league": "SC1"
   },
   "Kilmarnock FC": {
-   "att": 0.0898,
+   "att": 0.0899,
    "def": -0.1521,
    "n": 66,
    "league": "SC1"
@@ -2812,13 +2824,13 @@
   },
   "Motherwell FC": {
    "att": 0.2298,
-   "def": 0.2023,
+   "def": 0.2024,
    "n": 66,
    "league": "SC1"
   },
   "Rangers FC": {
-   "att": 0.6217,
-   "def": 0.4179,
+   "att": 0.6218,
+   "def": 0.418,
    "n": 66,
    "league": "SC1"
   },
@@ -2841,86 +2853,86 @@
    "league": "SC1"
   },
   "A.G.S Asteras Tripolis": {
-   "att": -0.3031,
-   "def": -0.2282,
+   "att": -0.3032,
+   "def": -0.2283,
    "n": 52,
    "league": "GR1"
   },
   "APO Levadiakos Football Club": {
-   "att": 0.206,
-   "def": -0.2867,
+   "att": 0.2059,
+   "def": -0.2869,
    "n": 52,
    "league": "GR1"
   },
   "APS Atromitos Athinon": {
-   "att": -0.1431,
-   "def": -0.1189,
+   "att": -0.1432,
+   "def": -0.1191,
    "n": 52,
    "league": "GR1"
   },
   "Aris Thessalonikis": {
-   "att": -0.2774,
-   "def": 0.0098,
+   "att": -0.2776,
+   "def": 0.0097,
    "n": 52,
    "league": "GR1"
   },
   "Athens Kallithea": {
-   "att": -0.3115,
-   "def": -0.3862,
+   "att": -0.3117,
+   "def": -0.3863,
    "n": 26,
    "league": "GR1"
   },
   "Athlitiki Enosi Kifisias": {
-   "att": -0.0127,
-   "def": -0.412,
+   "att": -0.0128,
+   "def": -0.4122,
    "n": 26,
    "league": "GR1"
   },
   "Athlitiki Enosi Konstantinoupoleos": {
-   "att": 0.2961,
-   "def": 0.4749,
+   "att": 0.296,
+   "def": 0.4748,
    "n": 52,
    "league": "GR1"
   },
   "Athlitiki Enosi Larisas": {
-   "att": -0.3948,
-   "def": -0.3132,
+   "att": -0.395,
+   "def": -0.3133,
    "n": 26,
    "league": "GR1"
   },
   "Olympiakos Syndesmos Filathlon Peiraios": {
-   "att": 0.2576,
+   "att": 0.2575,
    "def": 0.6752,
    "n": 52,
    "league": "GR1"
   },
   "Omilos Filathlon Irakliou FC": {
-   "att": 0.088,
-   "def": -0.4301,
+   "att": 0.0879,
+   "def": -0.4302,
    "n": 52,
    "league": "GR1"
   },
   "PAS Lamia 1964": {
-   "att": -0.8434,
-   "def": -0.4537,
+   "att": -0.844,
+   "def": -0.4539,
    "n": 26,
    "league": "GR1"
   },
   "Panathinaikos Athlitikos Omilos": {
-   "att": 0.0996,
-   "def": 0.1212,
+   "att": 0.0995,
+   "def": 0.1211,
    "n": 52,
    "league": "GR1"
   },
   "Panetolikos Agrinio": {
-   "att": -0.4234,
-   "def": -0.0694,
+   "att": -0.4236,
+   "def": -0.0695,
    "n": 52,
    "league": "GR1"
   },
   "Panserraikos Serres": {
-   "att": -0.3278,
-   "def": -0.6042,
+   "att": -0.328,
+   "def": -0.6043,
    "n": 52,
    "league": "GR1"
   },
@@ -2955,7 +2967,7 @@
    "league": "A1"
   },
   "Grazer AK 1902": {
-   "att": -0.0304,
+   "att": -0.0305,
    "def": -0.1991,
    "n": 59,
    "league": "A1"
@@ -2973,14 +2985,14 @@
    "league": "A1"
   },
   "SK Austria Klagenfurt": {
-   "att": -0.154,
-   "def": -0.6119,
+   "att": -0.1541,
+   "def": -0.612,
    "n": 28,
    "league": "A1"
   },
   "SV Ried": {
    "att": 0.0102,
-   "def": -0.0724,
+   "def": -0.0725,
    "n": 32,
    "league": "A1"
   },
@@ -3022,7 +3034,7 @@
   },
   "HNK Gorica": {
    "att": -0.1843,
-   "def": -0.0794,
+   "def": -0.0795,
    "n": 71,
    "league": "KR1"
   },
@@ -3045,8 +3057,8 @@
    "league": "KR1"
   },
   "HNK Vukovar 1991": {
-   "att": -0.0845,
-   "def": -0.4566,
+   "att": -0.0846,
+   "def": -0.4567,
    "n": 36,
    "league": "KR1"
   },
@@ -3080,87 +3092,105 @@
    "n": 71,
    "league": "KR1"
   },
+  "Aalesunds Fotballklubb": {
+   "att": -0.1924,
+   "def": -0.4797,
+   "n": 11,
+   "league": "NO1"
+  },
   "Bryne FK": {
-   "att": -0.3513,
-   "def": -0.5468,
+   "att": -0.3356,
+   "def": -0.5326,
    "n": 30,
    "league": "NO1"
   },
   "FK Haugesund": {
-   "att": -0.837,
-   "def": -0.8831,
+   "att": -0.8164,
+   "def": -0.8707,
    "n": 30,
    "league": "NO1"
   },
   "Fotballklubben Bodø/Glimt": {
-   "att": 0.413,
-   "def": 0.0058,
+   "att": 0.444,
+   "def": 0.0949,
    "n": 41,
    "league": "NO1"
   },
   "Fredrikstad Fotballklubb": {
-   "att": -0.3477,
-   "def": -0.1998,
+   "att": -0.2951,
+   "def": -0.2014,
    "n": 41,
    "league": "NO1"
   },
   "Hamarkameratene": {
-   "att": -0.1937,
-   "def": -0.4231,
+   "att": -0.1565,
+   "def": -0.387,
    "n": 40,
    "league": "NO1"
   },
+  "Idrettsklubben Start": {
+   "att": -0.2563,
+   "def": -0.6138,
+   "n": 12,
+   "league": "NO1"
+  },
   "KFUM-Kameratene Oslo": {
-   "att": -0.3034,
-   "def": -0.2835,
+   "att": -0.2717,
+   "def": -0.2638,
    "n": 41,
    "league": "NO1"
   },
   "Kristiansund Ballklubb": {
-   "att": -0.4564,
-   "def": -0.5495,
+   "att": -0.4081,
+   "def": -0.5063,
    "n": 41,
    "league": "NO1"
   },
+  "Lillestrøm Sportsklubb": {
+   "att": -0.0631,
+   "def": 0.1345,
+   "n": 11,
+   "league": "NO1"
+  },
   "Molde Fotballklubb": {
-   "att": -0.0816,
-   "def": -0.2231,
+   "att": -0.0976,
+   "def": -0.1966,
    "n": 41,
    "league": "NO1"
   },
   "Rosenborg Ballklub": {
-   "att": -0.2882,
-   "def": -0.2713,
+   "att": -0.2444,
+   "def": -0.275,
    "n": 41,
    "league": "NO1"
   },
   "Sandefjord Fotball": {
-   "att": -0.0809,
-   "def": -0.2185,
+   "att": -0.0803,
+   "def": -0.2072,
    "n": 41,
    "league": "NO1"
   },
   "Sarpsborg 08 Fotballforening": {
-   "att": -0.1014,
-   "def": -0.3582,
+   "att": -0.1209,
+   "def": -0.3739,
    "n": 41,
    "league": "NO1"
   },
   "Sportsklubben Brann": {
-   "att": 0.1045,
-   "def": -0.3765,
+   "att": 0.1121,
+   "def": -0.3652,
    "n": 42,
    "league": "NO1"
   },
   "Strømsgodset IF": {
-   "att": -0.3277,
-   "def": -0.7993,
+   "att": -0.3119,
+   "def": -0.7853,
    "n": 30,
    "league": "NO1"
   },
   "Tromsø Idrettslag": {
-   "att": -0.079,
-   "def": -0.1051,
+   "att": -0.109,
+   "def": -0.0616,
    "n": 43,
    "league": "NO1"
   },
@@ -3177,93 +3207,111 @@
    "league": "NO1"
   },
   "Allmänna Idrottsklubben": {
-   "att": -0.0589,
-   "def": -0.149,
+   "att": 0.3715,
+   "def": 0.3706,
    "n": 41,
    "league": "SE1"
   },
   "BK Häcken": {
-   "att": 0.101,
-   "def": -0.4093,
+   "att": 0.5732,
+   "def": 0.0693,
    "n": 41,
    "league": "SE1"
   },
   "Degerfors IF": {
-   "att": -0.2448,
-   "def": -0.4522,
+   "att": 0.2081,
+   "def": 0.0257,
    "n": 41,
    "league": "SE1"
   },
   "Djurgårdens Idrottsförening": {
-   "att": 0.265,
-   "def": -0.0693,
+   "att": 0.7349,
+   "def": 0.3898,
    "n": 40,
    "league": "SE1"
   },
   "Göteborgs Atlet- och Idrottssällskap": {
-   "att": -0.0219,
-   "def": 0.0138,
+   "att": 0.4832,
+   "def": 0.5701,
    "n": 42,
    "league": "SE1"
   },
   "Halmstads BK": {
-   "att": -0.5237,
-   "def": -0.4876,
+   "att": -0.0698,
+   "def": -0.0027,
    "n": 41,
    "league": "SE1"
   },
   "Hammarby IF": {
-   "att": 0.2855,
-   "def": 0.0149,
+   "att": 0.8133,
+   "def": 0.5219,
    "n": 42,
    "league": "SE1"
   },
   "IFK Norrköping": {
-   "att": -0.038,
-   "def": -0.5701,
+   "att": 0.4106,
+   "def": -0.0882,
    "n": 30,
    "league": "SE1"
   },
   "IFK Värnamo": {
-   "att": -0.128,
-   "def": -0.754,
+   "att": 0.3203,
+   "def": -0.2721,
    "n": 30,
    "league": "SE1"
   },
   "IK Sirius": {
-   "att": 0.3681,
-   "def": -0.4282,
+   "att": 0.842,
+   "def": 0.0793,
    "n": 41,
    "league": "SE1"
   },
   "Idrottsföreningen  Brommapojkarna": {
-   "att": -0.0175,
-   "def": -0.4078,
+   "att": 0.4226,
+   "def": 0.1032,
    "n": 41,
    "league": "SE1"
   },
   "Idrottsföreningen Elfsborg": {
-   "att": 0.0415,
-   "def": -0.3422,
+   "att": 0.5,
+   "def": 0.1191,
    "n": 42,
    "league": "SE1"
   },
   "Idrottsföreningen Kamraterna Göteborg": {
-   "att": -0.1428,
-   "def": -0.1931,
+   "att": 0.4115,
+   "def": 0.2329,
    "n": 41,
    "league": "SE1"
   },
+  "Kalmar Fotbollförening": {
+   "att": 0.289,
+   "def": 0.216,
+   "n": 11,
+   "league": "SE1"
+  },
   "Malmö Fotbollförening": {
-   "att": 0.1583,
-   "def": -0.1583,
+   "att": 0.6003,
+   "def": 0.3018,
    "n": 41,
    "league": "SE1"
   },
   "Mjällby Almänna Idrottsförening": {
+   "att": 0.6874,
+   "def": 0.7638,
+   "n": 41,
+   "league": "SE1"
+  },
+  "Västerås Sportklubb FK": {
+   "att": 0.7573,
+   "def": -0.1604,
+   "n": 11,
+   "league": "SE1"
+  },
+  "Örgryte IS": {
    "att": 0.0,
    "def": 0.0,
-   "n": 41,
+   "n": 11,
    "league": "SE1"
   },
   "Östers IF": {
@@ -3274,31 +3322,31 @@
   },
   "Adelaide United": {
    "att": 0.327,
-   "def": -0.4486,
+   "def": -0.4487,
    "n": 52,
    "league": "AUS1"
   },
   "Auckland FC": {
-   "att": 0.2008,
+   "att": 0.2007,
    "def": 0.0474,
    "n": 52,
    "league": "AUS1"
   },
   "Brisbane Roar": {
-   "att": -0.203,
-   "def": -0.3697,
+   "att": -0.2031,
+   "def": -0.3698,
    "n": 52,
    "league": "AUS1"
   },
   "Central Coast Mariners": {
-   "att": -0.1202,
+   "att": -0.1203,
    "def": -0.4343,
    "n": 52,
    "league": "AUS1"
   },
   "Macarthur FC": {
    "att": 0.1904,
-   "def": -0.4025,
+   "def": -0.4026,
    "n": 52,
    "league": "AUS1"
   },
@@ -3315,14 +3363,14 @@
    "league": "AUS1"
   },
   "Newcastle United Jets": {
-   "att": 0.301,
-   "def": -0.3479,
+   "att": 0.3009,
+   "def": -0.348,
    "n": 52,
    "league": "AUS1"
   },
   "Perth Glory": {
-   "att": -0.2822,
-   "def": -0.4541,
+   "att": -0.2823,
+   "def": -0.4542,
    "n": 52,
    "league": "AUS1"
   },
@@ -3351,110 +3399,110 @@
    "league": "AUS1"
   },
   "Albirex Niigata": {
-   "att": -0.2122,
-   "def": -0.5125,
+   "att": -0.2124,
+   "def": -0.5128,
    "n": 31,
    "league": "JAP1"
   },
   "Avispa Fukuoka": {
-   "att": -0.4263,
-   "def": 0.1915,
+   "att": -0.4266,
+   "def": 0.1914,
    "n": 30,
    "league": "JAP1"
   },
   "Cerezo Osaka": {
-   "att": 0.1646,
-   "def": -0.3774,
+   "att": 0.1645,
+   "def": -0.3777,
    "n": 29,
    "league": "JAP1"
   },
   "Fagiano Okayama Sports Club": {
-   "att": -0.4456,
-   "def": -0.0139,
+   "att": -0.4459,
+   "def": -0.0141,
    "n": 29,
    "league": "JAP1"
   },
   "Gamba Osaka": {
-   "att": 0.2165,
-   "def": -0.422,
+   "att": 0.2163,
+   "def": -0.4222,
    "n": 29,
    "league": "JAP1"
   },
   "Hitachi Kashiwa Reysol": {
-   "att": 0.2678,
-   "def": 0.1853,
+   "att": 0.2676,
+   "def": 0.1852,
    "n": 31,
    "league": "JAP1"
   },
   "Kashima Antlers FC": {
-   "att": 0.2216,
+   "att": 0.2215,
    "def": 0.3577,
    "n": 30,
    "league": "JAP1"
   },
   "Kawasaki Frontale": {
-   "att": 0.2986,
-   "def": -0.4414,
+   "att": 0.2985,
+   "def": -0.4417,
    "n": 30,
    "league": "JAP1"
   },
   "Kyoto Purple Sanga": {
-   "att": 0.2179,
-   "def": 0.0482,
+   "att": 0.2178,
+   "def": 0.048,
    "n": 30,
    "league": "JAP1"
   },
   "Nagoya Grampus Eight": {
-   "att": -0.1169,
-   "def": -0.3678,
+   "att": -0.1171,
+   "def": -0.3681,
    "n": 30,
    "league": "JAP1"
   },
   "Rakuten Vissel Kobe": {
-   "att": -0.0906,
-   "def": 0.1664,
+   "att": -0.0908,
+   "def": 0.1663,
    "n": 29,
    "league": "JAP1"
   },
   "S-Pulse": {
-   "att": -0.08,
-   "def": -0.2648,
+   "att": -0.0802,
+   "def": -0.2651,
    "n": 29,
    "league": "JAP1"
   },
   "Sanfrecce Hiroshima": {
-   "att": -0.117,
-   "def": 0.3312,
+   "att": -0.1172,
+   "def": 0.3311,
    "n": 30,
    "league": "JAP1"
   },
   "Shonan Bellmare": {
-   "att": -0.2167,
-   "def": -0.3834,
+   "att": -0.217,
+   "def": -0.3836,
    "n": 29,
    "league": "JAP1"
   },
   "Tokyo Football Club": {
-   "att": -0.1001,
-   "def": -0.1156,
+   "att": -0.1003,
+   "def": -0.1158,
    "n": 31,
    "league": "JAP1"
   },
   "Tokyo Verdy": {
-   "att": -0.822,
-   "def": -0.085,
+   "att": -0.8225,
+   "def": -0.0852,
    "n": 32,
    "league": "JAP1"
   },
   "Urawa Red Diamonds": {
-   "att": -0.1842,
-   "def": 0.1456,
+   "att": -0.1844,
+   "def": 0.1455,
    "n": 29,
    "league": "JAP1"
   },
   "Yokohama FC": {
-   "att": -0.6255,
-   "def": -0.2213,
+   "att": -0.626,
+   "def": -0.2215,
    "n": 30,
    "league": "JAP1"
   },
@@ -3471,74 +3519,74 @@
    "league": "JAP1"
   },
   "Aalborg BK": {
-   "att": 0.0197,
+   "att": 0.0198,
    "def": -0.2061,
    "n": 22,
    "league": "DK1"
   },
   "Aarhus GF": {
-   "att": 0.5781,
-   "def": 0.3691,
+   "att": 0.5782,
+   "def": 0.3692,
    "n": 44,
    "league": "DK1"
   },
   "Bröndby IF": {
-   "att": 0.4014,
-   "def": 0.2163,
+   "att": 0.4015,
+   "def": 0.2164,
    "n": 44,
    "league": "DK1"
   },
   "FC Copenhagen": {
-   "att": 0.4124,
-   "def": 0.1482,
+   "att": 0.4125,
+   "def": 0.1483,
    "n": 44,
    "league": "DK1"
   },
   "FC Fredericia": {
-   "att": 0.2249,
+   "att": 0.2251,
    "def": -0.318,
    "n": 22,
    "league": "DK1"
   },
   "FC Midtjylland": {
-   "att": 0.7102,
-   "def": 0.2588,
+   "att": 0.7103,
+   "def": 0.2589,
    "n": 44,
    "league": "DK1"
   },
   "FC Nordsjaelland": {
-   "att": 0.4649,
-   "def": -0.1013,
+   "att": 0.465,
+   "def": -0.1012,
    "n": 44,
    "league": "DK1"
   },
   "Lyngby Boldklub": {
-   "att": -0.4548,
-   "def": 0.2865,
+   "att": -0.455,
+   "def": 0.2867,
    "n": 22,
    "league": "DK1"
   },
   "Odense Boldklub": {
-   "att": 0.4022,
+   "att": 0.4023,
    "def": -0.2778,
    "n": 22,
    "league": "DK1"
   },
   "Randers FC": {
-   "att": 0.2248,
-   "def": 0.2148,
+   "att": 0.2249,
+   "def": 0.2149,
    "n": 44,
    "league": "DK1"
   },
   "Silkeborg IF": {
-   "att": 0.2557,
-   "def": -0.077,
+   "att": 0.2558,
+   "def": -0.0769,
    "n": 44,
    "league": "DK1"
   },
   "Sönderjyske Fodbold": {
-   "att": 0.2368,
-   "def": -0.1441,
+   "att": 0.2369,
+   "def": -0.144,
    "n": 44,
    "league": "DK1"
   },
@@ -3555,98 +3603,98 @@
    "league": "DK1"
   },
   "Atlas Guadalajara": {
-   "att": -0.2957,
-   "def": -0.307,
+   "att": -0.2961,
+   "def": -0.3074,
    "n": 27,
    "league": "MEX1"
   },
   "Atlético de San Luis": {
-   "att": -0.1265,
-   "def": -0.4905,
+   "att": -0.1269,
+   "def": -0.4909,
    "n": 26,
    "league": "MEX1"
   },
   "CD Cruz Azul": {
-   "att": 0.042,
-   "def": 0.1054,
+   "att": 0.0417,
+   "def": 0.1051,
    "n": 28,
    "league": "MEX1"
   },
   "CF América": {
-   "att": -0.1216,
-   "def": 0.2728,
+   "att": -0.122,
+   "def": 0.2726,
    "n": 25,
    "league": "MEX1"
   },
   "CF Monterrey": {
-   "att": -0.0358,
-   "def": -0.2502,
+   "att": -0.0361,
+   "def": -0.2506,
    "n": 28,
    "league": "MEX1"
   },
   "CF Pachuca": {
-   "att": -0.0069,
-   "def": -0.2257,
+   "att": -0.0072,
+   "def": -0.2261,
    "n": 27,
    "league": "MEX1"
   },
   "Club León FC": {
-   "att": -0.1803,
-   "def": -0.455,
+   "att": -0.1807,
+   "def": -0.4554,
    "n": 27,
    "league": "MEX1"
   },
   "Club Necaxa": {
-   "att": 0.0122,
-   "def": -0.3228,
+   "att": 0.0119,
+   "def": -0.3232,
    "n": 27,
    "league": "MEX1"
   },
   "Club Tijuana": {
-   "att": -0.0185,
-   "def": -0.3386,
+   "att": -0.0188,
+   "def": -0.339,
    "n": 29,
    "league": "MEX1"
   },
   "Deportivo Guadalajara": {
-   "att": 0.0599,
-   "def": 0.0257,
+   "att": 0.0595,
+   "def": 0.0254,
    "n": 27,
    "league": "MEX1"
   },
   "Deportivo Toluca": {
-   "att": 0.2616,
-   "def": -0.0873,
+   "att": 0.2613,
+   "def": -0.0877,
    "n": 26,
    "league": "MEX1"
   },
   "FC Juárez": {
-   "att": -0.0863,
-   "def": -0.3663,
+   "att": -0.0867,
+   "def": -0.3668,
    "n": 27,
    "league": "MEX1"
   },
   "Mazatlán FC": {
-   "att": -0.2401,
-   "def": -0.5297,
+   "att": -0.2405,
+   "def": -0.5301,
    "n": 26,
    "league": "MEX1"
   },
   "Puebla FC": {
-   "att": -0.716,
-   "def": -0.464,
+   "att": -0.7166,
+   "def": -0.4644,
    "n": 26,
    "league": "MEX1"
   },
   "Querétaro FC": {
-   "att": -0.4168,
-   "def": -0.2433,
+   "att": -0.4172,
+   "def": -0.2437,
    "n": 29,
    "league": "MEX1"
   },
   "Santos Laguna": {
-   "att": -0.3332,
-   "def": -0.6635,
+   "att": -0.3336,
+   "def": -0.6639,
    "n": 25,
    "league": "MEX1"
   },
@@ -3663,50 +3711,50 @@
    "league": "MEX1"
   },
   "Bucheon Football Club 1995": {
-   "att": -0.2056,
-   "def": 0.1655,
+   "att": -0.2057,
+   "def": 0.1657,
    "n": 16,
    "league": "RSK1"
   },
   "Daegu FC": {
-   "att": 0.3817,
+   "att": 0.3819,
    "def": -0.2924,
    "n": 21,
    "league": "RSK1"
   },
   "Football Club Anyang": {
-   "att": 0.1303,
-   "def": 0.0217,
+   "att": 0.1304,
+   "def": 0.0218,
    "n": 35,
    "league": "RSK1"
   },
   "Football Club Pohang Steelers": {
-   "att": -0.0716,
-   "def": 0.0677,
+   "att": -0.0715,
+   "def": 0.0678,
    "n": 41,
    "league": "RSK1"
   },
   "Football Club Seoul": {
-   "att": 0.4029,
-   "def": 0.0575,
+   "att": 0.4031,
+   "def": 0.0576,
    "n": 35,
    "league": "RSK1"
   },
   "Foundation Coorperation Hana Financial Group Inc. Football Club": {
-   "att": 0.2816,
-   "def": 0.0155,
+   "att": 0.2817,
+   "def": 0.0157,
    "n": 41,
    "league": "RSK1"
   },
   "Gangwon Football Club": {
-   "att": 0.103,
-   "def": 0.3318,
+   "att": 0.1032,
+   "def": 0.332,
    "n": 36,
    "league": "RSK1"
   },
   "Gimcheon Sangmu Football Club": {
-   "att": 0.391,
-   "def": -0.0032,
+   "att": 0.3912,
+   "def": -0.0031,
    "n": 40,
    "league": "RSK1"
   },
@@ -3717,20 +3765,20 @@
    "league": "RSK1"
   },
   "Incheon United Football Club": {
-   "att": 0.2437,
-   "def": 0.0967,
+   "att": 0.244,
+   "def": 0.0969,
    "n": 16,
    "league": "RSK1"
   },
   "Jeju SK Football Club": {
-   "att": 0.0565,
-   "def": -0.0625,
+   "att": 0.0566,
+   "def": -0.0624,
    "n": 38,
    "league": "RSK1"
   },
   "Jeonbuk Hyundai Motors": {
-   "att": 0.4721,
-   "def": 0.3285,
+   "att": 0.4723,
+   "def": 0.3286,
    "n": 42,
    "league": "RSK1"
   },
