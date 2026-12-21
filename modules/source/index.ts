@@ -15,6 +15,8 @@ export {
   resolveTitanId,
   parseTitanList,
   parseTrendJs,
+  titanCompanyName,
+  TITAN_1X2_CN,
   type TitanListMatch,
 } from "./titan.js";
 export {

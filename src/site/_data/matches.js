@@ -340,7 +340,7 @@ function buildMatch(m) {
       if (dD > 0.001) parts.push('平局走高'); else if (dD < -0.001) parts.push('平局下调');
       if (dA > 0.001) parts.push('客胜走高'); else if (dA < -0.001) parts.push('客胜下调');
       return {
-        id: `co-${i}`, name: c.name, major: !!c.major,
+        id: `co-${i}`, name: c.name, name_en: c.name_en, major: !!c.major,
         init: c.init, latest: c.latest,
         points_n: c.points?.length ?? 0, keilly: c.keilly?.[0] ?? '—',
         chart: c.points?.length >= 2 ? mkChart(c.points) : null,

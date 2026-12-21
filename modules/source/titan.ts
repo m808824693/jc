@@ -129,6 +129,77 @@ function parseArrayVar(raw: string, name: string): string[] {
 }
 
 /**
+ * 1x2 走势接口（txt.titan007.com/1x2/{tid}.js）的公司 id → 中文名。
+ * 源站把「中文名」做了遮罩（36*(英国) / 澳* / 威*(英国) / 香港马*(中国香港)…），
+ * 但同一行的英文名（f[2]）是完整的（Bet 365 / Macauslot / William Hill…），
+ * 因此这里按 titan 1x2 体系（与亚盘接口 1=澳彩、8=Bet365 是两套 id，勿混用）补回中文名；
+ * 表里没有的公司回退到英文全名。
+ */
+export const TITAN_1X2_CN: Readonly<Record<number, string>> = {
+  1129: "竞彩官方",
+  281: "Bet365",
+  80: "澳门",
+  432: "香港马会",
+  115: "威廉希尔",
+  82: "立博",
+  173: "Bet-at-home",
+  81: "伟德",
+  90: "易胜博",
+  71: "Eurobet",
+  104: "Interwetten",
+  16: "10BET",
+  18: "12BET",
+  976: "18BET",
+  255: "Bwin",
+  88: "Coral",
+  545: "皇冠",
+  158: "Gamebookers",
+  649: "沙巴",
+  370: "Oddset",
+  177: "平博",
+  422: "博天堂",
+  474: "利记",
+  517: "明陞",
+  659: "盈禾",
+  1017: "BetVictor",
+  2: "Betfair",
+  110: "SNAI",
+  386: "Unibet",
+  665: "Betsson",
+  352: "Matchbook",
+  841: "Smarkets",
+  800: "Marathon",
+  616: "888Sport",
+  156: "Betfred",
+  482: "Betway",
+  798: "Dafabet",
+  73: "Fonbet",
+  657: "iddaa",
+  826: "Paddy Power",
+  751: "PMU",
+  791: "Sisal",
+  1080: "Partypoker",
+  1069: "Winamax",
+  1212: "PokerStars",
+  1229: "22BET",
+  1047: "1xBet",
+};
+
+/**
+ * 公司展示名（优先中文全名，其次接口里的英文全名，最后才用被遮罩的中文名）。
+ * @param id     1x2 公司 id（字符串或数字）
+ * @param nameEn 接口 f[2] 英文名（完整）
+ * @param raw    接口 f[21] 中文名（被遮罩）
+ */
+export function titanCompanyName(id: string | number, nameEn = "", raw = ""): string {
+  const cn = TITAN_1X2_CN[Number(id)];
+  if (cn) return cn;
+  const en = (nameEn || "").trim();
+  if (en) return en;
+  return (raw || "").trim() || `公司${id}`;
+}
+
+/**
  * 解析 titan game.update（UTC）：形如 '2026,08-1,09,08,27,00'。
  * 实测字段含义：年=2026、月=08、日=09（"-1" 为日段残留标记，忽略）、时=08、分=27、秒=00
  * （对应走势点 time '08-09 17:01' 与列表行 '20260809170000' 均为 UTC，该解析=UTC 08-09 08:27 = 北京 16:27）。
@@ -209,7 +280,7 @@ export function parseTrendJs(
     if (f.length < 21) continue;
     companies.push({
       id: f[0],
-      name: f[21] || f[2],
+      name: titanCompanyName(f[0], f[2], f[21]),
       name_en: f[2],
       major: f[22] === "1",
       init: { h: Number(f[3]), d: Number(f[4]), a: Number(f[5]) },

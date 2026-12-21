@@ -8,7 +8,7 @@
  */
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { getMatches, getTrend, getHandicap, normalizeHandicap, resolveTitanId } from '../modules/source/index.js';
+import { getMatches, getTrend, getHandicap, normalizeHandicap, resolveTitanId, titanCompanyName } from '../modules/source/index.js';
 import {
   getLeagueProfile,
   getTeamProfile,
@@ -514,6 +514,12 @@ for (const m of matches) {
     (prev?.asian?.glBuy != null || !['M1', 'M2'].includes(prev?.asian?.dom));
   if (reuse) {
     row.trend = prev.trend;
+    // 历史快照里的公司名可能还是源站遮罩名（36*/澳*/威*），复用时就地补回真实全名
+    if (row.trend?.companies?.length) {
+      row.trend.companies = row.trend.companies.map((c: any) => ({
+        ...c, name: titanCompanyName(c.id, c.name_en, c.name),
+      }));
+    }
     row.signals = prev.signals;
     row.reused = true;
     // 亚盘：复用场且有正常 asian（流水口径）→ 整体复用；否则下方重拉原始数据（by_line 分桶口径不可用于 asian 判定）
@@ -535,7 +541,7 @@ for (const m of matches) {
         match_no: m.match_no,
         match: { league: m.league, home: m.home, away: m.away, kickoff_cn: m.kickoff_cn },
         companies: trend.companies.map((c) => ({
-          id: c.id, name: c.name, name_en: c.name_en, major: !!c.major,
+          id: c.id, name: titanCompanyName(c.id, c.name_en, c.name), name_en: c.name_en, major: !!c.major,
           init: c.init, latest: c.latest, keilly: c.keilly.slice(0, 3),
           update: c.update ?? '', points: c.points.map((p) => ({ time: p.time, h: p.h, d: p.d, a: p.a })),
         })),
