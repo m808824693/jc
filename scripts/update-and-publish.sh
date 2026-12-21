@@ -53,6 +53,10 @@ else
 fi
 cp "$OUT_FILE" "$GH_DIR/index.html"
 touch "$GH_DIR/.nojekyll"
+# PWA 附属资源（图标 / manifest / service worker）
+if [ -d site ]; then cp -f site/* "$GH_DIR"/; else
+  python3 scripts/make-pwa-assets.py >/dev/null 2>&1 && cp -f site/* "$GH_DIR"/
+fi
 if ( cd "$GH_DIR" && git init -q -b gh-pages && git add -A && \
      git -c user.name="m808824693" -c user.email="m808824693@users.noreply.github.com" \
          commit -qm "site: $(date +%F) 竞彩赛程" && \

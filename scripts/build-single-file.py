@@ -263,6 +263,26 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
 {chr(10).join(templates)}
 <a id="backFab" href="#/" aria-label="返回列表" title="返回列表">←</a>
 <script>
+/* PWA：仅在真正部署为站点（存在 manifest）时启用，单文件本地打开或镜像环境自动跳过 */
+(function () {{
+  if (location.protocol !== 'https:') return;
+  fetch('./manifest.webmanifest', {{ method: 'HEAD' }}).then(function (r) {{
+    if (!r.ok) return;
+    var l = document.createElement('link');
+    l.rel = 'manifest';
+    l.href = './manifest.webmanifest';
+    document.head.appendChild(l);
+    var ic = document.createElement('link');
+    ic.rel = 'apple-touch-icon';
+    ic.href = './icon-180.png';
+    document.head.appendChild(ic);
+    if ('serviceWorker' in navigator) {{
+      navigator.serviceWorker.register('./sw.js').catch(function () {{}});
+    }}
+  }}).catch(function () {{}});
+}})();
+</script>
+<script>
 (function () {{
   var LIST = document.querySelector('section[data-route="list"]');
   var DETAIL = document.getElementById('detailView');
