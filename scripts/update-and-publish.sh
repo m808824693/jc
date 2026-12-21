@@ -42,7 +42,28 @@ python3 scripts/build-single-file.py || { log "打包失败"; exit 1; }
 [ -f "$OUT_FILE" ] || { log "产物不存在: $OUT_FILE"; exit 1; }
 log "产物大小: $(du -h "$OUT_FILE" | cut -f1)"
 
-# 重新发布到同一个在线页面（app_id 固定，链接不变）
+# ── 1) GitHub Pages：把单页覆盖推到 gh-pages 分支（force push，不累积历史）──
+GH_REPO="m808824693/jingcai-schedule"
+GH_DIR="$(mktemp -d)"
+TOKEN="$(cat "$HOME/.github_token" 2>/dev/null || true)"
+if [ -n "${TOKEN:-}" ]; then
+  GH_URL="https://x-access-token:${TOKEN}@github.com/${GH_REPO}.git"
+else
+  GH_URL="https://github.com/${GH_REPO}.git"
+fi
+cp "$OUT_FILE" "$GH_DIR/index.html"
+touch "$GH_DIR/.nojekyll"
+if ( cd "$GH_DIR" && git init -q -b gh-pages && git add -A && \
+     git -c user.name="m808824693" -c user.email="m808824693@users.noreply.github.com" \
+         commit -qm "site: $(date +%F) 竞彩赛程" && \
+     git push -f "$GH_URL" gh-pages >/dev/null 2>&1 ); then
+  log "GitHub Pages 已更新: https://m808824693.github.io/jingcai-schedule/"
+else
+  log "GitHub Pages 更新失败（本地文件已更新）"
+fi
+rm -rf "$GH_DIR"
+
+# ── 2) 豆包镜像：重新发布到同一个在线页面（app_id 固定，链接不变）──
 cd "$PROJ_DIR" || exit 1
 RESP="$(lark-cli apps +deploy --file-path ./竞彩赛程.html --app-id "$APP_ID" 2>&1 | tail -40)"
 echo "$RESP"
