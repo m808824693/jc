@@ -3,8 +3,13 @@
 每日自动更新的竞彩赛程静态页：**网易竞彩赔率** + **transfermarkt 球队/联赛画像** + **Dixon-Coles 模型输出**，
 打包成一个自包含 HTML（零外部请求，手机浏览器离线可看）。
 
-- 🌐 **每日访问入口（GitHub Pages）**：https://m808824693.github.io/jc/
+- 🌐 **主入口（GitHub Pages）**：https://m808824693.github.io/jc/
+- 🟢 **只看今天（可装到桌面）**：https://m808824693.github.io/jc/today.html
+- 🔵 **只看明天（可装到桌面）**：https://m808824693.github.io/jc/tomorrow.html
 - 📱 备用镜像（豆包托管）：https://4msmgj1qcxzvg.doubao.link/app/app_17mdhys5bdn
+
+三个链接各自有独立的 manifest / 图标：在手机上「添加到主屏幕」会得到三个互相独立的名片（`竞彩赛程`、`今天`、`明天`），
+点「今天」进来默认停在今天，点「明天」默认停在明天；当天还没开售时页面会给出提示而不是空白。
 
 ## 结构
 
