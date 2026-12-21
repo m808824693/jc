@@ -477,12 +477,20 @@ const dayCards = [...bySale.entries()].map(([date, list]) => {
     const glNum = hhad.goal_line != null ? Number(hhad.goal_line) : null;
     // 网易 HHDA concede：负=主队让球 / 正=主队受让 / 0=平手
     const gl = glNum == null ? '' : glNum < 0 ? `主队-${Math.abs(glNum)}` : glNum > 0 ? `主队+${glNum}` : '平手';
+    /* 主队在左、客队在右，比分固定在中间一列（各行等宽 → 比分天然上下对齐） */
     return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
-      <span class="w-14 shrink-0 font-mono text-xs font-black text-emerald-600">${fmt(m.match_no)}</span>
-      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-slate-700">${fmt(m.home)} <span class="font-normal text-slate-300">vs</span> ${fmt(m.away)}</span><span class="block text-[11px] text-slate-400">${fmt(m.league)} · ${fmt(m.kickoff_cn)}</span></span>
+      <span class="w-[52px] shrink-0 font-mono text-[11px] font-black leading-tight text-emerald-600">${fmt(m.match_no)}</span>
+      <div class="min-w-0 flex-1">
+        <div class="grid grid-cols-[1fr_46px_1fr] items-center gap-1.5">
+          <span class="truncate text-right text-[13px] font-bold text-slate-700">${fmt(m.home)}</span>
+          <span class="tnum shrink-0 text-center font-mono text-[13px] font-black ${m.finished ? 'text-amber-700' : 'text-slate-300'}">${m.finished ? scoreStr(m.score) : 'VS'}</span>
+          <span class="truncate text-left text-[13px] font-bold text-slate-700">${fmt(m.away)}</span>
+        </div>
+        <div class="mt-1 flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+          <span class="truncate">${fmt(m.league)}</span><span class="text-slate-200">·</span><span class="tnum shrink-0">${fmt(m.kickoff_cn)}</span>${gl ? `<span class="text-slate-200">·</span><span class="shrink-0">${gl}</span>` : ''}
+        </div>
+      </div>
       <span class="hidden w-28 shrink-0 gap-1 sm:flex">${['主胜', '平', '客胜'].map((k, i) => `<span class="flex-1 rounded-md bg-slate-50 py-1 text-center"><span class="block text-[9px] text-slate-400">${k}</span><span class="font-mono text-[11px] font-bold text-slate-600">${money(hda, k)}</span></span>`).join('')}</span>
-      <span class="w-16 shrink-0 text-center text-[11px] font-medium text-slate-400">${gl || '—'}</span>
-      ${m.finished ? `<span class="w-12 shrink-0 text-right font-black text-amber-700">${scoreStr(m.score)}</span>` : '<span class="w-12 shrink-0 text-right text-[11px] text-slate-300">赛前</span>'}
     </a>`;
   }).join('\n');
   return `<section class="mt-8">

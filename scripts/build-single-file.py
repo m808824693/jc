@@ -232,22 +232,11 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
 .view {{ animation: dbFade .18s ease-out; }}
 @keyframes dbFade {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: none; }} }}
 @media (prefers-reduced-motion: reduce) {{ .view {{ animation: none; }} }}
-/* 手机窄屏：列表行改为两行布局（队名独占首行，联赛时间下沉），避免队名被截断 */
+/* 列表行：番号在左，主队/比分/客队三栏居中，联赛·时间·让球下沉一行（窄屏也保持三栏对齐） */
 @media (max-width: 480px) {{
-  section[data-route="list"] a {{ flex-wrap: wrap; row-gap: 2px; column-gap: .5rem; }}
-  section[data-route="list"] a > span.min-w-0 {{ display: contents; }}
-  section[data-route="list"] a > span.min-w-0 > *:first-child {{
-    order: 2; flex: 1 1 0; min-width: 0; font-size: 12.5px;
-    white-space: normal; overflow: visible; text-overflow: clip;
-  }}
-  section[data-route="list"] a > span.min-w-0 > *:last-child {{
-    order: 6; flex: 1 1 100%; padding-left: 4rem; margin-top: 1px;
-  }}
-  section[data-route="list"] a > span:nth-child(1) {{ order: 1; }}
-  section[data-route="list"] a > span:nth-child(4) {{
-    order: 4; width: auto; min-width: 2.6rem; white-space: nowrap; font-size: 10px;
-  }}
-  section[data-route="list"] a > span:nth-child(5) {{ order: 5; width: auto; min-width: 2rem; white-space: nowrap; }}
+  section[data-route="list"] a {{ column-gap: .5rem; }}
+  section[data-route="list"] a > span:nth-child(1) {{ width: 44px; font-size: 10px; }}
+  section[data-route="list"] a > div > div:first-child {{ grid-template-columns: 1fr 40px 1fr; }}
 }}
 #backFab {{
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
