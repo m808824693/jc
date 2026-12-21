@@ -128,12 +128,25 @@ const h2hCard = (m, d) => {
     const [bg, fg] = fixed || colorOf(name);
     return `<span class="rounded px-1.5 py-[1px] text-[10px] font-bold" style="background:${bg};color:${fg}">${fmt(name)}</span>`;
   };
-  const resChip = (r) => {
-    const [txt, cls] = RES_META[r] || ['—', 'text-slate-400'];
-    return `<span class="w-4 shrink-0 text-center text-[11px] font-black ${cls}">${txt}</span>`;
+  const chipText = (name, colors, extra = '') => {
+    const [bg, fg] = colors;
+    return `<span class="rounded px-1.5 py-[1px] ${extra}" style="background:${bg};color:${fg}">${name}</span>`;
   };
-  const rowBase = 'flex items-center gap-2 border-b border-slate-100 py-1.5 text-[11px] last:border-0';
-  const dateCell = (s) => `<span class="w-[46px] shrink-0 font-mono text-[9.5px] text-slate-400">${fmt(s)}</span>`;
+  const resTxt = (r) => {
+    const [txt, cls] = RES_META[r] || ['—', 'text-slate-400'];
+    return `<span class="font-black ${cls}">${txt}</span>`;
+  };
+  /* 与赛程列表同一套排版：主队在左（右对齐贴中线）、客队在右（左对齐贴中线）、比分固定中间列上下对齐 */
+  const scoreCell = (txt) => `<div class="text-center font-mono text-[11.5px] font-bold tabular-nums text-slate-700">${fmt(txt)}</div>`;
+  const teamCell = (name, cls, side) => `<div class="truncate ${side === 'L' ? 'text-right' : 'text-left'} text-[12.5px] leading-[1.3] ${cls}">${name}</div>`;
+  const metaLine = (parts) => `<div class="mt-0.5 flex items-center justify-center gap-1 text-[9.5px] text-slate-400">${parts.filter(Boolean).join('<span class="text-slate-300">·</span>')}</div>`;
+  const matchRow = (hName, hCls, sc, aName, aCls, meta) => `
+    <div class="border-b border-slate-100 py-1.5 last:border-0">
+      <div class="grid grid-cols-[1fr_40px_1fr] items-center gap-1.5">${teamCell(hName, hCls, 'L')}${scoreCell(sc)}${teamCell(aName, aCls, 'R')}</div>
+      ${metaLine(meta)}
+    </div>`;
+  const homeFixed = ['#ecfdf5', '#047857'];
+  const awayFixed = ['#eff6ff', '#1d4ed8'];
   const srcHome = d.teams?.src_home || m.home;
   const srcAway = d.teams?.src_away || m.away;
 
@@ -147,10 +160,12 @@ const h2hCard = (m, d) => {
     gf += myG; ga += opG;
     const res = myG > opG ? 'W' : myG < opG ? 'L' : 'D';
     if (res === 'W') w++; else if (res === 'D') dr++; else l++;
-    return `<div class="${rowBase}">${dateCell(r.date)}
-      <span class="w-9 shrink-0 truncate text-[9px] text-slate-400">${fmt(r.league)}</span>
-      <span class="min-w-0 flex-1 truncate">${mineHome ? '<b class="font-bold text-slate-700">' : '<span class="text-slate-500">'}${fmt(r.home)}${mineHome ? '</b>' : '</span>'} <span class="mx-1 font-mono font-bold ${mineHome ? 'text-emerald-700' : 'text-slate-700'}">${r.hg}-${r.ag}</span> ${!mineHome ? '<b class="font-bold text-slate-700">' : '<span class="text-slate-500">'}${fmt(r.away)}${!mineHome ? '</b>' : '</span>'}</span>
-      ${resChip(res)}</div>`;
+    /* 本场主队=绿、本场客队=蓝，与下方两块的头一致 */
+    const cHome = sameTeam(r.home, m.home) ? homeFixed : awayFixed;
+    const cAway = sameTeam(r.away, m.home) ? homeFixed : awayFixed;
+    const hCls = mineHome ? 'font-bold' : 'font-semibold';
+    const aCls = mineHome ? 'font-semibold' : 'font-bold';
+    return matchRow(chipText(fmt(r.home), cHome, hCls), '', `${r.hg}:${r.ag}`, chipText(fmt(r.away), cAway, aCls), '', [fmt(r.date), fmt(r.league), resTxt(res)]);
   }).join('');
   const h2hBlock = h2h.length ? `
     <div class="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-3">
@@ -164,33 +179,39 @@ const h2hCard = (m, d) => {
   /* ② 双方近期战绩（对手着色区分） */
   const recentBlock = (title, block, fixedTeam) => {
     const rows = block?.rows || [];
+    const myTeam = block?.team || title;
     let rw = 0, rd = 0, rl = 0, rgf = 0, rga = 0;
     const html = rows.map((r) => {
       if (r.res === 'W') rw++; else if (r.res === 'D') rd++; else rl++;
       rgf += r.gf ?? 0; rga += r.ga ?? 0;
-      return `<div class="${rowBase}">${dateCell(r.date)}
-        <span class="w-3.5 shrink-0 text-center text-[10px] font-bold ${r.venue === 'H' ? 'text-emerald-600' : 'text-sky-600'}">${r.venue === 'H' ? '主' : '客'}</span>
-        <span class="min-w-0 flex-1 truncate">${chip(r.opp)}<span class="ml-2 font-mono font-bold text-slate-700">${r.gf}-${r.ga}</span></span>
-        ${resChip(r.res)}</div>`;
+      /* 真实主客还原：主场在左、客场在右；我方用固定色高亮，对手用彩色底区分 */
+      const mineHome = sameTeam(r.home, myTeam);
+      const oppName = mineHome ? r.away : r.home;
+      const myName = mineHome ? r.home : r.away;
+      const oppSpan = chipText(fmt(oppName), colorOf(oppName), 'font-semibold');
+      const meSpan = chipText(fmt(myName), fixedTeam, 'font-bold');
+      return matchRow(
+        mineHome ? meSpan : oppSpan, '', `${r.hg}:${r.ag}`,
+        mineHome ? oppSpan : meSpan, '',
+        [fmt(r.date), fmt(r.league), r.venue === 'H' ? '主' : '客', resTxt(r.res)],
+      );
     }).join('');
     return `
     <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
       <div class="flex flex-wrap items-baseline justify-between gap-1">
         <span class="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-slate-600">${chip(block?.team || title, fixedTeam)}<span class="text-slate-400">近 ${rows.length} 场</span></span>
-        <span class="shrink-0 text-[11px] text-slate-500"><b class="text-emerald-700">${rw}胜${rd}平${rl}负</b> · 进 ${rgf} 失 ${rga}</span>
+        <span class="shrink-0 text-[11px] text-slate-500"><b class="text-emerald-700">${rw}胜${rd}平${rl}负</b> · 进 ${rgf} 失 ${rga}<span class="ml-1 text-[9px] text-slate-400">（我方视角）</span></span>
       </div>
       <div class="mt-1.5">${rows.length ? html : '<div class="py-3 text-center text-[11px] text-slate-400">暂无近期战绩</div>'}</div>
     </div>`;
   };
-  const homeFixed = ['#ecfdf5', '#047857'];
-  const awayFixed = ['#eff6ff', '#1d4ed8'];
   const twoBlocks = `<div class="mt-3 grid gap-3 md:grid-cols-2">
     ${recentBlock(m.home, d.recent?.home, homeFixed)}
     ${recentBlock(m.away, d.recent?.away, awayFixed)}
   </div>`;
 
   const inner = `${h2hBlock}${twoBlocks}`;
-  return shell(inner, '数据来源：球探数据（对赛往绩 / 近期战绩，均取最近 10 场）· 对手球队用不同颜色区分 · 仅供参考');
+  return shell(inner, '数据来源：球探数据（对赛往绩 / 近期战绩，均取最近 10 场）· 主队在左、客队在右、比分居中 · 本方球队加粗高亮、对手用不同颜色区分 · 仅供参考');
 };
 
 /* ── 画像渲染（profile.njk 移植，tailwind） ── */
