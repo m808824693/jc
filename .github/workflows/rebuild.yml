@@ -50,7 +50,7 @@ jobs:
         run: pnpm site:build ${{ steps.dates.outputs.list }}
 
       - name: 打包单文件（含日期切换 / 搜索 / PWA 注入）
-        run: python3 scripts/build-single-file.py
+        run: python3 scripts/build-single-file.py "$GITHUB_WORKSPACE/竞彩赛程.html"
 
       - name: 发布到 gh-pages
         run: |
