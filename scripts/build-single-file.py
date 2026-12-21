@@ -236,7 +236,7 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
 @media (max-width: 480px) {{
   section[data-route="list"] a {{ column-gap: .5rem; }}
   section[data-route="list"] a > span:nth-child(1) {{ width: 44px; font-size: 10px; }}
-  section[data-route="list"] a > div > div:first-child {{ grid-template-columns: 1fr 40px 1fr; }}
+  section[data-route="list"] a > div > div:first-child {{ grid-template-columns: 1fr 46px 1fr; }}
 }}
 #backFab {{
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));

@@ -344,6 +344,87 @@ const leagueHtml = (cp, leagueCn) => {
 };
 
 /* 页面骨架（tailwind CDN） */
+
+/* ── 比分直播：前端只读快照（后端 scripts/live-scores-tick.sh 每分钟更新，落 live 分支 + jsDelivr） ── */
+const LIVE_SRC = [
+  'https://cdn.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json',
+  'https://raw.githubusercontent.com/m808824693/jc/main/data/live-scores.json',
+  'https://cdn.jsdelivr.net/gh/m808824693/jc@live/live-scores.json',
+  'https://m808824693.github.io/jc/live-scores.json',
+];
+const LIVE_JS = `
+(function(){
+  var SRC=${JSON.stringify(LIVE_SRC)};
+  var prev={},data=null,lastOk=0,busy=false;
+  function flash(n){try{n.animate([{background:'#fef08a'},{background:'rgba(254,240,138,0)'}],{duration:1500,easing:'ease-out'})}catch(e){}}
+  function paint(root){
+    if(!data)return 0;
+    var map=data.m||{},live=0,ns=(root||document).querySelectorAll('[data-no]');
+    for(var i=0;i<ns.length;i++){
+      var el=ns[i],no=el.getAttribute('data-no'),s=map[no];
+      if(!s)continue;
+      var sc=el.querySelector('[data-score]'),mn=el.querySelector('[data-min]'),dl=el.querySelector('[data-detail-live]');
+      if(sc){
+        var t=s.h+':'+s.a;
+        if(prev[no]&&prev[no]!==t)flash(sc);
+        prev[no]=t;sc.textContent=t;
+        sc.style.color=s.f?'#b45309':'#dc2626';
+      }
+      if(mn){
+        mn.hidden=false;
+        mn.textContent=s.f?'完':(s.mi>=0?s.mi+"'":'进行');
+        mn.style.color=s.f?'#94a3b8':'#e11d48';
+      }
+      if(dl){
+        var sig=s.h+':'+s.a+'|'+s.f+'|'+s.mi;
+        if(dl.getAttribute('data-sig')!==sig){
+          dl.setAttribute('data-sig',sig);dl.hidden=false;
+          dl.innerHTML='<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:999px;background:'+(s.f?'#94a3b8':'#10b981')+'"></span><span>'
+            +(s.f?'完场 ':'进行中 ')+s.h+':'+s.a+(s.f?'':' · '+(s.mi>=0?s.mi+"'":'进行中'))+'</span></span>';
+        }
+      }
+      if(!s.f)live++;
+    }
+    return live;
+  }
+  function status(ok,live){
+    var dot=document.getElementById('liveDot'),t=document.getElementById('liveTxt');
+    if(!dot||!t)return;
+    if(ok){dot.style.background='#10b981';t.style.color='#475569';t.setAttribute('data-at',String(Date.now()));
+      t.textContent='比分直播 · '+(live>0?live+' 场进行中 · ':'')+'已同步';}
+    else{dot.style.background='#cbd5e1';t.style.color='#94a3b8';t.textContent='比分直播连接失败 · 显示最近数据';}
+  }
+  function tick(){
+    var t=document.getElementById('liveTxt');
+    if(!t||!t.getAttribute('data-at'))return;
+    var d=Math.round((Date.now()-Number(t.getAttribute('data-at')))/1000);
+    var base=t.textContent.replace(/ · \\d+ 秒前$/,'');
+    t.textContent=base+' · '+d+' 秒前';
+  }
+  function run(i){
+    if(busy||document.hidden)return;
+    if(i>=SRC.length){status(false);setTimeout(function(){run(0)},45000);return;}
+    busy=true;
+    fetch(SRC[i]+(SRC[i].indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(d){busy=false;data=d;lastOk=Date.now();status(true,paint());setTimeout(function(){run(0)},45000)})
+      .catch(function(){busy=false;run(i+1)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run(0)});
+  else run(0);
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)run(0)});
+  window.addEventListener('hashchange',function(){paint()});
+  setInterval(function(){paint()},5000);
+})();
+`;
+
+const liveBar = `
+    <div class="mt-3 flex items-center justify-center gap-1.5">
+      <span id="liveDot" class="h-1.5 w-1.5 rounded-full bg-slate-300" style="background:#cbd5e1"></span>
+      <span id="liveTxt" class="text-[11px] text-slate-400" style="color:#94a3b8">比分直播 · 连接中…</span>
+    </div>`;
+
 const HEAD = `<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竞彩赛程</title><script src="https://cdn.tailwindcss.com"></script>`;
 const page = (title, body) => `<!DOCTYPE html><html lang="zh-CN"><head>${HEAD}</head><body class="min-h-screen bg-slate-100 text-slate-800 antialiased">${body}</body></html>`;
 
@@ -438,12 +519,13 @@ for (const [date, list] of bySale) {
     const body = `
 <div class="mx-auto max-w-4xl px-4 pb-16 pt-6">
   <a href="../index.html" class="mb-4 inline-block text-xs font-medium text-slate-400 transition hover:text-emerald-600">← 返回列表</a>
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-no="${fmt(m.match_no)}">
     <div class="text-[11px] font-bold tracking-[0.25em] text-emerald-600">${fmt(m.match_no)} · ${fmt(m.league)} · 开赛 ${fmt(m.kickoff_cn)} · 让球 ${gl || '—'}</div>
     <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
       <h1 class="text-2xl font-black tracking-tight text-slate-800 md:text-3xl">${fmt(m.home)} <span class="mx-1 text-slate-300">vs</span> ${fmt(m.away)}</h1>
       ${m.finished ? `<div class="text-lg font-black text-amber-700">${scoreStr(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${scoreStr(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
     </div>
+    <div data-detail-live hidden class="mt-3 text-sm font-black"></div>
   </div>
 
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -483,8 +565,9 @@ for (const [date, list] of bySale) {
     <div class="mt-2">${leagueHtml(pf.club_profile, m.league)}</div>
   </div>
 
-  <p class="mt-6 text-center text-[11px] text-slate-400">竞彩官方玩法赔率 + 实证画像（transfermarkt 训练）· 仅供参考</p>
-</div>`;
+  <p class="mt-6 text-center text-[11px] text-slate-400">竞彩官方玩法赔率 + 实证画像（transfermarkt 训练）· 比分实时刷新 · 仅供参考</p>
+</div>
+<script>${LIVE_JS}</script>`;
     writeFileSync(join('output', date, `${m.match_no}_${m.home}_${m.away}.html`), page(`${m.home} vs ${m.away} · 竞彩详情`, body));
   }
 }
@@ -499,12 +582,15 @@ const dayCards = [...bySale.entries()].map(([date, list]) => {
     // 网易 HHDA concede：负=主队让球 / 正=主队受让 / 0=平手
     const gl = glNum == null ? '' : glNum < 0 ? `主队-${Math.abs(glNum)}` : glNum > 0 ? `主队+${glNum}` : '平手';
     /* 主队在左、客队在右，比分固定在中间一列（各行等宽 → 比分天然上下对齐） */
-    return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
+    return `<a href="${date}/${m.match_no}_${m.home}_${m.away}.html" data-no="${fmt(m.match_no)}" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-md">
       <span class="w-[52px] shrink-0 font-mono text-[11px] font-black leading-tight text-emerald-600">${fmt(m.match_no)}</span>
       <div class="min-w-0 flex-1">
-        <div class="grid grid-cols-[1fr_46px_1fr] items-center gap-1.5">
+        <div class="grid grid-cols-[1fr_52px_1fr] items-center gap-1.5">
           <span class="truncate text-right text-[13px] font-bold text-slate-700">${fmt(m.home)}</span>
-          <span class="tnum shrink-0 text-center font-mono text-[13px] font-black ${m.finished ? 'text-amber-700' : 'text-slate-300'}">${m.finished ? scoreStr(m.score) : 'VS'}</span>
+          <span class="flex min-w-0 flex-col items-center justify-center leading-none">
+            <span data-score class="tnum font-mono text-[13px] font-black ${m.finished ? 'text-amber-700' : 'text-slate-300'}">${m.finished ? scoreStr(m.score) : 'VS'}</span>
+            <i data-min hidden class="mt-0.5 text-[9px] font-bold not-italic"></i>
+          </span>
           <span class="truncate text-left text-[13px] font-bold text-slate-700">${fmt(m.away)}</span>
         </div>
         <div class="mt-1 flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
@@ -532,11 +618,12 @@ const indexHtml = page('竞彩赛程', `
       <span>预测站</span>
       <span class="font-normal text-emerald-500/80">欧赔走势 · 亚盘 · 大小球</span>
       <span class="text-emerald-400">→</span>
-    </a>
+    </a>${liveBar}
   </header>
   ${dayCards}
-  <footer class="mt-12 text-center text-[11px] text-slate-400">竞彩官方玩法数据 + 实证画像 · 生成于 ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}</footer>
-</div>`);
+  <footer class="mt-12 text-center text-[11px] text-slate-400">竞彩官方玩法数据 + 实证画像 · 比分直播来自同源接口 · 生成于 ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}</footer>
+</div>
+<script>${LIVE_JS}</script>`);
 writeFileSync('output/index.html', indexHtml);
 
 console.log(`生成完成: output/index.html（${bySale.size} 个日期）+ 详情页 × ${matches.length}`);
