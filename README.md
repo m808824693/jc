@@ -6,6 +6,7 @@
 - 🌐 **主入口（GitHub Pages）**：https://m808824693.github.io/jc/
 - 🟢 **只看今天（可装到桌面）**：https://m808824693.github.io/jc/today.html
 - 🔵 **只看明天（可装到桌面）**：https://m808824693.github.io/jc/tomorrow.html
+- 📊 **预测站（titan 三盘 · 走势图 · 球队画像 · 信号）**：https://m808824693.github.io/jc/prediction/
 - 📱 备用镜像（豆包托管）：https://4msmgj1qcxzvg.doubao.link/app/app_17mdhys5bdn
 
 三个链接各自有独立的 manifest / 图标：在手机上「添加到主屏幕」会得到三个互相独立的名片（`竞彩赛程`、`今天`、`明天`），
@@ -36,11 +37,12 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 
 | 方式 | 说明 |
 | --- | --- |
-| 自动 | 每天 07:45（北京时间）由外部定时任务执行 `scripts/update-and-publish.sh`：拉数据 → 打包 → 推 `gh-pages` → 更新豆包镜像 |
+| 自动 | 每天 07:45（北京时间）由外部定时任务执行 `scripts/update-and-publish.sh`：拉数据 → 打包赛程站 → 跑 `pipeline` + `render` 建预测站 → 一起推 `gh-pages`（`/` 与 `/prediction/`）→ 更新豆包镜像 |
 | 手动（网页/手机） | 仓库 → **Actions** → 「手动重建并发布」→ *Run workflow*（可填销售日，留空=今天前后各 2 天）；跑完自动更新页面 |
 | 本地 | `bash scripts/update-and-publish.sh` |
 
 > `gh-pages` 每次 force push，仓库只保留最新一版单页，不会随天数膨胀。
+> 预测站构建失败时（titan 接口异常等）会沿用线上上一版 `/prediction/`，不会因 force push 变成 404。
 > GitHub Actions 的 runner 在境外，实测可访问网易竞彩接口；若某天接口抖动导致失败，等自动任务或手动重跑即可。
 
 ## 页面说明
@@ -74,6 +76,8 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 - 亚盘：`asian/`（v2~v19 各版本 + `ah-final.ts` 收敛版），输出档位/水位/主流判定/Q1-Q4 象限/让球买卖
 - 大小球：`ou-v6.ts`（温床/精英狙击等）
 - 共用：`factor.ts` 因子打分、`shared/predictive.ts` 时间与概率工具、`readable.ts` 中文指令生成
+
+**线上**：https://m808824693.github.io/jc/prediction/ —— 首页是日期归档，点日期进「每日汇总」（三盘结论 + 玩法决策），点队名进单场详情（欧赔走势折线、亚盘变化、球队画像 PK、比分剧本）。
 
 **命令**
 
