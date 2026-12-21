@@ -1,4 +1,4 @@
-# 竞彩赛程 · jingcai-schedule
+# 竞彩赛程 · jc
 
 每日自动更新的竞彩赛程静态页：**网易竞彩赔率** + **transfermarkt 球队/联赛画像** + **Dixon-Coles 模型输出**，
 打包成一个自包含 HTML（零外部请求，手机浏览器离线可看）。
