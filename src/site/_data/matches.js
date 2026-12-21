@@ -1227,8 +1227,9 @@ function dailyRowV2(m, date) {
     else if (['S23_BLOCKED', 'S22_BAIT', 'S23_WEAK'].includes(m.ah?.level)) signalHit = ahHit;
   }
   return {
-    date, actual_date: actualDateFallback(m, date), league: m.league, home: m.home, away: m.away, kickoff: m.kickoff ?? '', jc_no: m.jc_no ?? null, noOdds: !!m.noOdds,
+    date, actual_date: actualDateFallback(m, date), league: m.league, home: m.home, away: m.away, kickoff: m.kickoff ?? '', jc_no: m.jc_no ?? m.match_no ?? null, noOdds: !!m.noOdds,
     finished, score: finished ? `${h}:${g}` : '', score_h: h, score_a: g, goals: finished ? goals : null, ns,
+    path: `${date}/${m.match_no}_${m.home}_${m.away}.html`,
     ou, eu, ah,
     ref: m.ref, refHuman: m.refHuman, finalAction: m.finalAction ?? [], topRarity: m.topRarity,
     alpha: m.alpha ? { ...m.alpha, factorNames: m.alpha.factorNamesCn || (m.alpha.factors ?? []).filter((f) => f.hit).map((f) => f.name).join("+") } : null,

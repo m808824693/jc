@@ -83,7 +83,7 @@ eleventyComputed:
   <div class="sigcard rise-in {% if r.refVerdict != 'IDLE' %}has-sig{% endif %}">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
-        {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<span class="text-[15px] font-bold text-slate-800">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</span>
+        {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<a href="../{{ r.path }}" class="text-[15px] font-bold text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</a>
         <span class="text-xs font-black text-amber-700">{{ r.score }}</span>
         {% if r.alpha and r.alpha.decision == '介入' %}
         <span class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white shadow-sm" title="{{ r.alpha.info }}">ALPHA {{ r.alpha.score }}</span>

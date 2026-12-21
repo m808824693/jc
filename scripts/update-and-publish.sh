@@ -42,6 +42,25 @@ python3 scripts/build-single-file.py || { log "打包失败"; exit 1; }
 [ -f "$OUT_FILE" ] || { log "产物不存在: $OUT_FILE"; exit 1; }
 log "产物大小: $(du -h "$OUT_FILE" | cut -f1)"
 
+# ── 0.5) 预测站（titan 三盘 + 信号 + eleventy）：失败只跳过，不影响赛程主站 ──
+PRED_DIR="output-prediction"
+PRED_OK=0
+rm -rf "$PRED_DIR"
+log "构建预测站：pipeline（titan 列表/欧赔走势/亚盘/大小球）"
+if timeout 720 pnpm pipeline >/tmp/pred-build.log 2>&1; then
+  log "pipeline 完成，开始 eleventy 渲染"
+  if timeout 300 pnpm render >>/tmp/pred-build.log 2>&1 && [ -f "$PRED_DIR/index.html" ]; then
+    PRED_OK=1
+    log "预测站已生成: $PRED_DIR ($(du -sh "$PRED_DIR" | cut -f1))"
+  else
+    log "eleventy 渲染失败（详情见 /tmp/pred-build.log 末尾）"
+    tail -5 /tmp/pred-build.log
+  fi
+else
+  log "pipeline 失败（titan 接口或网络异常），本次不更新预测站"
+  tail -5 /tmp/pred-build.log
+fi
+
 # ── 1) GitHub Pages：把单页覆盖推到 gh-pages 分支（force push，不累积历史）──
 GH_REPO="m808824693/jc"
 GH_DIR="$(mktemp -d)"
@@ -57,11 +76,27 @@ touch "$GH_DIR/.nojekyll"
 if [ -d site ]; then cp -f site/* "$GH_DIR"/; else
   python3 scripts/make-pwa-assets.py >/dev/null 2>&1 && cp -f site/* "$GH_DIR"/
 fi
+# 预测站挂在 /prediction/ 子路径（产物内部全是相对链接，子目录可直接访问）
+if [ "$PRED_OK" = "1" ] && [ -d "$PRED_DIR" ]; then
+  mkdir -p "$GH_DIR/prediction"
+  cp -R "$PRED_DIR"/. "$GH_DIR/prediction"/
+  log "已附带预测站: /prediction/"
+else
+  # 本次没生成：从 gh-pages 取回上一版 prediction/，避免 force push 把线上预测站冲成 404
+  if ( cd "$GH_DIR" && git init -q -b gh-pages >/dev/null 2>&1 \
+       && git fetch -q --depth 1 "$GH_URL" gh-pages >/dev/null 2>&1 \
+       && git checkout -q FETCH_HEAD -- prediction >/dev/null 2>&1 && [ -d prediction ] ); then
+    log "预测站本次未重建，已沿用线上上一版"
+  else
+    log "预测站本次未重建，线上无旧版可沿用（/prediction/ 暂不可用）"
+  fi
+fi
 if ( cd "$GH_DIR" && git init -q -b gh-pages && git add -A && \
      git -c user.name="m808824693" -c user.email="m808824693@users.noreply.github.com" \
          commit -qm "site: $(date +%F) 竞彩赛程" && \
      git push -f "$GH_URL" gh-pages >/dev/null 2>&1 ); then
   log "GitHub Pages 已更新: https://m808824693.github.io/jc/"
+  [ "$PRED_OK" = "1" ] && log "预测站: https://m808824693.github.io/jc/prediction/"
 else
   log "GitHub Pages 更新失败（本地文件已更新）"
 fi
