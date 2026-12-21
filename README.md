@@ -116,7 +116,15 @@ pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
 
 - 流水已全部换到 `odds.zgzcw.com`，不再依赖 `vip.titan007.com`（该域名在本机被 TLS 层拦截）。
 - zgzcw 只提供「初盘 + 即时」，**无法回补历史日期的逐次流水**：`data/odds-flow/` 的深度随 5 分钟任务运行天数增长。历史训练集（`.train/titan*`）仍是老源留下的存量数据。
-- 「每 5 分钟」的落地方式：平台级定时任务最小间隔为 1 小时，所以真正的 5 分钟粒度由**云主机内的用户 crontab**（`*/5 * * * * bash scripts/odds-flow-tick.sh`）提供；平台侧每小时唤醒一次做兜底 + 自愈（`--ensure-cron` 会重建 crontab、拉起 cron 守护进程，再抓一次）。每日 07:45 的发布脚本也会调用一次 `--ensure-cron`，避免容器重建后定时器丢失。
+- 「每 5 分钟」的落地方式：平台级定时任务最小间隔为 1 小时，所以真正的 5 分钟粒度由**云主机内的用户 crontab** 提供：
+
+  ```cron
+  */5 11-21 * * * /bin/bash <repo>/scripts/odds-flow-tick.sh   # 11:00–21:55 每 5 分钟
+  0 22 * * *      /bin/bash <repo>/scripts/odds-flow-tick.sh   # 22:00 最后一轮
+  ```
+
+  平台侧每小时唤醒一次做兜底 + 自愈（`--ensure-cron` 会重建 crontab、拉起 cron 守护进程，窗口内再抓一次）。每日 07:45 的发布脚本也会调用 `--ensure-cron`，避免容器重建后定时器丢失。
+- **采样时段**：每天 11:00–22:00。窗口外 `odds-flow-tick.sh` 直接以 0 退出（只保留自愈动作），不会产生夜间空采样；手动补数据用 `bash scripts/odds-flow-tick.sh --force`。
 - 页面为信息展示与复盘用途，不构成任何投注建议。
 
 ## 数据来源与限制
