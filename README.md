@@ -27,6 +27,17 @@ python3 scripts/build-single-file.py                          # 输出 ../竞彩
 bash scripts/update-and-publish.sh                            # 一条命令完成每日更新与发布
 ```
 
+## 重建方式
+
+| 方式 | 说明 |
+| --- | --- |
+| 自动 | 每天 07:45（北京时间）由外部定时任务执行 `scripts/update-and-publish.sh`：拉数据 → 打包 → 推 `gh-pages` → 更新豆包镜像 |
+| 手动（网页/手机） | 仓库 → **Actions** → 「手动重建并发布」→ *Run workflow*（可填销售日，留空=今天前后各 2 天）；跑完自动更新页面 |
+| 本地 | `bash scripts/update-and-publish.sh` |
+
+> `gh-pages` 每次 force push，仓库只保留最新一版单页，不会随天数膨胀。
+> GitHub Actions 的 runner 在境外，实测可访问网易竞彩接口；若某天接口抖动导致失败，等自动任务或手动重跑即可。
+
 ## 页面说明
 
 - **日期胶囊**：全部 / 前天 / 昨天 / 今天，默认停在今天；按「番号 + 开赛时间」重算竞彩日，凌晨场归前一天
