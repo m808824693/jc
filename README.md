@@ -51,8 +51,63 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 - **离线**：单文件不引用任何 CDN，飞行模式可打开
 - **可安装（PWA）**：`manifest.webmanifest` + `sw.js` + 多尺寸图标；手机浏览器「添加到主屏幕」后像 App 一样全屏打开，断网也能看最近一次的内容（network-first，有网时永远是最新）
 
+## 预测与赔率分析链路（titan007）
+
+赛程站只做「看比赛」，这一套做「读赔率」：titan007 的三盘接口 → 信号计算 → 管线落盘 → eleventy 渲染成带走势图/画像/剧本的详情站。
+
+**接口（`modules/source/`）**
+
+| 接口 | 端点 | 模块 | 产出 |
+| --- | --- | --- | --- |
+| 列表 | `POST m.titan007.com/ChangeDate.ashx` | `titan.ts` `parseTitanList` / `resolveTitanId` | 比赛 id、联赛、开赛时间、主客队、竞彩编号 |
+| 欧赔走势 | `txt.titan007.com/1x2/{id}.js` | `titan.ts` `parseTrendJs` / `getTrend` | 逐家公司 1x2 初盘/即时/变化点序列（`NormalizedTrend`） |
+| 亚盘让球 | `m.titan007.com/HandicapDataInterface.ashx?oddskind=0` | `handicap.ts` `getHandicap` / `normalizeHandicap` | 15 家公司多档让球线 + 水位，归一化按线分桶 |
+| 大小球 | 同上 `oddskind=1` | `handicap.ts` | 各公司大小球线 + 大/小球水位 |
+| 逐次流水 | `vip.titan007.com/changeDetail/handicap.aspx` | `handicap-detail.ts` `fetchHandicapDetail` | 单家公司完整盘口变化历史（时间、线、水位） |
+| 落盘 | — | `store.ts` | `data/matches/{id}/{info,eu_raw,ah_raw,ou_raw}.json` + 日期索引 |
+
+> `resolveTitanId` 会按 `date → date-1 → date-2` 回查：titan 列表按「比赛日（跨夜场归前一日）」分组，而竞彩编号的星期是销售日口径，两者常差 1~2 天，只查当天会大面积找不到 id。
+
+**信号（`modules/signals/`）**
+
+- 欧赔：`eu/eu-v1|v3|v4`、`odds/`（共识、组合、比分、剧本、走势、解释器）、`referee.ts` 裁判组判词
+- 亚盘：`asian/`（v2~v19 各版本 + `ah-final.ts` 收敛版），输出档位/水位/主流判定/Q1-Q4 象限/让球买卖
+- 大小球：`ou-v6.ts`（温床/精英狙击等）
+- 共用：`factor.ts` 因子打分、`shared/predictive.ts` 时间与概率工具、`readable.ts` 中文指令生成
+
+**命令**
+
+```bash
+pnpm pipeline                 # 拉今日场次 → 欧赔走势/亚盘/大小球 → 信号 → .data/pipeline-<date>.json
+pnpm render                   # eleventy 两步构建 → output-prediction/（首页 + daily/ + 每场详情）
+pnpm enrich                   # 给已有历史数据补三盘信号
+pnpm fetch:history --from 2026-12-01 --days 7   # 历史列表 + 走势快照 → data/history/
+pnpm fetch:store              # 按 matchId 目录化存原始数据 → data/matches/
+pnpm fetch:ah-history --from 2026-12-01 --to 2026-12-07   # 亚盘逐次流水（依赖 vip 域）
+pnpm verify                   # 赛后回测：命中率统计
+pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
+```
+
+**目录约定**
+
+| 路径 | 说明 |
+| --- | --- |
+| `.data/pipeline-<date>.json` | 管线快照（渲染唯一输入，gitignore） |
+| `data/matches/{id}/` | 单场原始三盘数据（gitignore） |
+| `data/history/<date>.json` | 历史列表快照（gitignore） |
+| `output-prediction/` | eleventy 产物：`index.html`、`daily/<date>.html`、`<date>/<番号>_<主>_<客>.html` |
+| `output/` | 竞彩赛程站产物（`pnpm site:build`），**与上面分开，避免互相覆盖** |
+
+每日汇总页（`daily/<date>.html`）的三盘结论列在新版管线里由 `signals/asian` 反推（`src/site/_data/matches.js` 的 `dailyRowV2`），旧版 `eu/ah/ou` 结论对象仍优先使用。
+
+**已知限制**
+
+- `vip.titan007.com` 对数据中心出口 IP 有 TLS 层反爬（Node/curl 直连被断，浏览器可正常打开），因此 `fetch:ah-history`、`fetch-history --with-flow` 在部分网络环境会失败；换家用网络或本地机器跑即可。其余三个接口实测稳定（单场 22~27 家欧赔、6~7 档亚盘、5~8 条大小球线）。
+- 页面为信息展示与复盘用途，不构成任何投注建议。
+
 ## 数据来源与限制
 
-- 比赛与赔率：网易竞彩接口（唯一数据源）
+- 竞彩赛程站：网易竞彩接口（唯一数据源）
+- 预测链路：titan007（列表 / 欧赔走势 / 亚盘 / 大小球 / 流水）
 - 画像：`transfermarkt-datasets` 离线训练产物，仅覆盖 31 个联赛；未覆盖联赛显示占位
 - 页面为信息展示用途，不构成任何投注建议

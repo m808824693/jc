@@ -1,0 +1,134 @@
+<!-- 亚盘分析：初盘/临盘市场主流 + 四象限图（家数分布）+ 判定 + 让球玩法（脚本化） -->
+{% if m.asian and m.asian.ok %}
+{% set a = m.asian %}
+<section id="asian" class="rise-in rise-in-4 mt-8">
+  <div class="panel rounded-3xl p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-lg font-black text-slate-800">亚盘分析</h2>
+      <span class="panel-head">ASIAN HANDICAP</span>
+    </div>
+    <p class="mt-1 text-xs text-slate-400">判定口径：初盘市场主流 → 临盘市场主流（不数各象限家数）；四象限图标注各行为家数分布；让球买卖方向由亚盘判定推导，不读官方让球赔率</p>
+
+    <!-- 初盘/临盘市场主流 -->
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+          <div class="text-[10px] font-bold tracking-wider text-slate-500">初盘市场主流</div>
+        </div>
+        <div class="mt-1.5 text-xl font-black text-slate-800">{{ a.fMainTxt }}</div>
+        <div class="tnum mt-1 text-[11px] text-slate-500">水位 主 {{ a.fWater.h if a.fWater else '—' }} / 客 {{ a.fWater.a if a.fWater else '—' }} ｜ {{ a.fCnt }} 家</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <div class="text-[10px] font-bold tracking-wider text-emerald-600">临盘市场主流</div>
+        </div>
+        <div class="mt-1.5 text-xl font-black text-emerald-700">{{ a.nMainTxt }}</div>
+        <div class="tnum mt-1 text-[11px] text-slate-500">水位 主 {{ a.nWater.h if a.nWater else '—' }} / 客 {{ a.nWater.a if a.nWater else '—' }} ｜ {{ a.nCnt }} 家</div>
+      </div>
+    </div>
+
+    <!-- 四象限图 + 判定/让球 -->
+    <div class="mt-4 grid gap-3 lg:grid-cols-2">
+      <!-- SVG 四象限 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="text-[10px] font-bold tracking-wider text-slate-500">四象限 · 各行为家数</div>
+          {% if a.dom == 'Q1' or a.dom == 'Q2' or a.dom == 'Q3' or a.dom == 'Q4' %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">★ 主流判定 {{ a.domLabel }}</span>{% endif %}
+        </div>
+        <svg viewBox="0 0 440 360" width="100%" style="max-width:440px;display:block;margin:0 auto;font-family:ui-sans-serif,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- 象限定义：右=升盘增强，上=支持增强（让球方降水） -->
+          {% set cx = 220 %}
+          {% set cy = 186 %}
+          {% set padX = 68 %}
+          {% set padY = 44 %}
+          {% set qw = (440 / 2) - padX %}
+          {% set qh = (360 / 2) - padY %}
+          {% set qpos = {
+            Q1: { x: cx + qw / 2, y: cy - qh / 2 },
+            Q2: { x: cx - qw / 2, y: cy - qh / 2 },
+            Q3: { x: cx - qw / 2, y: cy + qh / 2 },
+            Q4: { x: cx + qw / 2, y: cy + qh / 2 }
+          } %}
+          {% set qcol = { Q1: '#16a34a', Q2: '#f59e0b', Q3: '#dc2626', Q4: '#f59e0b' } %}
+          {% set qbg = { Q1: '#dcfce7', Q2: '#fffbeb', Q3: '#fee2e2', Q4: '#fffbeb' } %}
+          {% set qlabel = { Q1: '强看好', Q2: '以退为进', Q3: '明确看淡', Q4: '强撑矛盾' } %}
+          {% for q in ['Q1','Q2','Q3','Q4'] %}
+          {% if q == 'Q1' %}{% set qx = cx %}{% set qy = cy - qh %}
+          {% elif q == 'Q2' %}{% set qx = cx - qw %}{% set qy = cy - qh %}
+          {% elif q == 'Q3' %}{% set qx = cx - qw %}{% set qy = cy %}
+          {% else %}{% set qx = cx %}{% set qy = cy %}{% endif %}
+          {% if a.dom == q %}<rect x="{{ qx }}" y="{{ qy }}" width="{{ qw }}" height="{{ qh }}" fill="{{ qcol[q] }}" fill-opacity="0.16" stroke="{{ qcol[q] }}" stroke-opacity="0.5" stroke-width="2"/>
+          {% else %}<rect x="{{ qx }}" y="{{ qy }}" width="{{ qw }}" height="{{ qh }}" fill="{{ qbg[q] }}" fill-opacity="0.1" stroke="{{ qcol[q] }}" stroke-opacity="0.5" stroke-width="0.8"/>{% endif %}
+          <text x="{{ qpos[q].x }}" y="{{ qpos[q].y - 26 }}" text-anchor="middle" font-size="12" font-weight="800" fill="{{ qcol[q] }}">{{ qlabel[q] }}{% if a.dom == q %} ★{% endif %}</text>
+          <text x="{{ qpos[q].x }}" y="{{ qpos[q].y + 4 }}" text-anchor="middle" font-size="24" font-weight="800" fill="#1f2937">{{ a.quads[q] }} 家</text>
+          {% if a.dom == q %}<text x="{{ qpos[q].x }}" y="{{ qpos[q].y + 26 }}" text-anchor="middle" font-size="9.5" fill="#64748b">主流判定</text>{% endif %}
+          {% endfor %}
+          <line x1="{{ padX }}" y1="{{ cy }}" x2="{{ 440 - padX }}" y2="{{ cy }}" stroke="#94a3b8" stroke-width="1.4"/>
+          <line x1="{{ cx }}" y1="{{ padY }}" x2="{{ cx }}" y2="{{ 360 - padY }}" stroke="#94a3b8" stroke-width="1.4"/>
+          <text x="{{ cx }}" y="{{ 356 }}" text-anchor="middle" font-size="10.5" fill="#64748b">盘口减弱 ←——— 盘口变化 ———→ 盘口增强</text>
+          <text x="{{ 440 - 6 }}" y="{{ cy - 8 }}" text-anchor="end" font-size="10" fill="#64748b">↑ 支持增强</text>
+          <text x="{{ 440 - 6 }}" y="{{ cy + 18 }}" text-anchor="end" font-size="10" fill="#64748b">↓ 支持减弱</text>
+          <text x="{{ cx + 18 }}" y="{{ cy - 8 }}" font-size="9.5" fill="#16a34a">稳降水 {{ a.quads.M1 }}</text>
+          <text x="{{ cx + 18 }}" y="{{ cy + 16 }}" font-size="9.5" fill="#dc2626">稳升水 {{ a.quads.M2 }}</text>
+          <text x="{{ cx + 18 }}" y="{{ cy + 38 }}" font-size="9.5" fill="#64748b">稳平 {{ a.quads.M0 }}</text>
+          {% if a.flipN %}<text x="{{ cx }}" y="{{ 326 }}" text-anchor="middle" font-size="9.5" fill="#b45309">换边 {{ a.flipN }} 家（让球方易主）</text>{% endif %}
+        </svg>
+        <p class="mt-2 text-center text-[10px] text-slate-400">横轴=盘口变化（升盘=让球加深）；纵轴=支持变化（让球方水位降=被买）。★=按主流判定。</p>
+      </div>
+
+      <!-- 判定 + 预期 + 让球 -->
+      <div class="flex flex-col gap-3">
+        <div class="rounded-2xl border p-4 {% if a.dom == 'Q1' %}border-emerald-200 bg-emerald-50{% elif a.dom == 'Q3' %}border-red-100 bg-red-50{% elif a.dom == 'Q2' or a.dom == 'Q4' %}border-amber-200 bg-amber-50{% elif a.dom == null %}border-indigo-200 bg-indigo-50{% else %}border-slate-200 bg-slate-50{% endif %}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[10px] font-bold tracking-wider text-slate-500">主流判定</div>
+            {% if a.rel %}<span class="rounded-full px-2 py-0.5 text-[10px] font-bold {% if a.rel == '强力信号' %}bg-emerald-100 text-emerald-700{% elif a.rel == '方向相反' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600{% endif %}">{% if a.rel == '强力信号' %}★ {% endif %}{{ a.rel }}</span>{% endif %}
+          </div>
+          <div class="mt-1 text-lg font-black text-slate-800">{{ a.domLabel }}{% if a.dom == 'Q1' or a.dom == 'Q2' or a.dom == 'Q3' or a.dom == 'Q4' %} ★{% endif %}</div>
+          <div class="mt-0.5 text-[10px] font-bold text-slate-500">{{ a.domDesc }}</div>
+          <p class="mt-1 text-[11px] leading-5 text-slate-600">{% if a.dom == 'Q1' %}盘口加深 + 让球方被买：真金白银加码{% elif a.dom == 'Q2' %}盘口变浅但让球方仍被买：退盘有钱流入，姿态可疑{% elif a.dom == 'Q3' %}盘口变浅 + 让球方被抛：资金真撤离，明确看淡{% elif a.dom == 'Q4' %}盘口加深但让球方被抛：硬撑，警惕转折{% elif a.dom == null %}让球方易主：初盘让球方被市场抛弃{% else %}盘口水位平稳{% endif %}</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-[10px] font-bold tracking-wider text-slate-500">预期方向 · 亚盘</div>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            <span class="text-base font-black text-slate-800">{{ a.expText or '—（无方向预期）' }}</span>
+            {% if a.expHit == true %}<span class="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">√ 命中</span>
+            {% elif a.expHit == false %}<span class="rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-black text-white">× 未中</span>
+            {% elif a.settleRes == '走' %}<span class="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-black text-slate-600">走盘</span>{% endif %}
+          </div>
+          <p class="tnum mt-1 text-[11px] text-slate-500">结算：{{ a.settleRes or '—' }}（让{{ a.settleSide }}{{ a.settleLine }}）</p>
+        </div>
+        <div class="rounded-2xl border border-sky-100 bg-sky-50/40 p-4">
+          <div class="text-[10px] font-bold tracking-wider text-sky-700">让球玩法</div>
+          <div class="mt-1 flex flex-wrap items-center gap-1.5">
+            <span class="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-black text-sky-700 ring-1 ring-sky-200">{{ a.glTxt }}</span>
+            {% if a.glBuy %}<span class="text-base font-black text-slate-800">买【{{ a.glBuy }}】</span>{% endif %}
+          </div>
+          <p class="mt-1 text-[11px] leading-5 text-slate-600">
+            {% if a.glActual %}<span class="text-slate-500">让球后实际：{{ a.glActual }}</span>
+            {% if a.glHit == true %}<span class="ml-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">√ 让球命中</span>
+            {% elif a.glHit == false %}<span class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-black text-white">× 让球未命中</span>{% endif %}
+            {% else %}<span class="text-slate-400">未开赛</span>{% endif %}
+          </p>
+          <p class="mt-1 text-[10px] leading-4 text-slate-400">买卖方向由亚盘判定推导（看好主队→让主胜/让平，看衰主队→让平/让负），历史 ~80%；强力信号=机会信号 ~90%。</p>
+        </div>
+        <!-- 背离象限解读（紧凑并排，mt-auto 贴底使右列与左列 SVG 等高） -->
+        <div class="mt-auto rounded-2xl border border-slate-200 bg-white p-3.5">
+          <div class="text-[10px] font-bold tracking-wider text-slate-500">背离象限解读</div>
+          <div class="mt-1.5 grid gap-1.5 sm:grid-cols-2">
+            <div class="rounded-lg border px-2.5 py-1.5 {% if a.dom == 'Q2' %}border-amber-300 bg-amber-50{% else %}border-slate-100 bg-slate-50/60{% endif %}">
+              <span class="text-[10px] font-black text-amber-700">以退为进</span>{% if a.dom == 'Q2' %}<span class="ml-1 rounded-full bg-amber-500 px-1 py-px text-[8px] font-black text-white">本场</span>{% endif %}
+              <p class="mt-0.5 text-[9.5px] leading-3.5 text-slate-500">降盘+被买 → 让球方输盘（~67%）</p>
+            </div>
+            <div class="rounded-lg border px-2.5 py-1.5 {% if a.dom == 'Q4' %}border-amber-300 bg-amber-50{% else %}border-slate-100 bg-slate-50/60{% endif %}">
+              <span class="text-[10px] font-black text-amber-700">强撑矛盾</span>{% if a.dom == 'Q4' %}<span class="ml-1 rounded-full bg-amber-500 px-1 py-px text-[8px] font-black text-white">本场</span>{% endif %}
+              <p class="mt-0.5 text-[9.5px] leading-3.5 text-slate-500">升盘+被抛 → 让球方输盘（两可）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

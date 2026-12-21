@@ -26,8 +26,9 @@ Thumbs.db
 # WorkBuddy 内部数据（若希望提交团队记忆，可删除此行）
 .workbuddy/
 
-# 构建产物（output/ 为静态站产物，本地预览用）
+# 构建产物（output/ 为竞彩赛程站产物、output-prediction/ 为 eleventy 预测站产物，均本地预览用）
 output
+output-prediction
 
 # GitHub Pages（docs 目录已弃用，保留忽略防误提交）
 docs/

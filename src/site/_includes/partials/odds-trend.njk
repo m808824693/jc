@@ -1,0 +1,88 @@
+<!-- 欧赔走势：公司 Tab 切换 + 共识/分歧 -->
+{% if m.trend %}
+<section id="trend" class="rise-in rise-in-3 mt-8">
+  <div class="panel rounded-3xl p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="flex flex-wrap items-baseline gap-2">
+        <h2 class="text-lg font-black text-slate-800">欧赔走势 · 1x2</h2>
+        {% if m.trend.fetched_at %}<span class="text-[10px] text-slate-400">截至 {{ m.trend.fetched_at }}</span>{% endif %}
+      </div>
+      <div class="flex items-center gap-3"><span class="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700">市场</span><span class="panel-head">ODDS TREND</span></div>
+    </div>
+    <p class="mt-1 text-xs text-slate-400">按公司切换查看各自走势 · 主胜（绿）/平局（黄）/客胜（蓝）</p>
+    <div class="mt-6 flex flex-wrap gap-2">
+      {% for c in m.trend.companies %}
+      <button type="button" class="month-pill co-pill {% if loop.index == 1 %}is-active{% endif %} shrink-0 rounded-full px-4 py-1.5 text-xs {% if loop.index == 1 %}font-semibold{% else %}font-semibold text-slate-500{% endif %}" onclick="switchCompany('{{ c.id }}', this)">公司 {{ loop.index }}{% if c.major %}<span class="ml-1.5 rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-700">主</span>{% endif %}</button>
+      {% endfor %}
+    </div>
+    {% for c in m.trend.companies %}
+    <div id="{{ c.id }}" class="company-panel mt-5 {% if loop.index != 1 %}hidden{% endif %}">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
+          <span class="text-sm font-bold text-slate-800">公司 {{ loop.index }}{% if c.major %} <span class="ml-1 text-[10px] font-medium text-emerald-600">主要公司</span>{% endif %}</span>
+          <span class="tnum text-xs text-slate-500">初 <b class="text-slate-700">{{ c.init.h }}</b> / <b class="text-slate-700">{{ c.init.d }}</b> / <b class="text-slate-700">{{ c.init.a }}</b> → 临 <b class="text-emerald-700">{{ c.latest.h }}</b> / <b class="text-amber-600">{{ c.latest.d }}</b> / <b class="text-sky-700">{{ c.latest.a }}</b></span>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-4 px-1 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-emerald-600"></span>主胜 {{ c.latest.h }}</span>
+          <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-amber-500"></span>平局 {{ c.latest.d }}</span>
+          <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-sky-600"></span>客胜 {{ c.latest.a }}</span>
+          <span class="ml-auto text-slate-400">{{ c.points_n }} 个采样点 · 凯利 {{ c.keilly }}</span>
+        </div>
+      </div>
+      <div class="mt-3 grid gap-3 lg:grid-cols-2">
+        {% if c.chart %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold tracking-wider text-slate-500">赔率走势折线</span><span class="text-[10px] text-slate-400">{{ c.chart.n }} 个采样点 · 区间 {{ c.chart.min }} ~ {{ c.chart.max }}</span></div>
+          <svg viewBox="0 0 560 200" class="mt-2 w-full">
+            <g stroke="rgba(100,116,139,0.14)" stroke-width="1">
+              <line x1="10" y1="50" x2="550" y2="50" />
+              <line x1="10" y1="100" x2="550" y2="100" />
+              <line x1="10" y1="150" x2="550" y2="150" />
+            </g>
+            <path d="{{ c.chart.pathH }}" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" />
+            <path d="{{ c.chart.pathD }}" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+            <path d="{{ c.chart.pathA }}" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="mt-2 flex flex-wrap gap-4 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-emerald-600"></span>主胜 {{ c.latest.h }}</span>
+            <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-amber-500"></span>平局 {{ c.latest.d }}</span>
+            <span class="flex items-center gap-1.5"><span class="h-1.5 w-5 rounded-full bg-sky-600"></span>客胜 {{ c.latest.a }}</span>
+          </div>
+        </div>
+        {% endif %}
+        <div class="flex flex-col justify-center rounded-2xl border border-slate-200 bg-white p-4 {% if not c.chart %}lg:col-span-2{% endif %}">
+          <div class="text-xs font-bold tracking-wider text-slate-500">初 → 临 走势解读</div>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-3">
+            {% for cell in c.cells %}
+            <div class="rounded-xl bg-slate-50 p-3">
+              <div class="flex items-center justify-between text-xs"><span class="text-slate-500">{{ cell.label }}</span><span class="tnum font-bold {{ cell.tx }}">{{ cell.d }}</span></div>
+              <div class="tnum mt-0.5 text-sm font-bold text-slate-800">{{ cell.init }} → {{ cell.latest }}</div>
+              <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full {{ cell.bar }}" style="width:{{ cell.w }}%"></div></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="mt-3 rounded-xl bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-800"><b>解读</b>：{{ c.summary }}；凯利 <b class="tnum">{{ c.keilly }}</b>。</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white/70 p-5">
+      <div class="flex items-center justify-between"><span class="text-sm font-bold text-slate-700">全公司 共识 / 分歧</span><span class="text-[10px] text-slate-400">{{ m.trend.n }} 家公司</span></div>
+      <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+        <span class="rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700">主胜 {{ m.trend.statH.dir }} {{ m.trend.statH.cnt }} 家</span>
+        <span class="rounded-full bg-amber-50 px-2.5 py-1 font-bold text-amber-700">平局 {{ m.trend.statD.dir }} {{ m.trend.statD.cnt }} 家</span>
+        <span class="rounded-full bg-sky-50 px-2.5 py-1 font-bold text-sky-700">客胜 {{ m.trend.statA.dir }} {{ m.trend.statA.cnt }} 家</span>
+      </div>
+      <div class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs leading-relaxed text-emerald-800"><b>共识</b>：{{ m.trend.consensusH }}、{{ m.trend.consensusA }}。</div>
+    </div>
+    <script>
+      function switchCompany(id, btn) {
+        var ps = document.querySelectorAll('.company-panel'); for (var i = 0; i < ps.length; i++) ps[i].classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+        var pills = document.querySelectorAll('.co-pill'); for (var j = 0; j < pills.length; j++) pills[j].classList.remove('is-active');
+        btn.classList.add('is-active');
+      }
+    </script>
+  </div>
+</section>
+{% endif %}
