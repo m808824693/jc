@@ -1,0 +1,82 @@
+name: 手动重建并发布
+
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "销售日（空格分隔，例如 2026-12-21 2026-12-22；留空=今天前后各 2 天）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 计算销售日
+        id: dates
+        run: |
+          if [ -n "${{ github.event.inputs.dates }}" ]; then
+            echo "list=${{ github.event.inputs.dates }}" >> "$GITHUB_OUTPUT"
+          else
+            d=""
+            for off in -2 -1 0 1 2; do d="$d $(date -d "$off day" +%F)"; done
+            echo "list=$d" >> "$GITHUB_OUTPUT"
+          fi
+          echo "使用销售日: $(cat "$GITHUB_OUTPUT" | tail -1)"
+
+      - name: 拉取网易竞彩数据并生成静态站
+        run: pnpm site:build ${{ steps.dates.outputs.list }}
+
+      - name: 打包单文件（含日期切换 / 搜索 / PWA 注入）
+        run: python3 scripts/build-single-file.py
+
+      - name: 发布到 gh-pages
+        run: |
+          set -e
+          OUT="/tmp/ghp"
+          rm -rf "$OUT" && mkdir -p "$OUT"
+          cp "竞彩赛程.html" "$OUT/index.html"
+          if [ -d site ]; then cp -f site/* "$OUT"/; fi
+          touch "$OUT/.nojekyll"
+          cd "$OUT"
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "site: $(date -u +%F) 竞彩赛程（Actions 手动重建）"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: 结果汇总
+        if: always()
+        run: |
+          {
+            echo "### 竞彩赛程 · 重建结果"
+            echo ""
+            echo "- 状态：${{ job.status }}"
+            echo "- 页面：https://m808824693.github.io/jc/"
+            if [ -f "竞彩赛程.html" ]; then
+              echo "- 单文件：$(du -h "竞彩赛程.html" | cut -f1)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
