@@ -376,6 +376,7 @@ const LIVE_JS = `
         mn.style.color=s.f?'#94a3b8':'#e11d48';
       }
       if(dl){
+        if(s.f&&el.querySelector('[data-static-final]')){dl.hidden=true;continue;}
         var sig=s.h+':'+s.a+'|'+s.f+'|'+s.mi;
         if(dl.getAttribute('data-sig')!==sig){
           dl.setAttribute('data-sig',sig);dl.hidden=false;
@@ -403,11 +404,11 @@ const LIVE_JS = `
   }
   function run(i){
     if(busy||document.hidden)return;
-    if(i>=SRC.length){status(false);setTimeout(function(){run(0)},45000);return;}
+    if(i>=SRC.length){status(false);setTimeout(function(){run(0)},30000);return;}
     busy=true;
     fetch(SRC[i]+(SRC[i].indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(d){busy=false;data=d;lastOk=Date.now();status(true,paint());setTimeout(function(){run(0)},45000)})
+      .then(function(d){busy=false;data=d;lastOk=Date.now();status(true,paint());setTimeout(function(){run(0)},30000)})
       .catch(function(){busy=false;run(i+1)});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run(0)});
@@ -523,7 +524,7 @@ for (const [date, list] of bySale) {
     <div class="text-[11px] font-bold tracking-[0.25em] text-emerald-600">${fmt(m.match_no)} · ${fmt(m.league)} · 开赛 ${fmt(m.kickoff_cn)} · 让球 ${gl || '—'}</div>
     <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
       <h1 class="text-2xl font-black tracking-tight text-slate-800 md:text-3xl">${fmt(m.home)} <span class="mx-1 text-slate-300">vs</span> ${fmt(m.away)}</h1>
-      ${m.finished ? `<div class="text-lg font-black text-amber-700">${scoreStr(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${scoreStr(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
+      ${m.finished ? `<div data-static-final class="text-lg font-black text-amber-700">${scoreStr(m.score)}<div class="text-[10px] font-medium text-slate-400">半场 ${scoreStr(m.half_score)}</div></div>` : '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">赛前</span>'}
     </div>
     <div data-detail-live hidden class="mt-3 text-sm font-black"></div>
   </div>
