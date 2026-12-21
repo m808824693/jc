@@ -24,6 +24,19 @@ title: 赛事红绿灯
     <p class="rise-in mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-xs font-bold tracking-[0.25em] text-emerald-700 shadow-sm"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>ODDS SIGNALS</p>
     <h1 class="rise-in rise-in-1 text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl"><span class="text-slate-800">每一场对决，</span><br /><span class="text-gradient">赔率自己会说话</span></h1>
     <p class="rise-in rise-in-2 mt-6 max-w-2xl text-base leading-relaxed text-slate-500 md:text-lg">自动拉取每日赛程与欧赔走势，脚本化计算共识方向、可信度评分与三档判定，生成比分剧本，赛后自动归档验证。</p>
+    {% if matches.dailyPages.length %}
+    {% set latest = matches.dailyPages[0] %}
+    <div class="rise-in rise-in-3 mt-8 flex flex-wrap items-center gap-3">
+      <a href="daily/{{ latest.date }}.html" class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition active:scale-95">
+        <span>查看 {{ latest.date }} 每日汇总</span>
+        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-black">{{ latest.rows.length }} 场</span>
+        <span class="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+      {% if matches.dailyPages.length > 1 %}
+      <a href="#archive" class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700">往期归档</a>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -39,7 +52,7 @@ title: 赛事红绿灯
       </div>
     </div>
     {% endif %}
-    <h2 class="rise-in rise-in-1 whitespace-nowrap text-3xl font-black leading-snug tracking-tight text-slate-800 md:text-5xl">最好的交易，<span class="text-gradient">往往是那些你没有建仓的交易。</span></h2>
+    <h2 class="rise-in rise-in-1 text-2xl font-black leading-snug tracking-tight text-slate-800 sm:text-3xl md:whitespace-nowrap md:text-5xl">最好的交易，<span class="text-gradient">往往是那些你没有建仓的交易。</span></h2>
   </div>
 </section>
 
