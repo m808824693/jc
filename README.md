@@ -73,6 +73,8 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 >
 > **流水为什么换成 zgzcw**：原 `vip.titan007.com/changeDetail/handicap.aspx` 对机房出口做了 TLS 指纹级反爬——curl 报 `unexpected eof`、Node fetch 报 `UND_ERR_SOCKET`，只有完整浏览器上下文能拿 200，线上跑不动。`odds.zgzcw.com` 的 ajax 接口在任何网络下都稳定返回 JSON，且一次请求就能拿到**全部场次 × 17 家公司**的欧赔/亚盘/大小球，比原接口（单场单公司一次请求）效率高两个数量级。zgzcw 只给「初盘 + 即时」两档，所以逐次流水改为**每 5 分钟轮询 + 变化去重**生成：数值没动就不记，动了才追加一个点。
 >
+> **公司名显示**：源站把 17 家公司的名字做了遮罩（`36*`、`ＳＢ/*`、`平*`…）。`modules/source/zgzcw.ts` 里的 `ZGW_COMPANY_FULL` 补回了业内通用称谓，`maskCompanyName()` 再按「前 4 字 + 星号」输出展示名（`Bet365 → Bet3**`、`Interwetten → Inte*******`、`威廉希尔` 正好 4 字不打码）。要改某个称谓，只动这张表一处，全站生效。
+>
 > 公司 id 对应关系（`ZGW_TO_TITAN_CID`）：`2(36*)→8 Bet365`、`22(平*)→47 平博`、`7(澳*)→1 澳彩`、`15(利*)→31 利记`、`136(香港马*)→48 香港马会`、`9(威*)→9 威廉希尔`；其余（立博/易胜博/韦德/Interwetten/12bet/10bet/18bet/盈禾/SBOBET）在 titan 亚盘体系无同名档，保留 zgzcw 自有 id。
 
 **信号（`modules/signals/`）**

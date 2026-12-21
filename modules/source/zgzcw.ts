@@ -32,12 +32,45 @@ export type ZgwType = 'jc' | 'bd' | 'qb' | 'jqc' | 'bqc' | 'sfc';
 /** zgzcw 全部 17 家公司（顺序与页面一致） */
 export const ZGW_COMPANY_IDS: readonly number[] = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 22, 136];
 
-/** zgzcw 公司名（原文即带遮罩星号，照抄便于对账） */
+/** zgzcw 公司名（源站原文，带遮罩星号，用于解析兜底与对账） */
 export const ZGW_COMPANY_NAMES: Readonly<Record<number, string>> = {
   2: '36*', 3: 'ＳＢ/*', 4: '10b*', 5: '立*', 6: '*陞', 7: '澳*', 8: 'S*A*',
   9: '威*', 10: '易*', 11: '韦*', 13: 'Int*en', 14: '12b*', 15: '利*',
   16: '盈*', 17: '18B*', 22: '平*', 136: '香港马*',
 };
+
+/**
+ * 17 家公司的完整名称（按 zgzcw 的 SOURCE_COMPANY_ID 索引）
+ * 说明：源站出于合规把这些名字做了遮罩（36* / ＳＢ/* / 平* 等），这里补回业内通用称谓，
+ *   展示时再按「前 4 字 + 星号」二次遮罩（见 maskCompanyName），既能认出来也不整名外露。
+ *   若某个称谓与你的习惯叫法不同，改这张表一处即可，全站生效。
+ */
+export const ZGW_COMPANY_FULL: Readonly<Record<number, string>> = {
+  2: 'Bet365', 3: 'SBOBET', 4: '10BET', 5: '立博', 6: '明陞', 7: '澳门', 8: '沙巴',
+  9: '威廉希尔', 10: '易胜博', 11: '韦德', 13: 'Interwetten', 14: '12BET',
+  15: '利记', 16: '盈禾', 17: '18BET', 22: '平博', 136: '香港马会',
+};
+
+/**
+ * 展示名：只露前 keep 个字（默认 4），其余字符按原长补星号。
+ *   Interwetten → Inte*******   Bet365 → Bet3**   威廉希尔 → 威廉希尔（正好 4 字，不打码）
+ */
+export function maskCompanyName(full: string, keep = 4): string {
+  const s = String(full || '').trim();
+  if (!s) return '';
+  if (s.length <= keep) return s;
+  return s.slice(0, keep) + '*'.repeat(s.length - keep);
+}
+
+/** 17 家公司的展示名（已按 4 字 + 星号遮罩） */
+export const ZGW_COMPANY_DISPLAY: Readonly<Record<number, string>> = Object.fromEntries(
+  Object.entries(ZGW_COMPANY_FULL).map(([cid, name]) => [cid, maskCompanyName(name)])
+);
+
+/** 取某公司的展示名（未知 id 回退到源站名再遮罩） */
+export function displayNameOf(cid: number, fallback = ''): string {
+  return ZGW_COMPANY_DISPLAY[cid] ?? maskCompanyName(fallback || `c${cid}`);
+}
 
 /**
  * zgzcw 公司 → titan 亚盘公司 id（仅映射能确定对应的核心 6 家，供 signals 复用）

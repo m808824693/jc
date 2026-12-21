@@ -20,6 +20,7 @@ import { oddsSignals, evoOf, over1Count, buildHandicapFlow, asianSignals } from 
 import { scriptPrediction } from '../modules/signals/odds/script.js';
 import { findFlow } from '../modules/source/odds-flow.js';
 import { lineToText } from '../modules/source/handicap-detail.js';
+import { displayNameOf, ZGW_COMPANY_FULL, ZGW_TO_TITAN_CID } from '../modules/source/zgzcw.js';
 
 function todayCn(): string {
   return new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai' })
@@ -127,9 +128,6 @@ function scriptsFromMarket(odds: any) {
 
 
 /* ---------- 实时赔率变化（zgzcw 5 分钟流水）：展平成模板可直接渲染的字符串 ---------- */
-const ZGW_ALIAS: Readonly<Record<number, string>> = {
-  2: 'Bet365', 22: '平博', 7: '澳彩', 15: '利记', 136: '香港马会', 9: '威廉希尔',
-};
 const f2 = (v: number | null | undefined) => (v === null || v === undefined ? '—' : String(Math.round(v * 100) / 100));
 function fmtEu(q: { h: number | null; d: number | null; a: number | null } | null): string {
   return q ? `${f2(q.h)} / ${f2(q.d)} / ${f2(q.a)}` : '—';
@@ -152,9 +150,10 @@ function buildZgwView(flow: any): any {
     const pts = c.points ?? [];
     const last = pts[pts.length - 1] ?? null;
     return {
-      name: c.name ?? `c${cid}`,
-      alias: ZGW_ALIAS[Number(cid)] ?? '',
-      isKey: !!ZGW_ALIAS[Number(cid)],
+      // 展示名：完整公司名只露前 4 字，其余用星号（如 Interwetten → Inte*******）
+      name: displayNameOf(Number(cid), c.name ?? ''),
+      full: ZGW_COMPANY_FULL[Number(cid)] ?? c.name ?? `c${cid}`,
+      isKey: ZGW_TO_TITAN_CID[Number(cid)] !== undefined,
       changes: Math.max(0, pts.length - 1),
       n: pts.length,
       ah: fmtAh(last?.ah ?? null),
@@ -177,7 +176,7 @@ function buildZgwView(flow: any): any {
     maxChanges,
     maxPoints,
     keyRows: rows.filter((r) => r.isKey).slice(0, 6),
-    otherRows: rows.filter((r) => !r.isKey).slice(0, 6),
+    otherRows: rows.filter((r) => !r.isKey),
   };
 }
 
