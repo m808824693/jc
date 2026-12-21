@@ -347,8 +347,8 @@ const leagueHtml = (cp, leagueCn) => {
 
 /* ── 比分直播：前端只读快照（后端 scripts/live-scores-tick.sh 每分钟更新，落 live 分支 + jsDelivr） ── */
 const LIVE_SRC = [
-  'https://cdn.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json',
   'https://raw.githubusercontent.com/m808824693/jc/main/data/live-scores.json',
+  'https://cdn.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json',
   'https://cdn.jsdelivr.net/gh/m808824693/jc@live/live-scores.json',
   'https://m808824693.github.io/jc/live-scores.json',
 ];
@@ -402,13 +402,22 @@ const LIVE_JS = `
     var base=t.textContent.replace(/ · \\d+ 秒前$/,'');
     t.textContent=base+' · '+d+' 秒前';
   }
+  var lastU='';
+  function delay(live){return live>0?30000:180000}
   function run(i){
     if(busy||document.hidden)return;
-    if(i>=SRC.length){status(false);setTimeout(function(){run(0)},30000);return;}
+    if(i>=SRC.length){status(false);setTimeout(function(){run(0)},180000);return;}
     busy=true;
     fetch(SRC[i]+(SRC[i].indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(d){busy=false;data=d;lastOk=Date.now();status(true,paint());setTimeout(function(){run(0)},30000)})
+      .then(function(d){
+        busy=false;
+        if(!d||!d.u){run(i+1);return}
+        if(lastU&&String(d.u)<lastU&&i<SRC.length-1){run(i+1);return} /* 比上次还旧：换下一个源 */
+        lastU=String(d.u);data=d;
+        var live=paint();status(true,live);
+        setTimeout(function(){run(0)},delay(live));
+      })
       .catch(function(){busy=false;run(i+1)});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run(0)});
