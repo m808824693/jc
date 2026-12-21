@@ -27,3 +27,36 @@ export {
   type HandicapNormalized,
   type HandicapLineItem,
 } from "./handicap.js";
+// 赔率流水：zgzcw 欧亚指数 + 5 分钟轮询累积（替代 vip.titan007.com）
+export {
+  fetchZgzcwOdds,
+  parseZgzcwOdds,
+  todayCn,
+  tomorrowCn,
+  ZGW_COMPANY_IDS,
+  ZGW_COMPANY_NAMES,
+  ZGW_TO_TITAN_CID,
+  TITAN_TO_ZGW_CID,
+  type ZgwType,
+  type ZgwMatch,
+  type ZgwQuote,
+  type ZgwEu,
+  type ZgwAh,
+  type ZgwOu,
+} from "./zgzcw.js";
+export {
+  appendSnapshot,
+  loadFlow,
+  listFlows,
+  listFlowDates,
+  findFlow,
+  flowToAhChanges,
+  ahChangesForTitanCid,
+  flowDir,
+  flowFile,
+  type MatchFlow,
+  type FlowCompany,
+  type FlowPoint,
+  type AppendStat,
+} from "./odds-flow.js";
+export { lineToText, parseAhLine, type AhChange } from "./handicap-detail.js";

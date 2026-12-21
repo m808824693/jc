@@ -18,6 +18,7 @@ eleventyComputed:
   <a href="#match" onclick="navAnchor(event)" class="nav-item">比赛信息</a>
   <a href="#profile" onclick="navAnchor(event)" class="nav-item">球队画像</a>
   <a href="#trend" onclick="navAnchor(event)" class="nav-item">欧赔走势</a>
+  {% if m.zgw %}<a href="#flow" onclick="navAnchor(event)" class="nav-item">实时赔率</a>{% endif %}
   {% if m.signals %}<a href="#signals" onclick="navAnchor(event)" class="nav-item">欧赔信号</a>{% endif %}
   {% if m.asian and m.asian.ok %}<a href="#asian" onclick="navAnchor(event)" class="nav-item">亚盘分析</a>{% endif %}
   {% if m.signals %}<a href="#script" onclick="navAnchor(event)" class="nav-item">剧本预测</a>{% endif %}
@@ -27,6 +28,7 @@ eleventyComputed:
   {% include "partials/header-card.njk" %}
   {% include "partials/profile.njk" %}
   {% include "partials/odds-trend.njk" %}
+  {% include "partials/odds-flow.njk" %}
   {% include "partials/signals.njk" %}
   {% include "partials/asian-analysis.njk" %}
   {% include "partials/script-prediction.njk" %}

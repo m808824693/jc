@@ -16,7 +16,8 @@ import { quantEuropeanSniperV4, cleanEu } from "../modules/signals/eu/eu-v4.ts";
 import { quantAsianDeviationV14 } from "../modules/signals/asian/ah-v14.ts";
 import { quantAsianFinal } from "../modules/signals/asian/ah-final.ts";
 import { quantAsianSniperV18 } from "../modules/signals/asian/ah-v18.ts";
-import { fetchHandicapDetail } from "../modules/source/handicap-detail.ts";
+import { findFlow, ahChangesForTitanCid, appendSnapshot } from "../modules/source/odds-flow.ts";
+import { fetchZgzcwOdds, todayCn } from "../modules/source/zgzcw.ts";
 import { getReadableDirective, getFinalAction, convertToJingcai, convertToJingcaiFull } from "../modules/signals/readable.ts";
 import { detectStrongTeamTrap, gateSignal, tierOf } from "../modules/signals/referee.ts";
 import { calculateFactorAlpha, factorCn } from "../modules/signals/factor.ts";
@@ -175,11 +176,25 @@ function matchTitanByNo(jcNo, noToTid, raws) {
   return null;
 }
 
-// ===== 亚盘 pre 数据源统一（2026-08-13 解封）=====
+// ===== 亚盘 pre 数据源统一 =====
 // 5 家公司（8/47/1/31/48）逐次流水 → 双轨猎手(365) / V18(365+平博) / V14(5 家同源)
-// 数据源优先级：data/matches store → .train/titan → .train/titan-other → 在线（仅 allowOnline）
+// 数据源优先级：data/matches store → .train/titan → .train/titan-other
+//              → zgzcw 5 分钟流水（当前主源，替代 vip.titan007.com）
 const AH_PRE_CIDS = ["8", "47", "1", "31", "48"];
-async function loadPre(tid, cid, allowOnline) {
+
+/** 流水缺失时兜底实时抓一次 zgzcw（一次请求拿全 17 家 × 全部场次） */
+async function ensureFlow(ctx) {
+  let f = findFlow(ctx);
+  if (f) return f;
+  try {
+    const date = ctx?.date || todayCn();
+    appendSnapshot(await fetchZgzcwOdds({ date }));
+    f = findFlow(ctx);
+  } catch { /* 在线失败忽略 */ }
+  return f;
+}
+
+async function loadPre(tid, cid, allowOnline, ctx = null) {
   const storeAh = join("data", "matches", tid, "ah_raw.json");
   if (existsSync(storeAh)) {
     const raw = JSON.parse(readFileSync(storeAh, "utf8"));
@@ -193,11 +208,12 @@ async function loadPre(tid, cid, allowOnline) {
       if (p?.length) return p;
     }
   }
-  if (allowOnline) {
+  if (ctx && (ctx.jcNo || (ctx.home && ctx.away))) {
     try {
-      const d = await fetchHandicapDetail(tid, Number(cid), { ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0" });
-      if (d.pre?.length) return d.pre;
-    } catch { /* 在线失败忽略 */ }
+      const flow = allowOnline ? await ensureFlow(ctx) : findFlow(ctx);
+      const pre = flow ? ahChangesForTitanCid(flow, Number(cid)) : null;
+      if (pre?.length) return pre;
+    } catch { /* 流水读取失败忽略 */ }
   }
   return null;
 }
@@ -300,7 +316,13 @@ for (const date of allDates) {
     try {
       const tid = String(r.id);
       const preByCid = {};
-      for (const cid of AH_PRE_CIDS) preByCid[cid] = await loadPre(tid, cid, true);
+      const flowCtx = {
+        date: actualDateOf(x.no, r.kickoff, date),
+        jcNo: r.jc_no || x.no,
+        home: x.home || r.home,
+        away: x.away || r.away,
+      };
+      for (const cid of AH_PRE_CIDS) preByCid[cid] = await loadPre(tid, cid, true, flowCtx);
       const b365Pre = preByCid["8"], pinPre = preByCid["47"];
       ahV14 = dropLow(quantAsianDeviationV14({ companies: buildAhCompanies(preByCid) }, cleanEu(r), league, null, { forceElite: true }));
       if (b365Pre?.length >= 5) {

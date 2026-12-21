@@ -66,10 +66,14 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 | 欧赔走势 | `txt.titan007.com/1x2/{id}.js` | `titan.ts` `parseTrendJs` / `getTrend` | 逐家公司 1x2 初盘/即时/变化点序列（`NormalizedTrend`） |
 | 亚盘让球 | `m.titan007.com/HandicapDataInterface.ashx?oddskind=0` | `handicap.ts` `getHandicap` / `normalizeHandicap` | 15 家公司多档让球线 + 水位，归一化按线分桶 |
 | 大小球 | 同上 `oddskind=1` | `handicap.ts` | 各公司大小球线 + 大/小球水位 |
-| 逐次流水 | `vip.titan007.com/changeDetail/handicap.aspx` | `handicap-detail.ts` `fetchHandicapDetail` | 单家公司完整盘口变化历史（时间、线、水位） |
+| 赔率变化流水 | `POST odds.zgzcw.com/odds/oyzs_ajax.action`（页面 `odds.zgzcw.com/odds/oyzs/`） | `zgzcw.ts` `fetchZgzcwOdds` + `odds-flow.ts` `appendSnapshot` | 17 家公司 × 欧赔/亚盘/大小球的「初盘 + 即时」；由 5 分钟轮询累积成逐次变化流水 |
 | 落盘 | — | `store.ts` | `data/matches/{id}/{info,eu_raw,ah_raw,ou_raw}.json` + 日期索引 |
 
 > `resolveTitanId` 会按 `date → date-1 → date-2` 回查：titan 列表按「比赛日（跨夜场归前一日）」分组，而竞彩编号的星期是销售日口径，两者常差 1~2 天，只查当天会大面积找不到 id。
+>
+> **流水为什么换成 zgzcw**：原 `vip.titan007.com/changeDetail/handicap.aspx` 对机房出口做了 TLS 指纹级反爬——curl 报 `unexpected eof`、Node fetch 报 `UND_ERR_SOCKET`，只有完整浏览器上下文能拿 200，线上跑不动。`odds.zgzcw.com` 的 ajax 接口在任何网络下都稳定返回 JSON，且一次请求就能拿到**全部场次 × 17 家公司**的欧赔/亚盘/大小球，比原接口（单场单公司一次请求）效率高两个数量级。zgzcw 只给「初盘 + 即时」两档，所以逐次流水改为**每 5 分钟轮询 + 变化去重**生成：数值没动就不记，动了才追加一个点。
+>
+> 公司 id 对应关系（`ZGW_TO_TITAN_CID`）：`2(36*)→8 Bet365`、`22(平*)→47 平博`、`7(澳*)→1 澳彩`、`15(利*)→31 利记`、`136(香港马*)→48 香港马会`、`9(威*)→9 威廉希尔`；其余（立博/易胜博/韦德/Interwetten/12bet/10bet/18bet/盈禾/SBOBET）在 titan 亚盘体系无同名档，保留 zgzcw 自有 id。
 
 **信号（`modules/signals/`）**
 
@@ -88,7 +92,8 @@ pnpm render                   # eleventy 两步构建 → output-prediction/（�
 pnpm enrich                   # 给已有历史数据补三盘信号
 pnpm fetch:history --from 2026-12-01 --days 7   # 历史列表 + 走势快照 → data/history/
 pnpm fetch:store              # 按 matchId 目录化存原始数据 → data/matches/
-pnpm fetch:ah-history --from 2026-12-01 --to 2026-12-07   # 亚盘逐次流水（依赖 vip 域）
+pnpm fetch:odds-flow          # 抓一次赔率变化（zgzcw，今天+明天 × 17 家），5 分钟定时任务调的就是它
+pnpm export:ah-history        # 把已累积的流水导出成 .train 训练集（亚盘 AhChange 结构）
 pnpm verify                   # 赛后回测：命中率统计
 pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
 ```
@@ -100,6 +105,8 @@ pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
 | `.data/pipeline-<date>.json` | 管线快照（渲染唯一输入，gitignore） |
 | `data/matches/{id}/` | 单场原始三盘数据（gitignore） |
 | `data/history/<date>.json` | 历史列表快照（gitignore） |
+| `data/odds-flow/<开赛日>/<竞彩编号>.json` | 赔率变化流水：每家公司 `first`（初盘）+ `points[]`（只在变化时追加的采样点） |
+| `.train/zgzcw/<竞彩编号>/` | `pnpm export:ah-history` 导出的训练集（gitignore） |
 | `output-prediction/` | eleventy 产物：`index.html`、`daily/<date>.html`、`<date>/<番号>_<主>_<客>.html` |
 | `output/` | 竞彩赛程站产物（`pnpm site:build`），**与上面分开，避免互相覆盖** |
 
@@ -107,12 +114,14 @@ pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
 
 **已知限制**
 
-- `vip.titan007.com` 对数据中心出口 IP 有 TLS 层反爬（Node/curl 直连被断，浏览器可正常打开），因此 `fetch:ah-history`、`fetch-history --with-flow` 在部分网络环境会失败；换家用网络或本地机器跑即可。其余三个接口实测稳定（单场 22~27 家欧赔、6~7 档亚盘、5~8 条大小球线）。
+- 流水已全部换到 `odds.zgzcw.com`，不再依赖 `vip.titan007.com`（该域名在本机被 TLS 层拦截）。
+- zgzcw 只提供「初盘 + 即时」，**无法回补历史日期的逐次流水**：`data/odds-flow/` 的深度随 5 分钟任务运行天数增长。历史训练集（`.train/titan*`）仍是老源留下的存量数据。
+- 「每 5 分钟」的落地方式：平台级定时任务最小间隔为 1 小时，所以真正的 5 分钟粒度由**云主机内的用户 crontab**（`*/5 * * * * bash scripts/odds-flow-tick.sh`）提供；平台侧每小时唤醒一次做兜底 + 自愈（`--ensure-cron` 会重建 crontab、拉起 cron 守护进程，再抓一次）。每日 07:45 的发布脚本也会调用一次 `--ensure-cron`，避免容器重建后定时器丢失。
 - 页面为信息展示与复盘用途，不构成任何投注建议。
 
 ## 数据来源与限制
 
 - 竞彩赛程站：网易竞彩接口（唯一数据源）
-- 预测链路：titan007（列表 / 欧赔走势 / 亚盘 / 大小球 / 流水）
+- 预测链路：titan007（列表 / 欧赔走势 / 亚盘 / 大小球）+ 中国足彩网 zgzcw（赔率变化流水，5 分钟轮询）
 - 画像：`transfermarkt-datasets` 离线训练产物，仅覆盖 31 个联赛；未覆盖联赛显示占位
 - 页面为信息展示用途，不构成任何投注建议

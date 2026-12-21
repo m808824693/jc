@@ -505,6 +505,9 @@ function buildMatch(m) {
       }
     : null;
 
+  // 实时赔率变化（zgzcw 5 分钟流水）：pipeline 已展平，直接透传
+  view.zgw = m.zgw ?? null;
+
   return view;
 }
 

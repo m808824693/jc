@@ -20,7 +20,7 @@
  */
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
 import { getHandicap } from "../modules/source/index.ts";
-import { fetchHandicapDetail } from "../modules/source/handicap-detail.ts";
+import { findFlow, ahChangesForTitanCid } from "../modules/source/odds-flow.ts";
 import {
   saveMatchInfo, saveMatchEu, saveMatchAh, saveMatchOu, addToIndex, matchDir,
 } from "../modules/source/store.ts";
@@ -224,16 +224,20 @@ for (const date of dates) {
             const js = await getText(`${TREND_EP}${m.id}.js`);
             saveMatchEu(m.id, parseTrendJs(js));
           }
-          // 3) ah_raw.json：亚盘逐次变化流水（Bet365/平博 = 用得上 V18 的公司）
+          // 3) ah_raw.json：亚盘逐次变化流水（来源 zgzcw 5 分钟轮询快照，替代 vip.titan007.com）
           const AH_COMPANY_NAMES: Record<number, string> = { 8: "Bet365", 47: "平博", 1: "澳彩", 31: "利记", 48: "香港马会", 9: "威廉希尔" };
-          const ahRaw: Record<string, any> = { matchId: m.id, companies: {}, fetched_at: new Date().toISOString() };
+          const ahRaw: Record<string, any> = {
+            matchId: m.id, companies: {}, source: "zgzcw", fetched_at: new Date().toISOString(),
+          };
+          const flow = findFlow({ date, jcNo: m.jc_no, home: m.home, away: m.away });
           for (const cid of args.companies) {
             try {
-              const d = await fetchHandicapDetail(m.id, cid, { timeoutMs: 20000 });
+              const pre = flow ? ahChangesForTitanCid(flow, cid) : null;
+              if (!pre || !pre.length) throw new Error("zgzcw 流水中暂无该公司（快照不足 1 点）");
               ahRaw.companies[String(cid)] = {
-                companyId: d.companyId, company: AH_COMPANY_NAMES[cid] ?? `c${cid}`,
-                home: d.home, away: d.away,
-                pre: d.pre, liveCount: d.liveCount, closed: d.closed, totalRows: d.totalRows,
+                companyId: cid, company: AH_COMPANY_NAMES[cid] ?? `c${cid}`,
+                home: flow?.home, away: flow?.away, source: "zgzcw",
+                pre, liveCount: 0, closed: null, totalRows: pre.length,
               };
             } catch {
               ahRaw.companies[String(cid)] = { companyId: cid, company: AH_COMPANY_NAMES[cid] ?? `c${cid}`, error: "fetch failed" };

@@ -18,6 +18,8 @@ import {
 } from '../modules/profiles/index.js';
 import { oddsSignals, evoOf, over1Count, buildHandicapFlow, asianSignals } from '../modules/signals/index.js';
 import { scriptPrediction } from '../modules/signals/odds/script.js';
+import { findFlow } from '../modules/source/odds-flow.js';
+import { lineToText } from '../modules/source/handicap-detail.js';
 
 function todayCn(): string {
   return new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai' })
@@ -121,6 +123,62 @@ function scriptsFromMarket(odds: any) {
       : null;
     return { key: s.key, prior: prior != null ? +(prior).toFixed(1) : null, top };
   });
+}
+
+
+/* ---------- 实时赔率变化（zgzcw 5 分钟流水）：展平成模板可直接渲染的字符串 ---------- */
+const ZGW_ALIAS: Readonly<Record<number, string>> = {
+  2: 'Bet365', 22: '平博', 7: '澳彩', 15: '利记', 136: '香港马会', 9: '威廉希尔',
+};
+const f2 = (v: number | null | undefined) => (v === null || v === undefined ? '—' : String(Math.round(v * 100) / 100));
+function fmtEu(q: { h: number | null; d: number | null; a: number | null } | null): string {
+  return q ? `${f2(q.h)} / ${f2(q.d)} / ${f2(q.a)}` : '—';
+}
+function fmtAh(q: { line: number | null; home: number | null; away: number | null } | null): string {
+  if (!q || q.line === null) return '—';
+  return `${lineToText(q.line)} ${f2(q.home)}/${f2(q.away)}`;
+}
+function fmtOu(q: { line: number | null; big: number | null; small: number | null } | null): string {
+  if (!q || q.line === null) return '—';
+  return `${f2(q.line)} 球 ${f2(q.big)}/${f2(q.small)}`;
+}
+const hhmm = (iso: string): string => String(iso || '').slice(11, 16);
+
+/** 构造 row.zgw：采样时间 + 覆盖家数 + 重点公司最新报价 + 最近几次变化 */
+function buildZgwView(flow: any): any {
+  const entries = Object.entries(flow.companies ?? {}) as [string, any][];
+  if (!entries.length) return null;
+  const rows = entries.map(([cid, c]) => {
+    const pts = c.points ?? [];
+    const last = pts[pts.length - 1] ?? null;
+    return {
+      name: c.name ?? `c${cid}`,
+      alias: ZGW_ALIAS[Number(cid)] ?? '',
+      isKey: !!ZGW_ALIAS[Number(cid)],
+      changes: Math.max(0, pts.length - 1),
+      n: pts.length,
+      ah: fmtAh(last?.ah ?? null),
+      eu: fmtEu(last?.eu ?? null),
+      ou: fmtOu(last?.ou ?? null),
+      firstAh: fmtAh(c.first?.ah ?? null),
+      recent: pts.slice(-3).reverse().map((p: any) => `${hhmm(p.t)} 亚 ${fmtAh(p.ah)} ｜ 欧 ${fmtEu(p.eu)}`),
+    };
+  });
+  rows.sort((a, b) => (Number(b.isKey) - Number(a.isKey)) || (b.changes - a.changes) || (b.n - a.n));
+  const maxChanges = rows.reduce((m, r) => Math.max(m, r.changes), 0);
+  const maxPoints = rows.reduce((m, r) => Math.max(m, r.n), 0);
+  const stamp = String(flow.updatedAt ?? '').replace('T', ' ').slice(0, 16);
+  return {
+    updatedAt: stamp,
+    updatedDate: stamp.slice(0, 10),
+    updatedTime: stamp.slice(11, 16),
+    kickoff: flow.kickoff ?? '',
+    sampled: rows.length,
+    maxChanges,
+    maxPoints,
+    keyRows: rows.filter((r) => r.isKey).slice(0, 6),
+    otherRows: rows.filter((r) => !r.isKey).slice(0, 6),
+  };
 }
 
 /* ---------- 欧赔信号：档位&方向（算法在 modules/signals，此处仅展平供模板） ---------- */
@@ -562,6 +620,14 @@ for (const m of matches) {
     if (row.signals && !row.signals.error) row.playtree = playTreeOf(row, m);
   } catch {
     row.playtree = null;
+  }
+
+  // --- 实时赔率变化（zgzcw 5 分钟流水，替代 vip.titan007.com）---
+  try {
+    const flow = findFlow({ date, jcNo: m.match_no, home: m.home, away: m.away });
+    row.zgw = flow ? buildZgwView(flow) : null;
+  } catch {
+    row.zgw = null;
   }
 
   // 信号计算时间：复用场保持历史（回填 trend.fetched_at），新算场用本次 runAt

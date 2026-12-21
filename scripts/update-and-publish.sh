@@ -42,6 +42,14 @@ python3 scripts/build-single-file.py || { log "打包失败"; exit 1; }
 [ -f "$OUT_FILE" ] || { log "产物不存在: $OUT_FILE"; exit 1; }
 log "产物大小: $(du -h "$OUT_FILE" | cut -f1)"
 
+# ── 0.4) 赔率流水：自愈 5 分钟抓取定时器 + 顺带抓一次（zgzcw 源）──
+if [ -x scripts/odds-flow-tick.sh ] || [ -f scripts/odds-flow-tick.sh ]; then
+  log "赔率流水：自愈 crontab + 抓取一次"
+  bash scripts/odds-flow-tick.sh --ensure-cron || log "赔率流水抓取失败（不影响主站）"
+else
+  log "未找到 scripts/odds-flow-tick.sh，跳过赔率流水"
+fi
+
 # ── 0.5) 预测站（titan 三盘 + 信号 + eleventy）：失败只跳过，不影响赛程主站 ──
 PRED_DIR="output-prediction"
 PRED_OK=0
