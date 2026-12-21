@@ -17,6 +17,7 @@ set -uo pipefail
 
 REPO_DIR="/home/user/Doubao/chats/38412898277926949/football-analysis"
 TICK="$REPO_DIR/scripts/odds-flow-tick.sh"
+LIVE_TICK="$REPO_DIR/scripts/live-scores-tick.sh"
 CRON_BLOCK="*/5 11-21 * * * /bin/bash $TICK
 0 22 * * * /bin/bash $TICK"
 
@@ -44,6 +45,10 @@ if [ "$ENSURE" = "1" ]; then
   if ! pgrep -x cron >/dev/null 2>&1; then
     ( sudo -n /usr/sbin/service cron start >/dev/null 2>&1 \
       || /usr/sbin/service cron start >/dev/null 2>&1 ) || true
+  fi
+  if ! crontab -l 2>/dev/null | grep -qF "$LIVE_TICK"; then
+    ( crontab -l 2>/dev/null; printf '%s\n' "* 0-5,11-23 * * * /bin/bash $LIVE_TICK" ) | crontab - 2>/dev/null \
+      && echo "[$(date '+%F %T')] 已补回每分钟比分直播 crontab" >> "$LOG"
   fi
   if ! crontab -l 2>/dev/null | grep -qF "*/5 11-21 * * * /bin/bash $TICK"; then
     ( crontab -l 2>/dev/null | grep -v "odds-flow-tick.sh"; printf '%s\n' "$CRON_BLOCK" ) | crontab - 2>/dev/null \

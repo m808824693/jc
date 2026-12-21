@@ -79,6 +79,8 @@ else
   GH_URL="https://github.com/${GH_REPO}.git"
 fi
 cp "$OUT_FILE" "$GH_DIR/index.html"
+# 比分直播兜底快照（前端第三/四源，主源是 jsDelivr/raw 上的 main 分支）
+[ -f data/live-scores.json ] && cp -f data/live-scores.json "$GH_DIR/live-scores.json"
 touch "$GH_DIR/.nojekyll"
 # PWA 附属资源（图标 / manifest / service worker）
 if [ -d site ]; then cp -f site/* "$GH_DIR"/; else
