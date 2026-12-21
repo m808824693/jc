@@ -90,6 +90,7 @@ FILTER_BAR = """
         class="w-full rounded-xl border border-slate-200 bg-white py-2 pl-3 pr-16 text-[13px] text-slate-700 shadow-sm outline-none placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100">
       <button id="clearQ" type="button" class="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded-full bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-500">清除</button>
     </div>
+    <div id="dateNote" class="mt-2 hidden rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-700"></div>
     <div id="empty" class="mt-3 hidden rounded-xl border border-dashed border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-400">没有匹配的比赛</div>
   </div>
 """
@@ -209,6 +210,9 @@ def main() -> None:
     gen = len(detail_paths)
     today_str = today.isoformat()
     has_today = "1" if today in by_date else "0"
+    tomorrow = today + dt.timedelta(days=1)
+    tomorrow_str = tomorrow.isoformat()
+    has_tomorrow = "1" if tomorrow in by_date else "0"
 
     doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -266,15 +270,23 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
 /* PWA：仅在真正部署为站点（存在 manifest）时启用，单文件本地打开或镜像环境自动跳过 */
 (function () {{
   if (location.protocol !== 'https:') return;
-  fetch('./manifest.webmanifest', {{ method: 'HEAD' }}).then(function (r) {{
+  var app = '';
+  try {{ app = new URLSearchParams(location.search).get('app') || ''; }} catch (e) {{}}
+  var MF = app === 'today' ? './manifest-today.webmanifest'
+         : app === 'tomorrow' ? './manifest-tomorrow.webmanifest'
+         : './manifest.webmanifest';
+  var IC = app === 'today' ? './icon-today-180.png'
+         : app === 'tomorrow' ? './icon-tomorrow-180.png'
+         : './icon-180.png';
+  fetch(MF, {{ method: 'HEAD' }}).then(function (r) {{
     if (!r.ok) return;
     var l = document.createElement('link');
     l.rel = 'manifest';
-    l.href = './manifest.webmanifest';
+    l.href = MF;
     document.head.appendChild(l);
     var ic = document.createElement('link');
     ic.rel = 'apple-touch-icon';
-    ic.href = './icon-180.png';
+    ic.href = IC;
     document.head.appendChild(ic);
     if ('serviceWorker' in navigator) {{
       navigator.serviceWorker.register('./sw.js').catch(function () {{}});
@@ -290,7 +302,11 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
   var BASE = document.title;
   var COUNT = {gen};
   var TODAY = "{today_str}";
+  var TOMORROW = "{tomorrow_str}";
   var HAS_TODAY = {has_today};
+  var HAS_TOMORROW = {has_tomorrow};
+  var QS = new URLSearchParams(location.search);
+  var DQ = QS.get('d') || '';
 
   /* ---------- 日期胶囊 + 搜索 ---------- */
   var groups = [].slice.call(document.querySelectorAll('[data-group]'));
@@ -298,7 +314,10 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
   var input = document.getElementById('q');
   var clearBtn = document.getElementById('clearQ');
   var empty = document.getElementById('empty');
+  var note = document.getElementById('dateNote');
   var curDate = HAS_TODAY ? TODAY : 'all';
+  if (DQ === 'today' && HAS_TODAY) curDate = TODAY;
+  else if (DQ === 'tomorrow') curDate = TOMORROW;
   var state = [{{ key: 'all', label: '全部', n: COUNT }}];
 
   groups.forEach(function (g) {{
@@ -309,6 +328,15 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
       n: g.querySelectorAll('a[data-q]').length
     }});
   }});
+
+  /* 今天 / 明天 始终出现在胶囊里（即使当天还没开售，显示 0 场） */
+  function ensureChip(key, label) {{
+    if (!state.some(function (s) {{ return s.key === key; }})) {{
+      state.push({{ key: key, label: label, n: 0 }});
+    }}
+  }}
+  ensureChip(TODAY, '今天');
+  ensureChip(TOMORROW, '明天');
 
   function paintChips() {{
     chips.innerHTML = '';
@@ -344,8 +372,18 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
       g.style.display = cnt ? '' : 'none';
       shown += cnt;
     }});
-    empty.classList.toggle('hidden', shown > 0);
-    empty.textContent = q ? '没有匹配「' + input.value.trim() + '」的比赛' : '没有比赛';
+    var hasGroup = groups.some(function (g) {{
+      return curDate === 'all' || g.getAttribute('data-date') === curDate;
+    }});
+    if (!hasGroup) {{
+      empty.classList.add('hidden');
+      note.textContent = '明天（' + TOMORROW + '）的场次还没开售，通常会在赛前一天陆续放出；可点上方「全部」或「今天」查看已有赛程。';
+      note.classList.remove('hidden');
+    }} else {{
+      note.classList.add('hidden');
+      empty.classList.toggle('hidden', shown > 0);
+      empty.textContent = q ? '没有匹配「' + input.value.trim() + '」的比赛' : '没有比赛';
+    }}
     clearBtn.classList.toggle('hidden', !q);
   }}
 

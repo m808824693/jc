@@ -1,6 +1,6 @@
 {
   "name": "竞彩赛程",
-  "short_name": "竞彩赛程",
+  "short_name": "竞彩",
   "description": "每日竞彩赛程：赔率、Dixon-Coles 模型与球队画像",
   "lang": "zh-CN",
   "start_url": "./",

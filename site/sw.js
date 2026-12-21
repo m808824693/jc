@@ -1,5 +1,5 @@
 /* 竞彩赛程 PWA service worker：network-first，断网回退缓存 */
-const CACHE = 'jingcai-v1';
+const CACHE = 'jingcai-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
