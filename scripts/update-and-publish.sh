@@ -43,7 +43,7 @@ python3 scripts/build-single-file.py || { log "打包失败"; exit 1; }
 log "产物大小: $(du -h "$OUT_FILE" | cut -f1)"
 
 # ── 1) GitHub Pages：把单页覆盖推到 gh-pages 分支（force push，不累积历史）──
-GH_REPO="m808824693/jingcai-schedule"
+GH_REPO="m808824693/jc"
 GH_DIR="$(mktemp -d)"
 TOKEN="$(cat "$HOME/.github_token" 2>/dev/null || true)"
 if [ -n "${TOKEN:-}" ]; then
@@ -61,7 +61,7 @@ if ( cd "$GH_DIR" && git init -q -b gh-pages && git add -A && \
      git -c user.name="m808824693" -c user.email="m808824693@users.noreply.github.com" \
          commit -qm "site: $(date +%F) 竞彩赛程" && \
      git push -f "$GH_URL" gh-pages >/dev/null 2>&1 ); then
-  log "GitHub Pages 已更新: https://m808824693.github.io/jingcai-schedule/"
+  log "GitHub Pages 已更新: https://m808824693.github.io/jc/"
 else
   log "GitHub Pages 更新失败（本地文件已更新）"
 fi

@@ -3,7 +3,7 @@
 每日自动更新的竞彩赛程静态页：**网易竞彩赔率** + **transfermarkt 球队/联赛画像** + **Dixon-Coles 模型输出**，
 打包成一个自包含 HTML（零外部请求，手机浏览器离线可看）。
 
-- 🌐 **每日访问入口（GitHub Pages）**：https://m808824693.github.io/jingcai-schedule/
+- 🌐 **每日访问入口（GitHub Pages）**：https://m808824693.github.io/jc/
 - 📱 备用镜像（豆包托管）：https://4msmgj1qcxzvg.doubao.link/app/app_17mdhys5bdn
 
 ## 结构
