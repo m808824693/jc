@@ -7,9 +7,11 @@
  * 样式：tailwind CDN（https://cdn.tailwindcss.com），画像 PK 参考原 profile.njk
  * 用法：node scripts/build-jc-site.mjs [date...]（缺省=今天+明天，均生成）
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { getMatches } from '../modules/source/netease.ts';
+import { resolveTitanId } from '../modules/source/titan.ts';
 import { attachProfiles } from '../modules/profiles/attach.ts';
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -54,6 +56,142 @@ for (const m of matches) {
   bySale.get(m.sale_date).push(m);
 }
 for (const [d, list] of bySale) list.sort((a, b) => jcRank(a.match_no)[0] - jcRank(b.match_no)[0] || jcRank(a.match_no)[1] - jcRank(b.match_no)[1]);
+
+/* ── 交锋 / 近况：先把网易番号映射到 titan id，交给 python 用浏览器抓一次（有缓存就跳过）── */
+const h2hCache = new Map();
+/* 抓取用解释器：cron 的 PATH 里 /usr/bin 优先，但 playwright 只装在 /opt/python3.12 */
+const PY_BIN = process.env.H2H_PYTHON
+  || (existsSync('/opt/python3.12/bin/python3') ? '/opt/python3.12/bin/python3' : 'python3');
+if (!process.argv.includes('--no-h2h')) {
+  try {
+    const jobs = [];
+    for (const m of matches) {
+      try {
+        const { tid } = await resolveTitanId(m.sale_date, m.match_no);
+        if (tid) jobs.push({ date: m.sale_date, no: m.match_no, tid: String(tid), home: m.home, away: m.away });
+      } catch { /* 映射不到就跳过，详情页出占位 */ }
+    }
+    if (jobs.length) {
+      console.log(`交锋/近况：${jobs.length} 场待抓（zq.titan007.com）`);
+      const jobFile = `/tmp/h2h-jobs-${process.pid}.json`;
+      writeFileSync(jobFile, JSON.stringify({ jobs, out_dir: 'data/h2h' }));
+      try {
+        execFileSync(PY_BIN, ['scripts/scrape-h2h.py', jobFile, '--max-age', '6'], { stdio: 'inherit', timeout: 600000 });
+      } catch (e) { console.log(`交锋抓取失败（不影响页面）：${e?.message ?? e}`); }
+      for (const j of jobs) {
+        const f = join('data', 'h2h', `${j.tid}.json`);
+        if (existsSync(f)) { try { h2hCache.set(`${j.date}|${j.no}`, JSON.parse(readFileSync(f, 'utf8'))); } catch {} }
+      }
+    }
+  } catch (e) { console.log(`交锋/近况准备失败（不影响页面）：${e?.message ?? e}`); }
+}
+
+/* ── 交锋 / 近期战绩（titan007 分析页 → data/h2h/{tid}.json） ── */
+const sameTeam = (a, b) => {
+  const x = String(a || '').trim(), y = String(b || '').trim();
+  if (!x || !y) return false;
+  if (x === y) return true;
+  if (x.includes(y) || y.includes(x)) return true;
+  return x.slice(0, 2) === y.slice(0, 2);
+};
+const H2H_PALETTE = [
+  ['#fdf2f8', '#be185d'], ['#fff7ed', '#c2410c'], ['#f5f3ff', '#6d28d9'], ['#f0fdfa', '#0f766e'],
+  ['#fefce8', '#a16207'], ['#eef2ff', '#4338ca'], ['#fef2f2', '#b91c1c'], ['#ecfeff', '#0e7490'],
+  ['#f7fee7', '#4d7c0f'], ['#fdf4ff', '#a21caf'], ['#f1f5f9', '#334155'], ['#fef9c3', '#854d0e'],
+];
+const RES_META = { W: ['胜', 'text-emerald-600'], D: ['平', 'text-amber-500'], L: ['负', 'text-rose-500'] };
+
+/**
+ * 交锋 + 近况卡片。
+ * @param m 网易场次（用于标题/队名）
+ * @param d data/h2h/{tid}.json（缺失则出占位）
+ */
+const h2hCard = (m, d) => {
+  const shell = (inner, note) => `
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">交锋 · 近况</h2><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-400">历史数据 · 非预测</span></div>
+    ${inner}
+    <p class="mt-3 text-[10px] leading-relaxed text-slate-400">${note}</p>
+  </div>`;
+  if (!d || (!d.h2h?.length && !d.recent?.home?.rows?.length)) {
+    return shell('<div class="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-xs text-slate-400">该场暂未抓到交锋记录（数据源未覆盖或序号未映射）</div>', '数据来源：球探数据（对赛往绩 / 近期战绩）');
+  }
+
+  let ci = 0;
+  const colorMap = new Map();
+  const colorOf = (name) => {
+    const k = String(name || '').trim();
+    if (!colorMap.has(k)) colorMap.set(k, H2H_PALETTE[ci++ % H2H_PALETTE.length]);
+    return colorMap.get(k);
+  };
+  const chip = (name, fixed) => {
+    const [bg, fg] = fixed || colorOf(name);
+    return `<span class="rounded px-1.5 py-[1px] text-[10px] font-bold" style="background:${bg};color:${fg}">${fmt(name)}</span>`;
+  };
+  const resChip = (r) => {
+    const [txt, cls] = RES_META[r] || ['—', 'text-slate-400'];
+    return `<span class="w-4 shrink-0 text-center text-[11px] font-black ${cls}">${txt}</span>`;
+  };
+  const rowBase = 'flex items-center gap-2 border-b border-slate-100 py-1.5 text-[11px] last:border-0';
+  const dateCell = (s) => `<span class="w-[46px] shrink-0 font-mono text-[9.5px] text-slate-400">${fmt(s)}</span>`;
+  const srcHome = d.teams?.src_home || m.home;
+  const srcAway = d.teams?.src_away || m.away;
+
+  /* ① 两队交锋 */
+  const h2h = d.h2h || [];
+  let w = 0, dr = 0, l = 0, gf = 0, ga = 0;
+  const h2hRows = h2h.map((r) => {
+    const mineHome = sameTeam(r.home, srcHome);
+    const myG = mineHome ? r.hg : r.ag;
+    const opG = mineHome ? r.ag : r.hg;
+    gf += myG; ga += opG;
+    const res = myG > opG ? 'W' : myG < opG ? 'L' : 'D';
+    if (res === 'W') w++; else if (res === 'D') dr++; else l++;
+    return `<div class="${rowBase}">${dateCell(r.date)}
+      <span class="w-9 shrink-0 truncate text-[9px] text-slate-400">${fmt(r.league)}</span>
+      <span class="min-w-0 flex-1 truncate">${mineHome ? '<b class="font-bold text-slate-700">' : '<span class="text-slate-500">'}${fmt(r.home)}${mineHome ? '</b>' : '</span>'} <span class="mx-1 font-mono font-bold ${mineHome ? 'text-emerald-700' : 'text-slate-700'}">${r.hg}-${r.ag}</span> ${!mineHome ? '<b class="font-bold text-slate-700">' : '<span class="text-slate-500">'}${fmt(r.away)}${!mineHome ? '</b>' : '</span>'}</span>
+      ${resChip(res)}</div>`;
+  }).join('');
+  const h2hBlock = h2h.length ? `
+    <div class="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-1">
+        <span class="text-[11px] font-bold text-slate-600">两队交锋 · 近 ${h2h.length} 场</span>
+        <span class="text-[11px] text-slate-500">${fmt(m.home)} <b class="text-emerald-700">${w}胜${dr}平${l}负</b> · 进 ${gf} 失 ${ga}</span>
+      </div>
+      <div class="mt-1.5">${h2hRows}</div>
+    </div>` : '';
+
+  /* ② 双方近期战绩（对手着色区分） */
+  const recentBlock = (title, block, fixedTeam) => {
+    const rows = block?.rows || [];
+    let rw = 0, rd = 0, rl = 0, rgf = 0, rga = 0;
+    const html = rows.map((r) => {
+      if (r.res === 'W') rw++; else if (r.res === 'D') rd++; else rl++;
+      rgf += r.gf ?? 0; rga += r.ga ?? 0;
+      return `<div class="${rowBase}">${dateCell(r.date)}
+        <span class="w-3.5 shrink-0 text-center text-[10px] font-bold ${r.venue === 'H' ? 'text-emerald-600' : 'text-sky-600'}">${r.venue === 'H' ? '主' : '客'}</span>
+        <span class="min-w-0 flex-1 truncate">${chip(r.opp)}<span class="ml-2 font-mono font-bold text-slate-700">${r.gf}-${r.ga}</span></span>
+        ${resChip(r.res)}</div>`;
+    }).join('');
+    return `
+    <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-1">
+        <span class="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-slate-600">${chip(block?.team || title, fixedTeam)}<span class="text-slate-400">近 ${rows.length} 场</span></span>
+        <span class="shrink-0 text-[11px] text-slate-500"><b class="text-emerald-700">${rw}胜${rd}平${rl}负</b> · 进 ${rgf} 失 ${rga}</span>
+      </div>
+      <div class="mt-1.5">${rows.length ? html : '<div class="py-3 text-center text-[11px] text-slate-400">暂无近期战绩</div>'}</div>
+    </div>`;
+  };
+  const homeFixed = ['#ecfdf5', '#047857'];
+  const awayFixed = ['#eff6ff', '#1d4ed8'];
+  const twoBlocks = `<div class="mt-3 grid gap-3 md:grid-cols-2">
+    ${recentBlock(m.home, d.recent?.home, homeFixed)}
+    ${recentBlock(m.away, d.recent?.away, awayFixed)}
+  </div>`;
+
+  const inner = `${h2hBlock}${twoBlocks}`;
+  return shell(inner, '数据来源：球探数据（对赛往绩 / 近期战绩，均取最近 10 场）· 对手球队用不同颜色区分 · 仅供参考');
+};
 
 /* ── 画像渲染（profile.njk 移植，tailwind） ── */
 const PROFILE_IND = [
@@ -199,6 +337,7 @@ for (const [date, list] of bySale) {
     const gl = glNum == null ? '' : glNum < 0 ? `主队-${Math.abs(glNum)}` : glNum > 0 ? `主队+${glNum}` : '平手';
     const crs5 = topN(m.odds?.crs, 5);
     const fjq5 = topN(m.odds?.fjq, 5);
+    const h2c = h2hCache.get(`${date}|${m.match_no}`) ?? null;
     const pf = attachProfiles({}, m.home, m.away, m.league);
     const tp = pf.team_profile || {};
     /* 隐含概率（玩法内归一化） */
@@ -304,6 +443,8 @@ for (const [date, list] of bySale) {
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">比分赔率 Top5</h2>${topList(crs5)}</div>
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-black text-slate-700">进球数赔率 Top5</h2>${topList(fjq5)}</div>
   </div>
+
+  ${h2hCard(m, h2c)}
 
   <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-baseline justify-between"><h2 class="text-sm font-black text-slate-700">球队画像 · 对比</h2><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">画像</span></div>

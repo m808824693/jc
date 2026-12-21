@@ -131,6 +131,23 @@ pnpm typecheck && pnpm test    # 类型检查 + 三个冒烟测试
 - **采样时段**：每天 11:00–22:00。窗口外 `odds-flow-tick.sh` 直接以 0 退出（只保留自愈动作），不会产生夜间空采样；手动补数据用 `bash scripts/odds-flow-tick.sh --force`。
 - 页面为信息展示与复盘用途，不构成任何投注建议。
 
+## 交锋 / 近况卡片（竞彩赛程详情页）
+
+每个详情页有「交锋 · 近况」卡片：
+
+- **两队交锋**：最近 10 次交手（日期 / 赛事 / 比分 / 主队视角胜平负、进失球）
+- **双方近 10 场**：主队、客队各自最近 10 场（主客、对手、比分、胜平负），**对手用不同颜色区分**
+
+数据源 `https://zq.titan007.com/analysis/{titanId}cn.htm`（对赛往绩 + 近期战绩）。该域名在 TLS 指纹层拦截 curl / node fetch，**只能用浏览器抓**，因此由 `scripts/scrape-h2h.py`（playwright）负责：
+`build-jc-site.mjs` 先把网易番号 → titan id，写 jobs 文件交给它抓，缓存到 `data/h2h/{tid}.json`（默认 6 小时有效），抓不到就出占位，不影响页面构建。
+
+```bash
+pnpm site:build 2026-12-21        # 自动带上交锋数据
+python3 scripts/scrape-h2h.py jobs.json --force   # 手动重抓
+```
+
+注意：源站限流很敏感（并发一高就 `ERR_HTTP2_PROTOCOL_ERROR`），脚本已改为**串行 + 1s 间隔 + 最多 4 次退避重试**；解释器固定优先 `/opt/python3.12/bin/python3`（cron 的 PATH 里 `/usr/bin/python3` 没装 playwright）。
+
 ## 数据来源与限制
 
 - 竞彩赛程站：网易竞彩接口（唯一数据源）
