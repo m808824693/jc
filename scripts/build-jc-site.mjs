@@ -356,6 +356,13 @@ const indexHtml = page('竞彩赛程', `
     <div class="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-xl text-white shadow-lg shadow-emerald-500/25">⚽</div>
     <h1 class="mt-4 text-2xl font-black tracking-tight text-slate-800">竞彩赛程</h1>
     <p class="mt-2 text-xs text-slate-400">每日竞彩比赛 · 点击查看详情（赔率 / 球队·联赛画像）</p>
+    <a id="predLink" href="./prediction/" target="_blank" rel="noopener"
+       class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[12px] font-bold text-emerald-700 shadow-sm shadow-emerald-500/10 transition hover:bg-emerald-100 active:scale-95">
+      <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="3.2" height="6" rx="1"/><rect x="6.4" y="5" width="3.2" height="10" rx="1"/><rect x="11.8" y="2" width="3.2" height="13" rx="1"/></svg>
+      <span>预测站</span>
+      <span class="font-normal text-emerald-500/80">欧赔走势 · 亚盘 · 大小球</span>
+      <span class="text-emerald-400">→</span>
+    </a>
   </header>
   ${dayCards}
   <footer class="mt-12 text-center text-[11px] text-slate-400">竞彩官方玩法数据 + 实证画像 · 生成于 ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}</footer>

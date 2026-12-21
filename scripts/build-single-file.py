@@ -267,6 +267,21 @@ body {{ padding-bottom: env(safe-area-inset-bottom); }}
 {chr(10).join(templates)}
 <a id="backFab" href="#/" aria-label="返回列表" title="返回列表">←</a>
 <script>
+/* 预测站入口：同源部署（GitHub Pages）优先直达今天的每日汇总，其余环境（本地文件 / 豆包镜像）走线上绝对地址 */
+(function () {{
+  var a = document.getElementById('predLink');
+  if (!a) return;
+  var ABS = 'https://m808824693.github.io/jc/prediction/';
+  var sameOrigin = location.protocol === 'https:' && /(^|\.)github\.io$/.test(location.hostname);
+  if (!sameOrigin) {{ a.href = ABS; return; }}
+  var d = new Intl.DateTimeFormat('en-CA', {{ timeZone: 'Asia/Shanghai' }}).format(new Date());
+  var u = './prediction/daily/' + d + '.html';
+  a.href = u;
+  fetch(u, {{ method: 'HEAD' }}).then(function (r) {{ if (!r.ok) a.href = './prediction/'; }})
+    .catch(function () {{ a.href = './prediction/'; }});
+}})();
+</script>
+<script>
 /* PWA：仅在真正部署为站点（存在 manifest）时启用，单文件本地打开或镜像环境自动跳过 */
 (function () {{
   if (location.protocol !== 'https:') return;
