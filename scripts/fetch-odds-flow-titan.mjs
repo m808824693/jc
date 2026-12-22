@@ -232,7 +232,7 @@ try {
     try {
       list = await fetchDayListRetry(date);
     } catch (e) {
-      log(`${date}: titan 列表失败 ${e?.message ?? e}`);
+      console.error(`[${new Date().toISOString()}] ${date}: titan 列表失败 ${e?.message ?? e}`);
       continue;
     }
     for (const rec of list) {
@@ -246,14 +246,19 @@ try {
       }
       try {
         matches.push(await buildMatch(rec, date));
-      } catch (e) {
-        log(`${rec.jc_no}: 抓取失败 ${e?.message ?? e}`);
+      } catch (e1) {
+        await sleep(2000);
+        try {
+          matches.push(await buildMatch(rec, date));
+        } catch (e2) {
+          console.error(`[${new Date().toISOString()}] ${rec.jc_no}: 抓取失败 ${e2?.message ?? e2}（首次 ${e1?.message ?? e1}）`);
+        }
       }
     }
   }
 
   if (!matches.length) {
-    log(`titan 竞彩场次 ${seen} 场，全部抓取失败或已开赛（跳过 ${skippedStarted}）`);
+    console.error(`[${new Date().toISOString()}] titan 竞彩场次 ${seen} 场，全部抓取失败或已开赛（跳过 ${skippedStarted}）`);
     finish(1);
   }
 
