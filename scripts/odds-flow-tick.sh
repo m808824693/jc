@@ -26,6 +26,15 @@ export PATH="/opt/nodejs/22/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export TZ="Asia/Shanghai"
 mkdir -p .data
 
+# ── 运行环境快照：cron 的极简 env 里没有代理、也没有自签 CA（NODE_EXTRA_CA_CERTS），
+#   titan007 直连会 503/解析不到场次。交互执行/平台小时任务时把这几项落盘一次，cron 复用。
+if [ -n "${NODE_EXTRA_CA_CERTS:-}${https_proxy:-}${HTTPS_PROXY:-}" ]; then
+  ( umask 077; env | grep -E '^(https?_proxy|HTTPS?_PROXY|no_proxy|NO_PROXY|all_proxy|ALL_PROXY|NODE_EXTRA_CA_CERTS|NODE_PATH|SSL_CERT_FILE|CURL_CA_BUNDLE|REQUESTS_CA_BUNDLE)=' > .data/tick.env ) 2>/dev/null || true
+fi
+if [ -f .data/tick.env ]; then
+  set -a; . .data/tick.env 2>/dev/null; set +a
+fi
+
 LOG=".data/odds-flow.log"
 if [ -f "$LOG" ] && [ "$(stat -c%s "$LOG" 2>/dev/null || echo 0)" -gt 1048576 ]; then
   : > "$LOG"
