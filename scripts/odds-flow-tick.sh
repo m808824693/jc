@@ -72,9 +72,10 @@ if [ ! -x "node_modules/.bin/tsx" ]; then
   exit 1
 fi
 
-timeout 150 ./node_modules/.bin/tsx scripts/fetch-odds-flow.mjs --quiet >> "$LOG" 2>&1
+# 数据源：titan007（zgzcw 的 odds 子域对本机 IP 长期 418，已弃用）
+timeout 240 ./node_modules/.bin/tsx scripts/fetch-odds-flow-titan.mjs --quiet >> "$LOG" 2>&1
 code=$?
 if [ "$code" -ne 0 ]; then
-  echo "[$(date '+%F %T')] fetch-odds-flow 退出码 $code" >> "$LOG"
+  echo "[$(date '+%F %T')] fetch-odds-flow-titan 退出码 $code" >> "$LOG"
 fi
 exit "$code"
