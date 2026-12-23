@@ -156,8 +156,8 @@ eleventyComputed:
           <b>看{{ r.eu.prediction }}</b>
           {% if r.eu.f.h %}<span class="sub">H {{ r.eu.f.h }}{% if r.eu.hShift != null %} ({{ r.eu.f.hs }}){% endif %}</span>{% endif %}
           <span class="sub min-w-0 break-words">{{ r.eu.info }}</span>
-          </div><span class="sig-hit">{% if r.finished %}{% if r.euHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.euHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}</div><span class="sig-hit"></span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.eu and r.eu.prediction and r.eu.prediction != '观望' %}{% if r.finished %}{% if r.euHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.euHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
       </div>
       <!-- 大小球 -->
       <div class="sig-row">
@@ -168,8 +168,8 @@ eleventyComputed:
           <b>{{ r.ou.prediction }}球</b>
           {% if r.ou.f.fl %}<span class="sub">初{{ r.ou.f.fl }}→即{{ r.ou.f.cl }}</span>{% endif %}
           <span class="sub min-w-0 break-words">{{ r.ou.info }}</span>
-          </div><span class="sig-hit">{% if r.finished %}{% if r.ouHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ouHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}</div><span class="sig-hit"></span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.ou and r.ou.prediction and r.ou.prediction != '观望' and r.ou.prediction != '严禁入场' %}{% if r.finished %}{% if r.ouHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ouHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
       </div>
       <!-- 亚盘 -->
       <div class="sig-row">
@@ -180,8 +180,8 @@ eleventyComputed:
           <b>{{ r.ah.prediction }}</b>
           {% if r.ah.f.line != null %}<span class="sub">线{{ r.ah.f.line }} 主水{{ r.ah.f.w }}{% if r.ah.diff != null %} Δp{{ r.ah.f.d }}{% endif %}</span>{% endif %}
           <span class="sub min-w-0 break-words">{{ r.ah.info }}</span>
-          </div><span class="sig-hit">{% if r.finished %}{% if r.ahHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ahHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}</div><span class="sig-hit"></span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.ah and r.ah.prediction and r.ah.prediction != '观望' %}{% if r.finished %}{% if r.ahHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ahHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
       </div>
     </div>
   </div>
