@@ -4,12 +4,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>{{ title }} · Football Report</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  html { scroll-behavior: smooth; }
-  body { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f4f8f5; color: #1e293b; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f4f8f5; color: #1e293b; -webkit-font-smoothing: antialiased; }
   .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
   .bg-layer { position: fixed; inset: 0; z-index: -10; pointer-events: none;
     background: radial-gradient(1100px 560px at 50% -12%, rgba(16,185,129,.09), transparent 62%), radial-gradient(900px 480px at 92% 108%, rgba(251,191,36,.06), transparent 60%), repeating-linear-gradient(90deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), #f4f8f5; }
@@ -49,6 +49,36 @@
   .nav-item:hover { color: #047857; background: rgba(209,250,229,.6); }
   .nav-item.is-active { color: #047857; background: rgba(209,250,229,.85); font-weight: 700; }
   .nav-back { margin-top: 4px; border-top: 1px solid rgba(226,232,240,.8); padding-top: 8px; font-weight: 700; color: #0f766e; }
+  img, svg { max-width: 100%; }
+  /* 手机底部导航：桌面端隐藏，body 预留安全间距避免遮挡内容 */
+  .mobile-bottom-nav { display: none; }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+    .panel { padding: 1rem !important; border-radius: 1.25rem !important; }
+    main .panel .p-6 { padding: 1rem; }
+    .tag-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.92); border-top: 1px solid rgba(226,232,240,.95);
+      box-shadow: 0 -10px 30px -18px rgba(15,118,110,.35); backdrop-filter: blur(14px); }
+    .mobile-bottom-nav a { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+      min-height: 3.25rem; padding: .3rem .15rem; border-radius: .9rem; color: #64748b; font-size: 11px; font-weight: 700; line-height: 1.15; text-align: center; }
+    .mobile-bottom-nav a svg { width: 1.3rem; height: 1.3rem; flex: none; }
+    .mobile-bottom-nav a.is-active { color: #047857; background: rgba(209,250,229,.85); }
+    .mobile-bottom-nav a:active { transform: scale(.97); }
+  }
+  /* 详情页章节导航：侧边导航出现之前（<=1300px）用顶部横向滚动条 */
+  .chapter-nav { display: none; }
+  @media (max-width: 1300px) {
+    .chapter-nav { position: sticky; top: 3.5rem; z-index: 40; display: flex; gap: .4rem; overflow-x: auto; overscroll-behavior-x: contain;
+      margin: 0 -.25rem; padding: .45rem .25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      background: rgba(244,248,245,.88); backdrop-filter: blur(12px); }
+    .chapter-nav::-webkit-scrollbar { display: none; }
+    .chapter-nav a { flex: none; padding: .45rem .8rem; border: 1px solid rgba(226,232,240,.95); border-radius: 999px;
+      background: rgba(255,255,255,.92); color: #64748b; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px -1px rgba(15,118,110,.08); }
+    .chapter-nav a.is-active { color: #fff; background: linear-gradient(120deg,#059669,#10b981); border-color: #059669; }
+  }
+  @media (min-width: 768px) and (max-width: 1300px) { .chapter-nav { top: 4rem; } }
 </style>
 </head>
 <body class="min-h-screen">

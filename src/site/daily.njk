@@ -23,27 +23,39 @@ eleventyComputed:
   .hit-ok{color:#047857;font-weight:800}
   .hit-no{color:#b91c1c;font-weight:800}
   .hit-wait{color:#94a3b8}
+  .sig-row{display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:start;column-gap:.5rem}
+  .sig-hit{white-space:nowrap;padding-top:1px;text-align:right}
+  .legend-details>summary{cursor:pointer;list-style:none;font-weight:800;color:#334155}
+  .legend-details>summary::-webkit-details-marker{display:none}
+  .legend-details>summary::after{content:'展开 ▾';float:right;color:#059669;font-weight:800}
+  .legend-details[open]>summary::after{content:'收起 ▴'}
+  @media (max-width:767px){
+    .sigcard{padding:14px;border-radius:14px;margin-bottom:10px}
+    .sigcard:hover{transform:none}
+    .rk{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  }
 </style>
-<main class="mx-auto max-w-7xl px-5 pb-24 pt-28">
+<main class="mx-auto max-w-7xl px-4 pb-10 pt-[4.75rem] md:px-5 md:pb-24 md:pt-28">
   <div class="rise-in">
-    <p class="text-xs font-bold tracking-[0.3em] text-emerald-600">DAILY SUMMARY · TRIPLE-PLAY</p>
-    <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
-      <h1 class="text-3xl font-black tracking-tight text-slate-800 md:text-4xl">{{ d.date }} · 每日汇总</h1>
+    <p class="text-[10px] font-bold tracking-[0.24em] text-emerald-600 md:text-xs md:tracking-[0.3em]">DAILY SUMMARY · TRIPLE-PLAY</p>
+    <div class="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-2 md:gap-y-3">
+      <h1 class="text-[26px] font-black leading-tight tracking-tight text-slate-800 md:text-4xl">{{ d.date }} · 每日汇总</h1>
       <div class="flex flex-col items-start gap-1">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
           <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">{{ d.weekday }} · 精英 {{ d.n }} 场</span>
           {% if d.sigN > 0 %}<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">三盘信号 {{ d.sigN }} 场</span>{% endif %}
           {% if d.judged > 0 %}<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">信号命中 {{ d.hitN }}/{{ d.judged }}</span>{% endif %}
         </div>
-        {% if d.updatedAt %}<span class="inline-flex items-center whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">数据更新于 {{ d.updatedAt }} · 越接近比赛临盘信号越准确</span>{% endif %}
+        {% if d.updatedAt %}<span class="inline-flex max-w-full items-center rounded-2xl bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold leading-snug text-slate-600 md:rounded-full">数据更新于 {{ d.updatedAt }} · 越接近比赛临盘信号越准确</span>{% endif %}
       </div>
     </div>
-    <p class="mt-3 text-xs text-slate-400">分层门控：核武 T1（双轨猎手 83%/精英狙击 93%/欧赔 SSS）直接触发 → 低保 T2（V14 上盘阻挡等）兜底 → 强队受疑禁区驳回 · 稀有度按清洗后验证命中率</p>
+    <p class="mt-2 text-[11px] leading-relaxed text-slate-400 md:mt-3 md:text-xs">分层门控：核武 T1（双轨猎手 83%/精英狙击 93%/欧赔 SSS）直接触发 → 低保 T2（V14 上盘阻挡等）兜底 → 强队受疑禁区驳回 · 稀有度按清洗后验证命中率</p>
   </div>
 
   <!-- 标签模块：稀有度档位 + 分层语义字典（核武 T1 / 低保 T2） -->
-  <div class="rise-in rise-in-1 mt-6 mb-6 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-[11px] leading-relaxed text-slate-500">
-    <div class="flex flex-wrap items-center gap-1.5">
+  <details class="legend-details rise-in rise-in-1 mt-4 mb-4 rounded-2xl border border-slate-200 bg-white/70 px-3.5 py-3 text-[11px] leading-relaxed text-slate-500 md:mt-6 md:mb-6 md:px-4">
+    <summary>标签说明 · 稀有度 / 核武 T1 / 低保 T2 / ALPHA</summary>
+    <div class="mt-3 flex flex-wrap items-center gap-1.5">
       <b class="text-slate-700">🎴 稀有度</b>：
       <span class="rk rk-ur">UR·神话 ≥90%</span>
       <span class="rk rk-ssr">SSR·传说 80-89%</span>
@@ -76,106 +88,116 @@ eleventyComputed:
       {% endif %}
     </div>
     {% endif %}
-  </div>
+  </details>
 
   <!-- 场次列表 -->
   {% for r in d.rows %}
   <div class="sigcard rise-in {% if r.refVerdict != 'IDLE' %}has-sig{% endif %}">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<a href="../{{ r.path }}" class="text-[15px] font-bold text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</a>
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<a href="../{{ r.path }}" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</a>
         <span class="text-xs font-black text-amber-700">{{ r.score }}</span>
         {% if r.alpha and r.alpha.decision == '介入' %}
         <span class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white shadow-sm" title="{{ r.alpha.info }}">ALPHA {{ r.alpha.score }}</span>
-        <span class="text-[10px] font-semibold text-rose-600">{{ r.alpha.factorNames }} · 仓位{{ r.alpha.kelly }}单位</span>
+        <span class="min-w-0 break-words text-[10px] font-semibold text-rose-600">{{ r.alpha.factorNames }} · 仓位{{ r.alpha.kelly }}单位</span>
         {% elif r.alpha and r.alpha.decision == '观察' %}
         <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700" title="{{ r.alpha.info }}">Alpha {{ r.alpha.score }}</span>
-        <span class="text-[10px] text-amber-600">{{ r.alpha.factorNames }}</span>
+        <span class="min-w-0 break-words text-[10px] text-amber-600">{{ r.alpha.factorNames }}</span>
         {% endif %}
         {% if r.refVerdict != 'IDLE' and r.topRarity %}
         <span class="rk rk-{{ r.topRarity.r | lower }}">{{ r.topRarity.r }}·{{ r.topRarity.name }} {{ r.topRarity.acc }}%</span>
         {% endif %}
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
         <span>{{ r.league }}</span>
         <span>{{ r.kickoff }}</span>
         {% if r.finished %}<span class="font-bold text-slate-500">{{ r.goals }}球</span>{% elif r.noOdds %}<span class="rounded-full bg-rose-100 px-2 py-0.5 font-semibold text-rose-500">无赔率信息</span>{% else %}<span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>{% endif %}
       </div>
     </div>
-    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
-    {% if r.eu and r.eu.f.h and r.eu.f.d and r.eu.f.a and r.eu.pH != null %}
-    <div class="mx-auto mt-2.5 w-3/5 min-w-[260px] px-1 py-1">
-      <div class="text-center text-[10px] text-slate-400">市场概率（赔率隐含）· 非预测</div>
-      <div class="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70">
-        <div class="bg-emerald-500" style="width: {{ (r.eu.pH * 100) | round(0) }}%"></div>
-        <div class="bg-amber-400" style="width: {{ (r.eu.pD * 100) | round(0) }}%"></div>
-        <div class="bg-sky-400" style="width: {{ (r.eu.pA * 100) | round(0) }}%"></div>
-      </div>
-      <div class="mt-1.5 flex items-center justify-between text-[11px]">
-        <span class="text-slate-600">主 <b class="tnum">{{ r.eu.f.h }}</b> <b class="text-emerald-600">{{ (r.eu.pH * 100) | round(0) }}%</b></span>
-        <span class="text-slate-600">平 <b class="tnum">{{ r.eu.f.d }}</b> <b class="text-amber-600">{{ (r.eu.pD * 100) | round(0) }}%</b></span>
-        <span class="text-slate-600">客 <b class="tnum">{{ r.eu.f.a }}</b> <b class="text-sky-600">{{ (r.eu.pA * 100) | round(0) }}%</b></span>
-      </div>
-    </div>
-    {% endif %}
-    <div class="mt-2 space-y-1 text-[12px]">
-      <!-- 欧赔 -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="w-10 text-[10px] font-bold text-slate-400">欧赔</span>
-        {% if r.eu and r.eu.prediction and r.eu.prediction != '观望' %}
-          {% if r.eu.rk %}<span class="rk rk-{{ r.eu.rk.r | lower }}">{{ r.eu.rk.r }}·{{ r.eu.rk.name }}</span>{% endif %}
-          <b>看{{ r.eu.prediction }}</b>
-          {% if r.eu.f.h %}<span class="sub">H {{ r.eu.f.h }}{% if r.eu.hShift != null %} ({{ r.eu.f.hs }}){% endif %}</span>{% endif %}
-          <span class="sub">{{ r.eu.info }}</span>
-          <span class="ml-auto">{% if r.finished %}{% if r.euHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.euHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}
-      </div>
-      <!-- 大小球 -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="w-10 text-[10px] font-bold text-slate-400">大小球</span>
-        {% if r.ou and r.ou.prediction and r.ou.prediction != '观望' and r.ou.prediction != '严禁入场' %}
-          {% if r.ou.rk %}<span class="rk rk-{{ r.ou.rk.r | lower }}">{{ r.ou.rk.r }}·{{ r.ou.rk.name }}</span>{% endif %}
-          <b>{{ r.ou.prediction }}球</b>
-          {% if r.ou.f.fl %}<span class="sub">初{{ r.ou.f.fl }}→即{{ r.ou.f.cl }}</span>{% endif %}
-          <span class="sub">{{ r.ou.info }}</span>
-          <span class="ml-auto">{% if r.finished %}{% if r.ouHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ouHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}
-      </div>
-      <!-- 亚盘 -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="w-10 text-[10px] font-bold text-slate-400">亚盘</span>
-        {% if r.ah and r.ah.prediction and r.ah.prediction != '观望' %}
-          {% if r.ah.rk %}<span class="rk rk-{{ r.ah.rk.r | lower }}">{{ r.ah.rk.r }}·{{ r.ah.rk.name }}</span>{% endif %}
-          <b>{{ r.ah.prediction }}</b>
-          {% if r.ah.f.line != null %}<span class="sub">线{{ r.ah.f.line }} 主水{{ r.ah.f.w }}{% if r.ah.diff != null %} Δp{{ r.ah.f.d }}{% endif %}</span>{% endif %}
-          <span class="sub">{{ r.ah.info }}</span>
-          <span class="ml-auto">{% if r.finished %}{% if r.ahHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ahHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}</span>
-        {% else %}<span class="sub">观望</span>{% endif %}
-      </div>
       <!-- 裁判组（分层门控裁决） -->
       {% if r.refVerdict != 'IDLE' or r.ref.source == 'REJECTED' %}
-      <div class="mt-1 flex flex-wrap items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] {% if r.ref.source == 'CORE' %}bg-rose-50/80 text-rose-700{% elif r.ref.source == 'REJECTED' %}bg-slate-100 text-slate-500{% else %}bg-indigo-50/70 text-indigo-700{% endif %}">
+      <div class="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] {% if r.ref.source == 'CORE' %}bg-rose-50/80 text-rose-700{% elif r.ref.source == 'REJECTED' %}bg-slate-100 text-slate-500{% else %}bg-indigo-50/70 text-indigo-700{% endif %}">
         {% if r.ref.source == 'CORE' %}<span class="rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] font-black text-white">核武 T1</span>
         {% elif r.ref.source == 'FALLBACK' %}<span class="rounded-full bg-indigo-400 px-1.5 py-0.5 text-[9px] font-black text-white">低保 T2</span>
         {% elif r.ref.source == 'REJECTED' %}<span class="rounded-full bg-slate-400 px-1.5 py-0.5 text-[9px] font-black text-white">禁区 T3</span>{% endif %}
         <b>裁判组</b>：<b class="text-[13px]">{{ r.refHuman.dir }}</b>
         {% if r.refHuman.ball and r.refHuman.ball != '—' and r.refHuman.ball != '依大小球' %}<span class="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold">{{ r.refHuman.ball }}</span>{% endif %}
         {% if r.refHuman.star > 0 %}<span class="text-[11px] text-amber-500">{{ r.refHuman.starStr }}</span>{% endif %}
-        <span class="opacity-80">（{{ r.refHuman.note }} · 置信 {{ r.ref.confidence }}%）</span>
+        <span class="min-w-0 break-words opacity-80">（{{ r.refHuman.note }} · 置信 {{ r.ref.confidence }}%）</span>
         <span class="hidden xl:inline text-[11px] opacity-50">{{ r.ref.judgment }}</span>
         {% if r.finished and r.signalHit != null %}
-        <span class="ml-auto">{% if r.signalHit == true %}<span class="hit-ok">√ 主判词命中</span>{% else %}<span class="hit-no">× 未中</span>{% endif %}</span>
+        <span class="ml-auto shrink-0 whitespace-nowrap">{% if r.signalHit == true %}<span class="hit-ok">√ 主判词命中</span>{% else %}<span class="hit-no">× 未中</span>{% endif %}</span>
         {% endif %}
       </div>
       {% endif %}
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    {% if r.eu and r.eu.f.h and r.eu.f.d and r.eu.f.a and r.eu.pH != null %}
+    <div class="mx-auto mt-3 w-full px-0 py-1 md:w-3/5 md:px-1">
+      <div class="text-center text-[10px] text-slate-400">市场概率（赔率隐含）· 非预测</div>
+      <div class="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70">
+        <div class="bg-emerald-500" style="width: {{ (r.eu.pH * 100) | round(0) }}%"></div>
+        <div class="bg-amber-400" style="width: {{ (r.eu.pD * 100) | round(0) }}%"></div>
+        <div class="bg-sky-400" style="width: {{ (r.eu.pA * 100) | round(0) }}%"></div>
+      </div>
+      <div class="mt-1.5 grid grid-cols-3 text-[11px]">
+        <span class="min-w-0 text-left text-slate-600">主 <b class="tnum">{{ r.eu.f.h }}</b> <b class="text-emerald-600">{{ (r.eu.pH * 100) | round(0) }}%</b></span>
+        <span class="min-w-0 text-center text-slate-600">平 <b class="tnum">{{ r.eu.f.d }}</b> <b class="text-amber-600">{{ (r.eu.pD * 100) | round(0) }}%</b></span>
+        <span class="min-w-0 text-right text-slate-600">客 <b class="tnum">{{ r.eu.f.a }}</b> <b class="text-sky-600">{{ (r.eu.pA * 100) | round(0) }}%</b></span>
+      </div>
+    </div>
+    {% endif %}
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        {% if r.eu and r.eu.prediction and r.eu.prediction != '观望' %}
+          {% if r.eu.rk %}<span class="rk rk-{{ r.eu.rk.r | lower }}">{{ r.eu.rk.r }}·{{ r.eu.rk.name }}</span>{% endif %}
+          <b>看{{ r.eu.prediction }}</b>
+          {% if r.eu.f.h %}<span class="sub">H {{ r.eu.f.h }}{% if r.eu.hShift != null %} ({{ r.eu.f.hs }}){% endif %}</span>{% endif %}
+          <span class="sub min-w-0 break-words">{{ r.eu.info }}</span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.eu and r.eu.prediction and r.eu.prediction != '观望' %}{% if r.finished %}{% if r.euHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.euHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        {% if r.ou and r.ou.prediction and r.ou.prediction != '观望' and r.ou.prediction != '严禁入场' %}
+          {% if r.ou.rk %}<span class="rk rk-{{ r.ou.rk.r | lower }}">{{ r.ou.rk.r }}·{{ r.ou.rk.name }}</span>{% endif %}
+          <b>{{ r.ou.prediction }}球</b>
+          {% if r.ou.f.fl %}<span class="sub">初{{ r.ou.f.fl }}→即{{ r.ou.f.cl }}</span>{% endif %}
+          <span class="sub min-w-0 break-words">{{ r.ou.info }}</span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.ou and r.ou.prediction and r.ou.prediction != '观望' and r.ou.prediction != '严禁入场' %}{% if r.finished %}{% if r.ouHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ouHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        {% if r.ah and r.ah.prediction and r.ah.prediction != '观望' %}
+          {% if r.ah.rk %}<span class="rk rk-{{ r.ah.rk.r | lower }}">{{ r.ah.rk.r }}·{{ r.ah.rk.name }}</span>{% endif %}
+          <b>{{ r.ah.prediction }}</b>
+          {% if r.ah.f.line != null %}<span class="sub">线{{ r.ah.f.line }} 主水{{ r.ah.f.w }}{% if r.ah.diff != null %} Δp{{ r.ah.f.d }}{% endif %}</span>{% endif %}
+          <span class="sub min-w-0 break-words">{{ r.ah.info }}</span>
+          {% else %}<span class="sub">观望</span>{% endif %}</div>
+        <span class="sig-hit">{% if r.ah and r.ah.prediction and r.ah.prediction != '观望' %}{% if r.finished %}{% if r.ahHit == true %}<span class="hit-ok">√ 命中</span>{% elif r.ahHit == false %}<span class="hit-no">× 未中</span>{% else %}<span class="hit-wait">—</span>{% endif %}{% else %}<span class="hit-wait">⏳</span>{% endif %}{% endif %}</span>
+      </div>
     </div>
   </div>
   {% else %}
-  <div class="mt-10 rounded-2xl border border-slate-200 bg-white/80 p-10 text-center text-sm text-slate-400">当日无精英联赛数据（无赔率信息日期已抛弃）</div>
+  <div class="mt-6 rounded-2xl border border-slate-200 bg-white/80 p-6 text-center text-sm text-slate-400 md:mt-10 md:p-10">当日无精英联赛数据（无赔率信息日期已抛弃）</div>
   {% endfor %}
 
-  <div class="mt-6 flex items-center justify-between text-[11px] text-slate-400">
+  <div class="mt-5 flex flex-col gap-2 text-[11px] leading-relaxed text-slate-400 sm:flex-row sm:items-center sm:justify-between md:mt-6">
     <span>命中口径：欧赔=客不败/客胜/平局 · 大小球=目标球数 · 亚盘=盘口方向（走盘算中）</span>
-    <a href="../index.html" class="font-semibold text-emerald-600 hover:text-emerald-700">← 返回首页</a>
+    <a href="../index.html" class="shrink-0 font-semibold text-emerald-600 hover:text-emerald-700">← 返回首页</a>
   </div>
 </main>
+{% set navBase = '../' %}{% set navActive = 'daily' %}{% include "partials/bottom-nav.njk" %}
+<script>
+  // 标签说明：桌面端默认展开，手机端折叠以便先看比赛卡片
+  if (window.matchMedia('(min-width: 768px)').matches) {
+    document.querySelectorAll('.legend-details').forEach(function (d) { d.open = true; });
+  }
+</script>

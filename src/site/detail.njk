@@ -10,8 +10,10 @@ eleventyComputed:
 ---
 {% include "partials/site-header.njk" %}
 <style>
-  /* 锚点目标偏移：补偿固定顶栏，且不影响 URL 历史 */
+  /* 锚点目标偏移：补偿固定顶栏（手机端另加章节导航高度），且不影响 URL 历史 */
   main section[id], main div[id] { scroll-margin-top: 6rem; }
+  @media (max-width: 767px) { main section[id], main div[id] { scroll-margin-top: 7.75rem; } }
+  @media (min-width: 768px) and (max-width: 1300px) { main section[id], main div[id] { scroll-margin-top: 8.25rem; } }
 </style>
 <!-- 侧边锚点导航：仅 >1300px 屏幕显示（CSS 控制），菜单末为返回上一页 -->
 <nav class="side-nav" aria-label="页面导航">
@@ -24,7 +26,17 @@ eleventyComputed:
   {% if m.signals %}<a href="#script" onclick="navAnchor(event)" class="nav-item">剧本预测</a>{% endif %}
   <button type="button" onclick="history.length > 1 ? history.back() : (location.href = '../index.html')" class="nav-item nav-back w-full">← 返回上一页</button>
 </nav>
-<main class="mx-auto max-w-7xl px-5 pb-24 pt-28">
+<main class="mx-auto max-w-7xl px-4 pb-10 pt-[4.25rem] md:px-5 md:pb-24 md:pt-24">
+  <!-- 章节导航：<=1300px 横向滚动条（>1300px 由右侧 side-nav 接管） -->
+  <nav class="chapter-nav" aria-label="页面章节">
+    <a href="#match" onclick="navAnchor(event)">比赛信息</a>
+    <a href="#profile" onclick="navAnchor(event)">球队画像</a>
+    <a href="#trend" onclick="navAnchor(event)">欧赔走势</a>
+    {% if m.zgw %}<a href="#flow" onclick="navAnchor(event)">实时赔率</a>{% endif %}
+    {% if m.signals %}<a href="#signals" onclick="navAnchor(event)">欧赔信号</a>{% endif %}
+    {% if m.asian and m.asian.ok %}<a href="#asian" onclick="navAnchor(event)">亚盘分析</a>{% endif %}
+    {% if m.signals %}<a href="#script" onclick="navAnchor(event)">剧本预测</a>{% endif %}
+  </nav>
   {% include "partials/header-card.njk" %}
   {% include "partials/profile.njk" %}
   {% include "partials/odds-trend.njk" %}
@@ -44,11 +56,11 @@ eleventyComputed:
   }
   // 侧边锚点导航：滚动高亮当前区块
   (function () {
-    var navItems = document.querySelectorAll('.side-nav a[href^="#"]');
+    var navItems = document.querySelectorAll('.side-nav a[href^="#"], .chapter-nav a[href^="#"]');
     if (!navItems.length) return;
     var secs = document.querySelectorAll('main section[id], main div[id]');
     function spy() {
-      var pos = window.scrollY + 140;
+      var pos = window.scrollY + (window.innerWidth <= 1300 ? 170 : 140);
       var cur = null;
       for (var i = 0; i < secs.length; i++) { if (secs[i].offsetTop <= pos) cur = secs[i].id; }
       for (var j = 0; j < navItems.length; j++) {
@@ -59,4 +71,5 @@ eleventyComputed:
     spy();
   })();
 </script>
+{% set navBase = '../' %}{% set navActive = '' %}{% include "partials/bottom-nav.njk" %}
 {% include "partials/site-footer.njk" %}
