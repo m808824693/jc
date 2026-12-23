@@ -3,10 +3,10 @@ layout: base.njk
 title: 赛事红绿灯
 ---
 <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-    <a href="#" class="group flex items-center gap-3">
-      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-lg text-white shadow-lg shadow-emerald-500/30 transition-transform group-hover:rotate-6">⚽</span>
-      <span class="leading-tight"><span class="block text-[15px] font-bold tracking-wide text-slate-800">FOOTBALL REPORT</span><span class="block text-[11px] tracking-[0.3em] text-emerald-600">赛事红绿灯</span></span>
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 md:h-16 md:px-6">
+    <a href="#" class="group flex min-w-0 items-center gap-2.5 md:gap-3">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl md:h-9 md:w-9 bg-gradient-to-br from-emerald-500 to-green-600 text-lg text-white shadow-lg shadow-emerald-500/30 transition-transform group-hover:rotate-6">⚽</span>
+      <span class="leading-tight"><span class="block truncate text-[13px] font-bold tracking-wide text-slate-800 md:text-[15px]">FOOTBALL REPORT</span><span class="block text-[10px] tracking-[0.3em] text-emerald-600 md:text-[11px]">赛事红绿灯</span></span>
     </a>
     <nav class="hidden items-center gap-8 text-sm font-medium text-slate-500 md:flex">
       {% if matches.dailyPages.length %}<a href="daily/{{ matches.dailyPages[0].date }}.html" class="transition hover:text-emerald-600">每日汇总</a>{% endif %}
@@ -14,7 +14,7 @@ title: 赛事红绿灯
       <a href="../" class="transition hover:text-emerald-600">竞彩赛程</a>
     </nav>
     <div class="flex items-center gap-2">
-    <a href="../" class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700">
+    <a href="../" class="hidden items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 sm:inline-flex">
       竞彩赛程<span class="text-slate-300">→</span>
     </a>
     <div class="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 sm:flex">
@@ -25,73 +25,78 @@ title: 赛事红绿灯
   </div>
 </header>
 
-<section class="relative px-6 pt-36 pb-10 md:pt-40 md:pb-12">
+<section class="relative px-4 pt-[4.75rem] pb-5 md:px-6 md:pt-40 md:pb-12">
   <div class="mx-auto max-w-7xl">
-    <p class="rise-in mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-xs font-bold tracking-[0.25em] text-emerald-700 shadow-sm"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>ODDS SIGNALS</p>
-    <h1 class="rise-in rise-in-1 text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl"><span class="text-slate-800">每一场对决，</span><br /><span class="text-gradient">赔率自己会说话</span></h1>
-    <p class="rise-in rise-in-2 mt-6 max-w-2xl text-base leading-relaxed text-slate-500 md:text-lg">自动拉取每日赛程与欧赔走势，脚本化计算共识方向、可信度评分与三档判定，生成比分剧本，赛后自动归档验证。</p>
+    <p class="rise-in mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-[10px] font-bold tracking-[0.22em] text-emerald-700 shadow-sm md:mb-6 md:gap-2.5 md:px-4 md:py-1.5 md:text-xs md:tracking-[0.25em]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>ODDS SIGNALS</p>
+    <h1 class="rise-in rise-in-1 text-[34px] font-black leading-[1.12] tracking-tight sm:text-6xl md:leading-[1.08]"><span class="text-slate-800">每一场对决，</span><br /><span class="text-gradient">赔率自己会说话</span></h1>
+    <p class="rise-in rise-in-2 mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 md:mt-6 md:text-lg">自动拉取每日赛程与欧赔走势，脚本化计算共识方向、可信度评分与三档判定，生成比分剧本，赛后自动归档验证。</p>
     {% if matches.dailyPages.length %}
     {% set latest = matches.dailyPages[0] %}
-    <div class="rise-in rise-in-3 mt-8 flex flex-wrap items-center gap-3">
-      <a href="daily/{{ latest.date }}.html" class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition active:scale-95">
+    <div class="rise-in rise-in-3 mt-5 grid grid-cols-2 items-stretch gap-2 md:mt-8 md:flex md:flex-wrap md:items-center md:gap-3">
+      <a href="daily/{{ latest.date }}.html" class="group col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition active:scale-95 md:col-span-1 md:px-6">
         <span>查看 {{ latest.date }} 每日汇总</span>
         <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-black">{{ latest.rows.length }} 场</span>
         <span class="transition-transform group-hover:translate-x-0.5">→</span>
       </a>
       {% if matches.dailyPages.length > 1 %}
-      <a href="#archive" class="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700">往期归档</a>
+      <a href="#archive" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 md:px-5 md:py-3">往期归档</a>
       {% endif %}
-      <a href="../" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700"><span class="text-slate-400">←</span><span>竞彩赛程</span><span class="font-normal text-slate-400">赛程 · 赔率 · 画像</span></a>
+      <a href="../" class="{% if matches.dailyPages.length <= 1 %}col-span-2 md:col-span-1 {% endif %}inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 md:px-5 md:py-3"><span class="text-slate-400">←</span><span>竞彩赛程</span><span class="hidden font-normal text-slate-400 md:inline">赛程 · 赔率 · 画像</span></a>
     </div>
     {% endif %}
+    <div class="rise-in rise-in-3 mt-4 grid grid-cols-3 divide-x divide-slate-100 rounded-2xl border border-slate-200/90 bg-white/85 px-2 py-3 text-center shadow-sm md:mt-8 md:max-w-2xl md:px-4 md:py-4">
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-emerald-600 md:text-3xl">{% if matches.totalStats.judged > 0 %}{{ (matches.totalStats.hitN / matches.totalStats.judged * 100) | round(1) }}%{% else %}—{% endif %}</div>
+        <div class="mt-0.5 text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">推荐命中率</div>
+      </div>
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-slate-800 md:text-3xl">{% if matches.totalStats.judged > 0 %}{{ matches.totalStats.hitN }}/{{ matches.totalStats.judged }}{% else %}0{% endif %}</div>
+        <div class="mt-0.5 text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">已完赛命中</div>
+      </div>
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-slate-800 md:text-3xl">{% if matches.dailyPages.length %}{{ matches.dailyPages[0].rows.length }} 场{% else %}{{ matches.archive.length }} 天{% endif %}</div>
+        <div class="mt-0.5 truncate text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">{% if matches.dailyPages.length %}最新汇总场次{% else %}历史归档{% endif %}</div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Slogan -->
-<section id="discipline" class="relative scroll-mt-24 px-6 py-12 md:py-16">
+<section id="discipline" class="relative scroll-mt-24 px-4 py-6 md:px-6 md:py-16">
   <div class="mx-auto text-center">
-    {% if matches.totalStats.judged > 0 %}
-    <div class="rise-in rise-in-3 mb-8 flex items-center justify-center gap-6 md:mb-10">
-      <span class="tnum inline-block bg-gradient-to-br from-emerald-500 to-green-600 bg-clip-text pb-1 text-6xl font-black leading-none tracking-tight text-transparent">{{ (matches.totalStats.hitN / matches.totalStats.judged * 100) | round(1) }}%</span>
-      <div class="flex flex-col justify-center text-left">
-        <div class="text-[11px] font-bold tracking-[0.2em] text-emerald-600">推荐命中率 · 已完赛 {{ matches.totalStats.judged }} 场</div>
-        <div class="tnum mt-1 text-lg font-black text-slate-700">命中 {{ matches.totalStats.hitN }}/{{ matches.totalStats.judged }}</div>
-      </div>
-    </div>
-    {% endif %}
-    <h2 class="rise-in rise-in-1 text-2xl font-black leading-snug tracking-tight text-slate-800 sm:text-3xl md:whitespace-nowrap md:text-5xl">最好的交易，<span class="text-gradient">往往是那些你没有建仓的交易。</span></h2>
+    <h2 class="rise-in rise-in-1 text-xl font-black leading-snug tracking-tight text-slate-800 sm:text-3xl md:whitespace-nowrap md:text-5xl">最好的交易，<span class="text-gradient">往往是那些你没有建仓的交易。</span></h2>
   </div>
 </section>
 
-<section id="archive" class="relative scroll-mt-24 px-6 pb-28 pt-8">
+<section id="archive" class="relative scroll-mt-20 px-4 pb-10 pt-4 md:scroll-mt-24 md:px-6 md:pb-28 md:pt-8">
   <div class="mx-auto max-w-7xl">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div><p class="text-xs font-bold tracking-[0.3em] text-emerald-600">MATCH ARCHIVE</p>
-        <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-800 md:text-4xl">历史归档</h2>
-        <p class="mt-3 max-w-md text-sm text-slate-500">按日期回看每一场的欧赔信号、比分剧本与实际赛果。</p></div>
+    <div class="flex flex-wrap items-end justify-between gap-3 md:gap-6">
+      <div><p class="text-[10px] font-bold tracking-[0.3em] text-emerald-600 md:text-xs">MATCH ARCHIVE</p>
+        <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-800 md:mt-2 md:text-4xl">历史归档</h2>
+        <p class="mt-1 max-w-md text-xs text-slate-500 md:mt-3 md:text-sm">按日期回看每一场的欧赔信号、比分剧本与实际赛果。</p></div>
       <div class="flex max-w-full gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {% for mth in matches.months %}
-        <button type="button" class="month-pill {% if mth.active %}is-active{% endif %} shrink-0 rounded-full px-5 py-2 text-sm {% if mth.active %}font-semibold{% else %}text-slate-500{% endif %}" data-month="{{ mth.key }}">{{ mth.key }}</button>
+        <button type="button" class="month-pill {% if mth.active %}is-active{% endif %} shrink-0 rounded-full px-4 py-1.5 text-xs md:px-5 md:py-2 md:text-sm {% if mth.active %}font-semibold{% else %}text-slate-500{% endif %}" data-month="{{ mth.key }}">{{ mth.key }}</button>
         {% endfor %}
       </div>
     </div>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div class="mt-5 grid grid-cols-2 gap-3 md:mt-10 md:gap-5 lg:grid-cols-3 xl:grid-cols-4">
       {% for d in matches.archive %}
-      <div class="day-card {% if d.isToday %}is-today{% endif %} group relative overflow-hidden rounded-2xl p-6 {% if d.isLastMonth %}opacity-70{% endif %}" data-month="{{ d.date.slice(0, 7) }}">
+      <div class="day-card {% if d.isToday %}is-today{% endif %} group relative min-w-0 overflow-hidden rounded-2xl p-4 md:p-6 {% if d.isLastMonth %}opacity-70{% endif %}" data-month="{{ d.date.slice(0, 7) }}">
         <div class="flex items-start justify-between">
-          <span class="text-sm font-medium text-slate-600">{{ d.weekday }}</span>
+          <span class="truncate text-xs font-medium text-slate-600 md:text-sm">{{ d.weekday }}</span>
           {% if d.isToday %}<span class="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">今日</span>
           {% else %}<span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-400">已归档</span>{% endif %}
         </div>
-        <div class="tnum mt-4 text-6xl font-black leading-none text-slate-800">{{ d.dayNumPad }}</div>
-        <div class="mt-2 text-xs tracking-[0.2em] text-slate-500">{{ d.year }} 年 {{ d.month }} 月</div>
-        <div class="mt-6 h-px w-full bg-gradient-to-r from-emerald-400/50 to-transparent"></div>
-        <div class="mt-4 flex items-center justify-between text-sm">
+        <div class="tnum mt-3 text-4xl font-black leading-none text-slate-800 md:mt-4 md:text-6xl">{{ d.dayNumPad }}</div>
+        <div class="mt-1.5 truncate text-[11px] tracking-[0.14em] text-slate-500 md:mt-2 md:text-xs md:tracking-[0.2em]">{{ d.year }} 年 {{ d.month }} 月</div>
+        <div class="mt-4 h-px w-full bg-gradient-to-r from-emerald-400/50 to-transparent md:mt-6"></div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-1.5 text-sm md:mt-4">
           <span class="flex items-center gap-2 text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span class="tnum font-bold text-slate-700">{{ d.n }}</span> 场</span>
           {% if d.hasDaily %}<a href="daily/{{ d.date }}.html" class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 transition hover:bg-emerald-100">每日汇总 →</a>
           {% else %}<span class="text-xs text-slate-400">{{ d.n }} 份报告</span>{% endif %}
         </div>
-        <div class="nice-scroll mt-3 max-h-[124px] space-y-1 overflow-y-auto pr-1">
+        <div class="nice-scroll mt-2 max-h-[92px] space-y-0.5 overflow-y-auto pr-1 md:mt-3 md:max-h-[124px] md:space-y-1">
           {% for it in d.items %}
           <div class="flex items-center gap-1.5 rounded-md px-1.5 py-[5px] text-[11px] text-slate-500">
             <span class="tnum shrink-0">{{ it.no }}</span>
@@ -105,11 +110,12 @@ title: 赛事红绿灯
   </div>
 </section>
 
-<footer class="border-t border-slate-200/80 px-6 py-10">
+<footer class="border-t border-slate-200/80 px-4 py-6 md:px-6 md:py-10">
   <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-    <div class="flex items-center gap-2.5 text-sm text-slate-500"><span class="grid h-6 w-6 place-items-center rounded-md bg-emerald-100 text-xs">⚽</span><span>© 2026 Football Report · 自动生成 · 纯脚本计算</span></div>
+    <div class="flex flex-wrap items-center justify-center gap-2.5 text-sm text-slate-500 sm:justify-start"><span class="grid h-6 w-6 place-items-center rounded-md bg-emerald-100 text-xs">⚽</span><span>© 2026 Football Report · 自动生成 · 纯脚本计算</span></div>
   </div>
 </footer>
+{% set navBase = '' %}{% set navActive = 'home' %}{% include "partials/bottom-nav.njk" %}
 <script>
 // 月份筛选：点击 pill 只显示该月日期卡片
 (function () {
