@@ -18,9 +18,24 @@ log() { echo "[$(date '+%F %T')] $*"; }
 cd "$REPO_DIR" 2>/dev/null || {
   log "项目目录不存在，重新克隆"
   mkdir -p "$REPO_DIR"
-  git clone --depth 1 https://github.com/chinjiaqing/football-analysis.git "$REPO_DIR" || exit 1
+  git clone --depth 1 https://github.com/m808824693/jc.git "$REPO_DIR" || exit 1
   cd "$REPO_DIR" || exit 1
 }
+
+# ── 自同步：每次发布前先把代码同步到 m808824693/jc 的 main 最新版 ──
+# 背景：本目录是外部机器上的长期副本，合并到 jc main 的改动（如预测站新布局）
+# 不会自动到达这里；不同步就会一直用旧代码构建。未跟踪的本地数据
+# （.data/、data/odds-flow/ 等）不受 reset --hard 影响，会保留。
+# 同步后重新执行自身一次（JC_SYNCED 防循环），保证新版脚本逻辑也生效。
+if [ -z "${JC_SYNCED:-}" ] && git rev-parse --git-dir >/dev/null 2>&1; then
+  git remote get-url jc >/dev/null 2>&1 || git remote add jc https://github.com/m808824693/jc.git
+  if git fetch -q jc main && git reset -q --hard FETCH_HEAD; then
+    log "代码已同步到 jc main 最新版（$(git rev-parse --short HEAD)），重新执行发布脚本"
+    JC_SYNCED=1 exec bash "$REPO_DIR/scripts/update-and-publish.sh" "$@"
+  else
+    log "同步 jc main 失败，沿用本地代码继续发布"
+  fi
+fi
 
 # 依赖自检
 if [ ! -x "node_modules/.bin/tsx" ]; then

@@ -37,13 +37,14 @@ bash scripts/update-and-publish.sh                            # 一条命令完�
 
 | 方式 | 说明 |
 | --- | --- |
-| 自动 | 每天 07:45（北京时间）由外部定时任务执行 `scripts/update-and-publish.sh`：拉数据 → 打包赛程站 → 跑 `pipeline` + `render` 建预测站 → 一起推 `gh-pages`（`/` 与 `/prediction/`）→ 更新豆包镜像 |
-| 手动（网页/手机） | 仓库 → **Actions** → 「手动重建并发布」→ *Run workflow*（可填销售日，留空=今天前后各 2 天）；跑完自动更新页面 |
+| 自动 | 每天 07:45（北京时间）由外部定时任务执行 `scripts/update-and-publish.sh`：先自同步代码到本仓 `main` 最新版 → 拉数据 → 打包赛程站 → 跑 `pipeline` + `render` 建预测站 → 一起推 `gh-pages`（`/` 与 `/prediction/`）→ 更新豆包镜像 |
+| 手动（网页/手机） | 仓库 → **Actions** → 「手动重建并发布」→ *Run workflow*（可填销售日，留空=今天前后各 2 天）；赛程站与预测站一起重建发布，预测站构建失败时沿用线上上一版 |
 | 本地 | `bash scripts/update-and-publish.sh` |
 
 > `gh-pages` 每次 force push，仓库只保留最新一版单页，不会随天数膨胀。
 > 预测站构建失败时（titan 接口异常等）会沿用线上上一版 `/prediction/`，不会因 force push 变成 404。
 > GitHub Actions 的 runner 在境外，实测可访问网易竞彩接口；若某天接口抖动导致失败，等自动任务或手动重跑即可。
+> 注意：外部机器上的旧副本没有自同步逻辑，需先在那台机器上手动把代码同步到本仓 `main` 最新版一次；之后每次发布脚本会先自同步，合并到 `main` 的改动（如预测站布局）次日发布即生效。
 
 ## 页面说明
 
