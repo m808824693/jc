@@ -94,9 +94,7 @@ if (existsSync(OUT)) {
   try {
     const p = JSON.parse(readFileSync(OUT, 'utf8'));
     delete p.u; delete p.n;
-    const c = JSON.parse(json);
-    delete c.u; delete c.n;
-    prev = JSON.stringify(c);
+    prev = JSON.stringify(p);
   } catch { prev = null; }
 }
 const cur = (() => { const c = JSON.parse(json); delete c.u; delete c.n; return JSON.stringify(c); })();
