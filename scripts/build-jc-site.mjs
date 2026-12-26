@@ -388,10 +388,11 @@ const LIVE_JS = `
     }
     return live;
   }
-  function status(ok,live){
+  function status(ok,live,msg){
     var dot=document.getElementById('liveDot'),t=document.getElementById('liveTxt');
     if(!dot||!t)return;
-    if(ok){dot.style.background='#10b981';t.style.color='#475569';t.setAttribute('data-at',String(Date.now()));
+    if(msg){dot.style.background='#f59e0b';t.style.color='#b45309';t.removeAttribute('data-at');t.textContent=msg;}
+    else if(ok){dot.style.background='#10b981';t.style.color='#475569';t.setAttribute('data-at',String(Date.now()));
       t.textContent='比分直播 · '+(live>0?live+' 场进行中 · ':'')+'已同步';}
     else{dot.style.background='#cbd5e1';t.style.color='#94a3b8';t.textContent='比分直播连接失败 · 显示最近数据';}
   }
@@ -414,8 +415,19 @@ const LIVE_JS = `
         busy=false;
         if(!d||!d.u){run(i+1);return}
         if(lastU&&String(d.u)<lastU&&i<SRC.length-1){run(i+1);return} /* 比上次还旧：换下一个源 */
+        /* 过期保护：快照只在比分变化时更新，u 旧几小时正常；但超过 2 天说明后端停更，
+           编号会与新销售日重叠、旧比分会串到新场次，此时宁可不显示。先换下一个源试。 */
+        var age=Date.now()-Date.parse(d.u);
+        if((isNaN(age)||age>2*24*3600*1000)&&i<SRC.length-1){run(i+1);return}
+        if(isNaN(age)||age>2*24*3600*1000){
+          data=null;status(false,0,'比分直播数据过期 · 不显示旧比分');
+          setTimeout(function(){run(0)},180000);return;
+        }
         lastU=String(d.u);data=d;
-        var live=paint();status(true,live);
+        var live=paint();
+        /* 有进行中场次但快照 15 分钟没更新：比分可能冻结，明确标注延迟而非假装实时 */
+        if(d.n>0&&age>15*60*1000)status(false,live,'比分直播可能延迟 · 显示最近数据');
+        else status(true,live);
         setTimeout(function(){run(0)},delay(live));
       })
       .catch(function(){busy=false;run(i+1)});
