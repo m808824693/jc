@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>每日汇总 · 2026-12-21 · Football Report</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f4f8f5; color: #1e293b; -webkit-font-smoothing: antialiased; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .bg-layer { position: fixed; inset: 0; z-index: -10; pointer-events: none;
+    background: radial-gradient(1100px 560px at 50% -12%, rgba(16,185,129,.09), transparent 62%), radial-gradient(900px 480px at 92% 108%, rgba(251,191,36,.06), transparent 60%), repeating-linear-gradient(90deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), #f4f8f5; }
+  .text-gradient { background: linear-gradient(100deg,#065f46 15%,#059669 55%,#0d9488 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .rise-in { animation: rise-in .9s cubic-bezier(.22,1,.36,1) both; }
+  .rise-in-1 { animation-delay: .08s; } .rise-in-2 { animation-delay: .18s; } .rise-in-3 { animation-delay: .28s; } .rise-in-4 { animation-delay: .38s; }
+  .panel { background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 4px 20px -6px rgba(15,118,110,.07); }
+  .panel-head { letter-spacing: .22em; font-size: 11px; font-weight: 700; color: rgba(5,150,105,.85); }
+  .day-card { background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 4px 20px -6px rgba(15,118,110,.08); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .35s; }
+  .day-card:hover { transform: translateY(-6px); border-color: rgba(16,185,129,.55); box-shadow: 0 20px 44px -14px rgba(16,185,129,.30); }
+  .day-card.is-today { background: linear-gradient(160deg, rgba(209,250,229,.7), rgba(255,255,255,.95)); border-color: rgba(16,185,129,.55); box-shadow: 0 0 0 1px rgba(16,185,129,.15), 0 16px 40px -14px rgba(16,185,129,.28); }
+  .month-pill { border: 1px solid rgba(226,232,240,.95); background: rgba(255,255,255,.85); box-shadow: 0 1px 4px -1px rgba(15,118,110,.08); transition: all .25s; }
+  .month-pill:hover { border-color: rgba(16,185,129,.5); color: #047857; }
+  .month-pill.is-active { background: linear-gradient(120deg,#059669,#10b981); border-color: #059669; color: #fff; box-shadow: 0 8px 20px -6px rgba(5,150,105,.45); }
+  .tag-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid; box-shadow: 0 1px 3px -1px rgba(15,23,42,.06); cursor: default; transition: transform .15s, box-shadow .15s; }
+  .tag-chip::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--dot, currentColor); flex-shrink: 0; }
+  .tag-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(15,23,42,.16); }
+  .nice-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+  .nice-scroll::-webkit-scrollbar { width: 4px; }
+  .nice-scroll::-webkit-scrollbar-track { background: transparent; }
+  .nice-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  @keyframes dot-blink { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+  .dot-blink { animation: dot-blink 2.6s ease-in-out infinite; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f4f8f5; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; border: 2px solid #f4f8f5; }
+  ::selection { background: rgba(16,185,129,.25); color: #064e3b; }
+  /* 侧边锚点导航：仅超宽屏（>1300px）显示 */
+  .side-nav { position: fixed; right: 14px; top: 50%; z-index: 40; display: none; flex-direction: column; gap: 2px;
+    transform: translateY(-50%); width: 108px; padding: 8px 6px; border-radius: 16px;
+    background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9);
+    box-shadow: 0 12px 36px -12px rgba(15,118,110,.18); backdrop-filter: blur(8px); }
+  @media (min-width: 1301px) { .side-nav { display: flex; } }
+  .nav-item { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px;
+    font-size: 12px; color: #64748b; transition: all .15s; white-space: nowrap; }
+  .nav-item:hover { color: #047857; background: rgba(209,250,229,.6); }
+  .nav-item.is-active { color: #047857; background: rgba(209,250,229,.85); font-weight: 700; }
+  .nav-back { margin-top: 4px; border-top: 1px solid rgba(226,232,240,.8); padding-top: 8px; font-weight: 700; color: #0f766e; }
+  img, svg { max-width: 100%; }
+  /* 手机底部导航：桌面端隐藏，body 预留安全间距避免遮挡内容 */
+  .mobile-bottom-nav { display: none; }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+    .panel { padding: 1rem !important; border-radius: 1.25rem !important; }
+    main .panel .p-6 { padding: 1rem; }
+    .tag-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.92); border-top: 1px solid rgba(226,232,240,.95);
+      box-shadow: 0 -10px 30px -18px rgba(15,118,110,.35); backdrop-filter: blur(14px); }
+    .mobile-bottom-nav a { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+      min-height: 3.25rem; padding: .3rem .15rem; border-radius: .9rem; color: #64748b; font-size: 11px; font-weight: 700; line-height: 1.15; text-align: center; }
+    .mobile-bottom-nav a svg { width: 1.3rem; height: 1.3rem; flex: none; }
+    .mobile-bottom-nav a.is-active { color: #047857; background: rgba(209,250,229,.85); }
+    .mobile-bottom-nav a:active { transform: scale(.97); }
+  }
+  /* 详情页章节导航：侧边导航出现之前（<=1300px）用顶部横向滚动条 */
+  .chapter-nav { display: none; }
+  @media (max-width: 1300px) {
+    .chapter-nav { position: sticky; top: 3.5rem; z-index: 40; display: flex; gap: .4rem; overflow-x: auto; overscroll-behavior-x: contain;
+      margin: 0 -.25rem; padding: .45rem .25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      background: rgba(244,248,245,.88); backdrop-filter: blur(12px); }
+    .chapter-nav::-webkit-scrollbar { display: none; }
+    .chapter-nav a { flex: none; padding: .45rem .8rem; border: 1px solid rgba(226,232,240,.95); border-radius: 999px;
+      background: rgba(255,255,255,.92); color: #64748b; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px -1px rgba(15,118,110,.08); }
+    .chapter-nav a.is-active { color: #fff; background: linear-gradient(120deg,#059669,#10b981); border-color: #059669; }
+  }
+  @media (min-width: 768px) and (max-width: 1300px) { .chapter-nav { top: 4rem; } }
+</style>
+</head>
+<body class="min-h-screen">
+<div id="top"></div>
+<div class="bg-layer"></div>
+<!-- 通用顶栏 -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 md:h-16 md:px-6">
+    <button type="button" onclick="history.length > 1 ? history.back() : (location.href = '../index.html')" class="group flex shrink-0 items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-emerald-600">
+      <svg class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      返回<span class="hidden sm:inline">上一页</span></button>
+    <a href="../index.html" class="flex min-w-0 items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 text-sm text-white shadow-md shadow-emerald-500/25">⚽</span>
+      <span class="truncate text-xs font-bold tracking-wide text-slate-800 sm:text-sm">FOOTBALL REPORT</span></a>
+    <div class="flex min-w-0 max-w-[42%] items-center gap-1.5 truncate rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-500 md:max-w-none md:gap-2 md:px-3 md:text-xs">
+      <span class="tnum font-bold text-emerald-600">周一</span><span class="text-slate-300">·</span>2026-12-21</div>
+  </div>
+</header>
+
+<style>
+  .rk{display:inline-flex;align-items:center;font-size:10px;padding:2px 8px;border-radius:999px;color:#fff;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  .rk-ur{background:linear-gradient(135deg,#b8860b,#d4a017);box-shadow:0 0 6px rgba(212,160,23,.4)}
+  .rk-ssr{background:linear-gradient(135deg,#6d2a8a,#9b4dd6)}
+  .rk-sr{background:linear-gradient(135deg,#1f5a8a,#2f8fd6)}
+  .rk-r{background:linear-gradient(135deg,#2f7a52,#4fb47a)}
+  .rk-n{background:#8a8a80}
+  .sigcard{background:rgba(255,255,255,.94);border:1px solid rgba(226,232,240,.9);border-radius:16px;box-shadow:0 4px 20px -6px rgba(15,118,110,.07);padding:16px 18px;margin-bottom:14px;transition:transform .25s,box-shadow .25s}
+  .sigcard:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(15,118,110,.22)}
+  .sigcard.has-sig{border-left:4px solid #b8860b}
+  .sub{color:#94a3b8;font-size:11px;font-weight:500}
+  .hit-ok{color:#047857;font-weight:800}
+  .hit-no{color:#b91c1c;font-weight:800}
+  .hit-wait{color:#94a3b8}
+  .sig-row{display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:start;column-gap:.5rem}
+  .sig-hit{white-space:nowrap;padding-top:1px;text-align:right}
+  .legend-details>summary{cursor:pointer;list-style:none;font-weight:800;color:#334155}
+  .legend-details>summary::-webkit-details-marker{display:none}
+  .legend-details>summary::after{content:'展开 ▾';float:right;color:#059669;font-weight:800}
+  .legend-details[open]>summary::after{content:'收起 ▴'}
+  @media (max-width:767px){
+    .sigcard{padding:14px;border-radius:14px;margin-bottom:10px}
+    .sigcard:hover{transform:none}
+    .rk{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  }
+</style>
+<main class="mx-auto max-w-7xl px-4 pb-10 pt-[4.75rem] md:px-5 md:pb-24 md:pt-28">
+  <div class="rise-in">
+    <p class="text-[10px] font-bold tracking-[0.24em] text-emerald-600 md:text-xs md:tracking-[0.3em]">DAILY SUMMARY · TRIPLE-PLAY</p>
+    <div class="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-2 md:gap-y-3">
+      <h1 class="text-[26px] font-black leading-tight tracking-tight text-slate-800 md:text-4xl">2026-12-21 · 每日汇总</h1>
+      <div class="flex flex-col items-start gap-1">
+        <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">周一 · 精英 5 场</span>
+          
+          
+        </div>
+        
+      </div>
+    </div>
+    <p class="mt-2 text-[11px] leading-relaxed text-slate-400 md:mt-3 md:text-xs">分层门控：核武 T1（双轨猎手 83%/精英狙击 93%/欧赔 SSS）直接触发 → 低保 T2（V14 上盘阻挡等）兜底 → 强队受疑禁区驳回 · 稀有度按清洗后验证命中率</p>
+  </div>
+
+  <!-- 标签模块：稀有度档位 + 分层语义字典（核武 T1 / 低保 T2） -->
+  <details class="legend-details rise-in rise-in-1 mt-4 mb-4 rounded-2xl border border-slate-200 bg-white/70 px-3.5 py-3 text-[11px] leading-relaxed text-slate-500 md:mt-6 md:mb-6 md:px-4">
+    <summary>标签说明 · 稀有度 / 核武 T1 / 低保 T2 / ALPHA</summary>
+    <div class="mt-3 flex flex-wrap items-center gap-1.5">
+      <b class="text-slate-700">🎴 稀有度</b>：
+      <span class="rk rk-ur">UR·神话 ≥90%</span>
+      <span class="rk rk-ssr">SSR·传说 80-89%</span>
+      <span class="rk rk-sr">SR·史诗 70-79%</span>
+      <span class="rk rk-r">R·稀有 60-69%</span>
+      <span class="rk rk-n">N·普通 &lt;60%/拦截</span>
+      <span class="ml-2 rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] font-black text-white">核武 T1</span>
+      <span class="rounded-full bg-indigo-400 px-1.5 py-0.5 text-[9px] font-black text-white">低保 T2</span>
+      <span class="ml-2 rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-black text-white">ALPHA ≥60 介入</span>
+      <span class="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">Alpha 30-60 观察</span>
+      <span class="ml-2 text-[10px] text-slate-400">ALPHA=因子打分（挤压/欧赔强度/深盘/压盘加分，赔付溢出/升盘接盘减分），≥60 介入·按分定仓（60-70→1单位 / 70-85→2 / &gt;85→4）</span>
+    </div>
+    
+  </details>
+
+  <!-- 场次列表 -->
+  
+  <div class="sigcard rise-in ">
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        <span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">周一001</span><a href="../2026-12-21/周一001_麦克阿瑟_中央海岸.html" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">麦克阿瑟 <span class="text-slate-400 font-normal">vs</span> 中央海岸</a>
+        <span class="text-xs font-black text-amber-700">NaN:NaN</span>
+        
+        
+      </div>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+        <span>澳超</span>
+        <span></span>
+        <span class="font-bold text-slate-500">NaN球</span>
+      </div>
+    </div>
+      <!-- 裁判组（分层门控裁决） -->
+      
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>看主胜</b>
+          <span class="sub">H 1.66</span>
+          <span class="sub min-w-0 break-words">市场有倾向但信号打架（走势背离/被抬价/临场分化），共识方向不可信，建议放弃</span>
+          </div>
+        <span class="sig-hit"><span class="hit-no">× 未中</span></span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>&gt;=2球</b>
+          <span class="sub">初2.50→即2.50</span>
+          <span class="sub min-w-0 break-words"></span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">—</span></span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>下盘</b>
+          <span class="sub">线0.75 主水0.92</span>
+          <span class="sub min-w-0 break-words">强撑矛盾 · 让球 主让1 · 主让半一 → 主让一球（升盘）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-no">× 未中</span></span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="sigcard rise-in ">
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        <span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">周一002</span><a href="../2026-12-21/周一002_里奥阿维_本菲卡.html" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">里奥阿维 <span class="text-slate-400 font-normal">vs</span> 本菲卡</a>
+        <span class="text-xs font-black text-amber-700"></span>
+        
+        
+      </div>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+        <span>葡超</span>
+        <span></span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>
+      </div>
+    </div>
+      <!-- 裁判组（分层门控裁决） -->
+      
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>看客胜</b>
+          <span class="sub">H 21.00</span>
+          <span class="sub min-w-0 break-words">市场明确看好且信号一致，共识方向可信任（历史命中 73%）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>&lt;=3球</b>
+          <span class="sub">初3.50→即3.50</span>
+          <span class="sub min-w-0 break-words"></span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>下盘</b>
+          <span class="sub">线-2.25 主水0.94</span>
+          <span class="sub min-w-0 break-words">强看好 · 让球 主受让2 · 客让两球/两球半 → 客让两球半（升盘）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="sigcard rise-in ">
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        <span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">周一003</span><a href="../2026-12-21/周一003_切尔西_维拉.html" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">切尔西 <span class="text-slate-400 font-normal">vs</span> 维拉</a>
+        <span class="text-xs font-black text-amber-700"></span>
+        
+        
+      </div>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+        <span>英超</span>
+        <span></span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>
+      </div>
+    </div>
+      <!-- 裁判组（分层门控裁决） -->
+      
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>看主胜</b>
+          <span class="sub">H 1.82</span>
+          <span class="sub min-w-0 break-words">市场有倾向但信号打架（走势背离/被抬价/临场分化），共识方向不可信，建议放弃</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>&lt;=3球</b>
+          <span class="sub">初3.50→即3.50</span>
+          <span class="sub min-w-0 break-words"></span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>下盘</b>
+          <span class="sub">线0.50 主水0.89</span>
+          <span class="sub min-w-0 break-words">温和流出 · 让球 主让1 · 主让半球 → 主让半球（稳盘）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="sigcard rise-in ">
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        <span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">周一004</span><a href="../2026-12-21/周一004_毕尔巴鄂_贝蒂斯.html" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">毕尔巴鄂 <span class="text-slate-400 font-normal">vs</span> 贝蒂斯</a>
+        <span class="text-xs font-black text-amber-700"></span>
+        
+        
+      </div>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+        <span>西甲</span>
+        <span></span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>
+      </div>
+    </div>
+      <!-- 裁判组（分层门控裁决） -->
+      
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>看主胜</b>
+          <span class="sub">H 1.86</span>
+          <span class="sub min-w-0 break-words">市场明确看好且信号一致，共识方向可信任（历史命中 73%）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>&gt;=2球</b>
+          <span class="sub">初2.50→即2.50</span>
+          <span class="sub min-w-0 break-words"></span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>下盘</b>
+          <span class="sub">线0.25 主水0.74</span>
+          <span class="sub min-w-0 break-words">强撑矛盾 · 让球 主让1 · 主让平半 → 主让一球（升盘）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="sigcard rise-in ">
+    <div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+        <span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">周一005</span><a href="../2026-12-21/周一005_法马利康_波尔图.html" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">法马利康 <span class="text-slate-400 font-normal">vs</span> 波尔图</a>
+        <span class="text-xs font-black text-amber-700"></span>
+        
+        
+      </div>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+        <span>葡超</span>
+        <span></span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>
+      </div>
+    </div>
+      <!-- 裁判组（分层门控裁决） -->
+      
+    <!-- 市场概率模块（独立 UI：胜平负欧赔 + 赔率隐含概率，非预测） -->
+    
+    <div class="mt-2.5 space-y-1.5 text-[12px] md:mt-2 md:space-y-1">
+      <!-- 欧赔 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">欧赔</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>看客胜</b>
+          <span class="sub">H 8.30</span>
+          <span class="sub min-w-0 break-words">市场明确看好且信号一致，共识方向可信任（历史命中 73%）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 大小球 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">大小球</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>&gt;=2球</b>
+          <span class="sub">初2.50→即2.50</span>
+          <span class="sub min-w-0 break-words"></span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+      <!-- 亚盘 -->
+      <div class="sig-row">
+        <span class="pt-px text-[10px] font-bold text-slate-400">亚盘</span>
+        <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        
+          
+          <b>上盘</b>
+          <span class="sub">线-1.00 主水0.94</span>
+          <span class="sub min-w-0 break-words">强撑矛盾 · 让球 主受让1 · 客让一球 → 客让球半（升盘）</span>
+          </div>
+        <span class="sig-hit"><span class="hit-wait">⏳</span></span>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mt-5 flex flex-col gap-2 text-[11px] leading-relaxed text-slate-400 sm:flex-row sm:items-center sm:justify-between md:mt-6">
+    <span>命中口径：欧赔=客不败/客胜/平局 · 大小球=目标球数 · 亚盘=盘口方向（走盘算中）</span>
+    <a href="../index.html" class="shrink-0 font-semibold text-emerald-600 hover:text-emerald-700">← 返回首页</a>
+  </div>
+</main>
+<!-- 手机底部导航：调用前用 navBase（'' 或 '../'）与 navActive 标明页面深度/当前页 -->
+<nav class="mobile-bottom-nav" aria-label="主要导航">
+  <a href="../index.html" >
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+    <span>首页</span>
+  </a>
+  <a href="../daily/2026-12-26.html" class="is-active" aria-current="page">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v3m8-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm4 8h3m-3 4h6"/></svg>
+    <span>每日汇总</span>
+  </a>
+  <a href="../index.html#archive" >
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 12h16M4 19h10"/></svg>
+    <span>历史归档</span>
+  </a>
+  <a href="../../">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m12 8 3 2.2-1.1 3.5h-3.8L9 10.2zm-7.5.5 4.5 1.7M19.5 8.5 15 10.2M6 19l4.1-5.3M18 19l-4.1-5.3"/></svg>
+    <span>竞彩赛程</span>
+  </a>
+</nav>
+
+<script>
+  // 标签说明：桌面端默认展开，手机端折叠以便先看比赛卡片
+  if (window.matchMedia('(min-width: 768px)').matches) {
+    document.querySelectorAll('.legend-details').forEach(function (d) { d.open = true; });
+  }
+</script>
+
+</body>
+</html>

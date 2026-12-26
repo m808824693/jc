@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>赛事红绿灯 · Football Report</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f4f8f5; color: #1e293b; -webkit-font-smoothing: antialiased; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .bg-layer { position: fixed; inset: 0; z-index: -10; pointer-events: none;
+    background: radial-gradient(1100px 560px at 50% -12%, rgba(16,185,129,.09), transparent 62%), radial-gradient(900px 480px at 92% 108%, rgba(251,191,36,.06), transparent 60%), repeating-linear-gradient(90deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgba(13,148,136,.035) 0 1px, transparent 1px 88px), #f4f8f5; }
+  .text-gradient { background: linear-gradient(100deg,#065f46 15%,#059669 55%,#0d9488 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .rise-in { animation: rise-in .9s cubic-bezier(.22,1,.36,1) both; }
+  .rise-in-1 { animation-delay: .08s; } .rise-in-2 { animation-delay: .18s; } .rise-in-3 { animation-delay: .28s; } .rise-in-4 { animation-delay: .38s; }
+  .panel { background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 4px 20px -6px rgba(15,118,110,.07); }
+  .panel-head { letter-spacing: .22em; font-size: 11px; font-weight: 700; color: rgba(5,150,105,.85); }
+  .day-card { background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 4px 20px -6px rgba(15,118,110,.08); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .35s; }
+  .day-card:hover { transform: translateY(-6px); border-color: rgba(16,185,129,.55); box-shadow: 0 20px 44px -14px rgba(16,185,129,.30); }
+  .day-card.is-today { background: linear-gradient(160deg, rgba(209,250,229,.7), rgba(255,255,255,.95)); border-color: rgba(16,185,129,.55); box-shadow: 0 0 0 1px rgba(16,185,129,.15), 0 16px 40px -14px rgba(16,185,129,.28); }
+  .month-pill { border: 1px solid rgba(226,232,240,.95); background: rgba(255,255,255,.85); box-shadow: 0 1px 4px -1px rgba(15,118,110,.08); transition: all .25s; }
+  .month-pill:hover { border-color: rgba(16,185,129,.5); color: #047857; }
+  .month-pill.is-active { background: linear-gradient(120deg,#059669,#10b981); border-color: #059669; color: #fff; box-shadow: 0 8px 20px -6px rgba(5,150,105,.45); }
+  .tag-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid; box-shadow: 0 1px 3px -1px rgba(15,23,42,.06); cursor: default; transition: transform .15s, box-shadow .15s; }
+  .tag-chip::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--dot, currentColor); flex-shrink: 0; }
+  .tag-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(15,23,42,.16); }
+  .nice-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+  .nice-scroll::-webkit-scrollbar { width: 4px; }
+  .nice-scroll::-webkit-scrollbar-track { background: transparent; }
+  .nice-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  @keyframes dot-blink { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+  .dot-blink { animation: dot-blink 2.6s ease-in-out infinite; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f4f8f5; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; border: 2px solid #f4f8f5; }
+  ::selection { background: rgba(16,185,129,.25); color: #064e3b; }
+  /* 侧边锚点导航：仅超宽屏（>1300px）显示 */
+  .side-nav { position: fixed; right: 14px; top: 50%; z-index: 40; display: none; flex-direction: column; gap: 2px;
+    transform: translateY(-50%); width: 108px; padding: 8px 6px; border-radius: 16px;
+    background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9);
+    box-shadow: 0 12px 36px -12px rgba(15,118,110,.18); backdrop-filter: blur(8px); }
+  @media (min-width: 1301px) { .side-nav { display: flex; } }
+  .nav-item { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px;
+    font-size: 12px; color: #64748b; transition: all .15s; white-space: nowrap; }
+  .nav-item:hover { color: #047857; background: rgba(209,250,229,.6); }
+  .nav-item.is-active { color: #047857; background: rgba(209,250,229,.85); font-weight: 700; }
+  .nav-back { margin-top: 4px; border-top: 1px solid rgba(226,232,240,.8); padding-top: 8px; font-weight: 700; color: #0f766e; }
+  img, svg { max-width: 100%; }
+  /* 手机底部导航：桌面端隐藏，body 预留安全间距避免遮挡内容 */
+  .mobile-bottom-nav { display: none; }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+    .panel { padding: 1rem !important; border-radius: 1.25rem !important; }
+    main .panel .p-6 { padding: 1rem; }
+    .tag-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.92); border-top: 1px solid rgba(226,232,240,.95);
+      box-shadow: 0 -10px 30px -18px rgba(15,118,110,.35); backdrop-filter: blur(14px); }
+    .mobile-bottom-nav a { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+      min-height: 3.25rem; padding: .3rem .15rem; border-radius: .9rem; color: #64748b; font-size: 11px; font-weight: 700; line-height: 1.15; text-align: center; }
+    .mobile-bottom-nav a svg { width: 1.3rem; height: 1.3rem; flex: none; }
+    .mobile-bottom-nav a.is-active { color: #047857; background: rgba(209,250,229,.85); }
+    .mobile-bottom-nav a:active { transform: scale(.97); }
+  }
+  /* 详情页章节导航：侧边导航出现之前（<=1300px）用顶部横向滚动条 */
+  .chapter-nav { display: none; }
+  @media (max-width: 1300px) {
+    .chapter-nav { position: sticky; top: 3.5rem; z-index: 40; display: flex; gap: .4rem; overflow-x: auto; overscroll-behavior-x: contain;
+      margin: 0 -.25rem; padding: .45rem .25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      background: rgba(244,248,245,.88); backdrop-filter: blur(12px); }
+    .chapter-nav::-webkit-scrollbar { display: none; }
+    .chapter-nav a { flex: none; padding: .45rem .8rem; border: 1px solid rgba(226,232,240,.95); border-radius: 999px;
+      background: rgba(255,255,255,.92); color: #64748b; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px -1px rgba(15,118,110,.08); }
+    .chapter-nav a.is-active { color: #fff; background: linear-gradient(120deg,#059669,#10b981); border-color: #059669; }
+  }
+  @media (min-width: 768px) and (max-width: 1300px) { .chapter-nav { top: 4rem; } }
+</style>
+</head>
+<body class="min-h-screen">
+<div id="top"></div>
+<div class="bg-layer"></div>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 md:h-16 md:px-6">
+    <a href="#" class="group flex min-w-0 items-center gap-2.5 md:gap-3">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl md:h-9 md:w-9 bg-gradient-to-br from-emerald-500 to-green-600 text-lg text-white shadow-lg shadow-emerald-500/30 transition-transform group-hover:rotate-6">⚽</span>
+      <span class="leading-tight"><span class="block truncate text-[13px] font-bold tracking-wide text-slate-800 md:text-[15px]">FOOTBALL REPORT</span><span class="block text-[10px] tracking-[0.3em] text-emerald-600 md:text-[11px]">赛事红绿灯</span></span>
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-500 md:flex">
+      <a href="daily/2026-12-26.html" class="transition hover:text-emerald-600">每日汇总</a>
+      <a href="#archive" class="transition hover:text-emerald-600">历史归档</a>
+      <a href="../" class="transition hover:text-emerald-600">竞彩赛程</a>
+    </nav>
+    <div class="flex items-center gap-2">
+    <a href="../" class="hidden items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 sm:inline-flex">
+      竞彩赛程<span class="text-slate-300">→</span>
+    </a>
+    <div class="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 sm:flex">
+      <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+      数据服务在线
+    </div>
+    </div>
+  </div>
+</header>
+
+<section class="relative px-4 pt-[4.75rem] pb-5 md:px-6 md:pt-40 md:pb-12">
+  <div class="mx-auto max-w-7xl">
+    <p class="rise-in mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-[10px] font-bold tracking-[0.22em] text-emerald-700 shadow-sm md:mb-6 md:gap-2.5 md:px-4 md:py-1.5 md:text-xs md:tracking-[0.25em]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>ODDS SIGNALS</p>
+    <h1 class="rise-in rise-in-1 text-[34px] font-black leading-[1.12] tracking-tight sm:text-6xl md:leading-[1.08]"><span class="text-slate-800">每一场对决，</span><br /><span class="text-gradient">赔率自己会说话</span></h1>
+    <p class="rise-in rise-in-2 mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 md:mt-6 md:text-lg">自动拉取每日赛程与欧赔走势，脚本化计算共识方向、可信度评分与三档判定，生成比分剧本，赛后自动归档验证。</p>
+    
+    
+    <div class="rise-in rise-in-3 mt-5 grid grid-cols-2 items-stretch gap-2 md:mt-8 md:flex md:flex-wrap md:items-center md:gap-3">
+      <a href="daily/2026-12-26.html" class="group col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition active:scale-95 md:col-span-1 md:px-6">
+        <span>查看 2026-12-26 每日汇总</span>
+        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-black">17 场</span>
+        <span class="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+      
+      <a href="#archive" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 md:px-5 md:py-3">往期归档</a>
+      
+      <a href="../" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-700 md:px-5 md:py-3"><span class="text-slate-400">←</span><span>竞彩赛程</span><span class="hidden font-normal text-slate-400 md:inline">赛程 · 赔率 · 画像</span></a>
+    </div>
+    
+    <div class="rise-in rise-in-3 mt-4 grid grid-cols-3 divide-x divide-slate-100 rounded-2xl border border-slate-200/90 bg-white/85 px-2 py-3 text-center shadow-sm md:mt-8 md:max-w-2xl md:px-4 md:py-4">
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-emerald-600 md:text-3xl">—</div>
+        <div class="mt-0.5 text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">推荐命中率</div>
+      </div>
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-slate-800 md:text-3xl">0</div>
+        <div class="mt-0.5 text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">已完赛命中</div>
+      </div>
+      <div class="min-w-0 px-1">
+        <div class="tnum truncate text-xl font-black text-slate-800 md:text-3xl">17 场</div>
+        <div class="mt-0.5 truncate text-[10px] font-bold tracking-wider text-slate-400 md:text-[11px]">最新汇总场次</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slogan -->
+<section id="discipline" class="relative scroll-mt-24 px-4 py-6 md:px-6 md:py-16">
+  <div class="mx-auto text-center">
+    <h2 class="rise-in rise-in-1 text-xl font-black leading-snug tracking-tight text-slate-800 sm:text-3xl md:whitespace-nowrap md:text-5xl">最好的交易，<span class="text-gradient">往往是那些你没有建仓的交易。</span></h2>
+  </div>
+</section>
+
+<section id="archive" class="relative scroll-mt-20 px-4 pb-10 pt-4 md:scroll-mt-24 md:px-6 md:pb-28 md:pt-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex flex-wrap items-end justify-between gap-3 md:gap-6">
+      <div><p class="text-[10px] font-bold tracking-[0.3em] text-emerald-600 md:text-xs">MATCH ARCHIVE</p>
+        <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-800 md:mt-2 md:text-4xl">历史归档</h2>
+        <p class="mt-1 max-w-md text-xs text-slate-500 md:mt-3 md:text-sm">按日期回看每一场的欧赔信号、比分剧本与实际赛果。</p></div>
+      <div class="flex max-w-full gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        
+      </div>
+    </div>
+    <div class="mt-5 grid grid-cols-2 gap-3 md:mt-10 md:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+      
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-200/80 px-4 py-6 md:px-6 md:py-10">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+    <div class="flex flex-wrap items-center justify-center gap-2.5 text-sm text-slate-500 sm:justify-start"><span class="grid h-6 w-6 place-items-center rounded-md bg-emerald-100 text-xs">⚽</span><span>© 2026 Football Report · 自动生成 · 纯脚本计算</span></div>
+  </div>
+</footer>
+<!-- 手机底部导航：调用前用 navBase（'' 或 '../'）与 navActive 标明页面深度/当前页 -->
+<nav class="mobile-bottom-nav" aria-label="主要导航">
+  <a href="index.html" class="is-active" aria-current="page">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+    <span>首页</span>
+  </a>
+  <a href="daily/2026-12-26.html" >
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v3m8-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm4 8h3m-3 4h6"/></svg>
+    <span>每日汇总</span>
+  </a>
+  <a href="index.html#archive" >
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 12h16M4 19h10"/></svg>
+    <span>历史归档</span>
+  </a>
+  <a href="../">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m12 8 3 2.2-1.1 3.5h-3.8L9 10.2zm-7.5.5 4.5 1.7M19.5 8.5 15 10.2M6 19l4.1-5.3M18 19l-4.1-5.3"/></svg>
+    <span>竞彩赛程</span>
+  </a>
+</nav>
+
+<script>
+// 月份筛选：点击 pill 只显示该月日期卡片
+(function () {
+  var pills = document.querySelectorAll('.month-pill');
+  var cards = document.querySelectorAll('.day-card');
+  pills.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var m = p.dataset.month;
+      pills.forEach(function (x) { x.classList.remove('is-active', 'font-semibold'); x.classList.add('text-slate-500'); });
+      p.classList.add('is-active', 'font-semibold'); p.classList.remove('text-slate-500');
+      cards.forEach(function (c) {
+        c.style.display = (c.dataset.month === m || m === 'all') ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

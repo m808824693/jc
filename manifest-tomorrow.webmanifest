@@ -1,0 +1,16 @@
+{
+  "name": "竞彩赛程 · 明天",
+  "short_name": "明天",
+  "description": "竞彩赛程（默认打开明天）",
+  "lang": "zh-CN",
+  "start_url": "./index.html?d=tomorrow&app=tomorrow",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0284c7",
+  "icons": [
+    { "src": "./icon-tomorrow-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-tomorrow-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
