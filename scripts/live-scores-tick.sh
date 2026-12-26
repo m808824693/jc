@@ -17,6 +17,13 @@ LOG="$DIR/.data/live.log"
 NODE=/opt/nodejs/22/bin/node
 [ -x "$NODE" ] || NODE=node
 
+# cron 极简环境缺代理/CA 会导致网易接口静默失败，复用 odds-flow 的运行环境快照
+if [ -f "$DIR/.data/tick.env" ]; then
+  set -a
+  . "$DIR/.data/tick.env"
+  set +a
+fi
+
 SEED="$DIR/.data/live-seeded"
 FORCE=""
 [ -f "$SEED" ] || FORCE="--force"

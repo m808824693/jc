@@ -54,13 +54,22 @@ const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Nu
 const t0 = todayCN();
 const days = [shift(t0, -1), t0];
 const all = [];
+let okDays = 0;
+let lastErr = '';
 for (const d of days) {
   try {
     const list = await fetchDay(d);
+    okDays += 1;
     for (const m of list) if (Number(m?.jinCaiStatus) === 1) all.push(m);
   } catch (e) {
     /* 单日失败不致命：另一个销售日仍可用 */
+    lastErr = e?.message || String(e);
   }
+}
+/* 两个销售日全部失败（典型是 cron 极简环境缺代理/CA）：视为抓取失败，不覆盖已有快照 */
+if (okDays === 0) {
+  console.error(JSON.stringify({ at: nowCN(), error: `两个销售日接口均失败：${lastErr}` }));
+  process.exit(1);
 }
 
 /* 同番号以最后一次出现的为准 */
