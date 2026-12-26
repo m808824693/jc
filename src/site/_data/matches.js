@@ -1099,7 +1099,9 @@ try {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry)) continue;
     const pipe = JSON.parse(readFileSync(join('.data', pf), 'utf8'));
     const ms = pipe.matches ?? pipe;
-    const nos = ms.filter((m) => m.jc_no).map((m) => m.jc_no).sort();
+    // pipeline 原生格式用 match_no，enrich 格式用 jc_no，两种都要认（只认 jc_no 会让归档恒为空）
+    const noOf = (m) => m.jc_no ?? m.match_no;
+    const nos = ms.filter((m) => noOf(m)).map((m) => noOf(m)).sort();
     if (!nos.length) continue;
     const dt = new Date(entry + 'T12:00:00');
     archive.push({
@@ -1112,11 +1114,11 @@ try {
       isLastMonth: entry.slice(0, 7) !== date.slice(0, 7),
       n: nos.length,
       hasDaily: true,
-      items: ms.filter((m) => m.jc_no).map((m) => ({
-        no: m.jc_no,
+      items: ms.filter((m) => noOf(m)).map((m) => ({
+        no: noOf(m),
         home: m.home,
         away: m.away,
-        path: m.league ? `${entry}/${m.jc_no}_${m.home}_${m.away}.html` : `${entry}/${m.jc_no}`,
+        path: m.league ? `${entry}/${noOf(m)}_${m.home}_${m.away}.html` : `${entry}/${noOf(m)}`,
       })),
     });
   }
@@ -1148,7 +1150,8 @@ function actualDateFallback(m, buyDate) {
 }
 function dailyRowV2(m, date) {
   const finished = !!m.finished;
-  const h = Number(m.score_h), g = Number(m.score_a);
+  // enrich 格式 score_h/score_a，pipeline 原生格式 score:{home,away}，两种都要认
+  const h = Number(m.score_h ?? m.score?.home), g = Number(m.score_a ?? m.score?.away);
   const goals = h + g, ns = h - g;
   const f2 = (v) => (v == null ? null : Number(v).toFixed(2));
 
