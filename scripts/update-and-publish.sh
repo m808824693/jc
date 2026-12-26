@@ -71,6 +71,13 @@ PRED_OK=0
 rm -rf "$PRED_DIR"
 log "构建预测站：pipeline（titan 列表/欧赔走势/亚盘/大小球）"
 if timeout 720 pnpm pipeline >/tmp/pred-build.log 2>&1; then
+  # 昨日汇总页的完赛比分：pipeline 只跑今日，昨日的 pipeline 文件还是赛前状态，
+  # 渲染前刷新一次赛果，历史归档/昨日汇总才能显示比分与命中（失败不阻断发布）
+  YDAY="$(date -d 'yesterday' +%F)"
+  if [ -f ".data/pipeline-$YDAY.json" ]; then
+    timeout 120 ./node_modules/.bin/tsx scripts/refresh-results.mjs "$YDAY" >>/tmp/pred-build.log 2>&1 \
+      && log "昨日（$YDAY）赛果已刷新" || log "昨日赛果刷新失败，汇总页保留赛前状态"
+  fi
   log "pipeline 完成，开始 eleventy 渲染"
   if timeout 300 pnpm render >>/tmp/pred-build.log 2>&1 && [ -f "$PRED_DIR/index.html" ]; then
     PRED_OK=1

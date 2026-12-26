@@ -35,7 +35,7 @@ eleventyComputed:
     .rk{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   }
 </style>
-<main class="mx-auto max-w-7xl px-4 pb-10 pt-[4.75rem] md:px-5 md:pb-24 md:pt-28">
+<main data-daily-date="{{ d.date }}" class="mx-auto max-w-7xl px-4 pb-10 pt-[4.75rem] md:px-5 md:pb-24 md:pt-28">
   <div class="rise-in">
     <p class="text-[10px] font-bold tracking-[0.24em] text-emerald-600 md:text-xs md:tracking-[0.3em]">DAILY SUMMARY · TRIPLE-PLAY</p>
     <div class="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-2 md:gap-y-3">
@@ -92,11 +92,11 @@ eleventyComputed:
 
   <!-- 场次列表 -->
   {% for r in d.rows %}
-  <div class="sigcard rise-in {% if r.refVerdict != 'IDLE' %}has-sig{% endif %}">
+  <div class="sigcard rise-in {% if r.refVerdict != 'IDLE' %}has-sig{% endif %}" data-no="{{ r.jc_no }}">
     <div>
       <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
         {% if r.jc_no %}<span class="mr-1.5 inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">{{ r.jc_no }}</span>{% endif %}<a href="../{{ r.path }}" class="min-w-0 break-words text-base font-bold leading-snug text-slate-800 underline-offset-4 transition hover:text-emerald-700 hover:underline md:text-[15px]">{{ r.home }} <span class="text-slate-400 font-normal">vs</span> {{ r.away }}</a>
-        <span class="text-xs font-black text-amber-700">{{ r.score }}</span>
+        <span class="text-xs font-black text-amber-700" data-score>{{ r.score }}</span>
         {% if r.alpha and r.alpha.decision == '介入' %}
         <span class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white shadow-sm" title="{{ r.alpha.info }}">ALPHA {{ r.alpha.score }}</span>
         <span class="min-w-0 break-words text-[10px] font-semibold text-rose-600">{{ r.alpha.factorNames }} · 仓位{{ r.alpha.kelly }}单位</span>
@@ -111,7 +111,7 @@ eleventyComputed:
       <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
         <span>{{ r.league }}</span>
         <span>{{ r.kickoff }}</span>
-        {% if r.finished %}<span class="font-bold text-slate-500">{{ r.goals }}球</span>{% elif r.noOdds %}<span class="rounded-full bg-rose-100 px-2 py-0.5 font-semibold text-rose-500">无赔率信息</span>{% else %}<span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500">赛前</span>{% endif %}
+        {% if r.finished %}<span class="font-bold text-slate-500" data-status>完赛 · {{ r.goals }}球</span>{% elif r.noOdds %}<span class="rounded-full bg-rose-100 px-2 py-0.5 font-semibold text-rose-500" data-status>无赔率信息</span>{% else %}<span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-500" data-status>赛前</span>{% endif %}
       </div>
     </div>
       <!-- 裁判组（分层门控裁决） -->
@@ -200,4 +200,51 @@ eleventyComputed:
   if (window.matchMedia('(min-width: 768px)').matches) {
     document.querySelectorAll('.legend-details').forEach(function (d) { d.open = true; });
   }
+  // 比分直播：预测站是静态页（早上构建，赛前状态），比分靠轮询竞彩赛程站同一份快照补上。
+  // 防串号：快照日期与本页日期相差超过 1 天不画（看历史归档时保留构建时的静态比分）。
+  (function () {
+    var SRC = [
+      'https://raw.githubusercontent.com/m808824693/jc/main/data/live-scores.json',
+      'https://cdn.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json',
+      '../../live-scores.json'
+    ];
+    var main = document.querySelector('[data-daily-date]');
+    var pageDate = main && main.getAttribute('data-daily-date');
+    if (!pageDate) return;
+    var busy = false;
+    function paint(d) {
+      var map = d.m || {}, live = 0;
+      document.querySelectorAll('[data-no]').forEach(function (el) {
+        var s = map[el.getAttribute('data-no')];
+        if (!s) return;
+        var sc = el.querySelector('[data-score]'), st = el.querySelector('[data-status]');
+        if (sc) { sc.textContent = s.h + ':' + s.a; sc.style.color = s.f ? '#b45309' : '#dc2626'; }
+        if (st) {
+          st.textContent = s.f ? '完赛 · ' + (s.h + s.a) + '球' : '进行中' + (s.mi >= 0 ? ' · ' + s.mi + "'" : '');
+          st.className = s.f ? 'font-bold text-slate-500' : 'rounded-full bg-rose-100 px-2 py-0.5 font-semibold text-rose-600';
+        }
+        if (!s.f) live++;
+      });
+      return live;
+    }
+    function run(i) {
+      if (busy || document.hidden) return;
+      if (i >= SRC.length) { setTimeout(function () { run(0); }, 180000); return; }
+      busy = true;
+      fetch(SRC[i] + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) {
+          busy = false;
+          if (!d || !d.u) { run(i + 1); return; }
+          var snapDate = String(d.u).slice(0, 10);
+          var diff = Math.abs(Date.parse(snapDate) - Date.parse(pageDate)) / 86400000;
+          if (!(diff <= 1)) { run(i + 1); return; }
+          var live = paint(d);
+          setTimeout(function () { run(0); }, live > 0 ? 30000 : 180000);
+        })
+        .catch(function () { busy = false; run(i + 1); });
+    }
+    run(0);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) run(0); });
+  })();
 </script>
