@@ -54,6 +54,48 @@ eleventyComputed:
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try { history.replaceState(null, '', href); } catch (e) { /* 忽略 */ }
   }
+  // 比分直播：轮询 jc 快照，更新头卡状态与比分（与每日汇总同源同防串号规则）
+  (function () {
+    var center = document.getElementById('live-center');
+    var statusEl = document.getElementById('live-status');
+    if (!center || !statusEl) return;
+    var no = center.getAttribute('data-no');
+    var pageDate = center.getAttribute('data-date');
+    var SOURCES = [
+      'https://raw.githubusercontent.com/m808824693/jc/main/data/live-scores.json',
+      'https://cdn.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json',
+      '../../live-scores.json'
+    ];
+    function paint(d) {
+      if (!d || !d.m) return;
+      var snapDate = String(d.u || '').slice(0, 10);
+      if (pageDate && snapDate && Math.abs(Date.parse(snapDate) - Date.parse(pageDate)) > 86400000) return;
+      var s = d.m[no];
+      if (!s) return;
+      var live = !s.f;
+      statusEl.className = 'inline-flex items-center gap-1.5 text-xs font-bold ' + (live ? 'text-red-600' : 'text-emerald-600');
+      statusEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full ' + (live ? 'bg-red-500 dot-blink' : 'bg-emerald-500') + '"></span>' +
+        (live ? ('进行中 ' + (s.st || '')) : '已完赛');
+      center.innerHTML = '<div class="tnum text-[28px] font-black tracking-tight text-slate-800 md:text-5xl">' +
+        '<span>' + s.h + '</span><span class="mx-1 text-slate-300">:</span><span>' + s.a + '</span></div>' +
+        (s.hh != null && s.ha != null ? '<div class="mt-1 text-[11px] text-slate-400">半场 ' + s.hh + ' : ' + s.ha + '</div>' : '');
+    }
+    function tick() {
+      var best = null;
+      var pending = SOURCES.length;
+      SOURCES.forEach(function (url) {
+        fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+          .then(function (d) {
+            if (d && d.u && (!best || d.u > best.u)) best = d;
+            if (--pending === 0 && best) paint(best);
+          });
+      });
+    }
+    tick();
+    setInterval(tick, 60000);
+  })();
   // 侧边锚点导航：滚动高亮当前区块
   (function () {
     var navItems = document.querySelectorAll('.side-nav a[href^="#"], .chapter-nav a[href^="#"]');
