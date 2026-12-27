@@ -1,9 +1,10 @@
 name: 每日发布
 
 on:
-  schedule:
-    # 北京时间 07:45 = UTC 23:45（前一天）
+    schedule:
+    # 北京时间 07:45 = UTC 23:45（前一天）；北京时间 18:00 = UTC 10:00
     - cron: '45 23 * * *'
+    - cron: '0 10 * * *'
   workflow_dispatch:
 
 permissions:
