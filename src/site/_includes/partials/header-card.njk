@@ -7,9 +7,9 @@
       <span class="tnum text-xs font-semibold text-slate-400">{{ m.match_no }}</span>
     </div>
     {% if m.finished %}
-    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>已完赛</span>
+    <span id="live-status" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>已完赛</span>
     {% else %}
-    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600"><span class="h-1.5 w-1.5 rounded-full bg-amber-400 dot-blink"></span>未开赛</span>
+    <span id="live-status" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600"><span class="h-1.5 w-1.5 rounded-full bg-amber-400 dot-blink"></span>未开赛</span>
     {% endif %}
   </div>
 
@@ -20,7 +20,7 @@
         <div class="truncate text-[20px] font-black leading-tight text-slate-800 md:text-4xl">{{ m.home }}{% if m.glSuffix %}<span class="tnum text-base font-bold text-sky-600 md:text-xl">{{ m.glSuffix }}</span>{% endif %}</div>
         <div class="mt-1.5 text-[11px] font-bold text-emerald-600">主队{% if m.glType %} · {{ m.glType }}{% endif %}</div>
       </div>
-      <div class="shrink-0">
+      <div class="shrink-0" id="live-center" data-no="{{ m.match_no }}" data-date="{{ m.date }}">
         {% if m.finished %}
         <div class="tnum text-[28px] font-black tracking-tight text-slate-800 md:text-5xl">
           <span>{{ m.score.home }}</span><span class="mx-1 text-slate-300">:</span><span>{{ m.score.away }}</span>
