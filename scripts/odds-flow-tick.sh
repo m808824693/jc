@@ -55,9 +55,11 @@ if [ "$ENSURE" = "1" ]; then
     ( sudo -n /usr/sbin/service cron start >/dev/null 2>&1 \
       || /usr/sbin/service cron start >/dev/null 2>&1 ) || true
   fi
-  if ! crontab -l 2>/dev/null | grep -qF "$LIVE_TICK"; then
-    ( crontab -l 2>/dev/null; printf '%s\n' "* 0-5,11-23 * * * /bin/bash $LIVE_TICK" ) | crontab - 2>/dev/null \
-      && echo "[$(date '+%F %T')] 已补回每分钟比分直播 crontab" >> "$LOG"
+  # 比分直播已迁到 GitHub Actions（.github/workflows/live-scores.yml，每 5 分钟），
+  # 本机不再跑 live-scores tick：清掉旧 crontab 条目，避免双写快照
+  if crontab -l 2>/dev/null | grep -qF "$LIVE_TICK"; then
+    crontab -l 2>/dev/null | grep -vF "$LIVE_TICK" | crontab - 2>/dev/null \
+      && echo "[$(date '+%F %T')] 已移除本机比分直播 crontab（迁至 GitHub Actions）" >> "$LOG"
   fi
   if ! crontab -l 2>/dev/null | grep -qF "*/5 11-21 * * * /bin/bash $TICK"; then
     ( crontab -l 2>/dev/null | grep -v "odds-flow-tick.sh"; printf '%s\n' "$CRON_BLOCK" ) | crontab - 2>/dev/null \
