@@ -34,8 +34,14 @@ output-prediction
 docs/
 
 # 训练/回测历史数据（本地专用，不提交 GitHub）；data/profiles 画像+DC 模型产物需提交（CI 构建依赖）
+# data/pipeline 与 data/odds-flow 是 Actions 发布/采样的状态目录，需常态入库
 data/*
 !data/profiles/
+!data/pipeline/
+!data/pipeline/**
+!data/odds-flow/
+!data/odds-flow/**
+data/odds-flow/.lock
 
 # 训练数据（历史亚盘流水，本地专用）
 .train/
