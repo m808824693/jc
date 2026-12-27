@@ -1,0 +1,46 @@
+name: 比分直播快照
+
+on:
+  schedule:
+    # 每 5 分钟抓一次网易比分（Actions 最小间隔；UTC，全天跑，无变化不提交）
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-scores
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 抓取比分快照
+        run: node scripts/live-scores.mjs
+      - name: 有变化才提交推送
+        run: |
+          if git diff --quiet -- data/live-scores.json; then
+            echo "比分无变化，不提交"
+            exit 0
+          fi
+          git config user.name "m808824693"
+          git config user.email "m808824693@users.noreply.github.com"
+          git add data/live-scores.json
+          git commit -m "live: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S') 比分快照 (Actions)"
+          for i in 1 2 3; do
+            if git push origin main; then
+              curl -s "https://purge.jsdelivr.net/gh/m808824693/jc@main/data/live-scores.json" >/dev/null || true
+              echo "已推送"
+              exit 0
+            fi
+            echo "推送冲突，拉取重试 $i"
+            git pull --rebase origin main
+          done
+          echo "推送失败"
+          exit 1
