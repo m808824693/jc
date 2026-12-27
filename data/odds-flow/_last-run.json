@@ -1,12 +1,12 @@
 {
- "at": "2026-12-22T03:02:38.059Z",
- "from": "2026-12-22",
+ "at": "2026-12-27T03:42:10.629Z",
+ "from": "2026-12-27",
  "days": 2,
  "types": [
   "jc"
  ],
- "matches": 3,
- "appended": 47,
- "touched": 47,
- "unchanged": 4
+ "matches": 10,
+ "appended": 169,
+ "touched": 169,
+ "unchanged": 1
 }
