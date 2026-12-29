@@ -4860,9 +4860,15 @@
     "home": "马里迪莫",
     "away": "布拉加",
     "kickoff_cn": "2026-12-29 02:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "half": {
+      "home": 0,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 5.45,
       "平": 3.46,
@@ -10768,9 +10774,15 @@
     "home": "吉维森特",
     "away": "阿罗卡",
     "kickoff_cn": "2026-12-29 02:45",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "half": {
+      "home": 1,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 1.94,
       "平": 2.77,
@@ -15818,9 +15830,15 @@
     "home": "波尔图",
     "away": "葡国民",
     "kickoff_cn": "2026-12-29 04:45",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "half": {
+      "home": 2,
+      "away": 1
+    },
     "odds_hda": null,
     "odds_hhad": {
       "主胜": 1.84,
