@@ -4906,9 +4906,15 @@
     "home": "曼联",
     "away": "桑德兰",
     "kickoff_cn": "2026-12-31 03:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "half": {
+      "home": 1,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 1.41,
       "平": 4.1,
@@ -11111,9 +11117,15 @@
     "home": "考文垂",
     "away": "布伦特",
     "kickoff_cn": "2026-12-31 03:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "half": {
+      "home": 1,
+      "away": 2
+    },
     "odds_hda": {
       "主胜": 4.4,
       "平": 3.8,
@@ -16821,9 +16833,15 @@
     "home": "水晶宫",
     "away": "伯恩茅斯",
     "kickoff_cn": "2026-12-31 03:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "half": {
+      "home": 0,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 3.35,
       "平": 3.18,
@@ -22950,9 +22968,15 @@
     "home": "纽卡斯尔",
     "away": "诺丁汉",
     "kickoff_cn": "2026-12-31 03:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "half": {
+      "home": 2,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 1.69,
       "平": 3.55,
@@ -28866,9 +28890,15 @@
     "home": "富勒姆",
     "away": "阿森纳",
     "kickoff_cn": "2026-12-31 03:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "half": {
+      "home": 1,
+      "away": 2
+    },
     "odds_hda": {
       "主胜": 6.6,
       "平": 4.35,
@@ -34785,9 +34815,15 @@
     "home": "维拉",
     "away": "利物浦",
     "kickoff_cn": "2026-12-31 04:15",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 2,
+      "away": 5
+    },
+    "half": {
+      "home": 2,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 2.38,
       "平": 3.2,
@@ -40612,9 +40648,15 @@
     "home": "伊普斯",
     "away": "切尔西",
     "kickoff_cn": "2026-12-31 04:15",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 0,
+      "away": 4
+    },
+    "half": {
+      "home": 0,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 5.1,
       "平": 4.2,
@@ -46893,9 +46935,15 @@
     "home": "埃斯托里",
     "away": "阿尔维卡",
     "kickoff_cn": "2026-12-31 04:15",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "half": {
+      "home": 1,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 2.54,
       "平": 3.09,
