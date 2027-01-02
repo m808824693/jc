@@ -4639,9 +4639,15 @@
     "home": "米尔沃尔",
     "away": "伍尔弗",
     "kickoff_cn": "2027-01-01 20:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "half": {
+      "home": 2,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 3.45,
       "平": 3.4,
@@ -9834,9 +9840,15 @@
     "home": "伯明翰",
     "away": "朴次茅斯",
     "kickoff_cn": "2027-01-01 23:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "half": {
+      "home": 0,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 1.48,
       "平": 3.75,
@@ -14864,9 +14876,15 @@
     "home": "沃特福德",
     "away": "女王巡游",
     "kickoff_cn": "2027-01-01 23:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "half": {
+      "home": 0,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 2.86,
       "平": 2.98,
@@ -20092,9 +20110,15 @@
     "home": "西布罗姆",
     "away": "斯托克城",
     "kickoff_cn": "2027-01-01 23:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "half": {
+      "home": 0,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 2.05,
       "平": 2.9,
@@ -25601,9 +25625,15 @@
     "home": "雷克斯",
     "away": "博尔顿",
     "kickoff_cn": "2027-01-01 23:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "half": {
+      "home": 0,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 1.74,
       "平": 3.15,
@@ -30590,9 +30620,15 @@
     "home": "德比郡",
     "away": "布莱克本",
     "kickoff_cn": "2027-01-01 23:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "half": {
+      "home": 0,
+      "away": 1
+    },
     "odds_hda": {
       "主胜": 2.05,
       "平": 3.06,
@@ -35687,9 +35723,15 @@
     "home": "伯恩利",
     "away": "谢菲联",
     "kickoff_cn": "2027-01-02 01:30",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 4,
+      "away": 2
+    },
+    "half": {
+      "home": 0,
+      "away": 2
+    },
     "odds_hda": {
       "主胜": 3.04,
       "平": 3.15,
@@ -40586,9 +40628,15 @@
     "home": "利兹联",
     "away": "埃弗顿",
     "kickoff_cn": "2027-01-02 04:00",
-    "finished": false,
-    "score": null,
-    "half": null,
+    "finished": true,
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "half": {
+      "home": 3,
+      "away": 0
+    },
     "odds_hda": {
       "主胜": 1.6,
       "平": 3.35,
