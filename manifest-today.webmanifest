@@ -1,0 +1,16 @@
+{
+  "name": "竞彩赛程 · 今天",
+  "short_name": "今天",
+  "description": "竞彩赛程（默认打开今天）",
+  "lang": "zh-CN",
+  "start_url": "./index.html?d=today&app=today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#059669",
+  "icons": [
+    { "src": "./icon-today-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-today-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
